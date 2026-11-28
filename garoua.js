@@ -18,7 +18,7 @@ const configGaroua = {
   lieux: {
     "pont sur la bénoué (entrée sud)": { lat: 9.2889, lon: 13.4019, axe: true },
     "aéroport international de garoua (yelwa)": { lat: 9.3358, lon: 13.3701, axe: true },
-    "rond-point plateau (centre-ville)": { lat: 9.3015, lon: 13.3935, axe: true }
+    "rond-point plateau (centre-ville)": { lat: 9.3015, lon: 13.3935, axe: true },
       
 // --- MARCHÉS & ESPACES COMMERCIAUX (GAROUA) --- "grand marché de garoua (centre-ville)": { lat: 9.3025, lon: 13.3942, axe: true },
 "marché de yelwa": { lat: 9.3245, lon: 13.3792, axe: true },
@@ -105,7 +105,7 @@ const configGaroua = {
     "quartier bibémiré": { lat: 9.3190, lon: 13.4010, axe: false },
     "quartier kanadi": { lat: 9.3085, lon: 13.4055, axe: false },
     "quartier sabongari (garoua)": { lat: 9.3005, lon: 13.3955, axe: false },
-    "quartier doualaré (garoua)": { lat: 9.3220, lon: 13.3950, axe: false }
+    "quartier doualaré (garoua)": { lat: 9.3220, lon: 13.3950, axe: false },
     // --- PHARMACIES & CLINIQUES (GAROUA) ---
     "pharmacie du nord (centre-ville garoua)": { lat: 9.3022, lon: 13.3938, axe: true },
     "pharmacie de la bénoué (plateau)": { lat: 9.3035, lon: 13.3928, axe: true },
@@ -188,7 +188,7 @@ const configGaroua = {
     "base opérationnelle hysacam garoua": { lat: 9.3125, lon: 13.4025, axe: false },
     "carrefour sodecoton (garoua)": { lat: 9.3102, lon: 13.4012, axe: true },
     "carrefour sortie maroua (après djamboutou)": { lat: 9.3580, lon: 13.4285, axe: true },
-    "carrefour sortie figuil / guider (axe bocklé)": { lat: 9.3345, lon: 13.4345, axe: true }
+    "carrefour sortie figuil / guider (axe bocklé)": { lat: 9.3345, lon: 13.4345, axe: true },
     // --- AXES ROUTIERS PRINCIPAUX, PONTS, AVENUES & RUES CLÉS (GAROUA) ---
     "avenue ahmadou ahidjo (centre-ville garoua)": { lat: 9.3025, lon: 13.3935, axe: true },
     "avenue des banques (plateau - garoua)": { lat: 9.3032, lon: 13.3928, axe: true },
@@ -289,7 +289,7 @@ const configGaroua = {
     "rivière mayo-kebi / confluent bénoué (garoua)": { lat: 9.2918, lon: 13.4045, axe: false },
     "rivière mayo-oûlo (axe sortie nord garoua)": { lat: 9.3490, lon: 13.4260, axe: true },
     "pied du mont tinguelin (entrée sortie nord garoua)": { lat: 9.3650, lon: 13.4280, axe: true },
-    "ranch & ferme agro-pastorale de djamboutou": { lat: 9.3510, lon: 13.4180, axe: false }
+    "ranch & ferme agro-pastorale de djamboutou": { lat: 9.3510, lon: 13.4180, axe: false },
         // --- LIEUX COMPLÉMENTAIRES & EMBLÉMATIQUES (GAROUA) ---
     "case de passage présidentielle de garoua (plateau)": { lat: 9.3052, lon: 13.3882, axe: true },
     "musée du lamido de garoua (palais royal)": { lat: 9.3002, lon: 13.3980, axe: true },
