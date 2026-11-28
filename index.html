@@ -61,6 +61,65 @@
 .footer-grid h4 { color: white; margin: 0 0 6px 0; font-size: 13px; }
 .footer-grid a { display: block; color: #bdc3c7; text-decoration: none; margin-bottom: 5px; font-size: 12px; }
 .footer-bottom { text-align: center; border-top: 1px solid #34495e; margin-top: 14px; padding-top: 10px; font-size: 11px; color: #95a5a6; }
+    .donation-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.btn-donation {
+    flex: 1;
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 8px;
+    padding: 12px 8px;
+    font-size: 14px;
+    font-weight: bold;
+    box-sizing: border-box;
+}
+
+.btn-orange-om {
+    background: #f28c28;
+    color: white;
+}
+
+.btn-mtn-momo {
+    background: #ffcc00;
+    color: #222;
+}
+
+.number-line {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.number-line:last-of-type {
+    margin-bottom: 0;
+}
+
+.number-line strong {
+    white-space: nowrap;
+}
+
+.number-line span {
+    flex: 1;
+}
+
+.copy-number {
+    width: auto;
+    flex: 0 0 auto;
+    padding: 4px 7px;
+    margin: 0;
+    border: 0;
+    border-radius: 6px;
+    background: #ecf0f1;
+    color: #2c3e50;
+    font-size: 15px;
+    line-height: 1.2;
+}
     </style> 
     <script defer src="https://cloud.umami.is/script.js" data-website-id="a08da2d0-48ff-4c09-9b22-dd5fe4dca0a2"></script>
 </head>
@@ -171,13 +230,27 @@
         Aidez-nous à financer la maintenance et à étendre la couverture géographique (Bafoussam, Bamenda, Garoua...) Dès 100F.
     </p>
     <div id="boxNumeros" onclick="basculerNumeros()" style="background: #fef5e7; border: 1px solid #fad7a0; border-radius: 8px; padding: 10px; font-size: 13px; text-align: left; cursor: pointer; user-select: none;">
-    <div style="margin-bottom: 6px;">🟠 <strong>Orange Money :</strong> <span id="numOM">69XXXXXXX</span></div>
-    <div>🟡 <strong>MTN MoMo :</strong> <span id="numMOMO">68XXXXXXX</span></div>
-    <div id="indiceToucher" style="font-size: 11px; color: #d35400; text-align: right; margin-top: 4px;">👆 Toucher pour afficher</div>
+    <div class="number-line">
+        🟠 <strong>Orange Money :</strong>
+        <span id="numOM">69XXXXXXX</span>
+        <button type="button" class="copy-number" aria-label="Copier le numéro Orange Money" onclick="copierNumero(event, '691346838')">📋</button>
+    </div>
+        
+    <div class="number-line">
+        🟡 <strong>MTN MoMo :</strong>
+        <span id="numMOMO">68XXXXXXX</span>
+        <button type="button" class="copy-number" aria-label="Copier le numéro MTN MoMo" onclick="copierNumero(event, '682583196')">📋</button>
+    </div>
+
+    <div id="indiceToucher" style="font-size: 11px; color: #d35400; text-align: right; margin-top: 4px;">
+        👆 Toucher pour afficher
+    </div>
 </div>
-    <button type="button" onclick="navigator.clipboard.writeText('OM: 691346838 | MoMo: 682583196'); alert('Numéros de don copiés !');" style="background: #2c3e50; margin-top: 8px; font-size: 13px; padding: 9px;">
-        📋 Copier les numéros de soutien
-    </button>
+
+<div class="donation-actions">
+    <a class="btn-donation btn-orange-om" href="tel:%23150%2A11%2A695812717%23">Orange OM</a>
+    <a class="btn-donation btn-mtn-momo" href="tel:%2A126%2A1%2A682583196%23">MTN Momo</a>
+</div>
 <button id="btnExportOSRM" type="button" onclick="exporterCacheOSRM()" style="display: none; background: #16a085; margin-top: 8px; font-size: 12px; padding: 8px;">
   📥 Exporter le cache OSRM (CSV)
 </button>
