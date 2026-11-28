@@ -263,6 +263,23 @@
     </a>
 </div>
 <!-- PIED DE PAGE COMPLET -->
+    <section id="formContact" class="suggestion-box" style="max-width: 450px; margin: 25px auto; padding: 18px; background: #fff; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.06);">
+    <h3 style="color: #2c3e50; margin-top: 0;">✉️ Écrire un message</h3>
+    <p style="font-size: 13px; color: #7f8c8d;">Une question, une remarque ou une demande ? Écrivez-nous.</p>
+
+    <form id="formContactIndependant">
+        <input type="text" name="nom" placeholder="Votre nom (facultatif)" style="width: 100%; padding: 12px; margin: 6px 0; box-sizing: border-box; border: 1px solid #ccc; border-radius: 6px;">
+
+        <input type="email" name="email" placeholder="Votre adresse e-mail" required style="width: 100%; padding: 12px; margin: 6px 0; box-sizing: border-box; border: 1px solid #ccc; border-radius: 6px;">
+
+        <input type="text" name="objet" placeholder="Objet du message" required style="width: 100%; padding: 12px; margin: 6px 0; box-sizing: border-box; border: 1px solid #ccc; border-radius: 6px;">
+
+        <textarea name="message" placeholder="Votre message..." required rows="5" style="width: 100%; padding: 12px; margin: 6px 0; box-sizing: border-box; border: 1px solid #ccc; border-radius: 6px; resize: vertical;"></textarea>
+
+        <button type="submit" id="btnContact" style="width: 100%; background: #e67e22; margin-top: 8px;">Envoyer le message</button>
+        <div id="statutContact" style="font-size: 13px; font-weight: bold; margin-top: 10px; text-align: center;"></div>
+    </form>
+</section>
 <footer id="footerContact" class="site-footer">
   <h3>🇨🇲 TransPrix Cameroun</h3>
   <p>
@@ -281,7 +298,7 @@
       <a href="https://wa.me" target="_blank">📱 WhatsApp (MTN) : +237 682 58 31 96</a>
       <a href="tel:+237682583196">📞 MTN : +237 682 58 31 96</a>
       <a href="mailto:Pourim2021@outlook.fr">📧 Email : Pourim2021@outlook.fr</a>
-      <a href="#formSuggestion">✉️ Écrire un message</a>
+      <a href="#formContact">✉️ Écrire un message</a>
     </div>
   </div>
 
@@ -666,7 +683,40 @@ document.getElementById("formSuggestion").addEventListener("submit", async funct
     }
     btn.disabled = false; btn.innerText = "Envoyer ma suggestion";
 });
+document.getElementById("formContactIndependant").addEventListener("submit", async function(e) {
+    e.preventDefault();
 
+    const formulaire = this;
+    const bouton = document.getElementById("btnContact");
+    const statut = document.getElementById("statutContact");
+
+    bouton.disabled = true;
+    bouton.innerText = "⏳ Envoi en cours...";
+    statut.innerText = "";
+
+    try {
+        const reponse = await fetch("https://formspree.io/f/mwlojqkj", {
+            method: "POST",
+            body: new FormData(formulaire),
+            headers: { "Accept": "application/json" }
+        });
+
+        if (reponse.ok) {
+            statut.style.color = "#27ae60";
+            statut.innerText = "✅ Votre message a bien été envoyé. Merci !";
+            formulaire.reset();
+        } else {
+            statut.style.color = "#e74c3c";
+            statut.innerText = "❌ Erreur lors de l'envoi. Réessayez.";
+        }
+    } catch (erreur) {
+        statut.style.color = "#e74c3c";
+        statut.innerText = "❌ Impossible d'envoyer le message. Vérifiez votre connexion.";
+    }
+
+    bouton.disabled = false;
+    bouton.innerText = "Envoyer le message";
+});
 let deferredPrompt;
 window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault(); deferredPrompt = e; document.getElementById('btnPWAInstall').style.display = 'block';
