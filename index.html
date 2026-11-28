@@ -695,6 +695,31 @@ function basculerNumeros() {
     document.getElementById("numMOMO").innerText = numerosVisibles ? "682583196" : "68XXXXXXX";
     document.getElementById("indiceToucher").innerText = numerosVisibles ? "🔒 Toucher pour masquer" : "👆 Toucher pour afficher";
 }
+    async function copierNumero(event, numero) {
+    event.stopPropagation();
+
+    try {
+        if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(numero);
+        } else {
+            const champ = document.createElement("textarea");
+            champ.value = numero;
+            champ.style.position = "fixed";
+            champ.style.opacity = "0";
+            document.body.appendChild(champ);
+            champ.select();
+
+            const copieOK = document.execCommand("copy");
+            champ.remove();
+
+            if (!copieOK) throw new Error("Copie impossible");
+        }
+
+        alert("Numéro copié : " + numero);
+    } catch (e) {
+        alert("Impossible de copier automatiquement. Numéro : " + numero);
+    }
+}
     // --- ANIMATION MENU COULISSANT & CARROUSEL ---
 function ouvrirMenu() {
   document.getElementById("sideDrawer").classList.add("open");
