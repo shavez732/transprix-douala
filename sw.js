@@ -1,15 +1,17 @@
-const CACHE_NAME = 'transprix-douala-v15';
+const CACHE_NAME = 'transprix-douala-v16';
 const ASSETS = [
   './',
   'index.html',
   'douala.js',
   'yaounde.js',
   'bafoussam.js',
+  'garoua.js'
   'manifest.json',
   'icon.svg',
   'images/douala.jpg',
   'images/yaounde.jpg',
   'images/bafoussam.jpg'
+  'images/garoua.jpg'
 ];
 
 self.addEventListener('install', (event) => {
