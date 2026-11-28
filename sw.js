@@ -5,12 +5,12 @@ const ASSETS = [
   'douala.js',
   'yaounde.js',
   'bafoussam.js',
-  'garoua.js'
+  'garoua.js',
   'manifest.json',
   'icon.svg',
   'images/douala.jpg',
   'images/yaounde.jpg',
-  'images/bafoussam.jpg'
+  'images/bafoussam.jpg',
   'images/garoua.jpg'
 ];
 
