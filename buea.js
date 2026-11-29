@@ -500,7 +500,7 @@ const configBuea = {
     "entrée / sortie nord de buéa (muea / ekona - n3 vers muyuka / kumba)": { lat: 4.1880, lon: 9.3080, axe: true },
     "sortie nord-ouest de buéa (axe bonakanda / lysoka - mont cameroun)": { lat: 4.2120, lon: 9.2880, axe: false },
     "sortie sud-ouest de buéa (axe sasse / bonjongo - vers côte ouest)": { lat: 4.1085, lon: 9.2140, axe: false },
-    "entrée / sortie est de buéa (axe bomaka / mussaka - plantations cdc)": { lat: 4.1520, lon: 9.3195, axe: false }
+    "entrée / sortie est de buéa (axe bomaka / mussaka - plantations cdc)": { lat: 4.1520, lon: 9.3195, axe: false },
         // --- ÉCOLES PRIMAIRES, INSTITUTS SPÉCIALISÉS, MONT CAMEROUN, HÔPITAL ANNEXE & COURS D'EAU (BLOC 22A - BUÉA) ---
     "sommet du mont cameroun / fako peak (4040m - mount cameroon summit)": { lat: 4.2167, lon: 9.1725, axe: false },
     "petit mont cameroun / etinde peak (1713m - little mount cameroon)": { lat: 4.0736, lon: 9.1166, axe: false },
