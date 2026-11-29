@@ -143,6 +143,8 @@
   <a href="#selectVille" onclick="choisirVilleMenu('yaounde')">🏙 Yaoundé (473 lieux)</a>
   <a href="#selectVille" onclick="choisirVilleMenu('bafoussam')">🏙 Bafoussam (224 lieux)</a>
   <a href="#selectVille" onclick="choisirVilleMenu('garoua')">🏙 Garoua (256 lieux)</a>
+  <a href="#selectVille" onclick="choisirVilleMenu('bertoua')">🏙 Bertoua (295 lieux)</a>
+    <a href="#selectVille" onclick="choisirVilleMenu('buea')">🏙 Buéa (435 lieux)</a>
   <a href="#formSuggestion" onclick="fermerMenu()">📢 Suggérer un tarif</a>
   <a href="#boxNumeros" onclick="fermerMenu()">🤝 Soutenir le projet</a>
   <a href="#footerContact" onclick="fermerMenu()">📩 À propos & Contacts</a>
@@ -165,7 +167,15 @@
     </div>
       <div class="carousel-slide" style="background: linear-gradient(135deg, #d35400, #e67e22);">
   <img src="images/garoua.jpg" alt="Garoua" onerror="this.style.display='none'">
-  <div class="slide-caption">🏙 Garoua — Ville du Nord (256 lieux)</div>
+  <div class="slide-caption">🏙 Garoua — Capitale du Nord (256 lieux)</div>
+</div>
+      <div class="carousel-slide" style="background: linear-gradient(135deg, #d35400, #e67e22);">
+  <img src="images/bertoua.jpg" alt="Bertoua" onerror="this.style.display='none'">
+  <div class="slide-caption">🌅 Bertoua — Capitale de l'Est (295 lieux)</div>
+</div>
+      <div class="carousel-slide" style="background: linear-gradient(135deg, #d35400, #e67e22);">
+  <img src="images/buea.jpg" alt="Buéa" onerror="this.style.display='none'">
+  <div class="slide-caption">🚵🧗 Buéa — Capitale du Sud-Ouest (435 lieux)</div>
 </div>
   </div>
   <div class="carousel-dots">
@@ -173,6 +183,9 @@
     <span class="dot" onclick="allerSlide(1)"></span>
     <span class="dot" onclick="allerSlide(2)"></span>
     <span class="dot" onclick="allerSlide(3)"></span>
+    <span class="dot" onclick="allerSlide(4)"></span>
+    <span class="dot" onclick="allerSlide(5)"></span>
+    <span class="dot" onclick="allerSlide(6)"></span>
   </div>
 </div>
 <div class="container">
@@ -185,6 +198,8 @@
             <option value="yaounde">Yaoundé</option>
             <option value="bafoussam">Bafoussam</option>
             <option value="garoua">Garoua</option>
+            <option value="bertoua">Bertoua</option>
+            <option value="buea">buéa</option>
         </select>
     </div>
     <div id="statutChargement">🔄 Initialisation...</div>
@@ -248,8 +263,8 @@
 </div>
 
 <div class="donation-actions">
-    <a class="btn-donation btn-orange-om" href="tel:%23150%2A11%2A695812717%23">Orange OM</a>
-    <a class="btn-donation btn-mtn-momo" href="tel:%2A126%2A1%2A682583196%23">MTN Momo</a>
+    <a class="btn-donation btn-orange-om" href="tel:%23150%2A11%2A691346838%23">Orange OM</a>
+    <a class="btn-donation btn-mtn-momo" href="tel:%2A126%2A1%23">MTN Momo</a>
 </div>
 <button id="btnExportOSRM" type="button" onclick="exporterCacheOSRM()" style="display: none; background: #16a085; margin-top: 8px; font-size: 12px; padding: 8px;">
   📥 Exporter le cache OSRM (CSV)
@@ -297,6 +312,7 @@
       <h4>Nous contacter</h4>
       <a href="https://wa.me" target="_blank">📱 WhatsApp (MTN) : +237 682 58 31 96</a>
       <a href="tel:+237682583196">📞 MTN : +237 682 58 31 96</a>
+      <a href="tel:+237691346838">📞 MTN : +237 691 34 68 38</a>
       <a href="mailto:Pourim2021@outlook.fr">📧 Email : Pourim2021@outlook.fr</a>
       <a href="#formContact">✉️ Écrire un message</a>
     </div>
@@ -310,6 +326,8 @@
 <script src="yaounde.js"></script>
 <script src="bafoussam.js"></script>
 <script src="garoua.js"></script>
+<script src="bertoua.js"></script>
+<script src="buea.js"></script>
 <script>
 const URL_CSV_DOUALA_SECOURS = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSq9OEZUP1AT0zs08bc4G3Z4gmirf0g8tRq0WztCRCXsOfMf_tZTZI9qupwPm-8sPMDvGvHnTzGjaCo/pub?output=csv";
 const villesConfig = {};
@@ -317,6 +335,8 @@ if (typeof configDouala !== "undefined") villesConfig.douala = configDouala;
 if (typeof configYaounde !== "undefined") villesConfig.yaounde = configYaounde;
 if (typeof configBafoussam !== "undefined") villesConfig.bafoussam = configBafoussam;
 if (typeof configGaroua !== "undefined") villesConfig.garoua = configGaroua;
+if (typeof configBertoua !== "undefined") villesConfig.bertoua = configBertoua;
+if (typeof configBuea !== "undefined") villesConfig.Buea = configBuea;
 let villeActive = "douala";
 const memoireVilles = {};
 let listeQuartiers = [], tarifs = {}, grapheReseau = {}, mapNomsPropres = new Map(), textePartageGlobal = "";
@@ -794,7 +814,7 @@ function allerSlide(n) {
   dots.forEach((d, i) => d.classList.toggle("active", i === slideIndex));
 }
 setInterval(() => {
-  allerSlide((slideIndex + 1) % 4);
+  allerSlide((slideIndex + 1) % 6);
 }, 4000);
 </script>
 </body>
