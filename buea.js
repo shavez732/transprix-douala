@@ -9,13 +9,7 @@ const configBuea = {
     "hôpital régional de buéa (buea town)": { lat: 4.1486, lon: 9.2370, axe: true },
     "commissariat central de buéa (buea town)": { lat: 4.1570, lon: 9.2309, axe: true },
     "gare routière mile 17 (mile 17 motor park - buéa)": { lat: 4.1558, lon: 9.2952, axe: true },
-        // --- COMPLÉMENTS BERTOUA (AGENCES, HÔTELS & ÉTABLISSEMENTS) ---
-    "planète voyages bertoua (carrefour face-à-face)": { lat: 4.5760, lon: 13.6850, axe: true },
-    "hôtel pentagone (bertoua)": { lat: 4.5792, lon: 13.6768, axe: true },
-    "hôtel floberna (derrière l'ancien hôpital régional - bertoua)": { lat: 4.5702, lon: 13.6992, axe: true },
-    "institut supérieur d'agronomie (isa - nkolbikon i bertoua)": { lat: 4.5755, lon: 13.6642, axe: true },
-    "cetic de bonis (quartier bonis - bertoua)": { lat: 4.5655, lon: 13.6520, axe: true },
-    "lycée technique de bertoua kano": { lat: 4.5842, lon: 13.6818, axe: true },
+
         // --- ADMINISTRATIONS, MAIRIE & SERVICES PUBLICS (BUÉA) ---
     "services du gouverneur du sud-ouest (governor's office - buea town)": { lat: 4.1579, lon: 9.2290, axe: true },
     "mairie de buéa (buea council - clerks quarters)": { lat: 4.1572, lon: 9.2342, axe: true },
