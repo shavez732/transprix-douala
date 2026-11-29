@@ -361,5 +361,46 @@ const configBuea = {
     "tng supermarket & bakery (mile 16 bolifamba - buéa)": { lat: 4.1482, lon: 9.3022, axe: true },
     "sis2cakery bakery & grocery (bokwai antenna - buéa)": { lat: 4.1705, lon: 9.2702, axe: false },
     "the hive buea (hub commercial & lifestyle - molyko buéa)": { lat: 4.1565, lon: 9.2860, axe: true },
+        // --- RESTAURANTS, FAST-FOODS & ESPACES GASTRONOMIQUES (BLOC 18A - BUÉA) ---
+    "njeiforbi chick'n burger (paramount street - molyko buéa)": { lat: 4.1572, lon: 9.2855, axe: true },
+    "kmc originally buea (malingo junction - molyko buéa)": { lat: 4.1558, lon: 9.2892, axe: true },
+    "kmc clerks quarters (opposite slaughterhouse - buea town)": { lat: 4.1575, lon: 9.2355, axe: true },
+    "dolly fast food (marklyn building - malingo street molyko)": { lat: 4.1575, lon: 9.2905, axe: true },
+    "iya buea restaurant & grill (molyko - buéa)": { lat: 4.1570, lon: 9.2860, axe: true },
+        // --- RESTAURANTS, FAST-FOODS & ESPACES GASTRONOMIQUES POPULAIRES (BLOC 18B - BUÉA) ---
+    "myway restaurant buea (la cave building - ub junction molyko)": { lat: 4.1542, lon: 9.2914, axe: true },
+    "beirut lebanese restaurant (malingo junction - molyko buéa)": { lat: 4.1556, lon: 9.2895, axe: true },
+    "network restaurant & lounge (face nfc bank - molyko buéa)": { lat: 4.1578, lon: 9.2850, axe: true },
+    "skyline restaurant, bar & lounge (mayor ekema street - buéa)": { lat: 4.1602, lon: 9.2755, axe: true },
+    "sparkland restaurant (molyko - buéa)": { lat: 4.1575, lon: 9.2862, axe: true },
+    "kerns restaurant (opposite treasury junction - clerks quarters buea town)": { lat: 4.1522, lon: 9.2380, axe: true },
+        // --- RESTAURANTS, FAST-FOODS, CAFÉS & LOUNGES POPULAIRES (BLOC 18C - BUÉA) ---
+    "la cena restaurant & lounge (molyko - buéa)": { lat: 4.1527, lon: 9.2932, axe: true },
+    "k. munching restaurant (dirty south - molyko buéa)": { lat: 4.1582, lon: 9.2888, axe: true },
+    "slow boyz hq - hotgrill, restaurant & bar (ub junction - molyko buéa)": { lat: 4.1544, lon: 9.2912, axe: true },
+    "blue empire rooftop restaurant (behind molyko stadium - buéa)": { lat: 4.1646, lon: 9.2796, axe: true },
+    "ace restaurant & chill by sankofa (opposite el palacio - molyko buéa)": { lat: 4.1575, lon: 9.2852, axe: true },
+    "darlie fashion café & bar (molyko - buéa)": { lat: 4.1568, lon: 9.2858, axe: true },
+        // --- RESTAURANTS, FAST-FOODS & LOUNGES POPULAIRES (BLOC 18D - BUÉA) ---
+    "jam rock buea (st theresa primary school rd - molyko buéa)": { lat: 4.1538, lon: 9.2922, axe: true },
+    "el palacio vip lounge & restaurant (beside orange head office - molyko)": { lat: 4.1536, lon: 9.2913, axe: true },
+    "wdc restaurant & lounge (mile 16 bolifamba - buéa)": { lat: 4.1474, lon: 9.3029, axe: true },
+    "oxford restaurant (ub junction - molyko buéa)": { lat: 4.1545, lon: 9.2913, axe: true },
+    "tips rooftop (ecobank building - molyko buéa)": { lat: 4.1557, lon: 9.2896, axe: true },
+    "blackrose nightclub & restaurant (former linas building - molyko)": { lat: 4.1558, lon: 9.2892, axe: true },
+        // --- RESTAURANTS, FAST-FOODS, CAFÉS & LOUNGES POPULAIRES (BLOC 18E - BUÉA) ---
+    "la cave lounge (opposite ub junction - molyko buéa)": { lat: 4.1542, lon: 9.2914, axe: true },
+    "ebony snack bar & grill (molyko - buéa)": { lat: 4.1569, lon: 9.2869, axe: true },
+    "europa chill restaurant & lounge (aya avenue / ub junction - molyko)": { lat: 4.1546, lon: 9.2918, axe: true },
+    "mountain hotel restaurant (federal quarter - buea town)": { lat: 4.1507, lon: 9.2291, axe: true },
+    "chariot hotel restaurant (mile 17 - buéa)": { lat: 4.1591, lon: 9.2970, axe: true },
+    "ham's lounge (molyko - buéa)": { lat: 4.1572, lon: 9.2865, axe: true },
+        // --- RESTAURANTS, FAST-FOODS, CAFÉS & LOUNGES POPULAIRES (BLOC 18F - CLÔTURE THÈME 18 BUÉA) ---
+    "tfc juice bar - tastie fried chicken (ub junction - molyko buéa)": { lat: 4.1548, lon: 9.2910, axe: true },
+    "oic restaurant (great soppo - buéa)": { lat: 4.1551, lon: 9.2567, axe: true },
+    "wangis fast-food & pizza (opposite orange - ub junction molyko)": { lat: 4.1536, lon: 9.2911, axe: true },
+    "swash lounge & burgers (ebony hotel - molyko buéa)": { lat: 4.1569, lon: 9.2869, axe: true },
+    "alcazar lounge & snack bar (ub junction - molyko buéa)": { lat: 4.1540, lon: 9.2915, axe: true },
+    "spotlight liquor & grill (molyko - buéa)": { lat: 4.1577, lon: 9.2908, axe: true },
 
   
