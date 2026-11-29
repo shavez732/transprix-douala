@@ -56,6 +56,20 @@ const configBuea = {
     "biaka university institute of buea (buib - bokoko)": { lat: 4.1569, lon: 9.2740, axe: true },
     "pan african institute for development (paid-wa - buea town)": { lat: 4.1514, lon: 9.2348, axe: true },
     "landmark university college / metropolitan university (buéa)": { lat: 4.1546, lon: 9.2366, axe: true },
+    
+        // --- UNIVERSITÉS, INSTITUTS SUPÉRIEURS & FACULTÉS UB (SUITE - BUÉA) ---
+    "hibmat university institute of buea (huib - checkpoint molyko stadium)": { lat: 4.1615, lon: 9.2805, axe: true },
+    "saint monica university institute (smui - campus bulu / mile 17 nord)": { lat: 4.1825, lon: 9.3103, axe: true },
+    "chitechma - chartered higher institute of technology & management (malingo molyko)": { lat: 4.1562, lon: 9.2885, axe: true },
+    "hiams buea - higher institute of applied medical sciences (ntaccul mile 17)": { lat: 4.1515, lon: 9.2995, axe: true },
+    "faculty of engineering and technology - fet (université de buéa - molyko)": { lat: 4.1502, lon: 9.2908, axe: true },
+        // --- INSTITUTS SUPÉRIEURS MINESUP & FACULTÉS UB (SUITE - BUÉA) ---
+    "redemption higher institute of biomedical & management sciences (rhibms - molyko buéa)": { lat: 4.1558, lon: 9.2865, axe: true },
+    "buea polytechnic (buéa)": { lat: 4.1540, lon: 9.2520, axe: true },
+    "fotabe higher institute - fhi / funic (malingo street - molyko buéa)": { lat: 4.1585, lon: 9.2915, axe: true },
+    "faculty of agriculture and veterinary medicine - favm (université de buéa - molyko)": { lat: 4.1495, lon: 9.2895, axe: true },
+    "higher technical teachers training college - htttc (antenne ub - molyko buéa)": { lat: 4.1510, lon: 9.2902, axe: true },
+
         // --- LYCÉES, COLLÈGES & ÉTABLISSEMENTS SCOLAIRES MAJEURS (BUÉA) ---
     "presbyterian comprehensive secondary school (pcss - buea town)": { lat: 4.1622, lon: 9.2340, axe: true },
     "bishop rogan minor seminary / college (small soppo - buéa)": { lat: 4.1294, lon: 9.2456, axe: true },
@@ -79,7 +93,7 @@ const configBuea = {
     "st. paul's higher technical & comprehensive college bonjongo (spc bonjongo)": { lat: 4.1115, lon: 9.2170, axe: false },
     "st. theresa international bilingual comprehensive college molyko (stibccol)": { lat: 4.1542, lon: 9.2925, axe: true },
     "government high school bomaka (ghs bomaka - buéa)": { lat: 4.1575, lon: 9.3155, axe: true },
-    "government high school bonjongo (ghs bonjongo - buéa)": { lat: 4.1110, lon: 9.2160, axe: false }
+    "government high school bonjongo (ghs bonjongo - buéa)": { lat: 4.1110, lon: 9.2160, axe: false },
 
         // --- ÉTABLISSEMENTS SCOLAIRES MAJEURS (SUITE - BUÉA) ---
     "summerset bilingual college (subicol - checkpoint wokoko molyko)": { lat: 4.1579, lon: 9.2826, axe: true },
@@ -519,7 +533,7 @@ const configBuea = {
     "cbc nursery & primary school great soppo (ebenezer baptist - buéa)": { lat: 4.1520, lon: 9.2512, axe: true },
     "government bilingual nursery & primary school muea (gbnp muea - buéa)": { lat: 4.1705, lon: 9.3045, axe: true },
     "government primary school street 7 buea (street 7 - great soppo buéa)": { lat: 4.1605, lon: 9.2470, axe: true },
-    "st. rita nursery and primary inclusive school buea (molyko - buéa)": { lat: 4.1575, lon: 9.2860, axe: true }
+    "st. rita nursery and primary inclusive school buea (molyko - buéa)": { lat: 4.1575, lon: 9.2860, axe: true },
     // --- COMPLÉMENTS CLINIQUES RÉPUTÉES, PARCS & LIEUX TOURISTIQUES (BLOC 24A - BUÉA) ---
     "st. veronica medical centre (molyko - buéa)": { lat: 4.1572, lon: 9.2862, axe: true },
     "presbyterian health centre buea town (synod office - buea town)": { lat: 4.1560, lon: 9.2330, axe: true },
