@@ -261,5 +261,45 @@ const configBuea = {
     "bismarck fountain (fontaine bismarck - buea town)": { lat: 4.1565, lon: 9.2312, axe: true },
     "prime minister's lodge / schloss puttkamer (buea town)": { lat: 4.1585, lon: 9.2285, axe: true },
     "german burial ground / cimetière colonial historique (buea town)": { lat: 4.1560, lon: 9.2305, axe: true },
+        // --- STADES, COMPLEXES SPORTIFS, SITES TOURISTIQUES & CULTURELS (BLOC 14B - BUÉA) ---
+    "alliance franco-camerounaise de buéa (buea town / soppo)": { lat: 4.1539, lon: 9.2443, axe: true },
+    "complexe sportif de l'université de buéa (molyko - buéa)": { lat: 4.1490, lon: 9.2885, axe: true },
+    "parc national du mont cameroun (siège & bureau écotourisme - buéa)": { lat: 4.1580, lon: 9.2280, axe: true },
+    "parcours de golf de buéa (buea mountain golf course - buea town)": { lat: 4.1518, lon: 9.2265, axe: false },
+        // --- SITES TOURISTIQUES, CULTURELS, MONUMENTS & STADES SUPPLÉMENTAIRES (BLOC 14C - BUÉA) ---
+    "monument de la réunification de buéa (reunification monument - buea town)": { lat: 4.1578, lon: 9.2295, axe: true },
+    "buea town stadium (stade municipal de buea town)": { lat: 4.1614, lon: 9.2366, axe: true },
+    "village artisanal régional du sud-ouest (buea town - buéa)": { lat: 4.1560, lon: 9.2345, axe: true },
+    "départ course de l'espoir du mont cameroun (stade molyko - buéa)": { lat: 4.1613, lon: 9.2793, axe: true },
+    // --- SITES TOURISTIQUES, CULTURELS & LOISIRS SUPPLÉMENTAIRES (BLOC 14D - BUÉA) ---
+    "amphi 750 (amphithéâtre & espace culturel ub - molyko buéa)": { lat: 4.1485, lon: 9.2882, axe: true },
+    "archives nationales du cameroun (annexe de buéa - buea town)": { lat: 4.1566, lon: 9.2332, axe: true },
+    "palais du chef supérieur des bakweri (paramount chief palace - buea town)": { lat: 4.1588, lon: 9.2310, axe: true },
+    "buea independent square / place des fêtes de buéa (bongo square)": { lat: 4.1563, lon: 9.2318, axe: true },
+        // --- SITES TOURISTIQUES, RÉCRÉATIFS & LOISIRS (BLOC 14E - CLÔTURE THÈME 14 BUÉA) ---
+    "mount cameroon trekking base / upper farms trailhead (buea town)": { lat: 4.1637, lon: 9.2385, axe: true },
+    "tole tea estate & plantation viewpoint (tole - buéa)": { lat: 4.1241, lon: 9.2364, axe: false },
+    "las vegas vip lounge & nightclub (complexe njeiforbi - molyko buéa)": { lat: 4.1560, lon: 9.2632, axe: true },
+    "burj khalifa lounge & restaurant (molyko - buéa)": { lat: 4.1578, lon: 9.2860, axe: true },
+        // --- LIEUX DE CULTE MAJEURS DE BUÉA (BLOC 15A - BUÉA) ---
+    "cathédrale regina pacis (small soppo - buéa)": { lat: 4.1475, lon: 9.2422, axe: true },
+    "presbyterian church buea town (pcc buea town - buéa)": { lat: 4.1610, lon: 9.2337, axe: true },
+    "full gospel mission molyko assembly (sosoliso - molyko buéa)": { lat: 4.1569, lon: 9.2849, axe: true },
+    "buea central mosque (grande mosquée de buea town)": { lat: 4.1623, lon: 9.2389, axe: true },
+        // --- LIEUX DE CULTE MAJEURS DE BUÉA (BLOC 15B - BUÉA) ---
+    "co-cathédrale de la divine miséricorde (divine mercy co-cathedral - molyko)": { lat: 4.1566, lon: 9.2845, axe: true },
+    "presbyterian church molyko (pcc molyko - buéa)": { lat: 4.1563, lon: 9.2867, axe: true },
+    "presbyterian church great soppo (pcc great soppo - buéa)": { lat: 4.1549, lon: 9.2496, axe: true },
+    "eec paroisse de buéa (église évangélique du cameroun - soppo)": { lat: 4.1538, lon: 9.2451, axe: true },
+        // --- LIEUX DE CULTE DE BUÉA (BLOC 15C - BUÉA) ---
+    "st. charles lwanga catholic parish (wokoko - molyko buéa)": { lat: 4.1588, lon: 9.2788, axe: true },
+    "presbyterian church bomaka (pcc bomaka - buéa)": { lat: 4.1508, lon: 9.3025, axe: true },
+    "ebenezer baptist church great soppo (great soppo - buéa)": { lat: 4.1520, lon: 9.2512, axe: true },
+    "synod office - presbyterian church in cameroon (siège pcc - buea town)": { lat: 4.1560, lon: 9.2330, axe: true },
+        // --- LIEUX DE CULTE DE BUÉA (BLOC 15D - CLÔTURE THÈME 15 BUÉA) ---
+    "st. anthony of padua catholic parish (buea town - buéa)": { lat: 4.1602, lon: 9.2338, axe: true },
+    "st. jude thaddeus catholic parish (dibanda mile 14 - buéa)": { lat: 4.1335, lon: 9.3100, axe: true },
+    "the apostolic church cameroon (great soppo - buéa)": { lat: 4.1549, lon: 9.2596, axe: true },
+    "mosquée de molyko (secteur universitaire - molyko buéa)": { lat: 4.1585, lon: 9.2830, axe: true },
 
   
