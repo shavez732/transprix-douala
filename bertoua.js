@@ -1,7 +1,7 @@
 // Début de l'objet de configuration bertoua.js incluant le barème tarifaire moto/taxi et les 5 premiers repères géolocalisés (Hôtel de Ville, CHR, Ancien Hôpital, Aéroport, Rond-point central).
 const configBertoua = {
   nom: "Bertoua",
-  urlCSV: "",
+  urlCSV: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSt5Y7cu493wdj40rU2Y6kiF_jweh6928CqlWRXdymim7NbE9jYAaaQ-zFNUWce1JzbosX6sCPhUwTd/pub?output=csv",
   bareme: function(km) { 
     if (km <= 2.5) return { moto: 100, taxi: 100 };
     if (km <= 5.5) return { moto: 200, taxi: 200 };
