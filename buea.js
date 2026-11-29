@@ -520,6 +520,23 @@ const configBuea = {
     "government bilingual nursery & primary school muea (gbnp muea - buéa)": { lat: 4.1705, lon: 9.3045, axe: true },
     "government primary school street 7 buea (street 7 - great soppo buéa)": { lat: 4.1605, lon: 9.2470, axe: true },
     "st. rita nursery and primary inclusive school buea (molyko - buéa)": { lat: 4.1575, lon: 9.2860, axe: true }
+    // --- COMPLÉMENTS CLINIQUES RÉPUTÉES, PARCS & LIEUX TOURISTIQUES (BLOC 24A - BUÉA) ---
+    "st. veronica medical centre (molyko - buéa)": { lat: 4.1572, lon: 9.2862, axe: true },
+    "presbyterian health centre buea town (synod office - buea town)": { lat: 4.1560, lon: 9.2330, axe: true },
+    "buea town green & public park (buea town)": { lat: 4.1558, lon: 9.2315, axe: true },
+    "buea botanical garden / arboretum (upper gra - buea town)": { lat: 4.1575, lon: 9.2290, axe: false },
+    "great soppo waterfall (quarter 15 - great soppo buéa)": { lat: 4.1611, lon: 9.2469, axe: false },
+    // --- COMPLÉMENTS MARCHÉS, BANQUES & MICROFINANCES (BLOC 24B - BUÉA) ---
+    "mile 17 market (marché de mile 17 - buéa)": { lat: 4.1508, lon: 9.3005, axe: true },
+    "small soppo / sandpit market (marché de proximité - buéa)": { lat: 4.1495, lon: 9.2520, axe: true },
+    "first trust savings & loans (great soppo - buéa)": { lat: 4.1528, lon: 9.2525, axe: true },
+    "unics plc microfinance (molyko - buéa)": { lat: 4.1575, lon: 9.2875, axe: true },
+    "buea p&t cooperative credit union (bptccul - buea town)": { lat: 4.1555, lon: 9.2338, axe: true },
+    // --- COMPLÉMENTS BANQUES, COOPÉRATIVES & CENTRE MÉDICAL SPÉCIALISÉ (BLOC 24C - CLÔTURE FINALE BUÉA) ---
+    "scb cameroun - agence de buéa (molyko road - buéa)": { lat: 4.1552, lon: 9.2898, axe: true },
+    "commercial bank of cameroon - cbc (molyko - buéa)": { lat: 4.1555, lon: 9.2894, axe: true },
+    "buea police cooperative credit union ltd - bupccul (great soppo - buéa)": { lat: 4.1522, lon: 9.2518, axe: true },
+    "fako heart centre buea (beside mountain hotel - buea town)": { lat: 4.1509, lon: 9.2294, axe: true }
 
   }
 };
