@@ -367,7 +367,13 @@ const configBertoua = {
     "institut supérieur d'agronomie (isa - nkolbikon i bertoua)": { lat: 4.5755, lon: 13.6642, axe: true },
     "cetic de bonis (quartier bonis - bertoua)": { lat: 4.5655, lon: 13.6520, axe: true },
     "lycée technique de bertoua kano": { lat: 4.5842, lon: 13.6818, axe: true },
-
+// --- COMPLÉMENTS BERTOUA (AGENCES, HÔTELS & ÉTABLISSEMENTS) ---
+    "planète voyages bertoua (carrefour face-à-face)": { lat: 4.5760, lon: 13.6850, axe: true },
+    "hôtel pentagone (bertoua)": { lat: 4.5792, lon: 13.6768, axe: true },
+    "hôtel floberna (derrière l'ancien hôpital régional - bertoua)": { lat: 4.5702, lon: 13.6992, axe: true },
+    "institut supérieur d'agronomie (isa - nkolbikon i bertoua)": { lat: 4.5755, lon: 13.6642, axe: true },
+    "cetic de bonis (quartier bonis - bertoua)": { lat: 4.5655, lon: 13.6520, axe: true },
+    "lycée technique de bertoua kano": { lat: 4.5842, lon: 13.6818, axe: true }
   }
 };
 
