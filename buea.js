@@ -467,6 +467,27 @@ const configBuea = {
     "sortie nord-ouest de buéa (axe bonakanda / lysoka - mont cameroun)": { lat: 4.2120, lon: 9.2880, axe: false },
     "sortie sud-ouest de buéa (axe sasse / bonjongo - vers côte ouest)": { lat: 4.1085, lon: 9.2140, axe: false },
     "entrée / sortie est de buéa (axe bomaka / mussaka - plantations cdc)": { lat: 4.1520, lon: 9.3195, axe: false }
+        // --- ÉCOLES PRIMAIRES, INSTITUTS SPÉCIALISÉS, MONT CAMEROUN, HÔPITAL ANNEXE & COURS D'EAU (BLOC 22A - BUÉA) ---
+    "sommet du mont cameroun / fako peak (4040m - mount cameroon summit)": { lat: 4.2167, lon: 9.1725, axe: false },
+    "petit mont cameroun / etinde peak (1713m - little mount cameroon)": { lat: 4.0736, lon: 9.1166, axe: false },
+    "fomic polytechnic university institute (great soppo / molyko - buéa)": { lat: 4.1548, lon: 9.2606, axe: true },
+    "government primary school molyko (gps molyko - buéa)": { lat: 4.1577, lon: 9.2938, axe: true },
+    "government primary school great soppo (gps great soppo - buéa)": { lat: 4.1569, lon: 9.2501, axe: true },
+    "district hospital buea annex (buea town)": { lat: 4.1485, lon: 9.2371, axe: true },
+    "rivière ndongo - pont & cours d'eau de molyko (ndongo stream - buéa)": { lat: 4.1580, lon: 9.2820, axe: true },
+    "avenue principale molyko - buea town (route d61 / axe central de buéa)": { lat: 4.1545, lon: 9.2650, axe: true },
+        // --- MARCHÉS COMPLÉMENTAIRES, ÉCOLE BILINGUE, REFUGES MONT CAMEROUN & ROUTE NATIONALE 3 (BLOC 22B - BUÉA) ---
+    "buea central market (marché central bokwai / molyko nord - buéa)": { lat: 4.1656, lon: 9.2797, axe: true },
+    "buea town market nord (market road - buea town)": { lat: 4.1633, lon: 9.2384, axe: true },
+    "marché de bolifamba / mile 16 (mile 16 market - buéa)": { lat: 4.1482, lon: 9.3028, axe: true },
+    "marché de bokwango (bokwango market - buéa)": { lat: 4.1348, lon: 9.2218, axe: true },
+    "marché de bonduma (bonduma market - buéa)": { lat: 4.1605, lon: 9.2685, axe: true },
+    "blessing bilingual international nursery and primary school (bokwai - buéa)": { lat: 4.1655, lon: 9.2835, axe: true },
+    "refuge hut 1 - mount cameroon guinness trail (1875m - buéa)": { lat: 4.1785, lon: 9.2180, axe: false },
+    "refuge hut 2 - mount cameroon (2850m - buéa)": { lat: 4.1945, lon: 9.1965, axe: false },
+    "mann's spring eco-lodge & source naturelle (2300m - mont cameroun buéa)": { lat: 4.1520, lon: 9.1680, axe: false },
+    "boulevard & route nationale 3 (axe interurbain dibanda - mile 17 - muea buéa)": { lat: 4.1520, lon: 9.3005, axe: true },
+
   }
 };
 
