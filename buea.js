@@ -66,6 +66,21 @@ const configBuea = {
     "government high school buea town (ghs buea town)": { lat: 4.1621, lon: 9.2377, axe: true },
     "our lady of mount carmel college muea (olmcc - buéa)": { lat: 4.1663, lon: 9.3087, axe: true },
     "inter-comprehensive high school (ichs great soppo - buéa)": { lat: 4.1528, lon: 9.2525, axe: true },
+        // --- LYCÉES & COLLÈGES SUPPLÉMENTAIRES (BLOC 23A - BUÉA) ---
+    "government technical high school buea (gths / lycée technique - molyko buéa)": { lat: 4.1569, lon: 9.2775, axe: true },
+    "baptist high school buea (bhs - great soppo buéa)": { lat: 4.1594, lon: 9.2367, axe: true },
+    "presbyterian secondary school buea (pss - buea town)": { lat: 4.1598, lon: 9.2352, axe: true },
+    "inter comprehensive high school great soppo (ichs - great soppo buéa)": { lat: 4.1525, lon: 9.2535, axe: true },
+    "saint bernard high school molyko (molyko - buéa)": { lat: 4.1575, lon: 9.2865, axe: true },
+    "government high school bolifamba / mile 16 (ghs bolifamba - buéa)": { lat: 4.1485, lon: 9.3020, axe: true },
+        // --- LYCÉES & COLLÈGES SUPPLÉMENTAIRES (BLOC 23B - CLÔTURE FINALE BUÉA) ---
+    "our lady of mount carmel college muea (olmcc - muea buéa)": { lat: 4.1655, lon: 9.3075, axe: true },
+    "bishop jules peeters memorial college bokwango (bokwango - buéa)": { lat: 4.1355, lon: 9.2225, axe: true },
+    "st. paul's higher technical & comprehensive college bonjongo (spc bonjongo)": { lat: 4.1115, lon: 9.2170, axe: false },
+    "st. theresa international bilingual comprehensive college molyko (stibccol)": { lat: 4.1542, lon: 9.2925, axe: true },
+    "government high school bomaka (ghs bomaka - buéa)": { lat: 4.1575, lon: 9.3155, axe: true },
+    "government high school bonjongo (ghs bonjongo - buéa)": { lat: 4.1110, lon: 9.2160, axe: false }
+
         // --- ÉTABLISSEMENTS SCOLAIRES MAJEURS (SUITE - BUÉA) ---
     "summerset bilingual college (subicol - checkpoint wokoko molyko)": { lat: 4.1579, lon: 9.2826, axe: true },
     "government high school bokwango (ghs bokwango - buéa)": { lat: 4.1383, lon: 9.2277, axe: true },
@@ -487,6 +502,24 @@ const configBuea = {
     "refuge hut 2 - mount cameroon (2850m - buéa)": { lat: 4.1945, lon: 9.1965, axe: false },
     "mann's spring eco-lodge & source naturelle (2300m - mont cameroun buéa)": { lat: 4.1520, lon: 9.1680, axe: false },
     "boulevard & route nationale 3 (axe interurbain dibanda - mile 17 - muea buéa)": { lat: 4.1520, lon: 9.3005, axe: true },
+       // --- ÉCOLES PRIMAIRES & MATERNELLES (BLOC 22C-1 - BUÉA) ---
+    "st. theresa bilingual nursery & primary school (molyko - buéa)": { lat: 4.1538, lon: 9.2922, axe: true },
+    "government primary school buea town (gps buea town)": { lat: 4.1605, lon: 9.2348, axe: true },
+    "nursery and primary school bokwai (bokwai - buéa)": { lat: 4.1622, lon: 9.2797, axe: true },
+    "primary school buea town annex (buea town)": { lat: 4.1486, lon: 9.2372, axe: true },
+    "st. therese bilingual nursery & primary school (great soppo - buéa)": { lat: 4.1540, lon: 9.2865, axe: true },
+        // --- COURS D'EAU SECONDAIRES & GRANDES ARTÈRES (BLOC 22C-2 - BUÉA) ---
+    "rivière & cours d'eau de muea / bomaka (stream buea)": { lat: 4.1650, lon: 9.3050, axe: true },
+    "rivière wonganga / cours d'eau de small soppo & tole (buéa)": { lat: 4.1420, lon: 9.2390, axe: true },
+    "mayor street (avenue de la mairie - buea town)": { lat: 4.1570, lon: 9.2344, axe: true },
+    "tea road / long street (axe small soppo - hôpital régional - buea town)": { lat: 4.1490, lon: 9.2375, axe: true },
+    "malingo street & sandpit road (artères transversales - molyko & sandpit)": { lat: 4.1575, lon: 9.2895, axe: true },
+    // --- ÉCOLES PRIMAIRES CONFESSIONNELLES, PUBLIQUES & PRIVÉES (BLOC 22D - CLÔTURE BUÉA) ---
+    "presbyterian nursery & primary school great soppo (pnps great soppo - buéa)": { lat: 4.1548, lon: 9.2498, axe: true },
+    "cbc nursery & primary school great soppo (ebenezer baptist - buéa)": { lat: 4.1520, lon: 9.2512, axe: true },
+    "government bilingual nursery & primary school muea (gbnp muea - buéa)": { lat: 4.1705, lon: 9.3045, axe: true },
+    "government primary school street 7 buea (street 7 - great soppo buéa)": { lat: 4.1605, lon: 9.2470, axe: true },
+    "st. rita nursery and primary inclusive school buea (molyko - buéa)": { lat: 4.1575, lon: 9.2860, axe: true }
 
   }
 };
