@@ -360,6 +360,14 @@ const configBertoua = {
     "jardin public d'enia (c2d - bertoua)": { lat: 4.5724, lon: 13.6808, axe: true },
     "antenne régionale elecam de l'est (plateau - bertoua)": { lat: 4.5771, lon: 13.6837, axe: true },
     "trésorerie générale de l'est (quartier administratif - bertoua)": { lat: 4.5769, lon: 13.6833, axe: true }
+        // --- COMPLÉMENTS BERTOUA (AGENCES, HÔTELS & ÉTABLISSEMENTS) ---
+    "planète voyages bertoua (carrefour face-à-face)": { lat: 4.5760, lon: 13.6850, axe: true },
+    "hôtel pentagone (bertoua)": { lat: 4.5792, lon: 13.6768, axe: true },
+    "hôtel floberna (derrière l'ancien hôpital régional - bertoua)": { lat: 4.5702, lon: 13.6992, axe: true },
+    "institut supérieur d'agronomie (isa - nkolbikon i bertoua)": { lat: 4.5755, lon: 13.6642, axe: true },
+    "cetic de bonis (quartier bonis - bertoua)": { lat: 4.5655, lon: 13.6520, axe: true },
+    "lycée technique de bertoua kano": { lat: 4.5842, lon: 13.6818, axe: true },
+
   }
 };
 
