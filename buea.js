@@ -402,5 +402,73 @@ const configBuea = {
     "swash lounge & burgers (ebony hotel - molyko buéa)": { lat: 4.1569, lon: 9.2869, axe: true },
     "alcazar lounge & snack bar (ub junction - molyko buéa)": { lat: 4.1540, lon: 9.2915, axe: true },
     "spotlight liquor & grill (molyko - buéa)": { lat: 4.1577, lon: 9.2908, axe: true },
+        // --- COMMISSARIATS, BRIGADES DE GENDARMERIE, PRISON & SÉCURITÉ (BLOC 19A - BUÉA) ---
+    "prison centrale de buéa (buea central prison - buea town)": { lat: 4.1562, lon: 9.2378, axe: true },
+    "légion de gendarmerie du sud-ouest (buea town)": { lat: 4.1538, lon: 9.2388, axe: true },
+    "commissariat du 1er arrondissement de buéa (buea town)": { lat: 4.1662, lon: 9.2431, axe: true },
+    "brigade de gendarmerie de buéa (axe buea town / soppo)": { lat: 4.1542, lon: 9.2472, axe: true },
+    "poste de police nord de buea town (buea town)": { lat: 4.1673, lon: 9.2438, axe: true },
+    "commissariat spécial de buéa (secteur administratif - buea town)": { lat: 4.1572, lon: 9.2315, axe: true },
+    "commissariat de sécurité publique de molyko (rovie street - molyko)": { lat: 4.1575, lon: 9.2892, axe: true },
+    "brigade de gendarmerie de muea (route nationale 3 - muea)": { lat: 4.1705, lon: 9.3038, axe: true },
+        // --- SÉCURITÉ, FORCES ARMÉES, SAPEURS-POMPIERS & UNITÉS SPÉCIALES (BLOC 19B - CLÔTURE THÈME 19 BUÉA) ---
+    "camp militaire de small soppo / 21e bataillon (long street - buéa)": { lat: 4.1475, lon: 9.2395, axe: true },
+    "délégation régionale de la sûreté nationale du sud-ouest (drsn - buea town)": { lat: 4.1568, lon: 9.2312, axe: true },
+    "groupement mobile d'intervention du sud-ouest (gmi - buea town)": { lat: 4.1558, lon: 9.2320, axe: true },
+    "division régionale de la police judiciaire du sud-ouest (drpj - buea town)": { lat: 4.1565, lon: 9.2318, axe: true },
+    "caserne des sapeurs-pompiers de buéa (compagnie d'incendie - buéa)": { lat: 4.1505, lon: 9.2405, axe: true },
+    "commissariat du 2e arrondissement de buéa (molyko / soppo - buéa)": { lat: 4.1560, lon: 9.2760, axe: true },
+    // --- COMPLÉMENT SÉCURITÉ (BLOC 19C - BUÉA) ---
+    "compagnie de gendarmerie de buéa (carrefour long street - buéa)": { lat: 4.1495, lon: 9.2378, axe: true },
+    "commissariat de sécurité publique de muea (muea - buéa)": { lat: 4.1708, lon: 9.3042, axe: true },
+    "poste de police de mile 16 bolifamba (route nationale 3 - mile 16)": { lat: 4.1482, lon: 9.3025, axe: true },
+
+    // --- ZONES INDUSTRIELLES, USINES, PLANTATIONS & DÉPÔTS MAJEURS (BLOC 20A - BUÉA) ---
+    "usine à thé de tole (cameroon tea estates - cte tole buéa)": { lat: 4.1217, lon: 9.2450, axe: false },
+    "plantations cdc (cameroon development corporation - dibanda / mile 14)": { lat: 4.1280, lon: 9.3130, axe: true },
+    "dépôt & entrepôt sabc (brasseries du cameroun - mile 17 buéa)": { lat: 4.1515, lon: 9.2995, axe: true },
+    "dépôt & entrepôt guinness cameroun / ucb (mile 17 - buéa)": { lat: 4.1520, lon: 9.3005, axe: true },
+    "zone logistique & dépôts de matériaux de construction (mile 17 / bomaka)": { lat: 4.1540, lon: 9.3020, axe: true },
+        // --- ENTREPRISES MAJEURES, MÉDIAS, TECH HUBS SILICON MOUNTAIN & SERVICES TECHNIQUES (BLOC 20B - BUÉA) ---
+    "crtv south-west regional station (station régionale crtv - buéa)": { lat: 4.1439, lon: 9.2289, axe: true },
+    "gce board headquarters (cameroon gce board - bokoko buéa)": { lat: 4.1600, lon: 9.2755, axe: true },
+    "soweda headquarters (south-west development authority - buéa)": { lat: 4.1555, lon: 9.2410, axe: true },
+    "activspaces buea (silicon mountain tech hub - great soppo buéa)": { lat: 4.1528, lon: 9.2525, axe: true },
+    "mountain hub buea (silicon mountain hub - molyko buéa)": { lat: 4.1575, lon: 9.2880, axe: true },
+    "station de traitement d'eau camwater / cde (water works - buea town)": { lat: 4.1568, lon: 9.2355, axe: true },
+    "fakoship - fako transport & shipping co ltd (fakoship plaza - buea town)": { lat: 4.1558, lon: 9.2335, axe: true },
+    "enstp annexe de buéa (école des travaux publics - buea town)": { lat: 4.1540, lon: 9.2368, axe: true },
+        // --- ORGANISMES TECHNIQUES, CENTRES DE RECHERCHE, MÉDIAS & INFRASTRUCTURES (BLOC 20C - BUÉA) ---
+    "base technique hysacam de buéa (lower farms - buea town)": { lat: 4.1458, lon: 9.2369, axe: true },
+    "irad - centre de recherche agricole d'ekona (axe muea nord - buéa)": { lat: 4.1985, lon: 9.3180, axe: true },
+    "crtv mount cameroon fm 98.6 (station radio - buea town)": { lat: 4.1439, lon: 9.2289, axe: true },
+    "cbs radio buea 95.3 mhz (pcc synod office - buea town)": { lat: 4.1560, lon: 9.2330, axe: true },
+    "chariot fm & tv lab (université de buéa - molyko)": { lat: 4.1505, lon: 9.2890, axe: true },
+    "divine mercy radio & tv service (small soppo - buéa)": { lat: 4.1475, lon: 9.2422, axe: true },
+    "hitv buea (chaîne tv - molyko buéa)": { lat: 4.1570, lon: 9.2865, axe: true },
+    "dream fm buea (station radio - molyko buéa)": { lat: 4.1565, lon: 9.2855, axe: true },
+    "abattoir municipal de buéa (clerks quarters slaughterhouse - buea town)": { lat: 4.1576, lon: 9.2356, axe: true },
+    "assemblée régionale du sud-ouest (south-west regional assembly - buea town)": { lat: 4.1537, lon: 9.2336, axe: true },
+        // --- ORGANISMES ÉLECTORAUX, HUMANITAIRES, DÉLÉGATIONS & INFRASTRUCTURES (BLOC 20D - BUÉA) ---
+    "délégation régionale elecam du sud-ouest (buea town)": { lat: 4.1558, lon: 9.2331, axe: true },
+    "délégation régionale mindcaf sud-ouest (domaines & cadastre - buea town)": { lat: 4.1538, lon: 9.2337, axe: true },
+    "délégation régionale de la communication (mincom sud-ouest - buea town)": { lat: 4.1519, lon: 9.2364, axe: true },
+    "station de captage d'eau camwater / upper farms (buea town)": { lat: 4.1618, lon: 9.2348, axe: true },
+    "croix-rouge camerounaise - comité départemental du fako (buea town)": { lat: 4.1545, lon: 9.2355, axe: true },
+    "sous-bureau terrain onu / hcr / ocha / pam (un field office - buea town)": { lat: 4.1515, lon: 9.2285, axe: true },
+    "délégation régionale du commerce (mincommerce sud-ouest - buea town)": { lat: 4.1548, lon: 9.2358, axe: true },
+    "préfecture du département du fako (sdo fako - buea town)": { lat: 4.1575, lon: 9.2315, axe: true },
+    // --- CIMETIÈRES, DÉCHARGES & ENTRÉES/SORTIES INTERURBAINES (BLOC 21 FINAL - CLÔTURE BUÉA) ---
+    "décharge municipale de mussaka (mussaka landfill - buéa)": { lat: 4.1415, lon: 9.3150, axe: false },
+    "cimetière municipal de buéa (great soppo / buea town)": { lat: 4.1558, lon: 9.2435, axe: true },
+    "cimetière de muea (muea - buéa)": { lat: 4.1720, lon: 9.3055, axe: false },
+    "entrée / sortie sud de buéa (mile 14 dibanda - n3 vers mutengene / limbe / douala)": { lat: 4.1290, lon: 9.3135, axe: true },
+    "entrée / sortie nord de buéa (muea / ekona - n3 vers muyuka / kumba)": { lat: 4.1880, lon: 9.3080, axe: true },
+    "sortie nord-ouest de buéa (axe bonakanda / lysoka - mont cameroun)": { lat: 4.2120, lon: 9.2880, axe: false },
+    "sortie sud-ouest de buéa (axe sasse / bonjongo - vers côte ouest)": { lat: 4.1085, lon: 9.2140, axe: false },
+    "entrée / sortie est de buéa (axe bomaka / mussaka - plantations cdc)": { lat: 4.1520, lon: 9.3195, axe: false }
+  }
+};
+
 
   
