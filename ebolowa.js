@@ -312,6 +312,62 @@ const configEbolowa = {
         "gare de covoiturage & taxis-brousse axe yaoundé-mbalmayo (carrefour an 2000 - ebolowa)": { lat: 2.92610, lon: 11.15580, axe: true },
         "afrecam - agence de tourisme & transport touristique (village artisanal - ebolowa)": { lat: 2.91184, lon: 11.16001, axe: true },
         "parc de transport & fret agricole du marché oyenga (centre-ville - ebolowa)": { lat: 2.92485, lon: 11.15130, axe: true },
+        // --- QUARTIERS RÉSIDENTIELS MAJEURS (BLOC 13A - EBOLOWA - 6 lieux) ---
+        "quartier nko'ovos (centre résidentiel & administratif - ebolowa i)": { lat: 2.92050, lon: 11.15380, axe: true },
+        "quartier angalé (pôle nord-est - ebolowa ii)": { lat: 2.93600, lon: 11.16650, axe: true },
+        "quartier mekalat yevol (secteur est - ebolowa ii)": { lat: 2.92320, lon: 11.16950, axe: true },
+        "quartier abang (secteur cathédrale / ouest - ebolowa i)": { lat: 2.93320, lon: 11.13450, axe: false },
+        "quartier elat (axe sud / mission presbytérienne - ebolowa i)": { lat: 2.90950, lon: 11.15700, axe: true },
+        "quartier new-bell (secteur marché & gare - ebolowa i)": { lat: 2.92680, lon: 11.14500, axe: true },
+        // --- QUARTIERS RÉSIDENTIELS MAJEURS (BLOC 13B - EBOLOWA - 6 lieux) ---
+        "quartier ekombité (secteur hôpital régional & nord - ebolowa ii)": { lat: 2.92510, lon: 11.15620, axe: true },
+        "quartier ebolowa-si (secteur sud-ouest & mairie 1er - ebolowa i)": { lat: 2.91550, lon: 11.14400, axe: true },
+        "quartier adoum (axe sud / sortie ambam - ebolowa i)": { lat: 2.90620, lon: 11.14760, axe: true },
+        "quartier ngalane (sortie nord & centre hospitalier régional - ebolowa ii)": { lat: 2.94820, lon: 11.15800, axe: true },
+        "quartier enongal (sortie ouest / axe kribi - ebolowa i)": { lat: 2.91920, lon: 11.13310, axe: true },
+        "quartier afanengong-evelé (secteur sud-est - ebolowa i)": { lat: 2.91430, lon: 11.16220, axe: false },
+        // --- QUARTIERS COMPLÉMENTAIRES & VILLAGES PÉRIPHÉRIQUES (BLOC 13C - EBOLOWA - 6 lieux) ---
+        "quartier administratif (ebolowa i)": { lat: 2.91950, lon: 11.14650, axe: true },
+        "quartier haoussa (ebolowa i)": { lat: 2.92350, lon: 11.14850, axe: true },
+        "quartier angounou (ebolowa ii)": { lat: 2.93100, lon: 11.17200, axe: false },
+        "village biba-yemveng (ebolowa ii)": { lat: 2.94120, lon: 11.17480, axe: false },
+        "village mvi'ilimengale (ebolowa i)": { lat: 2.90450, lon: 11.16450, axe: false },
+        "village nkoemvone (ebolowa i)": { lat: 2.90250, lon: 11.13900, axe: false },
+        // --- QUARTIERS & VILLAGES DE LA COURONNE URBAINE (BLOC 13D - EBOLOWA - 6 lieux) ---
+        "quartier saint-cloud / oding (secteur nouvelle gare routière - ebolowa i)": { lat: 2.91350, lon: 11.16320, axe: true },
+        "village mekoe (axe nord / sortie sangmélima - ebolowa ii)": { lat: 2.95200, lon: 11.16100, axe: true },
+        "village essinguili (axe sud / sortie ambam - ebolowa i)": { lat: 2.89350, lon: 11.14800, axe: true },
+        "quartier widigué (secteur périphérique est - ebolowa ii)": { lat: 2.94250, lon: 11.17150, axe: false },
+        "quartier kartoua (secteur nord-est - ebolowa ii)": { lat: 2.94450, lon: 11.16950, axe: false },
+        "quartier kouro-mokdaye (périphérie est - ebolowa ii)": { lat: 2.94300, lon: 11.17550, axe: false },
+        // --- SOUS-QUARTIERS URBAINS & VILLAGES PÉRIPHÉRIQUES (BLOC 13E - EBOLOWA - 6 lieux) ---
+        "quartier pascale (secteur mincom / minas - ebolowa i)": { lat: 2.92195, lon: 11.14895, axe: true },
+        "quartier galaxie (secteur abattoir municipal - ebolowa i)": { lat: 2.90880, lon: 11.15360, axe: true },
+        "quartier mfoumou (secteur marché oyenga - ebolowa i)": { lat: 2.92465, lon: 11.15100, axe: true },
+        "quartier ebolowa-si ii (extension sud-ouest - ebolowa i)": { lat: 2.91250, lon: 11.14250, axe: false },
+        "village nko'adjap (périphérie nord / axe sangmélima - ebolowa ii)": { lat: 2.95650, lon: 11.16250, axe: true },
+        "village azem (périphérie ouest / axe kribi - ebolowa i)": { lat: 2.91880, lon: 11.11950, axe: true },
+        // --- QUARTIERS & VILLAGES DE LA COMMUNE D'EBOLOWA 1ER (BLOC 13F - EBOLOWA - 6 lieux) ---
+        "village adjap-biyeng (périphérie sud-est - ebolowa i)": { lat: 2.89850, lon: 11.16800, axe: false },
+        "village adjap-yevol (secteur sud - ebolowa i)": { lat: 2.89100, lon: 11.15450, axe: false },
+        "village akak-essatolo (axe ouest / kribi - ebolowa i)": { lat: 2.91650, lon: 11.10800, axe: true },
+        "village bikou'ou (périphérie ouest - ebolowa i)": { lat: 2.91200, lon: 11.12850, axe: false },
+        "village engom i & engom ii (périphérie sud-ouest - ebolowa i)": { lat: 2.88950, lon: 11.13800, axe: false },
+        "village mvieng (secteur sud - ebolowa i)": { lat: 2.88500, lon: 11.14900, axe: false },
+        // --- VILLAGES & GROUPEMENTS DE LA COMMUNE D'EBOLOWA 2E (BLOC 13G - CLÔTURE QUARTIERS EBOLOWA - 6 lieux) ---
+        "village ngalan ii (périphérie nord - ebolowa ii)": { lat: 2.95350, lon: 11.15700, axe: true },
+        "village meyos (secteur est / axe mengong - ebolowa ii)": { lat: 2.92850, lon: 11.18200, axe: true },
+        "village ebolakoun (périphérie nord-est - ebolowa ii)": { lat: 2.94600, lon: 11.17900, axe: false },
+        "village aloum i & aloum ii (axe nord-est - ebolowa ii)": { lat: 2.95100, lon: 11.17350, axe: false },
+        "village siajakon (secteur est - ebolowa ii)": { lat: 2.93400, lon: 11.18450, axe: false },
+        "village mfenda (périphérie sud-est - ebolowa ii)": { lat: 2.91650, lon: 11.17800, axe: false },
+        // --- QUARTIERS URBAINS COMPLÉMENTAIRES D'EBOLOWA 1ER (BLOC 13H - 6 lieux) ---
+        "quartier nko'ovos i": { lat: 2.91980, lon: 11.15250, axe: true },
+        "quartier nko'ovos ii": { lat: 2.92250, lon: 11.15650, axe: true },
+        "quartier biyeyem": { lat: 2.91820, lon: 11.16150, axe: true },
+        "quartier mekalat biyeng": { lat: 2.91580, lon: 11.16650, axe: false },
+        "quartier ebolowa-si i": { lat: 2.91750, lon: 11.14480, axe: true },
+        "quartier mefo": { lat: 2.92950, lon: 11.13850, axe: false },
 
 
         
