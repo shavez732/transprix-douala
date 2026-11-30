@@ -1,6 +1,6 @@
 const configEbolowa = {
     nom: "Ebolowa",
-    urlCSV: "",
+    urlCSV: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTiS-rzDTVaQ6qs6xxjpRJSLJGq-63NgAHrZywPoDWCSdu79VTCCCvWvI__8xANmWG-g9Sa8SszVwdJ/pub?output=csv",
     bareme: function(km) {
         if (km <= 2.5) return { moto: 100, taxi: 100 };
         if (km <= 5.5) return { moto: 200, taxi: 200 };
