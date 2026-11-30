@@ -368,13 +368,42 @@ const configEbolowa = {
         "quartier mekalat biyeng": { lat: 2.91580, lon: 11.16650, axe: false },
         "quartier ebolowa-si i": { lat: 2.91750, lon: 11.14480, axe: true },
         "quartier mefo": { lat: 2.92950, lon: 11.13850, axe: false },
-// --- QUARTIERS ET VILLAGES PÉRIPHÉRIQUES D'EBOLOWA 2E (BLOC 13I) ---
-"quartier angale i": { lat: 2.9275, lng: 11.1625, zone: "Ebolowa 2e", type: "quartier" },
-"quartier angale ii": { lat: 2.9310, lng: 11.1660, zone: "Ebolowa 2e", type: "quartier" },
-"quartier mekalat yevol i": { lat: 2.9120, lng: 11.1480, zone: "Ebolowa 2e", type: "quartier" },
-"quartier mekalat yevol ii": { lat: 2.9085, lng: 11.1445, zone: "Ebolowa 2e", type: "quartier" },
-"quartier mvam essakoe": { lat: 2.8990, lng: 11.1680, zone: "Ebolowa 2e", type: "quartier" },
-"quartier nselang": { lat: 2.8850, lng: 11.1750, zone: "Ebolowa 2e", type: "quartier" },
+        // --- QUARTIERS ET VILLAGES PÉRIPHÉRIQUES D'EBOLOWA 2E (BLOC 13I) ---
+"quartier angale i (ebolowa 2e)": { lat: 2.9275, lon: 11.1625, axe: true },
+"quartier angale ii (ebolowa 2e)": { lat: 2.9310, lon: 11.1660, axe: true },
+"quartier mekalat yevol i (ebolowa 2e)": { lat: 2.9120, lon: 11.1480, axe: true },
+"quartier mekalat yevol ii (ebolowa 2e)": { lat: 2.9085, lon: 11.1445, axe: false },
+"quartier mvam essakoe (ebolowa 2e)": { lat: 2.8990, lon: 11.1680, axe: true },
+"quartier nselang (ebolowa 2e)": { lat: 2.8850, lon: 11.1750, axe: false },
+// --- QUARTIERS PÉRIPHÉRIQUES & VILLAGES RATTACHÉS D'EBOLOWA 2E (BLOC 13J) ---
+"quartier bilon (ebolowa 2e)": { lat: 2.9333, lon: 11.1500, axe: true },
+"quartier enongal (ebolowa 2e)": { lat: 2.8963, lon: 11.1858, axe: true },
+"village mekalat yemveng (ebolowa 2e)": { lat: 2.9347, lon: 11.1696, axe: true },
+"village essinguili (ebolowa 2e)": { lat: 2.9089, lon: 11.1846, axe: false },
+"village bityli / bityili (ebolowa 2e)": { lat: 2.9333, lon: 11.1833, axe: false },
+"village minkok (ebolowa 2e)": { lat: 2.6667, lon: 11.3500, axe: false },
+// --- VILLAGES PÉRIPHÉRIQUES & SECTEURS RATTACHÉS D'EBOLOWA 1ER (BLOC 13K) ---
+"village nko'emvone / nkoemvone (ebolowa 1er)": { lat: 2.8194, lon: 11.1361, axe: true },
+"village meyo ville (ebolowa 1er)": { lat: 2.5167, lon: 11.0167, axe: true },
+"village ngalane / ngalane v (ebolowa 1er)": { lat: 2.8000, lon: 11.2333, axe: false },
+"village adjap / adjap-biyeng (ebolowa 1er)": { lat: 2.9333, lon: 11.0500, axe: false },
+"village eves (ebolowa 1er)": { lat: 2.9389, lon: 11.0969, axe: true },
+"village adoum i (ebolowa 1er)": { lat: 2.8867, lon: 11.1533, axe: true },
+// --- VILLAGES PÉRIPHÉRIQUES & AXES RURAUX D'EBOLOWA 1ER ET 2E (BLOC 13L) ---
+"village akak essatolo (ebolowa 1er)": { lat: 2.9125, lon: 11.0950, axe: true },
+"village lo'o / loo-biyeng (ebolowa 1er)": { lat: 2.8667, lon: 11.1167, axe: false },
+"village mebae / mebae-ndong (ebolowa 1er)": { lat: 2.8833, lon: 11.0667, axe: false },
+"village engong (ebolowa 2e)": { lat: 2.9500, lon: 11.1333, axe: true },
+"village mefak (ebolowa 2e)": { lat: 2.9667, lon: 11.2167, axe: false },
+"village nkolandom (ebolowa 2e)": { lat: 2.8833, lon: 11.2333, axe: true },
+// --- VILLAGES RATTACHÉS & SECTEURS RURAUX D'EBOLOWA (BLOC 13M - CLÔTURE RUBRIQUE 7) ---
+"village bikpwae (ebolowa 2e)": { lat: 2.8304, lon: 11.2078, axe: false },
+"village ebolakoun (ebolowa 2e)": { lat: 2.8423, lon: 11.2007, axe: false },
+"village bissok (ebolowa 2e)": { lat: 2.9447, lon: 11.1814, axe: false },
+"village ako'okas (ebolowa 2e)": { lat: 2.7230, lon: 11.2721, axe: true },
+"village biba ii (ebolowa 1er)": { lat: 2.7629, lon: 11.0958, axe: false },
+"village ngalan i (ebolowa 1er)": { lat: 2.9150, lon: 11.1120, axe: true },
+
 
 
         
