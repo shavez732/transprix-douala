@@ -368,6 +368,13 @@ const configEbolowa = {
         "quartier mekalat biyeng": { lat: 2.91580, lon: 11.16650, axe: false },
         "quartier ebolowa-si i": { lat: 2.91750, lon: 11.14480, axe: true },
         "quartier mefo": { lat: 2.92950, lon: 11.13850, axe: false },
+// --- QUARTIERS ET VILLAGES PÉRIPHÉRIQUES D'EBOLOWA 2E (BLOC 13I) ---
+"quartier angale i": { lat: 2.9275, lng: 11.1625, zone: "Ebolowa 2e", type: "quartier" },
+"quartier angale ii": { lat: 2.9310, lng: 11.1660, zone: "Ebolowa 2e", type: "quartier" },
+"quartier mekalat yevol i": { lat: 2.9120, lng: 11.1480, zone: "Ebolowa 2e", type: "quartier" },
+"quartier mekalat yevol ii": { lat: 2.9085, lng: 11.1445, zone: "Ebolowa 2e", type: "quartier" },
+"quartier mvam essakoe": { lat: 2.8990, lng: 11.1680, zone: "Ebolowa 2e", type: "quartier" },
+"quartier nselang": { lat: 2.8850, lng: 11.1750, zone: "Ebolowa 2e", type: "quartier" },
 
 
         
