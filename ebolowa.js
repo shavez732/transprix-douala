@@ -549,7 +549,22 @@ const configEbolowa = {
 "délégation régionale du tourisme et des loisirs du sud / office du tourisme (quartier pascale - ebolowa 1er)": { lat: 2.92195, lon: 11.14895, axe: true },
 "musée du patrimoine négro-africain de nkolandom (espace culturel - nkolandom ebolowa 2e)": { lat: 2.81340, lon: 11.16660, axe: false },
 "complexe sportif et culturel de l'université d'ebolowa (campus principal - nko'ovos)": { lat: 2.92650, lon: 11.15650, axe: true },
-
+// --- ENTREPRISES PUBLIQUES, INFRASTRUCTURES TECHNIQUES & MÉDIAS D'EBOLOWA (BLOC 21A) ---
+"station régionale crtv sud / crtv sud fm 101.5 (rue crtv - ebolowa 2e)": { lat: 2.92360, lon: 11.15890, axe: true },
+"délégation régionale eneo du sud / agence centrale (rue eneo - centre-ville ebolowa 1er)": { lat: 2.92090, lon: 11.14880, axe: true },
+"agence commerciale camwater d'ebolowa (secteur bilon / centre-ville - ebolowa 2e)": { lat: 2.92680, lon: 11.15250, axe: true },
+"station de traitement et de captage d'eau camwater d'ebolowa (axe nko'ovos / ebolowa)": { lat: 2.91750, lon: 11.15580, axe: true },
+"base technique et opérationnelle hysacam d'ebolowa (secteur administratif / ebolowa 2e)": { lat: 2.93150, lon: 11.16100, axe: true },
+"irad - centre régional de recherche agricole de nkoemvone (station de recherche - nkoemvone ebolowa 1er)": { lat: 2.81940, lon: 11.13610, axe: true },
+// --- CIMETIÈRES, DÉCHARGE, CROIX-ROUGE & COURS D'EAU D'EBOLOWA (BLOC 21B - CLÔTURE FINALE) ---
+"cimetière municipal d'ebolowa (secteur abang / ebolowa-si - ebolowa 1er)": { lat: 2.91250, lon: 11.14150, axe: false },
+"cimetière d'angalé / mekalat (secteur nord-est - ebolowa 2e)": { lat: 2.93800, lon: 11.16950, axe: false },
+"décharge municipale / site d'enfouissement d'ebolowa (périphérie est - ebolowa 2e)": { lat: 2.93650, lon: 11.18100, axe: false },
+"croix-rouge camerounaise - comité départemental de la mvila (secteur administratif - ebolowa 1er)": { lat: 2.92050, lon: 11.14820, axe: true },
+"rivière mvila / pont sur la mvila (cours d'eau principal - sortie sud-ouest ebolowa)": { lat: 2.88800, lon: 11.13500, axe: true },
+"rivière bengo / cours d'eau du bengo (affluent & pont - secteur mekalat ebolowa 2e)": { lat: 2.91300, lon: 11.16150, axe: true }
+}
+};
 
 
         
