@@ -439,6 +439,37 @@ const configEbolowa = {
 "station ola energy / oilibya ebolowa (centre-ville - ebolowa 1er)": { lat: 2.9158, lon: 11.1522, axe: true },
 "station bocom ebolowa (axe nord / bilon - ebolowa 2e)": { lat: 2.9295, lon: 11.1545, axe: true },
 "station neptune oil ebolowa (ebolowa-si ii / route d'ambam - ebolowa 1er)": { lat: 2.9045, lon: 11.1502, axe: true },
+// --- STATIONS-SERVICE DU CENTRE URBAIN & INFRASTRUCTURE GAZIÈRE (BLOC 15B - CLÔTURE RUBRIQUE 9) ---
+"station tradex nko'ovos (axe carrefour an 2000 - crédit foncier)": { lat: 2.9193, lon: 11.1520, axe: true },
+"station oilibya / ola energy nko'ovos (face crédit foncier - nko'ovos)": { lat: 2.9190, lon: 11.1519, axe: true },
+"station mrs nko'ovos (près mission catholique st-jean-bosco - nko'ovos)": { lat: 2.9182, lon: 11.1516, axe: true },
+"centre emplisseur et de stockage de gaz gpl csph (ebolowa)": { lat: 2.8920, lon: 11.1680, axe: true },
+// --- STATIONS-SERVICE SECONDAIRES & POINTS DE GAZ DOMESTIQUE (BLOC 15C - CLÔTURE FINALE RUBRIQUE 9) ---
+"station tradex ebolowa-si ii (axe sud / sortie ambam - ebolowa 1er)": { lat: 2.9015, lon: 11.1495, axe: true },
+"station ola energy carrefour mvondo (secteur bilon - ebolowa 2e)": { lat: 2.9305, lon: 11.1530, axe: true },
+"station mobyl petrolium ebolowa mekalat (secteur mekalat - ebolowa 2e)": { lat: 2.9145, lon: 11.1635, axe: true },
+"dépôt & point de vente gaz domestique sctm / camgaz (centre-ville - nko'ovos)": { lat: 2.9168, lon: 11.1525, axe: true },
+// --- CARREFOURS MAJEURS & ROND-POINTS EMBLEMATIQUES D'EBOLOWA (BLOC 16A) ---
+"carrefour an 2000 / monument martin paul samba (centre-ville - nko'ovos)": { lat: 2.9196, lon: 11.1523, axe: true },
+"carrefour elat (axe mekalat / bengo hôtel - ebolowa 2e)": { lat: 2.9132, lon: 11.1608, axe: true },
+"carrefour mekalat (mekalat - ebolowa 2e)": { lat: 2.9178, lon: 11.1654, axe: true },
+"carrefour mvondo (secteur bilon / florence hôtel - ebolowa 2e)": { lat: 2.9308, lon: 11.1530, axe: true },
+"carrefour lion (axe centre-ville - ebolowa)": { lat: 2.9152, lon: 11.1535, axe: true },
+"carrefour samba / agences de voyages (axe kribi / gabon - ebolowa 1er)": { lat: 2.9105, lon: 11.1485, axe: true },
+// --- ENTRÉES/SORTIES INTERURBAINES & CARREFOURS D'AXES MAJEURS D'EBOLOWA (BLOC 16B) ---
+"entrée / sortie nord d'ebolowa (bilon - n2 vers mengong / mbalmayo / yaoundé)": { lat: 2.9385, lon: 11.1558, axe: true },
+"entrée / sortie sud d'ebolowa (ebolowa-si ii - n2 vers ambam / kye-ossi / gabon)": { lat: 2.8945, lon: 11.1482, axe: true },
+"entrée / sortie ouest d'ebolowa (akak-essatolo / ngalan - axe akom ii / kribi)": { lat: 2.9125, lon: 11.1320, axe: true },
+"entrée / sortie est d'ebolowa (enongal / nkolandom - axe sangmélima / djoum)": { lat: 2.8965, lon: 11.1860, axe: true },
+"carrefour de la préfecture / gouvernorat (secteur administratif - angalé)": { lat: 2.9228, lon: 11.1585, axe: true },
+"carrefour du marché central / nko'ovos (axe commercial - ebolowa 1er)": { lat: 2.9168, lon: 11.1515, axe: true },
+// --- CARREFOURS SECONDAIRES & REPÈRES URBAINS D'EBOLOWA (BLOC 16C - CLÔTURE RUBRIQUE 10) ---
+"carrefour petit lion (avant escadron de gendarmerie - ebolowa 1er)": { lat: 2.9142, lon: 11.1538, axe: true },
+"carrefour lac municipal / promenade du lac (nko'ovos - ebolowa 1er)": { lat: 2.9212, lon: 11.1562, axe: true },
+"carrefour comice / site du comice agropastoral (ngalan - ebolowa 1er)": { lat: 2.9165, lon: 11.1385, axe: true },
+"carrefour new-bell / gare routière de new-bell (ebolowa 1er)": { lat: 2.9122, lon: 11.1558, axe: true },
+"carrefour abang / cathédrale d'abang (abang - ebolowa 1er)": { lat: 2.9095, lon: 11.1610, axe: true },
+"carrefour biyeyem / hôpital général (biyeyem - ebolowa 2e)": { lat: 2.9245, lon: 11.1550, axe: true },
 
 
 
