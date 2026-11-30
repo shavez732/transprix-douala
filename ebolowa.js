@@ -65,7 +65,8 @@ const configEbolowa = {
         "scb cameroun ebolowa": { lat: 2.921275, lon: 11.148506, axe: true },
         "afriland first bank ebolowa": { lat: 2.920006, lon: 11.152131, axe: true },
         "societe generale ebolowa": { lat: 2.919144, lon: 11.151125, axe: true },
-                "service de district de sante d'ebolowa": { lat: 2.92086, lon: 11.14664, axe: true },
+        "service de district de sante d'ebolowa": { lat: 2.92086, lon: 11.14664, axe: true },
+        "ets nyangono du sud": { lat: 2.9188375, lon: 11.1520156, axe: true },
         "administration penitentiaire du sud": { lat: 2.92135, lon: 11.14716, axe: true },
         "ecole privee la grace": { lat: 2.91335, lon: 11.15434, axe: false },
         "ecole maternelle de nko'ovos b": { lat: 2.92026, lon: 11.15356, axe: false },
@@ -75,7 +76,7 @@ const configEbolowa = {
         "lycee d'ebolowa (lycee blanc)": { lat: 2.9373125, lon: 11.1660625, axe: false },
         "college bonneau": { lat: 2.9363125, lon: 11.1315625, axe: false },
         "ariston hotel": { lat: 2.9418125, lon: 11.1644375, axe: false },
-                "hotel belle etoile": { lat: 2.93718, lon: 11.16545, axe: false },
+        "hotel belle etoile": { lat: 2.93718, lon: 11.16545, axe: false },
         "hotel 6eme sens": { lat: 2.92338, lon: 11.14643, axe: true },
         "paroisse marie reine des apotres d'angale": { lat: 2.93696, lon: 11.16782, axe: false },
         "centre de sante soins et preventif d'ebolowa": { lat: 2.93579, lon: 11.16229, axe: false },
@@ -85,7 +86,11 @@ const configEbolowa = {
         "marche mfoumou": { lat: 2.9246375, lon: 11.1509219, axe: true },
         "marche du lac": { lat: 2.9221125, lon: 11.1534219, axe: true },
         "marche new-bell": { lat: 2.9266875, lon: 11.1448281, axe: true },
-        "ets nyangono du sud": { lat: 2.9188375, lon: 11.1520156, axe: true },
                 // --- MARCHÉS & ESPACES COMMERCIAUX (EBOLOWA) ---
         "marche oyenga (marche mfoumou)": { lat: 2.92471, lon: 11.15109, axe: true },
         "marche samba": { lat: 2.91086, lon: 11.14912, axe: false },
+        // --- MARCHÉS & ESPACES COMMERCIAUX (EBOLOWA) ---
+"marche mvila": { lat: 2.90069, lon: 11.15106, axe: false },
+"marche (secteur credit foncier)": { lat: 2.92065, lon: 11.15250, axe: true },
+"marche rural de vivres d'ebolowa ii": { lat: 2.9225665, lon: 11.1542397, axe: true },
+        
