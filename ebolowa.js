@@ -123,8 +123,6 @@ const configEbolowa = {
 "marche (secteur credit foncier)": { lat: 2.92065, lon: 11.15250, axe: true },
 "marche rural de vivres d'ebolowa ii": { lat: 2.9225665, lon: 11.1542397, axe: true },
         // --- MARCHÉS DE QUARTIER, SUPERMARCHÉS & BOULANGERIES (BLOC 8A NETTOYÉ - EBOLOWA) ---
-        "marché d'angalé (marché de quartier - angalé ebolowa)": { lat: 2.93650, lon: 11.16700, axe: true },
-        "marché de mekalat (marché de proximité - mekalat yevol ebolowa)": { lat: 2.92280, lon: 11.16950, axe: false },
         "supermarché / alimentation générale du centre-ville (axe campost - ebolowa)": { lat: 2.92230, lon: 11.14980, axe: true },
         "boulangerie & pâtisserie centrale d'ebolowa (centre commercial)": { lat: 2.92160, lon: 11.15040, axe: true },
         "boulangerie d'angalé (axe principal angalé - ebolowa)": { lat: 2.93580, lon: 11.16650, axe: true },
@@ -169,7 +167,21 @@ const configEbolowa = {
         "lycée d'ebolowa rural / lycée de biba-yemveng (périphérie est - ebolowa)": { lat: 2.94100, lon: 11.17450, axe: false },
         "lycée technique d'ebolowa-si / lycée technique rural (ebolowa i)": { lat: 2.91350, lon: 11.14200, axe: false },
         "centre linguistique pilote régional d'ebolowa (minedub / minesec)": { lat: 2.92160, lon: 11.14820, axe: true },
-        "sarf / sm - section artisanale et rurale et section ménagère d'ebolowa": { lat: 2.92950, lon: 11.16650, axe: false },
+        "sarf / sm - section artisanale et rurale et section ménagère d'ebolowa": { lat: 2.92950, lon: 11.16650, axe: false },        // --- ÉDUCATION : LYCÉES, CES & COLLÈGES SECONDAIRES MANQUANTS (BLOC 9G - EBOLOWA - 6 lieux) ---
+        "collège bilingue hildegard althaus (quartier adoum - axe ambam ebolowa)": { lat: 2.90550, lon: 11.14720, axe: true },
+        "collège bilingue onasi (adoum chefferie - ebolowa)": { lat: 2.90680, lon: 11.14810, axe: true },
+        "cetic d'ebolowa ii (enseignement secondaire technique - ebolowa 2)": { lat: 2.93480, lon: 11.16620, axe: true },
+        "lycée d'enongal / ces d'enongal (périphérie ouest - ebolowa)": { lat: 2.91850, lon: 11.12450, axe: false },
+        "ces d'afanengong-evelé (enseignement secondaire - ebolowa 1)": { lat: 2.91420, lon: 11.16250, axe: false },
+        "collège privé laïc de l'unité d'ebolowa (secteur nko'ovos / mekalat)": { lat: 2.92280, lon: 11.16150, axe: true },
+        // --- ÉDUCATION : LYCÉES & COLLÈGES RÉPUTÉS MANQUANTS (BLOC 9H - CLÔTURE SECONDAIRE EBOLOWA - 6 lieux) ---
+        "collège uni d'elat (enseignement secondaire - quartier elat ebolowa)": { lat: 2.90880, lon: 11.15850, axe: false },
+        "lycée d'ebolowa-si / ces d'ebolowa-si (ebolowa i - ebolowa)": { lat: 2.91450, lon: 11.14320, axe: true },
+        "collège privé laïc de la renaissance d'ebolowa (secteur nko'ovos - ebolowa)": { lat: 2.92190, lon: 11.15390, axe: true },
+        "lycée bilingue d'application d'ebolowa (secteur universitaire / enset)": { lat: 2.92740, lon: 11.15560, axe: true },
+        "collège privé laïc les merveilles d'ebolowa (quartier angalé - ebolowa)": { lat: 2.93560, lon: 11.16480, axe: true },
+        "ces d'abang / lycée d'abang (quartier abang - ebolowa)": { lat: 2.93310, lon: 11.13520, axe: false },
+
         // --- COLLÈGES PRIVÉS, ÉCOLES PRIMAIRES PUBLIQUES, CONFESSIONNELLES & PRIVÉES (BLOC 9C - EBOLOWA) ---
         "collège adventiste d'ebolowa (ebolowa-si / axe ambam - ebolowa)": { lat: 2.91280, lon: 11.14650, axe: true },
         "collège protestant d'ebolowa / collège presbytérien d'elat (elat - ebolowa)": { lat: 2.90820, lon: 11.15820, axe: false },
@@ -193,6 +205,70 @@ const configEbolowa = {
         "école maternelle publique d'ebolowa centre (secteur administratif)": { lat: 2.91890, lon: 11.14780, axe: true },
         "groupe scolaire bilingue privé la référence d'ebolowa (nko'ovos)": { lat: 2.92480, lon: 11.15820, axe: true },
         "groupe scolaire privé les colombes d'ebolowa (angalé - ebolowa)": { lat: 2.93550, lon: 11.16400, axe: true },
+                // --- ÉDUCATION : ÉCOLES SPÉCIALISÉES & INSTITUTS SUPÉRIEURS PRIVÉS (BLOC 9E - EBOLOWA - 6 lieux) ---
+        "institut technique don bosco d'ebolowa (enseignement technique industriel - ebolowa)": { lat: 2.91520, lon: 11.15480, axe: true },
+        "institut catholique bonneau d'ebolowa - icabe (enseignement supérieur - abang)": { lat: 2.93610, lon: 11.13220, axe: false },
+        "institut universitaire privé laïc de l'équateur - iuple (ebolowa)": { lat: 2.92580, lon: 11.16120, axe: true },
+        "ifpp ebolowa - institut de formation paramédicale et professionnelle (immeuble cca)": { lat: 2.92055, lon: 11.15135, axe: true },
+        "centre de formation professionnelle profade ebolowa (quartier abang - ebolowa)": { lat: 2.93340, lon: 11.13480, axe: false },
+        "bonneau supérieur - institut supérieur de gestion et technologie (secteur lycée technique)": { lat: 2.92980, lon: 11.16690, axe: false },
+        // --- ÉDUCATION : ÉCOLES PRIMAIRES & MATERNELLES VÉRIFIÉES (BLOC 9F - EBOLOWA - 6 lieux) ---
+        "complexe scolaire bilingue catholique notre-dame de fatima (nko'ovos - ebolowa)": { lat: 2.91785, lon: 11.15325, axe: false },
+        "école publique groupe 1 d'ebolowa (centre-ville - ebolowa)": { lat: 2.92240, lon: 11.14890, axe: true },
+        "école publique groupe 2 d'ebolowa (centre-ville - ebolowa)": { lat: 2.92255, lon: 11.14905, axe: true },
+        "école primaire publique d'application de mekalat (mekalat yevol - ebolowa)": { lat: 2.92340, lon: 11.16980, axe: false },
+        "école maternelle sainte rosa de venerini (quartier abang - ebolowa)": { lat: 2.93330, lon: 11.13425, axe: false },
+        "groupe scolaire privé bilingue les champions d'ebolowa (angalé - ebolowa)": { lat: 2.93510, lon: 11.16560, axe: true },
+
+        // --- SANTÉ : HÔPITAUX, CMA, CSI & CLINIQUES MÉDICALES (BLOC 10A - EBOLOWA) ---
+        "hôpital général d'ebolowa (nko'ovos)": { lat: 2.91780, lon: 11.15850, axe: true },
+        "cma d'angalé (ebolowa ii)": { lat: 2.93600, lon: 11.16740, axe: true },
+        "cma d'ebolowa-si (ebolowa i)": { lat: 2.91480, lon: 11.14350, axe: true },
+        "csi d'abang": { lat: 2.93320, lon: 11.13500, axe: false },
+        "csi d'elat": { lat: 2.90920, lon: 11.15720, axe: false },
+        "csi de mekalat yevol": { lat: 2.92340, lon: 11.17050, axe: false },
+        "csi de new-bell ebolowa": { lat: 2.92700, lon: 11.14450, axe: true },
+        "hôpital presbytérien d'elat": { lat: 2.90850, lon: 11.15800, axe: false },
+        "centre médical catholique d'ebolowa": { lat: 2.91790, lon: 11.15290, axe: false },
+        "clinique médicale la grâce divine": { lat: 2.92150, lon: 11.15080, axe: true },
+        "polyclinique du sud": { lat: 2.92380, lon: 11.15520, axe: true },
+        "centre médical saint-luc d'ebolowa": { lat: 2.93350, lon: 11.16420, axe: true },
+        // --- SANTÉ : PHARMACIES, LABORATOIRES D'ANALYSES & CABINETS SPÉCIALISÉS (BLOC 10B - CLÔTURE SANTÉ EBOLOWA) ---
+        "pharmacie principale d'ebolowa (centre-ville - ebolowa)": { lat: 2.92115, lon: 11.14975, axe: true },
+        "pharmacie de la renaissance (ekombité face hôpital régional - ebolowa)": { lat: 2.92485, lon: 11.15580, axe: true },
+        "pharmacie la destinée (carrefour mekalat - ebolowa)": { lat: 2.92360, lon: 11.16820, axe: true },
+        "pharmacie d'angalé (carrefour angalé - ebolowa ii)": { lat: 2.93610, lon: 11.16690, axe: true },
+        "pharmacie du sud (axe marché oyenga - ebolowa)": { lat: 2.92420, lon: 11.15080, axe: true },
+        "pharmacie de l'espoir (secteur nko'ovos - ebolowa)": { lat: 2.91990, lon: 11.15340, axe: true },
+        "pharmacie de l'hôpital régional d'ebolowa (service interne - ekombité)": { lat: 2.92520, lon: 11.15630, axe: true },
+        "laboratoire d'analyses médicales simama'a sarl (ebolowa)": { lat: 2.92190, lon: 11.15020, axe: true },
+        "laboratoire d'analyses biomédicales du sud (secteur mekalat - ebolowa)": { lat: 2.92310, lon: 11.16650, axe: true },
+        "cabinet dentaire dr mbezele ngaba denise (centre-ville - ebolowa)": { lat: 2.92040, lon: 11.14920, axe: true },
+        "centre d'imagerie médicale et d'échographie d'ebolowa (nko'ovos)": { lat: 2.92280, lon: 11.15460, axe: true },
+        // --- SANTÉ : HÔPITAUX DE RÉFÉRENCE, CSI PÉRIPHÉRIQUES, CLINIQUES & INFIRMERIES (BLOC 10C - CLÔTURE SANTÉ EBOLOWA) ---
+        "centre hospitalier régional d'ebolowa - chre (ngalane)": { lat: 2.94850, lon: 11.15820, axe: true },
+        "centre médical epikaïzo / camprevent (ebolowa)": { lat: 2.92980, lon: 11.14920, axe: true },
+        "csi de widigué, kartoua, kouro-mokdaye, afanengong-evelé & biba-yemveng": { lat: 2.94350, lon: 11.17400, axe: false },
+        "clinique médicale saint-joseph & clinique privée du lac": { lat: 2.91830, lon: 11.15260, axe: false },
+        "dispensaire catholique d'abang, infirmeries (11e bim, prison) & cns/universitaire": { lat: 2.92440, lon: 11.16080, axe: true },
+                // --- SANTÉ : BLOC 10E (EBOLOWA - 5 lieux) ---
+        "csi de mekoe - centre de santé intégré (axe nord - ebolowa)": { lat: 2.95200, lon: 11.16100, axe: true },
+        "csi d'essinguili - centre de santé intégré (périphérie sud - ebolowa)": { lat: 2.89350, lon: 11.14800, axe: true },
+        "csi de nkoemvone - centre de santé intégré (station irad - ebolowa)": { lat: 2.90250, lon: 11.13900, axe: false },
+        "dispensaire presbytérien d'elat (elat - ebolowa)": { lat: 2.90780, lon: 11.15880, axe: false },
+        "banque de sang et service de transfusion régionale (ekombité - ebolowa)": { lat: 2.92540, lon: 11.15660, axe: true },
+        // --- SANTÉ : BLOC 10F (EBOLOWA - 5 lieux) ---
+        "centre de protection maternelle et infantile - pmi d'ebolowa": { lat: 2.92160, lon: 11.14760, axe: true },
+        "dépôt pharmaceutique agréé d'angalé": { lat: 2.93635, lon: 11.16665, axe: true },
+        "dépôt pharmaceutique agréé d'elat": { lat: 2.91020, lon: 11.15750, axe: false },
+        "centre médical privé sainte-anne d'abang": { lat: 2.93360, lon: 11.13440, axe: false },
+        "cabinet de kinésithérapie et de rééducation fonctionnelle du sud": { lat: 2.92220, lon: 11.15380, axe: true },
+        // --- SANTÉ : BLOC 10G (CLÔTURE SANTÉ EBOLOWA - 5 lieux) ---
+        "dépôt pharmaceutique agréé de mekalat (mekalat yevol - ebolowa)": { lat: 2.92310, lon: 11.16910, axe: false },
+        "dépôt pharmaceutique agréé de new-bell (new-bell - ebolowa)": { lat: 2.92685, lon: 11.14490, axe: true },
+        "cabinet médical privé de la mvila (centre-ville - ebolowa)": { lat: 2.92140, lon: 11.15160, axe: true },
+        "centre de soins et de santé communautaire d'ebolowa-si (ebolowa-si)": { lat: 2.91540, lon: 11.14380, axe: true },
+        "infirmerie de la légion de gendarmerie du sud (quartier administratif - ebolowa)": { lat: 2.92010, lon: 11.14690, axe: true },
 
 
         
