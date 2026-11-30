@@ -29,7 +29,6 @@ const configEbolowa = {
 "services du gouverneur de la region du sud": { lat: 2.91921, lon: 11.14525, axe: true },
         // --- BLOC 2 (2/...) ---
         "campost ebolowa": { lat: 2.92292, lon: 11.14964, axe: true },
-        "marche samba": { lat: 2.91086, lon: 11.14912, axe: false },
         "lycee technique d'ebolowa": { lat: 2.93016, lon: 11.16744, axe: false },
         "cca bank ebolowa": { lat: 2.92051, lon: 11.15130, axe: true },
         "credit foncier du cameroun ebolowa": { lat: 2.91938, lon: 11.15232, axe: true },
@@ -93,4 +92,5 @@ const configEbolowa = {
 "marche mvila": { lat: 2.90069, lon: 11.15106, axe: false },
 "marche (secteur credit foncier)": { lat: 2.92065, lon: 11.15250, axe: true },
 "marche rural de vivres d'ebolowa ii": { lat: 2.9225665, lon: 11.1542397, axe: true },
+
         
