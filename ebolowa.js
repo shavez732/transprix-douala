@@ -269,6 +269,34 @@ const configEbolowa = {
         "cabinet médical privé de la mvila (centre-ville - ebolowa)": { lat: 2.92140, lon: 11.15160, axe: true },
         "centre de soins et de santé communautaire d'ebolowa-si (ebolowa-si)": { lat: 2.91540, lon: 11.14380, axe: true },
         "infirmerie de la légion de gendarmerie du sud (quartier administratif - ebolowa)": { lat: 2.92010, lon: 11.14690, axe: true },
+        // --- BANQUES & INSTITUTIONS FINANCIÈRES (BLOC 11A - EBOLOWA - 6 lieux) ---
+        "beac ebolowa": { lat: 2.91865, lon: 11.14685, axe: true },
+        "bicec ebolowa": { lat: 2.92145, lon: 11.14945, axe: true },
+        "uba cameroon ebolowa": { lat: 2.92215, lon: 11.14990, axe: true },
+        "ecobank cameroun ebolowa": { lat: 2.92095, lon: 11.15055, axe: true },
+        "bgfibank cameroun ebolowa": { lat: 2.91975, lon: 11.14895, axe: true },
+        "banque atlantique cameroun ebolowa": { lat: 2.92030, lon: 11.15105, axe: true },
+        // --- BANQUES, MICROFINANCES & TRANSFERTS D'ARGENT (BLOC 11B - EBOLOWA - 6 lieux) ---
+        "express union ebolowa - agence principale (carrefour douane / centre-ville)": { lat: 2.92060, lon: 11.14885, axe: true },
+        "express union ebolowa ii (secteur buca voyages / elat - ebolowa)": { lat: 2.91065, lon: 11.15625, axe: true },
+        "express union ebolowa - agence hôpital régional (ekombité - ebolowa)": { lat: 2.92490, lon: 11.15595, axe: true },
+        "ace finance ebolowa (établissement de microfinance - centre-ville)": { lat: 2.92125, lon: 11.15015, axe: true },
+        "fimac de la mvila - société coopérative d'épargne et de crédit (réseau camccul - ebolowa)": { lat: 2.92185, lon: 11.14940, axe: true },
+        "fodis - fonds de développement et d'investissement du sud (microfinance agréée minfi - ebolowa)": { lat: 2.92015, lon: 11.14965, axe: true },
+        // --- MICROFINANCES, COOPÉRATIVES MC2 & TRANSFERTS D'ARGENT (BLOC 11C - CLÔTURE FINANCES EBOLOWA - 6 lieux) ---
+        "mupeci ebolowa - mutuelle pour la promotion de l'épargne et du crédit d'investissement (centre-ville)": { lat: 2.92170, lon: 11.15025, axe: true },
+        "express exchange ebolowa - agence principale (axe commercial centre-ville)": { lat: 2.92205, lon: 11.14975, axe: true },
+        "express exchange ebolowa - agence d'angalé (carrefour angalé - ebolowa ii)": { lat: 2.93605, lon: 11.16675, axe: true },
+        "mc2 d'ebolowa - mutuelle communautaire de croissance (réseau afriland - ebolowa)": { lat: 2.92010, lon: 11.15205, axe: true },
+        "cecprom - caisse d'épargne et de crédit des promoteurs (centre-ville - ebolowa)": { lat: 2.92075, lon: 11.15085, axe: true },
+        "campost finance & agence postale d'angalé (services financiers postaux - ebolowa ii)": { lat: 2.93560, lon: 11.16640, axe: true },
 
+        // --- BANQUES, ÉTABLISSEMENTS FINANCIERS & MICROFINANCES COMPLÉMENTAIRES (BLOC 11D - EBOLOWA - 6 lieux) ---
+        "commercial bank of cameroon - cbc ebolowa (secteur commercial centre-ville)": { lat: 2.92160, lon: 11.14925, axe: true },
+        "nfc bank - national financial credit bank ebolowa (centre-ville)": { lat: 2.92045, lon: 11.15075, axe: true },
+        "bc-pme - banque camerounaise des petites et moyennes entreprises (point focal ebolowa)": { lat: 2.91965, lon: 11.14765, axe: true },
+        "mutuelle financière des femmes africaines - mufa d'ebolowa (réseau afriland - nko'ovos)": { lat: 2.92025, lon: 11.15185, axe: true },
+        "express union ebolowa - agence d'angalé (carrefour angalé - ebolowa ii)": { lat: 2.93615, lon: 11.16665, axe: true },
+        "express union ebolowa - agence marché oyenga (secteur marché central - ebolowa)": { lat: 2.92455, lon: 11.15125, axe: true },
 
         
