@@ -71,7 +71,7 @@ const configEbolowa = {
         "ecole publique martin paul samba": { lat: 2.91148, lon: 11.14841, axe: false },
                 // --- BLOC 6 (6/...) ---
         "conseil regional du sud": { lat: 2.9206875, lon: 11.1471875, axe: true },
-        "lycee d'ebolowa (lycee blanc)": { lat: 2.9373125, lon: 11.1660625, axe: false },
+        "lycee d'ebolowa (lycee blanc)": { lat: 2.91799, lon: 11.16535, axe: false },
         "college bonneau": { lat: 2.9363125, lon: 11.1315625, axe: false },
         "ariston hotel": { lat: 2.9418125, lon: 11.1644375, axe: false },
         "hotel belle etoile": { lat: 2.93718, lon: 11.16545, axe: false },
@@ -100,7 +100,7 @@ const configEbolowa = {
         "délégation régionale des domaines, du cadastre et des affaires foncières (mindcaf sud)": { lat: 2.91910, lon: 11.14620, axe: true },
         "fonds national de l'emploi - agence régionale du sud (fne ebolowa - centre-ville)": { lat: 2.92250, lon: 11.14920, axe: true },
         // --- DÉLÉGATIONS RÉGIONALES & SERVICES PUBLICS SUPPLÉMENTAIRES (BLOC 7D - CLÔTURE ADMINISTRATIONS EBOLOWA) ---
-        "délégation régionale de l'éducation de base du sud (minedub - ebolowa)": { lat: 2.93002, lon: 11.15036, axe: true },
+        "délégation régionale de l'éducation de base du sud (minedub - ebolowa)": { lat: 2.92065, lon: 11.14890, axe: true },
         "délégation régionale de la communication du sud (mincom - quartier pascale)": { lat: 2.92190, lon: 11.14890, axe: true },
         "délégation régionale des affaires sociales du sud (minas - quartier pascale)": { lat: 2.92205, lon: 11.14910, axe: true },
         "délégation régionale du commerce du sud (mincommerce - centre administratif)": { lat: 2.92280, lon: 11.15850, axe: true },
@@ -171,7 +171,7 @@ const configEbolowa = {
         "collège bilingue hildegard althaus (quartier adoum - axe ambam ebolowa)": { lat: 2.90550, lon: 11.14720, axe: true },
         "collège bilingue onasi (adoum chefferie - ebolowa)": { lat: 2.90680, lon: 11.14810, axe: true },
         "cetic d'ebolowa ii (enseignement secondaire technique - ebolowa 2)": { lat: 2.93480, lon: 11.16620, axe: true },
-        "lycée d'enongal / ces d'enongal (périphérie ouest - ebolowa)": { lat: 2.91850, lon: 11.12450, axe: false },
+        "lycée d'enongal / ces d'enongal (périphérie ouest - ebolowa)": { lat: 2.91920, lon: 11.13310, axe: false },
         "ces d'afanengong-evelé (enseignement secondaire - ebolowa 1)": { lat: 2.91420, lon: 11.16250, axe: false },
         "collège privé laïc de l'unité d'ebolowa (secteur nko'ovos / mekalat)": { lat: 2.92280, lon: 11.16150, axe: true },
         // --- ÉDUCATION : LYCÉES & COLLÈGES RÉPUTÉS MANQUANTS (BLOC 9H - CLÔTURE SECONDAIRE EBOLOWA - 6 lieux) ---
