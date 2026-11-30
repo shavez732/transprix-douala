@@ -493,6 +493,27 @@ const configEbolowa = {
 "snack bar restaurant le kartel (centre-ville - ebolowa 1er)": { lat: 2.92050, lon: 11.15150, axe: true },
 "jeeps lounge & restaurant (nko'ovos ii face malabo - ebolowa 1er)": { lat: 2.92220, lon: 11.15580, axe: true },
 "the tata palace lounge (secteur jungle / centre-ville - ebolowa)": { lat: 2.91950, lon: 11.15300, axe: true },
+// --- RESTAURANTS, FAST-FOODS, GRILLADES & LOUNGES D'EBOLOWA (BLOC 18B) ---
+"le régal fast food (carrefour mekalat - ebolowa 2e)": { lat: 2.91469, lon: 11.16681, axe: true },
+"the essen restauration and drink (n2 - ebolowa 2e)": { lat: 2.91381, lon: 11.16769, axe: true },
+"bazar-food restaurant, fast-food & grillade (lac municipal rive gauche - ebolowa 1er)": { lat: 2.92069, lon: 11.15656, axe: true },
+"le crystal lounge (secteur nko'ovos - ebolowa 1er)": { lat: 2.91719, lon: 11.15494, axe: true },
+"jaelanne restaurant bar pizzeria glacier (mekalat - ebolowa 2e)": { lat: 2.91619, lon: 11.16644, axe: true },
+"au village chez georgy (face ndancy hôtel - angalé ebolowa 2e)": { lat: 2.92250, lon: 11.15970, axe: true },
+// --- RESTAURANTS, MAQUIS & SNACK-BARS POPULAIRES D'EBOLOWA (BLOC 18C - CLÔTURE RUBRIQUE 12) ---
+"mc berto fast-food (hôtel les coopérants - centre-ville ebolowa 1er)": { lat: 2.91880, lon: 11.15020, axe: true },
+"maestro food (lieu-dit garage mathieu - ebolowa 1er)": { lat: 2.91620, lon: 11.14890, axe: true },
+"restaurant bar salle des banquets (secteur administratif / centre-ville - ebolowa 1er)": { lat: 2.92160, lon: 11.14870, axe: true },
+"la fleur d'or restaurant & lounge bar (nko'ovos face la régionale - ebolowa 1er)": { lat: 2.92080, lon: 11.15010, axe: true },
+"restaurant mbil kulu (angalé camp sic - ebolowa 2e)": { lat: 2.92910, lon: 11.15790, axe: true },
+"restaurant nda bidi (secteur mekalat - ebolowa 2e)": { lat: 2.91427, lon: 11.16703, axe: true },
+// --- SÉCURITÉ, COMMISSARIATS, GENDARMERIE & SAPEURS-POMPIERS D'EBOLOWA (BLOC 19A) ---
+"commissariat central d'ebolowa (centre-ville - ebolowa 1er)": { lat: 2.91956, lon: 11.14804, axe: true },
+"commissariat spécial d'ebolowa (secteur administratif - ebolowa 1er)": { lat: 2.91720, lon: 11.14450, axe: true },
+"légion de gendarmerie du sud (état-major - ebolowa 1er)": { lat: 2.91654, lon: 11.14406, axe: true },
+"compagnie et brigade de gendarmerie d'ebolowa (axe administratif - ebolowa 1er)": { lat: 2.91580, lon: 11.14480, axe: true },
+"caserne des sapeurs-pompiers d'ebolowa / 102e compagnie d'incendie (centre de secours)": { lat: 2.92280, lon: 11.17010, axe: true },
+"délégation régionale de la sûreté nationale du sud (drsn - ebolowa 1er)": { lat: 2.91980, lon: 11.14760, axe: true },
 
 
 
