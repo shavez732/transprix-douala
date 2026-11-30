@@ -124,4 +124,5 @@ const configEbolowa = {
 "marche (secteur credit foncier)": { lat: 2.92065, lon: 11.15250, axe: true },
 "marche rural de vivres d'ebolowa ii": { lat: 2.9225665, lon: 11.1542397, axe: true },
 
+
         
