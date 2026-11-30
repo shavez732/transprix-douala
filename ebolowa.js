@@ -514,6 +514,34 @@ const configEbolowa = {
 "compagnie et brigade de gendarmerie d'ebolowa (axe administratif - ebolowa 1er)": { lat: 2.91580, lon: 11.14480, axe: true },
 "caserne des sapeurs-pompiers d'ebolowa / 102e compagnie d'incendie (centre de secours)": { lat: 2.92280, lon: 11.17010, axe: true },
 "délégation régionale de la sûreté nationale du sud (drsn - ebolowa 1er)": { lat: 2.91980, lon: 11.14760, axe: true },
+// --- SÉCURITÉ : COMMISSARIATS D'ARRONDISSEMENT, BRIGADES & UNITÉS MILITAIRES D'EBOLOWA (BLOC 19B) ---
+"commissariat de sécurité publique du 1er arrondissement d'ebolowa (ebolowa-si / centre - ebolowa 1er)": { lat: 2.91850, lon: 11.14620, axe: true },
+"commissariat de sécurité publique du 2e arrondissement d'ebolowa (angalé - ebolowa 2e)": { lat: 2.93520, lon: 11.16650, axe: true },
+"groupement mobile d'intervention n°10 du sud (gmi ebolowa - secteur administratif)": { lat: 2.91780, lon: 11.14720, axe: true },
+"7e secteur militaire terrestre (poste de commandement - ebolowa 1er)": { lat: 2.91789, lon: 11.14389, axe: true },
+"brigade territoriale de gendarmerie d'ebolowa 2e (angalé / mekalat - ebolowa 2e)": { lat: 2.93480, lon: 11.16680, axe: true },
+"groupement régional de la voie publique et de la circulation du sud (dgsn - centre-ville)": { lat: 2.92010, lon: 11.14830, axe: true },
+// --- SÉCURITÉ : UNITÉS DE GENDARMERIE, POLICE JUDICIAIRE & POSTES PÉRIPHÉRIQUES D'EBOLOWA (BLOC 19C) ---
+"division régionale de la police judiciaire du sud (drpj - centre administratif ebolowa 1er)": { lat: 2.91920, lon: 11.14740, axe: true },
+"compagnie de gendarmerie d'ebolowa (état-major - quartier new-bell ebolowa 1er)": { lat: 2.92650, lon: 11.14550, axe: true },
+"brigade de gendarmerie d'ebolowa-si (secteur sud-ouest - ebolowa 1er)": { lat: 2.91450, lon: 11.14380, axe: true },
+"peloton routier motorisé d'ebolowa (contrôle routier rn2 - entrée nord bilon)": { lat: 2.93750, lon: 11.15550, axe: true },
+"groupe d'escadrons n°7 / escadron 72 de gendarmerie mobile (garnison d'ebolowa)": { lat: 2.92380, lon: 11.16120, axe: true },
+"poste de gendarmerie de nkolandom (périphérie est - ebolowa 2e)": { lat: 2.88350, lon: 11.23250, axe: true },
+// --- SÉCURITÉ : POSTES DE POLICE, COMMISSARIATS SPÉCIAUX & UNITÉS MILITAIRES D'EBOLOWA (BLOC 19D - CLÔTURE RUBRIQUE 13) ---
+"poste de police d'ebolowa-si ii (axe sud / sortie ambam - ebolowa 1er)": { lat: 2.90188, lon: 11.15108, axe: true },
+"commissariat spécial d'ebolowa 1er (centre-ville - ebolowa 1er)": { lat: 2.91820, lon: 11.14580, axe: true },
+"commissariat spécial d'ebolowa 2e (secteur angalé / mekalat - ebolowa 2e)": { lat: 2.93450, lon: 11.16620, axe: true },
+"11e bataillon de commandement et de soutien - 11e bcs (garnison d'ebolowa)": { lat: 2.92410, lon: 11.16020, axe: true },
+"centre d'instruction militaire / formation des élèves gendarmes d'ebolowa (garnison)": { lat: 2.92480, lon: 11.16150, axe: true },
+"brigade de recherche de gendarmerie d'ebolowa (légion du sud - ebolowa 1er)": { lat: 2.91630, lon: 11.14420, axe: true },
+// --- STADES, COMPLEXES SPORTIFS, MONUMENTS & SITES TOURISTIQUES D'EBOLOWA (BLOC 20A) ---
+"stade municipal de nko'ovos (stade principal - nko'ovos ebolowa 1er)": { lat: 2.91483, lon: 11.15538, axe: true },
+"complexe multisports de nko'ovos (installation sportive - nko'ovos ebolowa 1er)": { lat: 2.91520, lon: 11.15720, axe: true },
+"lac municipal d'ebolowa (espace récréatif & promenade - centre-ville)": { lat: 2.92140, lon: 11.15520, axe: true },
+"monument de la croix de lorraine (secteur administratif - ebolowa 1er)": { lat: 2.91880, lon: 11.14560, axe: true },
+"monument du soldat inconnu (place des cérémonies - ebolowa 1er)": { lat: 2.91940, lon: 11.14680, axe: true },
+"rocher d'ako'okas / akok kass (site naturel & randonnée - ako'okas ebolowa 2e)": { lat: 2.72350, lon: 11.27300, axe: false },
 
 
 
