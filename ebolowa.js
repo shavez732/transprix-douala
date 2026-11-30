@@ -113,7 +113,6 @@ const configEbolowa = {
         "secteur des douanes du sud (administration des douanes - centre-ville ebolowa)": { lat: 2.92040, lon: 11.14860, axe: true },
 
                 // --- MARCHÉS & ESPACES COMMERCIAUX (EBOLOWA) ---
-        "marche mfoumou": { lat: 2.9246375, lon: 11.1509219, axe: true },
         "marche du lac": { lat: 2.9221125, lon: 11.1534219, axe: true },
         "marche new-bell": { lat: 2.9266875, lon: 11.1448281, axe: true },
                 // --- MARCHÉS & ESPACES COMMERCIAUX (EBOLOWA) ---
@@ -123,6 +122,77 @@ const configEbolowa = {
 "marche mvila": { lat: 2.90069, lon: 11.15106, axe: false },
 "marche (secteur credit foncier)": { lat: 2.92065, lon: 11.15250, axe: true },
 "marche rural de vivres d'ebolowa ii": { lat: 2.9225665, lon: 11.1542397, axe: true },
+        // --- MARCHÉS DE QUARTIER, SUPERMARCHÉS & BOULANGERIES (BLOC 8A NETTOYÉ - EBOLOWA) ---
+        "marché d'angalé (marché de quartier - angalé ebolowa)": { lat: 2.93650, lon: 11.16700, axe: true },
+        "marché de mekalat (marché de proximité - mekalat yevol ebolowa)": { lat: 2.92280, lon: 11.16950, axe: false },
+        "supermarché / alimentation générale du centre-ville (axe campost - ebolowa)": { lat: 2.92230, lon: 11.14980, axe: true },
+        "boulangerie & pâtisserie centrale d'ebolowa (centre commercial)": { lat: 2.92160, lon: 11.15040, axe: true },
+        "boulangerie d'angalé (axe principal angalé - ebolowa)": { lat: 2.93580, lon: 11.16650, axe: true },
+        // --- MARCHÉS, BOULANGERIES, SUPERMARCHÉS & ESPACES COMMERCIAUX (BLOC 8 COMPLET - EBOLOWA) ---
+        "boulangerie pâtisserie alimentation deli (centre-ville - ebolowa)": { lat: 2.91981, lon: 11.15087, axe: true },
+        "marché d'angalé (marché de quartier - angalé ebolowa)": { lat: 2.93650, lon: 11.16700, axe: true },
+        "marché de mekalat (marché de proximité - mekalat yevol ebolowa)": { lat: 2.92280, lon: 11.16950, axe: false },
+        "marché d'abang (marché de proximité - abang ebolowa)": { lat: 2.93250, lon: 11.13550, axe: false },
+        "marché d'elat (marché de quartier - elat ebolowa)": { lat: 2.91250, lon: 11.15850, axe: true },
+        "marché de la ville - ebolowa 2 (secteur administratif ebolowa ii)": { lat: 2.93480, lon: 11.16520, axe: true },
+        "cité du marché des affaires de nko'ovos-mekalat-angalé (rue madignol - ebolowa)": { lat: 2.92450, lon: 11.16350, axe: true },
+        "quincaillerie maa bilone (axe angalé / mekalat - ebolowa)": { lat: 2.93656, lon: 11.16731, axe: true },
+        "quincaillerie soleil du sud (axe abang / new-bell - ebolowa)": { lat: 2.93544, lon: 11.12919, axe: true },
+        "boutique officielle orange cameroun nko'ovos (centre commercial - ebolowa)": { lat: 2.92110, lon: 11.15030, axe: true },
+        "agence & boutique mtn cameroon ebolowa (centre-ville - ebolowa)": { lat: 2.92140, lon: 11.15010, axe: true },
+                // --- MARCHÉS SPÉCIALISÉS, SUPERMARCHÉS, DISTRIBUTION & COMMERCES VÉRIFIÉS (BLOC 8B - EBOLOWA) ---
+        "marché aux poissons d'ebolowa (chambre froide & station aquacole - ebolowa)": { lat: 2.92650, lon: 11.15750, axe: true },
+        "abattoir municipal d'ebolowa (boucherie centrale - secteur galaxie)": { lat: 2.90861, lon: 11.15342, axe: false },
+        "lily shopp (supermarché & prêt-à-porter - centre-ville ebolowa)": { lat: 2.92374, lon: 11.14867, axe: true },
+        "socopat sarl (agence de distribution alimentaire & gros - centre-ville ebolowa)": { lat: 2.91956, lon: 11.14964, axe: true },
+        "desfa shop (espace commercial - rue su0004eb2 centre-ville ebolowa)": { lat: 2.92180, lon: 11.15120, axe: true },
+        "librairie papeterie wapassi (ancien mille soleil - centre-ville ebolowa)": { lat: 2.92090, lon: 11.15060, axe: true },
+        "quincaillerie super solaire (matériaux & équipements - centre-ville ebolowa)": { lat: 2.92290, lon: 11.15010, axe: true },
+        "itel electronics store ebolowa (téléphonie & accessoires - centre commercial)": { lat: 2.92220, lon: 11.14950, axe: true },
+        "ets foucaud & matériaux de construction (quincaillerie - axe marché mfoumou)": { lat: 2.92340, lon: 11.15180, axe: true },
+        "boutique officielle orange cameroun mekalat (axe mekalat - ebolowa)": { lat: 2.92320, lon: 11.16850, axe: true },
+
+        // --- ENSEIGNEMENT SUPÉRIEUR, UNIVERSITÉ D'EBOLOWA & INSTITUTS (BLOC 9A - EBOLOWA) ---
+        "rectorat de l'université d'ebolowa (campus principal - rond-point an 2000)": { lat: 2.92631, lon: 11.15606, axe: true },
+        "enset d'ebolowa - école normale supérieure d'enseignement technique (université d'ebolowa)": { lat: 2.92780, lon: 11.15520, axe: true },
+        "faculté des sciences économiques et de gestion - fseg (université d'ebolowa)": { lat: 2.91960, lon: 11.16450, axe: true },
+        "faculté des arts, lettres et sciences humaines - falsh (université d'ebolowa)": { lat: 2.92680, lon: 11.15410, axe: false },
+        "isabee - institut supérieur d'agriculture, du bois, de l'eau et de l'environnement (ebolowa)": { lat: 2.92850, lon: 11.15380, axe: false },
+        "eniet d'ebolowa - école normale d'instituteurs de l'enseignement technique (afanengong-evelé)": { lat: 2.91450, lon: 11.16200, axe: false },
+        "enieg d'ebolowa - école normale d'instituteurs de l'enseignement général (ebolowa)": { lat: 2.92420, lon: 11.16550, axe: true },
+        "école des infirmiers et techniciens médico-sanitaires d'ebolowa (minsanthé)": { lat: 2.92550, lon: 11.15680, axe: true },
+        // --- LYCÉES PUBLICS, LYCÉES BILINGUES & ÉCOLES TECHNIQUES SPÉCIALISÉES (BLOC 9B - EBOLOWA) ---
+        "lycée bilingue d'ebolowa (quartier angalé - ebolowa ii)": { lat: 2.93624, lon: 11.16712, axe: true },
+        "école technique d'agriculture - eta d'ebolowa (axe rond-point an 2000)": { lat: 2.92777, lon: 11.15151, axe: true },
+        "lycée technique d'ebolowa ii (secteur administratif ebolowa 2 - angalé)": { lat: 2.93450, lon: 11.16580, axe: true },
+        "lycée bilingue d'ebolowa ii (angalé / mekalat - ebolowa)": { lat: 2.93520, lon: 11.16820, axe: true },
+        "lycée d'ebolowa rural / lycée de biba-yemveng (périphérie est - ebolowa)": { lat: 2.94100, lon: 11.17450, axe: false },
+        "lycée technique d'ebolowa-si / lycée technique rural (ebolowa i)": { lat: 2.91350, lon: 11.14200, axe: false },
+        "centre linguistique pilote régional d'ebolowa (minedub / minesec)": { lat: 2.92160, lon: 11.14820, axe: true },
+        "sarf / sm - section artisanale et rurale et section ménagère d'ebolowa": { lat: 2.92950, lon: 11.16650, axe: false },
+        // --- COLLÈGES PRIVÉS, ÉCOLES PRIMAIRES PUBLIQUES, CONFESSIONNELLES & PRIVÉES (BLOC 9C - EBOLOWA) ---
+        "collège adventiste d'ebolowa (ebolowa-si / axe ambam - ebolowa)": { lat: 2.91280, lon: 11.14650, axe: true },
+        "collège protestant d'ebolowa / collège presbytérien d'elat (elat - ebolowa)": { lat: 2.90820, lon: 11.15820, axe: false },
+        "collège privé laïc de la mvila (secteur nko'ovos - ebolowa)": { lat: 2.92150, lon: 11.15480, axe: true },
+        "collège privé bilingue les pionniers d'ebolowa (angalé - ebolowa)": { lat: 2.93420, lon: 11.16450, axe: true },
+        "école publique d'angalé (groupes i & ii - angalé ebolowa)": { lat: 2.93680, lon: 11.16620, axe: true },
+        "école publique d'abang (quartier abang - ebolowa)": { lat: 2.93290, lon: 11.13480, axe: false },
+        "école publique de new-bell ebolowa (secteur new-bell - ebolowa)": { lat: 2.92720, lon: 11.14520, axe: true },
+        "école publique d'ebolowa-si (groupes i & ii - ebolowa-si)": { lat: 2.91580, lon: 11.14420, axe: true },
+        "école catholique saint-joseph d'ebolowa (mission catholique nko'ovos)": { lat: 2.91810, lon: 11.15280, axe: false },
+        "école primaire privée bilingue les étoiles d'ebolowa (mekalat - ebolowa)": { lat: 2.92350, lon: 11.16880, axe: false },
+
+        // --- COMPLÉMENT ÉCOLES PRIMAIRES, COLLÈGES & INSTITUTS SUPÉRIEURS RÉPUTÉS (BLOC 9D - CLÔTURE ÉDUCATION EBOLOWA) ---
+        "institut supérieur des sciences et technologies d'ebolowa - isste (nko'ovos)": { lat: 2.92240, lon: 11.15580, axe: true },
+        "institut universitaire privé de la mvila - iupm (axe angalé - ebolowa)": { lat: 2.93180, lon: 11.16320, axe: true },
+        "collège privé laïc de l'espoir d'ebolowa (secteur elat / mekalat)": { lat: 2.91420, lon: 11.16100, axe: false },
+        "collège catholique saint-françois-xavier d'abang (abang - ebolowa)": { lat: 2.93410, lon: 11.13320, axe: false },
+        "école publique d'elat (groupe i & ii - quartier elat ebolowa)": { lat: 2.90960, lon: 11.15680, axe: false },
+        "école publique de mekalat yevol (quartier mekalat - ebolowa)": { lat: 2.92380, lon: 11.17120, axe: false },
+        "école publique de nko'ovos (quartier nko'ovos - ebolowa)": { lat: 2.92080, lon: 11.15420, axe: true },
+        "école maternelle publique d'ebolowa centre (secteur administratif)": { lat: 2.91890, lon: 11.14780, axe: true },
+        "groupe scolaire bilingue privé la référence d'ebolowa (nko'ovos)": { lat: 2.92480, lon: 11.15820, axe: true },
+        "groupe scolaire privé les colombes d'ebolowa (angalé - ebolowa)": { lat: 2.93550, lon: 11.16400, axe: true },
 
 
         
