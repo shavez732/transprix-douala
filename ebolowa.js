@@ -542,6 +542,13 @@ const configEbolowa = {
 "monument de la croix de lorraine (secteur administratif - ebolowa 1er)": { lat: 2.91880, lon: 11.14560, axe: true },
 "monument du soldat inconnu (place des cérémonies - ebolowa 1er)": { lat: 2.91940, lon: 11.14680, axe: true },
 "rocher d'ako'okas / akok kass (site naturel & randonnée - ako'okas ebolowa 2e)": { lat: 2.72350, lon: 11.27300, axe: false },
+// --- ESPACES CULTURELS, RÉCRÉATIFS, TOURISTIQUES & SPORTIFS D'EBOLOWA (BLOC 20B - CLÔTURE RUBRIQUE 14) ---
+"place des fêtes d'ebolowa / place des cérémonies officielles (secteur administratif - ebolowa 1er)": { lat: 2.91930, lon: 11.14620, axe: true },
+"esplanade et village du comice agropastoral national (ngalan - ebolowa 1er)": { lat: 2.91680, lon: 11.13750, axe: true },
+"parc récréatif d'ebolowa (espace de loisirs & jeux - centre-ville ebolowa 1er)": { lat: 2.92180, lon: 11.15450, axe: true },
+"délégation régionale du tourisme et des loisirs du sud / office du tourisme (quartier pascale - ebolowa 1er)": { lat: 2.92195, lon: 11.14895, axe: true },
+"musée du patrimoine négro-africain de nkolandom (espace culturel - nkolandom ebolowa 2e)": { lat: 2.81340, lon: 11.16660, axe: false },
+"complexe sportif et culturel de l'université d'ebolowa (campus principal - nko'ovos)": { lat: 2.92650, lon: 11.15650, axe: true },
 
 
 
