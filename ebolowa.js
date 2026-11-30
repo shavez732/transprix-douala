@@ -403,6 +403,42 @@ const configEbolowa = {
 "village ako'okas (ebolowa 2e)": { lat: 2.7230, lon: 11.2721, axe: true },
 "village biba ii (ebolowa 1er)": { lat: 2.7629, lon: 11.0958, axe: false },
 "village ngalan i (ebolowa 1er)": { lat: 2.9150, lon: 11.1120, axe: true },
+// --- HÔTELS, AUBERGES & RÉSIDENCES MAJEURS D'EBOLOWA (BLOC 14A) ---
+"bengo hôtel (carrefour elat - mekalat ebolowa)": { lat: 2.9129, lon: 11.1605, axe: true },
+"florence hôtel ebolowa (carrefour mvondo - bilon)": { lat: 2.9312, lon: 11.1528, axe: true },
+"ndancy hôtel (angalé - camp militaire ebolowa)": { lat: 2.9225, lon: 11.1597, axe: true },
+"hôtel belle étoile (secteur lycée d'ebolowa - bilon)": { lat: 2.9372, lon: 11.1655, axe: true },
+"centre touristique de nkolandom (hôtel & musée - nkolandom)": { lat: 2.8131, lon: 11.1663, axe: true },
+"mvila hôtel (ebolowa-si ii - secteur douanes)": { lat: 2.9036, lon: 11.1515, axe: true },
+// --- HÔTELS URBAINS & RÉSIDENCES D'EBOLOWA (BLOC 14B) ---
+"hôtel arizona (mekalat - ebolowa 2e)": { lat: 2.9119, lon: 11.1647, axe: true },
+"régina thérèse hôtel (mekalat - ebolowa 2e)": { lat: 2.9135, lon: 11.1628, axe: true },
+"hôtel le grand bazar (lac municipal - ebolowa 1er)": { lat: 2.9207, lon: 11.1569, axe: true },
+"hôtel la ranch / le ranch (ngalan - ebolowa 1er)": { lat: 2.9156, lon: 11.1421, axe: true },
+"6ème sens hôtel (centre-ville - ebolowa 1er)": { lat: 2.9165, lon: 11.1510, axe: true },
+"oveng lodge (axe sangmélima - périphérie ebolowa)": { lat: 2.8980, lon: 11.1920, axe: true },
+// --- HÔTELS COMPLÉMENTAIRES & RÉSIDENCES D'EBOLOWA (BLOC 14C) ---
+"hôtel la girafe (mekalat - paroisse saint-joseph)": { lat: 2.9186, lon: 11.1676, axe: true },
+"hôtel les destinées (angalé - face ex-crédit foncier)": { lat: 2.9247, lon: 11.1616, axe: true },
+"ariston hotel (mekalat yemveng - ebolowa 2e)": { lat: 2.9408, lon: 11.1655, axe: true },
+"hôtel lumière (mekalat yemveng - ebolowa 2e)": { lat: 2.9421, lon: 11.1688, axe: true },
+// --- HÔTELS & ÉTABLISSEMENTS HÔTELIERS SUPPLÉMENTAIRES D'EBOLOWA (BLOC 14D) ---
+"kapso hotel (angalé - ebolowa 2e)": { lat: 2.9309, lon: 11.1628, axe: true },
+"hôtel une nuit ailleurs (nko'ovos - lac municipal)": { lat: 2.9209, lon: 11.1559, axe: true },
+"hôtel le relais (ebolowa-si ii - travaux publics)": { lat: 2.8974, lon: 11.1517, axe: true },
+"hôtel plumitifs (n2 - ebolowa-si ii)": { lat: 2.9023, lon: 11.1494, axe: true },
+// --- HÔTELS & ÉTABLISSEMENTS HÔTELIERS COMPLÉMENTAIRES D'EBOLOWA (BLOC 14E - CLÔTURE RUBRIQUE 8) ---
+"sara hôtel (nko'ovos - stade de nko'ovos)": { lat: 2.9156, lon: 11.1549, axe: true },
+"déborah hôtel (bilon - faculté des sciences)": { lat: 2.9259, lon: 11.1538, axe: true },
+"suzy hôtel (angalé - hôtel de ville ebolowa 2e)": { lat: 2.9260, lon: 11.1621, axe: true },
+"hôtel des princes (ebolowa-si ii - ebolowa 1er)": { lat: 2.9056, lon: 11.1499, axe: true },
+// --- STATIONS-SERVICE & DÉPÔTS DE GAZ MAJEURS D'EBOLOWA (BLOC 15A) ---
+"station totalenergies ebolowa centre / nko'ovos (nko'ovos - ebolowa 1er)": { lat: 2.9175, lon: 11.1538, axe: true },
+"station totalenergies mekalat / carrefour elat (mekalat - ebolowa 2e)": { lat: 2.9135, lon: 11.1612, axe: true },
+"station tradex ebolowa (carrefour elat / angalé - ebolowa 2e)": { lat: 2.9195, lon: 11.1605, axe: true },
+"station ola energy / oilibya ebolowa (centre-ville - ebolowa 1er)": { lat: 2.9158, lon: 11.1522, axe: true },
+"station bocom ebolowa (axe nord / bilon - ebolowa 2e)": { lat: 2.9295, lon: 11.1545, axe: true },
+"station neptune oil ebolowa (ebolowa-si ii / route d'ambam - ebolowa 1er)": { lat: 2.9045, lon: 11.1502, axe: true },
 
 
 
