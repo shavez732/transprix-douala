@@ -470,6 +470,29 @@ const configEbolowa = {
 "carrefour new-bell / gare routière de new-bell (ebolowa 1er)": { lat: 2.9122, lon: 11.1558, axe: true },
 "carrefour abang / cathédrale d'abang (abang - ebolowa 1er)": { lat: 2.9095, lon: 11.1610, axe: true },
 "carrefour biyeyem / hôpital général (biyeyem - ebolowa 2e)": { lat: 2.9245, lon: 11.1550, axe: true },
+// --- LIEUX DE CULTE MAJEURS & PAROISSES D'EBOLOWA (BLOC 17 - CLÔTURE RUBRIQUE 11) ---
+"paroisse epc historique d'elat (mission presbytérienne - elat ebolowa 2e)": { lat: 2.91480, lon: 11.16180, axe: true },
+"grande mosquée centrale d'ebolowa (secteur haoussa / centre-ville - ebolowa 1er)": { lat: 2.91258, lon: 11.14862, axe: true },
+"paroisse catholique saint-joseph de mekalat (mekalat - ebolowa 2e)": { lat: 2.91862, lon: 11.16763, axe: true },
+"chapelle nko'ovos corinthe (nko'ovos ii - ebolowa 1er)": { lat: 2.91780, lon: 11.15180, axe: true },
+"église évangélique du cameroun - eec paroisse d'ebolowa (centre-ville)": { lat: 2.92120, lon: 11.15080, axe: true },
+"mosquée du quartier haoussa / new-bell (ebolowa 1er)": { lat: 2.92480, lon: 11.14720, axe: true },
+// --- LIEUX DE CULTE D'EBOLOWA : PAROISSES CATHOLIQUES & TEMPLES PROTESTANTS (BLOC 17B) ---
+"paroisse catholique saint-joseph de mekalat (mekalat - ebolowa 2e)": { lat: 2.91862, lon: 11.16763, axe: true },
+"chapelle nko'ovos corinthe (nko'ovos ii - ebolowa 1er)": { lat: 2.91780, lon: 11.15180, axe: true },
+"paroisse catholique sacré-cœur d'ebolowa-si (ebolowa-si i - ebolowa 1er)": { lat: 2.91540, lon: 11.14420, axe: true },
+"paroisse epc de nko'ovos / temple central epc (nko'ovos - ebolowa 1er)": { lat: 2.92040, lon: 11.15360, axe: true },
+"église évangélique du cameroun - eec paroisse d'ebolowa (centre-ville - ebolowa 1er)": { lat: 2.92120, lon: 11.15080, axe: true },
+"église baptiste camerounaise - cbc d'ebolowa (secteur nko'ovos - ebolowa 1er)": { lat: 2.91890, lon: 11.15450, axe: false },
+"paroisse catholique saint-pierre et saint-paul d'enongal (enongal - ebolowa 1er)": { lat: 2.91900, lon: 11.13350, axe: false },
+
+// --- RESTAURANTS, FAST-FOODS & ESPACES GASTRONOMIQUES D'EBOLOWA (BLOC 18A) ---
+"restaurant la fourchette du wouri (rue crtv - ebolowa 2e)": { lat: 2.92350, lon: 11.15880, axe: true },
+"emily's restaurant (secteur administratif / angalé - ebolowa 2e)": { lat: 2.92280, lon: 11.15920, axe: true },
+"fast-food restaurant les petits délices (descente marché oyenga - ebolowa 1er)": { lat: 2.92420, lon: 11.15120, axe: true },
+"snack bar restaurant le kartel (centre-ville - ebolowa 1er)": { lat: 2.92050, lon: 11.15150, axe: true },
+"jeeps lounge & restaurant (nko'ovos ii face malabo - ebolowa 1er)": { lat: 2.92220, lon: 11.15580, axe: true },
+"the tata palace lounge (secteur jungle / centre-ville - ebolowa)": { lat: 2.91950, lon: 11.15300, axe: true },
 
 
 
