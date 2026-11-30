@@ -272,10 +272,7 @@ const configEbolowa = {
         // --- BANQUES & INSTITUTIONS FINANCIÈRES (BLOC 11A - EBOLOWA - 6 lieux) ---
         "beac ebolowa": { lat: 2.91865, lon: 11.14685, axe: true },
         "bicec ebolowa": { lat: 2.92145, lon: 11.14945, axe: true },
-        "uba cameroon ebolowa": { lat: 2.92215, lon: 11.14990, axe: true },
-        "ecobank cameroun ebolowa": { lat: 2.92095, lon: 11.15055, axe: true },
-        "bgfibank cameroun ebolowa": { lat: 2.91975, lon: 11.14895, axe: true },
-        "banque atlantique cameroun ebolowa": { lat: 2.92030, lon: 11.15105, axe: true },
+        
         // --- BANQUES, MICROFINANCES & TRANSFERTS D'ARGENT (BLOC 11B - EBOLOWA - 6 lieux) ---
         "express union ebolowa - agence principale (carrefour douane / centre-ville)": { lat: 2.92060, lon: 11.14885, axe: true },
         "express union ebolowa ii (secteur buca voyages / elat - ebolowa)": { lat: 2.91065, lon: 11.15625, axe: true },
@@ -290,13 +287,31 @@ const configEbolowa = {
         "mc2 d'ebolowa - mutuelle communautaire de croissance (réseau afriland - ebolowa)": { lat: 2.92010, lon: 11.15205, axe: true },
         "cecprom - caisse d'épargne et de crédit des promoteurs (centre-ville - ebolowa)": { lat: 2.92075, lon: 11.15085, axe: true },
         "campost finance & agence postale d'angalé (services financiers postaux - ebolowa ii)": { lat: 2.93560, lon: 11.16640, axe: true },
-
         // --- BANQUES, ÉTABLISSEMENTS FINANCIERS & MICROFINANCES COMPLÉMENTAIRES (BLOC 11D - EBOLOWA - 6 lieux) ---
-        "commercial bank of cameroon - cbc ebolowa (secteur commercial centre-ville)": { lat: 2.92160, lon: 11.14925, axe: true },
-        "nfc bank - national financial credit bank ebolowa (centre-ville)": { lat: 2.92045, lon: 11.15075, axe: true },
         "bc-pme - banque camerounaise des petites et moyennes entreprises (point focal ebolowa)": { lat: 2.91965, lon: 11.14765, axe: true },
         "mutuelle financière des femmes africaines - mufa d'ebolowa (réseau afriland - nko'ovos)": { lat: 2.92025, lon: 11.15185, axe: true },
         "express union ebolowa - agence d'angalé (carrefour angalé - ebolowa ii)": { lat: 2.93615, lon: 11.16665, axe: true },
         "express union ebolowa - agence marché oyenga (secteur marché central - ebolowa)": { lat: 2.92455, lon: 11.15125, axe: true },
+                // --- GARES ROUTIÈRES & AGENCES DE VOYAGES VÉRIFIÉES (BLOC 12A - EBOLOWA - 6 lieux) ---
+        "gare routière principale d'ebolowa (secteur elat - rn2)": { lat: 2.91025, lon: 11.15615, axe: true },
+        "gare routière d'angalé (axe sangmélima / yaoundé - ebolowa ii)": { lat: 2.93640, lon: 11.16720, axe: true },
+        "gare routière de nko'ovos / axe kribi (sortie ouest - ebolowa)": { lat: 2.91820, lon: 11.14250, axe: true },
+        "galaxie voyages ebolowa (agence de transport interurbain - ebolowa)": { lat: 2.90940, lon: 11.15420, axe: true },
+        "pauline voyages ebolowa (agence de transport interurbain - ebolowa)": { lat: 2.91060, lon: 11.15620, axe: true },
+        "alliance voyages ebolowa (agence de transport interurbain - secteur elat)": { lat: 2.91075, lon: 11.15655, axe: true },
+        // --- GARES ROUTIÈRES & POINTS DE TRANSPORT VÉRIFIÉS (BLOC 12B - EBOLOWA - 6 lieux) ---
+        "nouvelle gare routière de saint-cloud / oding (gare interurbaine - ebolowa)": { lat: 2.91350, lon: 11.16320, axe: true },
+        "gare routière moderne de new-bell (esplanade marchande & départs - ebolowa)": { lat: 2.92685, lon: 11.14510, axe: true },
+        "parc de taxis & minibus axe sangmélima-djoum (carrefour angalé - ebolowa ii)": { lat: 2.93620, lon: 11.16695, axe: true },
+        "parc de véhicules axe kribi-akom ii (descente nko'ovos / enongal - ebolowa)": { lat: 2.91845, lon: 11.14210, axe: true },
+        "parc de transport rural axe mengong-mvangan (secteur mekalat - ebolowa)": { lat: 2.92330, lon: 11.16920, axe: true },
+        "point d'embarquement & fret colis buca / mvila voyages (elat - rn2)": { lat: 2.91040, lon: 11.15620, axe: true },
+        // --- GARES ROUTIÈRES & AGENCES DE TRANSPORT VÉRIFIÉES (BLOC 12C - CLÔTURE TRANSPORT EBOLOWA - 5 lieux) ---
+        "parc de départ & billetterie kye-ossi / guinée équatoriale / gabon (axe ambam - elat)": { lat: 2.91015, lon: 11.15590, axe: true },
+        "ancien site gare routière de nko'ovos (repère transport urbain & motos - nko'ovos)": { lat: 2.92120, lon: 11.15360, axe: true },
+        "gare de covoiturage & taxis-brousse axe yaoundé-mbalmayo (carrefour an 2000 - ebolowa)": { lat: 2.92610, lon: 11.15580, axe: true },
+        "afrecam - agence de tourisme & transport touristique (village artisanal - ebolowa)": { lat: 2.91184, lon: 11.16001, axe: true },
+        "parc de transport & fret agricole du marché oyenga (centre-ville - ebolowa)": { lat: 2.92485, lon: 11.15130, axe: true },
+
 
         
