@@ -34,6 +34,43 @@
         .btn-share { background: #27ae60; margin-top: 10px; }
         .btn-pwa { display: none; background: #2980b9; margin-bottom: 12px; }
         .suggestion-box { margin-top: 22px; padding-top: 15px; border-top: 1px dashed #ccc; }
+        /* Proposition de nouveaux lieux — panneau discret */
+.lieu-proposition {
+    margin-top: 12px;
+    text-align: center;
+}
+
+.lieu-proposition summary {
+    display: inline-block;
+    padding: 8px 12px;
+    border: 1px solid #e0e6ed;
+    border-radius: 20px;
+    background: #f7f9fa;
+    color: #526273;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+}
+
+.lieu-proposition summary::-webkit-details-marker {
+    display: none;
+}
+
+.lieu-proposition[open] summary {
+    background: #fef5e7;
+    border-color: #fad7a0;
+    color: #d35400;
+}
+
+.lieu-proposition-contenu {
+    margin-top: 12px;
+    padding: 12px;
+    background: #fafbfc;
+    border: 1px solid #e8edf2;
+    border-radius: 10px;
+    text-align: left;
+}
         #statutChargement { text-align: center; font-size: 12px; margin-bottom: 10px; color: #e67e22; font-weight: bold; }
         #statutFormulaire { font-size: 13px; font-weight: bold; margin-top: 8px; text-align: center; display: none; }
         /* --- BARRE SUPÉRIEURE & MENU COULISSANT --- */
