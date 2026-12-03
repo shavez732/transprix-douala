@@ -235,7 +235,6 @@
   </div>
   <a href="#titreApp" onclick="fermerMenu()">🚖 Simulateur de tarifs</a>
   <a href="#selectVille" onclick="choisirVilleMenu('douala')">🏙 Douala (428 lieux)</a>
-    <a href="#selectVille" onclick="choisirVilleMenu('douala')">🏙 Douala (428 lieux)</a>
   <a href="#selectVille" onclick="choisirVilleMenu('yaounde')">🏙 Yaoundé (473 lieux)</a>
   <a href="#selectVille" onclick="choisirVilleMenu('bafoussam')">🏙 Bafoussam (224 lieux)</a>
   <a href="#selectVille" onclick="choisirVilleMenu('garoua')">🏙 Garoua (256 lieux)</a>
@@ -580,6 +579,10 @@ if (typeof configBafoussam !== "undefined") villesConfig.bafoussam = configBafou
 if (typeof configGaroua !== "undefined") villesConfig.garoua = configGaroua;
 if (typeof configBertoua !== "undefined") villesConfig.bertoua = configBertoua;
 if (typeof configBuea !== "undefined") villesConfig.buea = configBuea;
+if (typeof configEbolowa !== "undefined") villesConfig.ebolowa = configEbolowa;
+if (typeof configBamenda !== "undefined") villesConfig.bamenda = configBamenda;
+if (typeof configNgaoundere !== "undefined") villesConfig.ngaoundere = configNgaoundere;
+if (typeof configMaroua !== "undefined") villesConfig.maroua = configMaroua;
 let villeActive = "douala";
 const memoireVilles = {};
 let listeQuartiers = [], tarifs = {}, grapheReseau = {}, mapNomsPropres = new Map(), textePartageGlobal = "";
