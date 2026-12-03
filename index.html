@@ -348,6 +348,87 @@
             <div id="statutFormulaire"></div>
         </form>
     </div>
+    
+<!-- PROPOSITION D'UN NOUVEAU LIEU -->
+<details class="lieu-proposition" id="blocPropositionLieu">
+    <summary>📍 Proposer un nouveau lieu</summary>
+
+    <div class="lieu-proposition-contenu">
+        <button
+            type="button"
+            class="lieu-proposition-fermer"
+            aria-label="Fermer le formulaire"
+            onclick="this.closest('details').open=false">
+            ×
+        </button>
+
+        <h3 style="font-size:14px; margin:4px 0 10px; color:#2c3e50;">
+            📍 Ajouter un lieu manquant
+        </h3>
+
+        <p class="note">
+            Aidez-nous à améliorer la précision des lieux sur TransPrix.
+        </p>
+
+        <form id="formPropositionLieu"
+              action="https://formspree.io/f/mbgyrdvw"
+              method="POST">
+
+            <label for="nomNouveauLieu">Nom du lieu *</label>
+            <input type="text" id="nomNouveauLieu"
+                   name="nom_lieu"
+                   placeholder="Ex : Carrefour Bocom PK14"
+                   required>
+
+            <label for="villeNouveauLieu">Ville *</label>
+            <select id="villeNouveauLieu" name="ville" required>
+                <option value="">Choisir une ville</option>
+                <option value="Douala">Douala</option>
+                <option value="Yaoundé">Yaoundé</option>
+                <option value="Bafoussam">Bafoussam</option>
+                <option value="Garoua">Garoua</option>
+                <option value="Bertoua">Bertoua</option>
+                <option value="Buéa">Buéa</option>
+            </select>
+
+            <label for="quartierNouveauLieu">Quartier ou secteur</label>
+            <input type="text" id="quartierNouveauLieu"
+                   name="quartier"
+                   placeholder="Ex : PK14, Bonabéri...">
+
+            <label for="latitudeNouveauLieu">Latitude</label>
+            <input type="number" step="any"
+                   id="latitudeNouveauLieu"
+                   name="latitude"
+                   placeholder="Ex : 4.068600">
+
+            <label for="longitudeNouveauLieu">Longitude</label>
+            <input type="number" step="any"
+                   id="longitudeNouveauLieu"
+                   name="longitude"
+                   placeholder="Ex : 9.688500">
+
+            <label for="mapsNouveauLieu">Lien Google Maps (facultatif)</label>
+            <input type="url" id="mapsNouveauLieu"
+                   name="lien_google_maps"
+                   placeholder="Coller le lien Google Maps">
+
+            <label for="precisionNouveauLieu">Informations complémentaires</label>
+            <input type="text" id="precisionNouveauLieu"
+                   name="precision"
+                   placeholder="Repère, description du lieu...">
+
+            <button type="submit" id="btnEnvoyerPropositionLieu"
+                    style="width:100%; margin-top:10px;">
+                Envoyer le lieu
+            </button>
+
+            <div id="statutPropositionLieu"></div>
+            <div id="confirmationPropositionLieu"></div>
+        </form>
+    </div>
+</details>
+
     <div class="suggestion-box" style="text-align: center;">
     <h3 style="font-size: 15px; margin: 0 0 6px 0; color: #2c3e50;">🤝 Soutenir TransPrix Cameroun</h3>
     <p class="note" style="margin-bottom: 10px;">
