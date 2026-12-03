@@ -220,14 +220,29 @@
             <div class="card-title" style="color: #27ae60;">✅ Tarif Officiel (Base de données)</div>
             <div id="prixMotoOfficiel" class="price-line">🏍️ Moto : -- FCFA</div>
             <div id="prixTaxiOfficiel" class="price-line">🚖 Taxi : -- FCFA</div>
-        </div>
-        <div id="blocEstime" class="card-tarif card-estime" style="display: none;">
-            <div class="card-title" style="color: #d68910;">🗺️ Tarif Estimé (Axe principal le plus court)</div>
-            <div id="prixMotoEstime" class="price-line">🏍️ Moto : -- FCFA</div>
-            <div id="prixTaxiEstime" class="price-line">🚖 Taxi : -- FCFA</div>
-            <div id="detailEscale" class="note" style="font-style: italic;"></div>
-        </div>
-        <p class="note">* Les prix varient selon l'heure, l'état de la route ou la météo.</p>
+        </div>  
+<div id="blocEstime" class="card-tarif card-estime" style="display: none;">
+    <div class="card-title" style="color: #d68910;">
+        🗺️ Tarif Estimé — Comparaison des itinéraires
+    </div>
+
+    <div style="margin-top: 10px;">
+        <strong>🔵 OSRM</strong>
+        <div id="prixMotoOSRM" class="price-line">🏍️ Moto : -- FCFA</div>
+        <div id="prixTaxiOSRM" class="price-line">🚖 Taxi : -- FCFA</div>
+        <div id="detailOSRM" class="note" style="font-style: italic;"></div>
+    </div>
+
+    <hr style="border: 0; border-top: 1px solid #ddd; margin: 10px 0;">
+
+    <div>
+        <strong>🟢 Valhalla</strong>
+        <div id="prixMotoValhalla" class="price-line">🏍️ Moto : -- FCFA</div>
+        <div id="prixTaxiValhalla" class="price-line">🚖 Taxi : -- FCFA</div>
+        <div id="detailValhalla" class="note" style="font-style: italic;"></div>
+    </div>
+</div>
+        <p class="note">* Les prix varient selon l'heure, l'état de la route ou la météo. les actuels tarifs estimés et affichés peuvent varier d'environ +/- 100F sur le terrain.*</p>
         <button class="btn-share" onclick="partagerTarif()">🔗 Partager ce tarif (WhatsApp, etc.)</button>
     </div>
     <div class="suggestion-box">
@@ -783,6 +798,7 @@ document.addEventListener("click", (e) => {
     }
 });
 
+    
 async function calculerPrix() {
   const d = document.getElementById("searchDepart").value.trim();
   const a = document.getElementById("searchArrivee").value.trim();
@@ -797,16 +813,20 @@ async function calculerPrix() {
 
   const off = tarifs[dKey + "_" + aKey];
 
-  // Attendre le calcul OSRM et la comparaison des alternatives.
-  const est = await estimerTrajetOSRM(dKey, aKey);
+  // Interroger les deux moteurs indépendamment et simultanément.
+  const [estOSRM, estValhalla] = await Promise.all([
+    estimerTrajetOSRM(dKey, aKey),
+    estimerTrajetValhalla(dKey, aKey)
+  ]);
 
-  if (!off && !est) {
+  if (!off && !estOSRM && !estValhalla) {
     alert(
       "Impossible de calculer ce trajet. Vérifiez les lieux ou réessayez."
     );
     return;
   }
 
+  // Affichage du tarif officiel CDC.
   document.getElementById("blocOfficiel").style.display =
     off ? "block" : "none";
 
@@ -818,39 +838,83 @@ async function calculerPrix() {
       "🚖 Taxi : " + off.taxi + " FCFA";
   }
 
-  document.getElementById("blocEstime").style.display =
-    est ? "block" : "none";
+  // Un seul cadre pour les deux moteurs estimés.
+  const blocEstime = document.getElementById("blocEstime");
 
-  if (est) {
-    document.getElementById("prixMotoEstime").innerText =
-      "🏍 Moto : ~" + est.moto + " FCFA";
+  blocEstime.style.display =
+    (estOSRM || estValhalla) ? "block" : "none";
 
-    document.getElementById("prixTaxiEstime").innerText =
-      "🚖 Taxi : ~" + est.taxi + " FCFA";
+  // Affichage OSRM.
+  if (estOSRM) {
+    document.getElementById("prixMotoOSRM").innerText =
+      "🏍 Moto : ~" + estOSRM.moto + " FCFA";
 
-    document.getElementById("detailEscale").innerText =
-      "Distance : ~" + est.km +
-      " km • " + est.nombreAlternatives +
+    document.getElementById("prixTaxiOSRM").innerText =
+      "🚖 Taxi : ~" + estOSRM.taxi + " FCFA";
+
+    document.getElementById("detailOSRM").innerText =
+      "Distance : " + estOSRM.km +
+      " km • " + estOSRM.nombreAlternatives +
       " itinéraire(s) comparé(s) • Axes : " +
-      est.cheminTexte;
+      estOSRM.cheminTexte;
+  } else {
+    document.getElementById("prixMotoOSRM").innerText =
+      "🏍 OSRM indisponible";
+
+    document.getElementById("prixTaxiOSRM").innerText = "";
+
+    document.getElementById("detailOSRM").innerText =
+      "Aucune estimation OSRM disponible pour ce trajet.";
+  }
+
+  // Affichage Valhalla.
+  if (estValhalla) {
+    document.getElementById("prixMotoValhalla").innerText =
+      "🏍 Moto : ~" + estValhalla.moto + " FCFA";
+
+    document.getElementById("prixTaxiValhalla").innerText =
+      "🚖 Taxi : ~" + estValhalla.taxi + " FCFA";
+
+    document.getElementById("detailValhalla").innerText =
+      "Distance : " + estValhalla.km +
+      " km • " + estValhalla.nombreAlternatives +
+      " itinéraire(s) comparé(s) • Axes : " +
+      estValhalla.cheminTexte;
+  } else {
+    document.getElementById("prixMotoValhalla").innerText =
+      "🏍 Valhalla indisponible";
+
+    document.getElementById("prixTaxiValhalla").innerText = "";
+
+    document.getElementById("detailValhalla").innerText =
+      "Aucune estimation Valhalla disponible pour ce trajet.";
   }
 
   document.getElementById("resultatBox").style.display = "block";
 
+  // Préparer le texte de partage.
   textePartageGlobal =
     "Tarif TransPrix " + villesConfig[villeActive].nom +
-    " (" + d + " ➡ " + a + ") :\n" +
+    " (" + d + " ➡ " + a + "):\n" +
 
     (off
-      ? "✅ Officiel : Moto " + off.moto +
+      ? "✅ Officiel CDC : Moto " + off.moto +
         " F | Taxi " + off.taxi + " F\n"
       : "") +
 
-    (est
-      ? "🗺 Estimé (" + est.km +
-        " km) : Moto ~" + est.moto +
-        " F | Taxi ~" + est.taxi + " F\n"
-      : "") +
+    (estOSRM
+      ? "🔵 OSRM (" + estOSRM.km +
+        " km) : Moto ~" + estOSRM.moto +
+        " F | Taxi ~" + estOSRM.taxi + " F\n" +
+        "Axes : " + estOSRM.cheminTexte + "\n"
+      : "🔵 OSRM : indisponible\n") +
+
+    (estValhalla
+      ? "🟢 Valhalla (" + estValhalla.km +
+        " km) : Moto ~" + estValhalla.moto +
+        " F | Taxi ~" + estValhalla.taxi + " F\n" +
+        "Axes : " + estValhalla.cheminTexte + "\n"
+      : "🟢 Valhalla : indisponible\n") +
 
     "\nSimule ici : https://shavez732.github.io/transprix-douala/index.html";
 }
