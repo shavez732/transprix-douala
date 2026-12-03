@@ -659,7 +659,14 @@ let listeQuartiers = [], tarifs = {}, grapheReseau = {}, mapNomsPropres = new Ma
 const normaliser = (t) => t.toString().trim().toLowerCase();
 
 function getLieuxActifs(ville = villeActive) {
-    return villesConfig[ville]?.lieux || {};
+    const lieux = villesConfig[ville]?.lieux || {};
+    const lieuxNormalises = {};
+
+    Object.entries(lieux).forEach(([nom, coordonnees]) => {
+        lieuxNormalises[normaliser(nom)] = coordonnees;
+    });
+
+    return lieuxNormalises;
 }
 
 function formaterNomLieu(cle) {
