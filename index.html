@@ -31,6 +31,15 @@
         .card-title { font-size: 13px; font-weight: bold; text-transform: uppercase; margin-bottom: 6px; }
         .price-line { font-size: 17px; font-weight: bold; margin: 4px 0; color: #2c3e50; }
         .note { font-size: 12px; color: #7f8c8d; margin-top: 8px; }
+        .note-tarif {
+    background: #fff7e8;
+    border-left: 4px solid #e67e22;
+    border-radius: 6px;
+    padding: 10px 12px;
+    color: #80500b;
+    font-size: 12px;
+    line-height: 1.5;
+}
         .btn-share { background: #27ae60; margin-top: 10px; }
         .btn-pwa { display: none; background: #2980b9; margin-bottom: 12px; }
         .suggestion-box { margin-top: 22px; padding-top: 15px; border-top: 1px dashed #ccc; }
@@ -368,7 +377,10 @@
         <div id="detailValhalla" class="note" style="font-style: italic;"></div>
     </div>
 </div>
-        <p class="note">* Les prix varient selon l'heure, l'état de la route ou la météo. les actuels tarifs estimés et affichés peuvent varier d'environ +/- 100F sur le terrain.*</p>
+        <p class="note note-tarif">
+    ℹ️ <strong>Information importante sur les tarifs estimés</strong><br>
+    Les tarifs estimés sont indicatifs. Sur le terrain, ils peuvent varier d'environ <strong>±100 FCFA</strong> selon la météo, l'heure et l'état de la route.
+</p>
         <button class="btn-share" onclick="partagerTarif()">🔗 Partager ce tarif (WhatsApp, etc.)</button>
     </div>
     <div class="suggestion-box">
@@ -1588,6 +1600,12 @@ const traductionsTP = {
     "Copier le numéro Orange Money": "Copy Orange Money number",
     "Copier le numéro MTN MoMo": "Copy MTN MoMo number",
     "Menu": "Menu",
+    "Information importante sur les tarifs estimés": "Important information about estimated fares",
+"Les tarifs estimés sont indicatifs. Sur le terrain, ils peuvent varier d'environ ±100 FCFA selon la météo, l'heure et l'état de la route.": "Estimated fares are indicative. Actual fares may vary by approximately ±100 FCFA depending on weather, time of day and road conditions.",
+    "Capitale du Sud": "Capital of the South Region",
+"Capitale du Nord-Ouest": "Capital of the North-West Region",
+"Capitale de l'Adamaoua": "Capital of the Adamawa Region",
+"Capitale de l'Extrême-Nord": "Capital of the Far North Region",
     "Passer en anglais": "Switch to English",
     "Passer en français": "Switch to French"
 };
