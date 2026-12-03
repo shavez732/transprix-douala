@@ -1,4 +1,5 @@
-const CACHE_NAME = 'transprix-douala-v17';
+const CACHE_NAME = 'transprix-douala-v18';
+
 const ASSETS = [
   './',
   'index.html',
@@ -18,37 +19,126 @@ const ASSETS = [
   'images/buea.jpg'
 ];
 
+const APP_SCOPE = new URL('./', self.location.href).pathname;
+const INDEX_URL = new URL('index.html', self.registration.scope).toString();
+
+// Installation : mise en cache des fichiers, même si un fichier optionnel manque.
 self.addEventListener('install', (event) => {
-  self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
+    (async () => {
+      const cache = await caches.open(CACHE_NAME);
+
+      await Promise.all(
+        ASSETS.map(async (asset) => {
+          try {
+            await cache.add(new Request(asset, { cache: 'reload' }));
+          } catch (error) {
+            console.warn('Fichier non mis en cache :', asset);
+          }
+        })
+      );
+
+      await self.skipWaiting();
+    })()
   );
 });
 
+// Activation : suppression des anciennes versions TransPrix uniquement.
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    )
+    (async () => {
+      const keys = await caches.keys();
+
+      await Promise.all(
+        keys
+          .filter((key) =>
+            key.startsWith('transprix-douala-') &&
+            key !== CACHE_NAME
+          )
+          .map((key) => caches.delete(key))
+      );
+
+      await self.clients.claim();
+    })()
   );
-  self.clients.claim();
 });
 
+// Gestion hors connexion.
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
+  const request = event.request;
 
-  // Les requêtes Google Sheets ne passent pas par le cache SW (gérées par localStorage dans index.html)
-  if (event.request.url.includes('docs.google.com/spreadsheets')) return;
+  if (request.method !== 'GET') return;
+
+  const url = new URL(request.url);
+
+  // Ne jamais intercepter les services externes.
+  if (url.origin !== self.location.origin) return;
+
+  // Ne traiter que les ressources de TransPrix.
+  if (!url.pathname.startsWith(APP_SCOPE)) return;
+
+  // Navigation : Internet d'abord, puis page enregistrée hors connexion.
+  if (request.mode === 'navigate') {
+    event.respondWith(
+      (async () => {
+        try {
+          const response = await fetch(request);
+
+          if (response && response.ok) {
+            const cache = await caches.open(CACHE_NAME);
+            await cache.put(INDEX_URL, response.clone());
+          }
+
+          return response;
+        } catch (error) {
+          const cachedPage = await caches.match(INDEX_URL);
+
+          if (cachedPage) return cachedPage;
+
+          return new Response(
+            'TransPrix : page indisponible hors connexion. Ouvrez le site une première fois avec Internet.',
+            {
+              status: 503,
+              headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+            }
+          );
+        }
+      })()
+    );
+
+    return;
+  }
+
+  // Ressources statiques : réseau d'abord, cache en secours.
+  const isStaticFile =
+    request.destination === 'script' ||
+    request.destination === 'style' ||
+    request.destination === 'image' ||
+    request.destination === 'font' ||
+    /\.(js|css|svg|png|jpe?g|webp|json)$/i.test(url.pathname);
+
+  if (!isStaticFile) return;
 
   event.respondWith(
-    fetch(event.request)
-      .then((response) => {
-        if (response && response.status === 200) {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+    (async () => {
+      try {
+        const response = await fetch(request);
+
+        if (response && response.ok && response.type === 'basic') {
+          const cache = await caches.open(CACHE_NAME);
+          await cache.put(request, response.clone());
         }
+
         return response;
-      })
-      .catch(() => caches.match(event.request))
+      } catch (error) {
+        const cachedFile = await caches.match(request);
+
+        if (cachedFile) return cachedFile;
+
+        return new Response('Ressource indisponible hors connexion.', {
+          status: 503
+        });
+      }
+    })()
   );
 });
