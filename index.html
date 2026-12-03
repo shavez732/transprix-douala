@@ -1249,11 +1249,22 @@ function basculerLangue() {
     // Le texte partagé est traduit au moment du partage.
 }
 
-// Traduire aussi les messages générés après le chargement.
+// Traduire les messages générés après le chargement,
+// sans provoquer de boucle de mutations.
 const observateurLangueTP = new MutationObserver(() => {
     if (langueActive !== "en") return;
 
-    appliquerLangueTP();
+    observateurLangueTP.disconnect();
+
+    try {
+        appliquerLangueTP();
+    } finally {
+        observateurLangueTP.observe(document.body, {
+            childList: true,
+            subtree: true,
+            characterData: true
+        });
+    }
 });
 
 observateurLangueTP.observe(document.body, {
