@@ -1163,31 +1163,53 @@ const traductionsTPInversees = Object.fromEntries(
 );
 
 function traduireTexteTP(texte) {
-    if (!texte || langueActive === "fr") {
-        return traductionsTPInversees[texte] || texte;
-    }
+    if (!texte) return texte;
 
-    const propre = texte.trim();
+    const correspondances = {
+        "Tarif TransPrix": "TransPrix fare",
+        "Officiel CDC": "Official CDC",
+        "Axes": "Roads",
+        "Moto": "Motorbike",
+        "indisponible": "unavailable",
+        "Aucune estimation OSRM disponible pour ce trajet.": "No OSRM estimate available for this route.",
+        "Aucune estimation Valhalla disponible pour ce trajet.": "No Valhalla estimate available for this route.",
+        "Axes non nommés par Valhalla": "Road names not provided by Valhalla",
+        "Itinéraire routier OSRM": "OSRM road route",
+        "* Les prix varient selon l'heure, l'état de la route ou la météo. les actuels tarifs estimés et affichés peuvent varier d'environ +/- 100F sur le terrain.*":
+        "* Prices vary depending on the time, road conditions or weather. Current estimated prices may vary by approximately +/- 100 FCFA in the field.*"
+    };
 
-    if (traductionsTP[propre]) {
-        return texte.replace(propre, traductionsTP[propre]);
+    const inverses = Object.fromEntries(
+        Object.entries(correspondances).map(([fr, en]) => [en, fr])
+    );
+
+    if (langueActive === "fr") {
+        let resultat = texte;
+        Object.entries(inverses).forEach(([en, fr]) => {
+            resultat = resultat.replaceAll(en, fr);
+        });
+        Object.entries(traductionsTPInversees).forEach(([en, fr]) => {
+            resultat = resultat.replaceAll(en, fr);
+        });
+        return resultat;
     }
 
     let resultat = texte;
 
-    // Libellés de prix et de trajets dynamiques
+    Object.entries(traductionsTP).forEach(([fr, en]) => {
+        resultat = resultat.replaceAll(fr, en);
+    });
+
+    Object.entries(correspondances).forEach(([fr, en]) => {
+        resultat = resultat.replaceAll(fr, en);
+    });
+
     resultat = resultat
         .replace(/Moto\s*:/g, "Motorbike:")
         .replace(/Taxi\s*:/g, "Taxi:")
         .replace(/Distance\s*:/g, "Distance:")
         .replace(/itinéraire\(s\) comparé\(s\)/g, "route(s) compared")
-        .replace(/Axes\s*:/g, "Roads:")
-        .replace(/Aucune estimation OSRM disponible pour ce trajet\./g, "No OSRM estimate available for this route.")
-        .replace(/Aucune estimation Valhalla disponible pour ce trajet\./g, "No Valhalla estimate available for this route.")
-        .replace(/OSRM indisponible/g, "OSRM unavailable")
-        .replace(/Valhalla indisponible/g, "Valhalla unavailable")
-        .replace(/Axes non nommés par Valhalla/g, "Road names not provided by Valhalla")
-        .replace(/Itinéraire routier OSRM/g, "OSRM road route");
+        .replace(/(\d)\s*F\b/g, "$1 FCFA");
 
     return resultat;
 }
@@ -1349,7 +1371,7 @@ function allerSlide(n) {
   dots.forEach((d, i) => d.classList.toggle("active", i === slideIndex));
 }
 setInterval(() => {
-  allerSlide((slideIndex + 1) % 6);
+  allerSlide((slideIndex + 1) % 10);
 }, 4000);
 </script>
 </body>
