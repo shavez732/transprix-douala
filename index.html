@@ -825,7 +825,20 @@ async function calculerPrix() {
 
   const dKey = normaliser(d);
   const aKey = normaliser(a);
+  // À Douala, les motos ne desservent pas Bonanjo.
+  const motoInterdite = villeActive === "douala" &&
+    /bonanjo/i.test(d + " " + a);
 
+  [
+    "prixMotoOfficiel",
+    "prixMotoOSRM",
+    "prixMotoValhalla"
+  ].forEach(id => {
+    const element = document.getElementById(id);
+    if (element) {
+      element.style.display = motoInterdite ? "none" : "";
+    }
+  });
   if (!d || !a || dKey === aKey) {
     alert("Sélectionnez deux quartiers différents.");
     return;
