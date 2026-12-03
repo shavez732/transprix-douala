@@ -1831,5 +1831,67 @@ setInterval(() => {
   allerSlide((slideIndex + 1) % 10);
 }, 4000);
 </script>
+    <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {
+    getDatabase,
+    ref,
+    runTransaction,
+    onValue,
+    onDisconnect,
+    set,
+    remove
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCxhzHkHagTtIEcBDOshZIXhuGsIDNx-UM",
+    authDomain: "transprix-cameroun.firebaseapp.com",
+    databaseURL: "https://transprix-cameroun-default-rtdb.europe-west1.firebasedatabase.app",
+    projectId: "transprix-cameroun",
+    storageBucket: "transprix-cameroun.firebasestorage.app",
+    messagingSenderId: "364045909556",
+    appId: "1:364045909556:web:16b08ede2c4da1e33c5461"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
+
+async function demarrerCompteur() {
+    try {
+        const connexion = await signInAnonymously(auth);
+        const uid = connexion.user.uid;
+
+        // Compter une visite
+        const compteurRef = ref(db, "stats/totalVisits");
+        const resultat = await runTransaction(compteurRef, valeur => {
+            return (valeur || 0) + 1;
+        });
+
+        document.getElementById("totalVisites").textContent =
+            resultat.snapshot.val().toLocaleString("fr-FR");
+
+        // Enregistrer la présence du visiteur
+        const presenceRef = ref(db, "presence");
+        const maPresenceRef = ref(db, "presence/" + uid);
+
+        await onDisconnect(maPresenceRef).remove();
+        await set(maPresenceRef, true);
+
+        // Afficher le nombre de visiteurs en ligne
+        onValue(presenceRef, snapshot => {
+            const visiteurs = snapshot.val() || {};
+            document.getElementById("visiteursEnLigne").textContent =
+                Object.keys(visiteurs).length.toLocaleString("fr-FR");
+        });
+
+    } catch (erreur) {
+        console.error("Erreur du compteur TransPrix :", erreur);
+    }
+}
+
+demarrerCompteur();
+</script>
 </body>
 </html>
