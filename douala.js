@@ -178,7 +178,7 @@ const configDouala = {
         "région militaire interarmées n°2 (rmia2 - bonanjo)": { lat: 4.0398, lon: 9.6880, axe: true },
         "camp bertaut (bassa - ndogpassi)": { lat: 4.0345, lon: 9.7565, axe: false },
         "feicom (agence régionale - bonapriso)": { lat: 4.0295, lon: 9.6995, axe: true },
-        "camtel (direction régionale - bepanda)": { lat: 4,0603497, lon: 9,7252111, axe: true },
+        "camtel (direction régionale - bepanda)": { lat: 4.0603497, lon: 9.7252111, axe: true },
         // --- BASE D'ORIGINE (3/3) ---
         "passerelle & rails de ndokoti (axe bassa)": { lat: 4.0452, lon: 9.7380, axe: true },
         "rails de logbaba (passage à niveau)": { lat: 4.0355, lon: 9.7505, axe: true },
