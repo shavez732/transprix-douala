@@ -408,10 +408,23 @@
                    name="longitude"
                    placeholder="Ex : 9.688500">
 
-            <label for="mapsNouveauLieu">Lien Google Maps (facultatif)</label>
-            <input type="url" id="mapsNouveauLieu"
-                   name="lien_google_maps"
-                   placeholder="Coller le lien Google Maps">
+        
+<label for="mapsNouveauLieu">Lien Google Maps ou OpenStreetMap</label>
+<input type="url" id="mapsNouveauLieu"
+       name="lien_carte"
+       placeholder="Coller un lien Google Maps ou OpenStreetMap">
+
+<input type="hidden" id="sourceCarteNouveauLieu" name="source_carte">
+
+<button type="button" id="btnAnalyserLienLieu"
+        style="width:100%; margin:4px 0 10px; background:#2874a6;">
+    🔎 Récupérer le nom et les coordonnées
+</button>
+
+<p style="font-size:11px; color:#687782; margin:0 0 8px;">
+    Le formulaire essaiera aussi de détecter automatiquement le lien après collage.
+</p>
+
 
             <label for="precisionNouveauLieu">Informations complémentaires</label>
             <input type="text" id="precisionNouveauLieu"
