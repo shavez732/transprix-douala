@@ -1034,8 +1034,17 @@ function exporterCacheOSRM() {
 }
 
 function partagerTarif() {
-    if (navigator.share) navigator.share({ title: 'TransPrix', text: textePartageGlobal });
-    else { navigator.clipboard.writeText(textePartageGlobal); alert("Tarif copié !"); }
+    const texte = traduireTexteTP(textePartageGlobal);
+
+    if (navigator.share) {
+        navigator.share({
+            title: 'TransPrix',
+            text: texte
+        });
+    } else {
+        navigator.clipboard.writeText(texte);
+        alert(langueActive === "fr" ? "Tarif copié !" : "Fare copied!");
+    }
 }
 
 document.getElementById("formSuggestion").addEventListener("submit", async function(e) {
