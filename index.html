@@ -610,7 +610,153 @@ async function estimerTrajetOSRM(departKey, arriveeKey) {
     clearTimeout(timer);
   }
 }
+    
+function obtenirCleCacheValhalla(ville, dKey, aKey) {
+  return `transprix_valhalla_v1_${ville}_${dKey}_${aKey}`;
+}
 
+async function estimerTrajetValhalla(departKey, arriveeKey) {
+  const carte = getLieuxActifs();
+  const p1 = carte[departKey];
+  const p2 = carte[arriveeKey];
+
+  if (!p1 || !p2) return null;
+
+  const cleCache = obtenirCleCacheValhalla(
+    villeActive,
+    departKey,
+    arriveeKey
+  );
+
+  // Vérifier si le trajet existe déjà dans le cache.
+  const enCache = localStorage.getItem(cleCache);
+
+  if (enCache) {
+    try {
+      return JSON.parse(enCache);
+    } catch (e) {
+      localStorage.removeItem(cleCache);
+    }
+  }
+
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 15000);
+
+  try {
+    const res = await fetch(
+      "https://valhalla1.openstreetmap.de/route",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-Client-Id": "shavez732.github.io/transprix-douala"
+        },
+        signal: ctrl.signal,
+        body: JSON.stringify({
+          locations: [
+            { lat: p1.lat, lon: p1.lon },
+            { lat: p2.lat, lon: p2.lon }
+          ],
+          costing: "auto",
+          costing_options: {
+            auto: {
+              shortest: true,
+              disable_hierarchy_pruning: true
+            }
+          },
+          alternates: 3,
+          units: "kilometers",
+          language: "fr-FR",
+          directions_type: "instructions"
+        })
+      }
+    );
+
+    if (!res.ok) {
+      console.warn("Valhalla indisponible :", res.status);
+      return null;
+    }
+
+    const data = await res.json();
+
+    if (!data.trip || !data.trip.summary) {
+      return null;
+    }
+
+    // Rassembler le trajet principal et ses alternatives.
+    const trajets = [data.trip];
+
+    if (Array.isArray(data.alternates)) {
+      data.alternates.forEach(alt => {
+        const trajet = alt.trip || alt;
+
+        if (trajet && trajet.summary) {
+          trajets.push(trajet);
+        }
+      });
+    }
+
+    // Comparer les distances reçues.
+    const trajetsValides = trajets
+      .filter(t =>
+        Number.isFinite(t.summary.length) &&
+        t.summary.length > 0
+      )
+      .sort((a, b) =>
+        a.summary.length - b.summary.length
+      );
+
+    if (!trajetsValides.length) return null;
+
+    // Retenir le trajet le plus court fourni.
+    const trajet = trajetsValides[0];
+    const km = trajet.summary.length;
+
+    const prix = villesConfig[villeActive].bareme(km);
+
+    // Récupérer les axes disponibles.
+    const rues = [];
+
+    (trajet.legs || []).forEach(leg => {
+      (leg.maneuvers || []).forEach(m => {
+        (m.street_names || []).forEach(nom => {
+          if (nom && !rues.includes(nom)) {
+            rues.push(nom);
+          }
+        });
+      });
+    });
+
+    const resultat = {
+      moteur: "Valhalla",
+      moto: prix.moto,
+      taxi: prix.taxi,
+      km: km.toFixed(2),
+      distanceKm: km,
+      dureeSecondes: trajet.summary.time,
+      nombreAlternatives: trajetsValides.length,
+      cheminTexte: rues.length
+        ? rues.slice(0, 6).join(" ➔ ")
+        : "Axes non nommés par Valhalla"
+    };
+
+    localStorage.setItem(
+      cleCache,
+      JSON.stringify(resultat)
+    );
+
+    return resultat;
+
+  } catch (e) {
+    console.error("Erreur Valhalla :", e);
+    return null;
+
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+    
 function filtrerQuartiers(type) {
       const input = document.getElementById("search" + type), box = document.getElementById("options" + type), txt = normaliser(input.value);
      if (txt === "admincsv") {
