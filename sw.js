@@ -9,6 +9,10 @@ const ASSETS = [
   'garoua.js',
   'bertoua.js',
   'buea.js',
+  'ebolowa.js',
+  'bamenda.js',
+  'ngaoundere.js',
+  'maroua.js',
   'manifest.json',
   'icon.svg',
   'images/douala.jpg',
@@ -16,7 +20,12 @@ const ASSETS = [
   'images/bafoussam.jpg',
   'images/garoua.jpg',
   'images/bertoua.jpg',
-  'images/buea.jpg'
+  'images/buea.jpg',
+  'images/ebolowa.jpg',
+  'images/bamenda.jpg',
+  'images/ngaoundere.jpg',
+  'images/maroua.jpg'
+
 ];
 
 const APP_SCOPE = new URL('./', self.location.href).pathname;
