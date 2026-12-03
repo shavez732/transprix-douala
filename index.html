@@ -710,25 +710,98 @@ async function calculerPrix() {
 }
 
 function exporterCacheOSRM() {
-  let lignesCSV = ["Ville,Depart,Arrivee,Moto_FCFA,Taxi_FCFA,Distance_Km,Axes"];
+  const lignesCSV = [
+    "Ville,Depart,Arrivee,Moto_FCFA,Taxi_FCFA,Distance_Km,Axes"
+  ];
+
+  const ajouterCelluleCSV = valeur =>
+    '"' + String(valeur ?? "").replace(/"/g, '""') + '"';
+
+  const villes = Object.keys(villesConfig);
+
   for (let i = 0; i < localStorage.length; i++) {
     const cle = localStorage.key(i);
-    if (cle && cle.startsWith("transprix_osrm_")) {
-      const parties = cle.replace("transprix_osrm_", "").split("_");
-      const data = JSON.parse(localStorage.getItem(cle));
-      if (parties.length >= 3 && data) {
-        lignesCSV.push(`${parties[0]},${parties[1]},${parties[2]},${data.moto},${data.taxi},${data.km},"${data.cheminTexte}"`);
-      }
-    }
-  }
-  if (lignesCSV.length === 1) { alert("Aucun trajet OSRM en cache pour le moment."); return; }
-  const blob = new Blob([lignesCSV.join("\n")], { type: "text/csv;charset=utf-8;" });
-  const lien = document.createElement("a");
-  lien.href = URL.createObjectURL(blob);
-  lien.download = "cache_osrm_transprix.csv";
-  lien.click();
-}
 
+    if (!cle || !cle.startsWith("transprix_osrm_v2_")) {
+      continue;
+    }
+
+    let villeTrouvee = null;
+    let departTrouve = null;
+    let arriveeTrouvee = null;
+
+    // Identifier précisément la ville et les deux lieux.
+    for (const ville of villes) {
+      const prefixe = `transprix_osrm_v2_${ville}_`;
+
+      if (!cle.startsWith(prefixe)) continue;
+
+      const reste = cle.slice(prefixe.length);
+      const lieux = getLieuxActifs(ville);
+      const noms = Object.keys(lieux);
+
+      for (const depart of noms) {
+        for (const arrivee of noms) {
+          if (depart === arrivee) continue;
+
+          if (reste === `${depart}_${arrivee}`) {
+            villeTrouvee = ville;
+            departTrouve = depart;
+            arriveeTrouvee = arrivee;
+            break;
+          }
+        }
+
+        if (villeTrouvee) break;
+      }
+
+      if (villeTrouvee) break;
+    }
+
+    if (!villeTrouvee) continue;
+
+    let data;
+
+    try {
+      data = JSON.parse(localStorage.getItem(cle));
+    } catch (e) {
+      continue;
+    }
+
+    if (!data) continue;
+
+    lignesCSV.push([
+      villeTrouvee,
+      departTrouve,
+      arriveeTrouvee,
+      data.moto,
+      data.taxi,
+      data.km,
+      data.cheminTexte
+    ].map(ajouterCelluleCSV).join(","));
+  }
+
+  if (lignesCSV.length === 1) {
+    alert("Aucun nouveau trajet OSRM en cache à exporter.");
+    return;
+  }
+
+  const blob = new Blob(
+    ["\uFEFF" + lignesCSV.join("\r\n")],
+    { type: "text/csv;charset=utf-8;" }
+  );
+
+  const lien = document.createElement("a");
+  const url = URL.createObjectURL(blob);
+
+  lien.href = url;
+  lien.download = "cache_osrm_transprix.csv";
+  document.body.appendChild(lien);
+  lien.click();
+  lien.remove();
+
+  URL.revokeObjectURL(url);
+}
 
 function partagerTarif() {
     if (navigator.share) navigator.share({ title: 'TransPrix', text: textePartageGlobal });
