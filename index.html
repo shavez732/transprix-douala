@@ -1230,6 +1230,139 @@ function partagerTarif() {
 }
 
 // =============================================
+// RECONNAISSANCE GOOGLE MAPS ET OPENSTREETMAP
+// =============================================
+
+const champLienCarte = document.getElementById("mapsNouveauLieu");
+const boutonAnalyserLien = document.getElementById("btnAnalyserLienLieu");
+const champSourceCarte = document.getElementById("sourceCarteNouveauLieu");
+
+let analyseLienEnCours = false;
+
+async function analyserLienCarteLieu() {
+    const lien = champLienCarte.value.trim();
+    const statut = document.getElementById("statutPropositionLieu");
+
+    if (!lien || analyseLienEnCours) return;
+
+    let url;
+
+    try {
+        url = new URL(lien);
+    } catch (erreur) {
+        statut.style.display = "block";
+        statut.textContent = "❌ Adresse du lien invalide.";
+        return;
+    }
+
+    const domaine = url.hostname.toLowerCase().replace(/^www\./, "");
+
+    let source = "";
+
+    if (
+        domaine === "maps.app.goo.gl" ||
+        domaine === "goo.gl" ||
+        domaine === "g.co" ||
+        domaine === "g.page" ||
+        domaine === "share.google" ||
+        domaine === "google.com" ||
+        domaine.endsWith(".google.com")
+    ) {
+        source = "Google Maps";
+    } else if (
+        domaine === "openstreetmap.org" ||
+        domaine === "osm.org"
+    ) {
+        source = "OpenStreetMap";
+    } else {
+        statut.style.display = "block";
+        statut.textContent =
+            "❌ Source non reconnue. Utilisez Google Maps ou OpenStreetMap.";
+        return;
+    }
+
+    analyseLienEnCours = true;
+    boutonAnalyserLien.disabled = true;
+    boutonAnalyserLien.textContent = "⏳ Analyse en cours...";
+
+    statut.style.display = "block";
+    statut.style.background = "#eef5fb";
+    statut.style.color = "#245b80";
+    statut.textContent = "Source détectée : " + source + ". Recherche du lieu...";
+
+    try {
+        const api =
+            "https://mapu.retiolus.net/unshortener?link=" +
+            encodeURIComponent(lien);
+
+        const reponse = await fetch(api, {
+            headers: { "Accept": "application/json" }
+        });
+
+        const donnees = await reponse.json();
+
+        if (!reponse.ok || donnees.error) {
+            throw new Error(donnees.error || "Lien impossible à résoudre.");
+        }
+
+        const lat = Number(donnees.lat);
+        const lon = Number(donnees.long);
+
+        if (
+            !Number.isFinite(lat) ||
+            !Number.isFinite(lon) ||
+            lat < -90 || lat > 90 ||
+            lon < -180 || lon > 180
+        ) {
+            throw new Error("Coordonnées GPS introuvables.");
+        }
+
+        document.getElementById("latitudeNouveauLieu").value = lat;
+        document.getElementById("longitudeNouveauLieu").value = lon;
+
+        if (donnees.name) {
+            document.getElementById("nomNouveauLieu").value = donnees.name;
+        }
+
+        champSourceCarte.value = source;
+
+        statut.style.display = "block";
+        statut.style.background = "#eafaf1";
+        statut.style.color = "#1e8449";
+
+        statut.textContent =
+            "✅ " + source + " reconnu ! Coordonnées récupérées." +
+            (donnees.name
+                ? " Lieu : " + donnees.name + "."
+                : " Nom non fourni : veuillez le saisir.") +
+            (donnees.nominatim
+                ? " Attention : coordonnées estimées à partir de l'adresse, vérifiez-les."
+                : " Vérifiez les informations avant l'envoi.");
+
+    } catch (erreur) {
+        statut.style.display = "block";
+        statut.style.background = "#fdecea";
+        statut.style.color = "#c0392b";
+        statut.textContent =
+            "❌ Récupération impossible : " + erreur.message +
+            " Vous pouvez renseigner les informations manuellement.";
+    } finally {
+        analyseLienEnCours = false;
+        boutonAnalyserLien.disabled = false;
+        boutonAnalyserLien.textContent =
+            "🔎 Récupérer le nom et les coordonnées";
+    }
+}
+
+boutonAnalyserLien.addEventListener("click", analyserLienCarteLieu);
+
+champLienCarte.addEventListener("paste", function() {
+    setTimeout(analyserLienCarteLieu, 300);
+});
+
+champLienCarte.addEventListener("change", analyserLienCarteLieu);
+    
+// =============================================
 // PROPOSITION D'UN NOUVEAU LIEU — FORMSPREE
 // =============================================
 const formulaireLieu = document.getElementById("formPropositionLieu");
