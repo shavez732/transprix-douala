@@ -1216,6 +1216,73 @@ function partagerTarif() {
     }
 }
 
+// =============================================
+// PROPOSITION D'UN NOUVEAU LIEU — FORMSPREE
+// =============================================
+const formulaireLieu = document.getElementById("formPropositionLieu");
+
+formulaireLieu.addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const bouton = document.getElementById("btnEnvoyerPropositionLieu");
+    const statut = document.getElementById("statutPropositionLieu");
+    const confirmation = document.getElementById("confirmationPropositionLieu");
+
+    const latitude = document.getElementById("latitudeNouveauLieu").value.trim();
+    const longitude = document.getElementById("longitudeNouveauLieu").value.trim();
+    const lienMaps = document.getElementById("mapsNouveauLieu").value.trim();
+
+    statut.style.display = "none";
+    confirmation.style.display = "none";
+
+    if ((latitude && !longitude) || (!latitude && longitude)) {
+        statut.style.display = "block";
+        statut.style.background = "#fdecea";
+        statut.style.color = "#c0392b";
+        statut.textContent = "❌ Renseignez les deux coordonnées GPS ou aucune.";
+        return;
+    }
+
+    if (!latitude && !longitude && !lienMaps) {
+        statut.style.display = "block";
+        statut.style.background = "#fff4e5";
+        statut.style.color = "#b9770e";
+        statut.textContent = "⚠️ Ajoutez les coordonnées GPS ou un lien Google Maps.";
+        return;
+    }
+
+    bouton.disabled = true;
+    bouton.textContent = "⏳ Envoi en cours...";
+
+    try {
+        const reponse = await fetch("https://formspree.io/f/mbgyrdvw", {
+            method: "POST",
+            body: new FormData(formulaireLieu),
+            headers: { "Accept": "application/json" }
+        });
+
+        if (!reponse.ok) {
+            throw new Error("Échec de l'envoi");
+        }
+
+        formulaireLieu.reset();
+
+        confirmation.style.display = "block";
+        confirmation.style.background = "#eafaf1";
+        confirmation.style.color = "#1e8449";
+        confirmation.textContent = "✅ Merci ! Votre proposition de lieu a bien été envoyée.";
+
+    } catch (erreur) {
+        statut.style.display = "block";
+        statut.style.background = "#fdecea";
+        statut.style.color = "#c0392b";
+        statut.textContent = "❌ Envoi impossible. Vérifiez votre connexion et réessayez. Vos informations sont conservées.";
+    }
+
+    bouton.disabled = false;
+    bouton.textContent = "Envoyer le lieu";
+});
+
 document.getElementById("formSuggestion").addEventListener("submit", async function(e) {
     e.preventDefault();
     const btn = document.getElementById("btnSuggestion"), statut = document.getElementById("statutFormulaire"), input = document.getElementById("inputSuggestion");
