@@ -1103,6 +1103,176 @@ document.getElementById('btnPWAInstall').addEventListener('click', async () => {
     }
 });
 
+// =============================================
+// TRANSP RIX — GESTION FRANÇAIS / ANGLAIS
+// Français par défaut, langue mémorisée
+// =============================================
+
+let langueActive = localStorage.getItem("transprix_langue") || "fr";
+
+const traductionsTP = {
+    "Trouvez le juste prix pour votre trajet": "Find the fair price for your journey",
+    "🏙️ Ville active :": "🏙️ Active city:",
+    "🔄 Initialisation...": "🔄 Initializing...",
+    "📲 Installer l'application sur mon écran": "📲 Install the app on my home screen",
+    "📍 Lieu de Départ :": "📍 Departure:",
+    "Entrez le point de départ...": "Enter the departure point...",
+    "🔄 Inverser Départ et Arrivée": "🔄 Swap departure and arrival",
+    "🏁 Lieu d'Arrivée :": "🏁 Arrival:",
+    "Entrez la destination...": "Enter the destination...",
+    "Afficher les Tarifs": "Show prices",
+    "✅ Tarif Officiel (Base de données)": "✅ Official fare (Database)",
+    "🗺️ Tarif Estimé — Comparaison des itinéraires": "🗺️ Estimated fare — Route comparison",
+    "📢 Un trajet manquant ou un prix différent ?": "📢 Missing route or a different price?",
+    "Ex: Yassa -> Bonabéri (Moto 600, Taxi 700)": "E.g. Yassa -> Bonabéri (Motorbike 600, Taxi 700)",
+    "Envoyer ma suggestion": "Send my suggestion",
+    "🤝 Soutenir TransPrix Cameroun": "🤝 Support TransPrix Cameroon",
+    "Aidez-nous à financer la maintenance et à étendre la couverture géographique (Bafoussam, Bamenda, Garoua...) Dès 100F.": "Help us fund maintenance and expand geographical coverage (Bafoussam, Bamenda, Garoua...) From 100 FCFA.",
+    "👆 Toucher pour afficher": "👆 Tap to reveal",
+    "🔒 Toucher pour masquer": "🔒 Tap to hide",
+    "📥 Exporter le cache OSRM (CSV)": "📥 Export OSRM cache (CSV)",
+    "✉️ Écrire un message": "✉️ Send us a message",
+    "Une question, une remarque ou une demande ? Écrivez-nous.": "Have a question, comment or request? Write to us.",
+    "Votre nom (facultatif)": "Your name (optional)",
+    "Votre adresse e-mail": "Your email address",
+    "Objet du message": "Message subject",
+    "Votre message...": "Your message...",
+    "Envoyer le message": "Send message",
+    "Navigation": "Navigation",
+    "Simulateur de prix": "Fare calculator",
+    "Proposer un trajet": "Suggest a route",
+    "Faire un don": "Make a donation",
+    "Nous contacter": "Contact us",
+    "✉️ Écrire un message": "✉️ Send us a message",
+    "À propos & Contacts": "About & Contact",
+    "🚖 Simulateur de tarifs": "🚖 Fare calculator",
+    "📢 Suggérer un tarif": "📢 Suggest a fare",
+    "🤝 Soutenir le projet": "🤝 Support the project",
+    "👁️ ... visites": "👁️ ... visits",
+    "Tous droits réservés — TransPrix Cameroun 2027 🇨🇲": "All rights reserved — TransPrix Cameroon 2027 🇨🇲",
+    "La plateforme citoyenne de référence pour estimer en quelques secondes le juste prix des déplacements en moto-taxi et taxi urbain au Cameroun (Douala, Yaoundé, Bafoussam, Garoua, Bertoua, Buéa, Bamenda).": "A trusted civic platform to estimate fair motorbike-taxi and urban taxi fares in Cameroon (Douala, Yaoundé, Bafoussam, Garoua, Bertoua, Buea, Bamenda) in seconds.",
+    "Copier le numéro Orange Money": "Copy Orange Money number",
+    "Copier le numéro MTN MoMo": "Copy MTN MoMo number",
+    "Menu": "Menu",
+    "Passer en anglais": "Switch to English",
+    "Passer en français": "Switch to French"
+};
+
+const traductionsTPInversees = Object.fromEntries(
+    Object.entries(traductionsTP).map(([fr, en]) => [en, fr])
+);
+
+function traduireTexteTP(texte) {
+    if (!texte || langueActive === "fr") {
+        return traductionsTPInversees[texte] || texte;
+    }
+
+    const propre = texte.trim();
+
+    if (traductionsTP[propre]) {
+        return texte.replace(propre, traductionsTP[propre]);
+    }
+
+    let resultat = texte;
+
+    // Libellés de prix et de trajets dynamiques
+    resultat = resultat
+        .replace(/Moto\s*:/g, "Motorbike:")
+        .replace(/Taxi\s*:/g, "Taxi:")
+        .replace(/Distance\s*:/g, "Distance:")
+        .replace(/itinéraire\(s\) comparé\(s\)/g, "route(s) compared")
+        .replace(/Axes\s*:/g, "Roads:")
+        .replace(/Aucune estimation OSRM disponible pour ce trajet\./g, "No OSRM estimate available for this route.")
+        .replace(/Aucune estimation Valhalla disponible pour ce trajet\./g, "No Valhalla estimate available for this route.")
+        .replace(/OSRM indisponible/g, "OSRM unavailable")
+        .replace(/Valhalla indisponible/g, "Valhalla unavailable")
+        .replace(/Axes non nommés par Valhalla/g, "Road names not provided by Valhalla")
+        .replace(/Itinéraire routier OSRM/g, "OSRM road route");
+
+    return resultat;
+}
+
+function appliquerLangueTP() {
+    document.documentElement.lang = langueActive;
+    document.title = langueActive === "fr"
+        ? "TransPrix Cameroun"
+        : "TransPrix Cameroon";
+
+    const bouton = document.getElementById("btnLangue");
+
+    if (bouton) {
+        bouton.innerText = langueActive === "fr" ? "EN" : "FR";
+        bouton.setAttribute(
+            "aria-label",
+            langueActive === "fr" ? "Passer en anglais" : "Passer en français"
+        );
+    }
+
+    // Traduire les textes visibles sans modifier les noms des lieux.
+    const elements = document.querySelectorAll(
+        "body *:not(script):not(style):not(option)"
+    );
+
+    elements.forEach(element => {
+        element.childNodes.forEach(noeud => {
+            if (noeud.nodeType === Node.TEXT_NODE && noeud.nodeValue.trim()) {
+                noeud.nodeValue = traduireTexteTP(noeud.nodeValue);
+            }
+        });
+
+        // Traduire les champs de saisie et les descriptions accessibles.
+        ["placeholder", "aria-label", "title"].forEach(attribut => {
+            if (element.hasAttribute(attribut)) {
+                const valeur = element.getAttribute(attribut);
+                element.setAttribute(attribut, traduireTexteTP(valeur));
+            }
+        });
+    });
+
+    // Traduire les options fixes du sélecteur de ville si nécessaire.
+    const selectVille = document.getElementById("selectVille");
+    if (selectVille) {
+        selectVille.setAttribute(
+            "aria-label",
+            langueActive === "fr" ? "Ville active" : "Active city"
+        );
+    }
+}
+
+function basculerLangue() {
+    langueActive = langueActive === "fr" ? "en" : "fr";
+
+    localStorage.setItem("transprix_langue", langueActive);
+
+    appliquerLangueTP();
+
+    // Le texte partagé est traduit au moment du partage.
+}
+
+// Traduire aussi les messages générés après le chargement.
+const observateurLangueTP = new MutationObserver(() => {
+    if (langueActive !== "en") return;
+
+    appliquerLangueTP();
+});
+
+observateurLangueTP.observe(document.body, {
+    childList: true,
+    subtree: true,
+    characterData: true
+});
+
+// Traduction des alertes générées par les fonctions du site.
+const alerteOriginaleTP = window.alert.bind(window);
+
+window.alert = function(message) {
+    alerteOriginaleTP(traduireTexteTP(String(message)));
+};
+
+// Initialiser la langue mémorisée.
+appliquerLangueTP();
+
+    
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 }
