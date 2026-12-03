@@ -350,8 +350,7 @@ function formaterNomLieu(cle) {
     .replace(/Pk(\d+)/g, "PK$1")
     .replace(/\b(Iut|Iug|Essec|Ccc|Cnps|Beac|Feicom|Camtel|Enspd|Rmia2|Ifc|Chu|Meec)\b/gi, m => m.toUpperCase());
 }
-function preparerDonneesVille(ville, texteCSV) {
-
+    
 function preparerDonneesVille(ville, texteCSV) {
   const localTarifs = {};
   const localNoms = new Map();
