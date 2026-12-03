@@ -235,11 +235,16 @@
   </div>
   <a href="#titreApp" onclick="fermerMenu()">🚖 Simulateur de tarifs</a>
   <a href="#selectVille" onclick="choisirVilleMenu('douala')">🏙 Douala (428 lieux)</a>
+    <a href="#selectVille" onclick="choisirVilleMenu('douala')">🏙 Douala (428 lieux)</a>
   <a href="#selectVille" onclick="choisirVilleMenu('yaounde')">🏙 Yaoundé (473 lieux)</a>
   <a href="#selectVille" onclick="choisirVilleMenu('bafoussam')">🏙 Bafoussam (224 lieux)</a>
   <a href="#selectVille" onclick="choisirVilleMenu('garoua')">🏙 Garoua (256 lieux)</a>
   <a href="#selectVille" onclick="choisirVilleMenu('bertoua')">🏙 Bertoua (295 lieux)</a>
-    <a href="#selectVille" onclick="choisirVilleMenu('buea')">🏙 Buéa (445 lieux)</a>
+  <a href="#selectVille" onclick="choisirVilleMenu('buea')">🏙 Buéa (445 lieux)</a>
+  <a href="#selectVille" onclick="choisirVilleMenu('ebolowa')">🏙 Ebolowa — Capitale du Sud (... lieux)</a>
+  <a href="#selectVille" onclick="choisirVilleMenu('bamenda')">🏙 Bamenda — Capitale du Nord-Ouest (... lieux)</a>
+  <a href="#selectVille" onclick="choisirVilleMenu('ngaoundere')">🏙 Ngaoundéré — Capitale de l'Adamaoua (... lieux)</a>
+  <a href="#selectVille" onclick="choisirVilleMenu('maroua')">🏙 Maroua — Capitale de l'Extrême-Nord (... lieux)</a>
   <a href="#formSuggestion" onclick="fermerMenu()">📢 Suggérer un tarif</a>
   <a href="#boxNumeros" onclick="fermerMenu()">🤝 Soutenir le projet</a>
   <a href="#footerContact" onclick="fermerMenu()">📩 À propos & Contacts</a>
@@ -272,6 +277,25 @@
   <img src="images/buea.jpg" alt="Buéa" onerror="this.style.display='none'">
   <div class="slide-caption">🚵🧗 Buéa — Capitale du Sud-Ouest (445 lieux)</div>
 </div>
+    <div class="carousel-slide" style="background: linear-gradient(135deg, #8e44ad, #9b59b6);">
+      <img src="images/ebolowa.jpg" alt="Ebolowa" onerror="this.style.display='none'">
+      <div class="slide-caption">🌳 Ebolowa — Capitale du Sud</div>
+    </div>
+
+    <div class="carousel-slide" style="background: linear-gradient(135deg, #2980b9, #3498db);">
+      <img src="images/bamenda.jpg" alt="Bamenda" onerror="this.style.display='none'">
+      <div class="slide-caption">⛰ Bamenda — Capitale du Nord-Ouest</div>
+    </div>
+
+    <div class="carousel-slide" style="background: linear-gradient(135deg, #16a085, #1abc9c);">
+      <img src="images/ngaoundere.jpg" alt="Ngaoundéré" onerror="this.style.display='none'">
+      <div class="slide-caption">🐎 Ngaoundéré — Capitale de l'Adamaoua</div>
+    </div>
+
+    <div class="carousel-slide" style="background: linear-gradient(135deg, #c0392b, #e74c3c);">
+      <img src="images/maroua.jpg" alt="Maroua" onerror="this.style.display='none'">
+      <div class="slide-caption">☀️ Maroua — Capitale de l'Extrême-Nord</div>
+    </div>
   </div>
   <div class="carousel-dots">
     <span class="dot active" onclick="allerSlide(0)"></span>
@@ -280,7 +304,11 @@
     <span class="dot" onclick="allerSlide(3)"></span>
     <span class="dot" onclick="allerSlide(4)"></span>
     <span class="dot" onclick="allerSlide(5)"></span>
-  </div>
+    <span class="dot" onclick="allerSlide(6)"></span>
+    <span class="dot" onclick="allerSlide(7)"></span>
+    <span class="dot" onclick="allerSlide(8)"></span>
+    <span class="dot" onclick="allerSlide(9)"></span>
+  </div>  
 </div>
 <div class="container">
     <h1 id="titreApp">🇨🇲 TransPrix Douala</h1>
@@ -288,12 +316,16 @@
     <div class="city-bar">
         <label for="selectVille">🏙️ Ville active :</label>
         <select id="selectVille" onchange="changerVille()">
-            <option value="douala">Douala</option>
+                        <option value="douala">Douala</option>
             <option value="yaounde">Yaoundé</option>
             <option value="bafoussam">Bafoussam</option>
             <option value="garoua">Garoua</option>
             <option value="bertoua">Bertoua</option>
             <option value="buea">Buéa</option>
+            <option value="ebolowa">Ebolowa</option>
+            <option value="bamenda">Bamenda</option>
+            <option value="ngaoundere">Ngaoundéré</option>
+            <option value="maroua">Maroua</option>
         </select>
     </div>
     <div id="statutChargement">🔄 Initialisation...</div>
@@ -389,6 +421,10 @@
                 <option value="Garoua">Garoua</option>
                 <option value="Bertoua">Bertoua</option>
                 <option value="Buéa">Buéa</option>
+                 <option value="Ebolowa">Ebolowa</option>
+                <option value="Bamenda">Bamenda</option>
+                <option value="Ngaoundéré">Ngaoundéré</option>
+                <option value="Maroua">Maroua</option>
             </select>
 
             <label for="quartierNouveauLieu">Quartier ou secteur</label>
@@ -531,6 +567,10 @@
 <script src="garoua.js"></script>
 <script src="bertoua.js"></script>
 <script src="buea.js"></script>
+<script src="ebolowa.js"></script>
+<script src="bamenda.js"></script>
+<script src="ngaoundere.js"></script>
+<script src="maroua.js"></script>
 <script>
 const URL_CSV_DOUALA_SECOURS = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSq9OEZUP1AT0zs08bc4G3Z4gmirf0g8tRq0WztCRCXsOfMf_tZTZI9qupwPm-8sPMDvGvHnTzGjaCo/pub?output=csv";
 const villesConfig = {};
@@ -1541,7 +1581,7 @@ const traductionsTP = {
     "🤝 Soutenir le projet": "🤝 Support the project",
     "👁️ ... visites": "👁️ ... visits",
     "Tous droits réservés — TransPrix Cameroun 2027 🇨🇲": "All rights reserved — TransPrix Cameroon 2027 🇨🇲",
-    "La plateforme citoyenne de référence pour estimer en quelques secondes le juste prix des déplacements en moto-taxi et taxi urbain au Cameroun (Douala, Yaoundé, Bafoussam, Garoua, Bertoua, Buéa, Bamenda).": "A trusted civic platform to estimate fair motorbike-taxi and urban taxi fares in Cameroon (Douala, Yaoundé, Bafoussam, Garoua, Bertoua, Buea, Bamenda) in seconds.",
+    "La plateforme citoyenne de référence pour estimer en quelques secondes le juste prix des déplacements en moto-taxi et taxi urbain au Cameroun (Douala, Yaoundé, Bafoussam, Garoua, Bertoua, Buéa, Ebolowa, Bamenda, Ngaoundéré, Maroua).": "A trusted civic platform to estimate fair motorbike-taxi and urban taxi fares in Cameroon (Douala, Yaoundé, Bafoussam, Garoua, Bertoua, Buea, Ebolowa, Bamenda, Ngaoundéré, Maroua) in seconds.",
     "Copier le numéro Orange Money": "Copy Orange Money number",
     "Copier le numéro MTN MoMo": "Copy MTN MoMo number",
     "Menu": "Menu",
