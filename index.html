@@ -218,7 +218,6 @@
     line-height: 1.2;
 }
     </style> 
-    <script defer src="https://cloud.umami.is/script.js" data-website-id="a08da2d0-48ff-4c09-9b22-dd5fe4dca0a2"></script>
 </head>
 <body>
 <!-- BARRE SUPÉRIEURE -->
@@ -522,10 +521,16 @@
 </div>
 
 </div>
-    <div style="text-align: center; margin-top: 16px; font-size: 13px; color: #7f8c8d;">
-    <a href="https://cloud.umami.is/share/gQl7d8CoR9DkDjdA" target="_blank" style="text-decoration: none; color: #2c3e50; background: #ecf0f1; padding: 6px 14px; border-radius: 20px; display: inline-block; font-weight: bold;">
-        👁️ ... visites
-    </a>
+    <div style="text-align: center; margin-top: 16px; font-size: 13px;">
+    <details style="display: inline-block;">
+        <summary style="cursor: pointer; color: #2c3e50; background: #ecf0f1; padding: 8px 14px; border-radius: 20px; font-weight: bold;">
+            👁️ Statistiques TransPrix
+        </summary>
+        <div style="margin-top: 10px; color: #2c3e50;">
+            <p>Visites totales : <strong id="totalVisites">—</strong></p>
+            <p>Visiteurs en ligne : <strong id="visiteursEnLigne">—</strong></p>
+        </div>
+    </details>
 </div>
 <!-- PIED DE PAGE COMPLET -->
     <section id="formContact" class="suggestion-box" style="max-width: 450px; margin: 25px auto; padding: 18px; background: #fff; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.06);">
