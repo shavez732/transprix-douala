@@ -39,6 +39,19 @@
         /* --- BARRE SUPÉRIEURE & MENU COULISSANT --- */
 .top-navbar { display: flex; align-items: center; justify-content: space-between; background: white; padding: 12px 16px; border-radius: 12px; max-width: 450px; margin: 0 auto 10px auto; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
         .hamburger-btn { background: none; color: #2c3e50; border: none; font-size: 24px; padding: 0; margin: 0; width: auto; cursor: pointer; }
+        .lang-toggle {
+    width: auto;
+    min-width: 42px;
+    padding: 7px 10px;
+    margin: 0;
+    border: 1px solid #e67e22;
+    border-radius: 7px;
+    background: white;
+    color: #d35400;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
 .nav-brand { font-weight: bold; font-size: 16px; color: #e67e22; }
 .menu-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 2000; }
 .side-drawer { position: fixed; top: 0; left: -275px; width: 260px; height: 100%; background: white; z-index: 2001; transition: 0.3s; box-shadow: 2px 0 12px rgba(0,0,0,0.2); padding: 18px; box-sizing: border-box; }
@@ -128,7 +141,14 @@
 <div class="top-navbar">
   <button class="hamburger-btn" onclick="ouvrirMenu()" aria-label="Menu">☰</button>
   <span class="nav-brand">🇨🇲 TransPrix Cameroun</span>
-  <span style="width:28px;"></span>
+  <button
+    id="btnLangue"
+    class="lang-toggle"
+    type="button"
+    onclick="basculerLangue()"
+    aria-label="Passer en anglais">
+    EN
+</button>
 </div>
 
 <!-- FOND SOMBRE & TIROIR COULISSANT -->
