@@ -18,11 +18,8 @@ const configBamenda = {
         return { moto: 1500, taxi: 1500 };
     },
 
-        lieux: {
+        lieux: 
             
-        "hopital regional de bamenda": { lat: 5.95548, lon: 10.14415 },
-        "aeroport de bamenda": { lat: 6.039239, lon: 10.122639 },
-            lieux: {
         // --- MARCHÉS & ESPACES COMMERCIAUX ---
         "marche principal de bamenda": { lat: 5.95383, lon: 10.1509 },
         "marche alimentaire de bamenda": { lat: 5.95766, lon: 10.14755 },
@@ -58,6 +55,5 @@ const configBamenda = {
 
         // --- TRANSPORTS ---
         "aeroport de bamenda": { lat: 6.03932, lon: 10.12209 }
-    }
     }
 };
