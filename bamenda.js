@@ -142,6 +142,10 @@ const configBamenda = {
         "government nursery school bamenda station": { lat: 5.9565000, lon: 10.1598125 },
         "capitol higher institute of health sciences and beauty therapy": { lat: 5.9627135, lon: 10.1689404 },
         "solidarity higher institute of business science and technology (shibust)": { lat: 5.9526250, lon: 10.1409375 },
+                // --- ÉDUCATION : NOUVELLES ÉCOLES ET INSTITUTS ---
+        "catholic school njimafor": { lat: 5.9360625, lon: 10.1366875 },
+        "cbc primary school mile 3 nkwen": { lat: 5.9793125, lon: 10.1805625 },
+        "pauls computer higher institute of technology": { lat: 5.9913125, lon: 10.1201875 },
          // --- ÉDUCATION : ÉTABLISSEMENTS SECONDAIRES ---
         "government bilingual high school bamendankwe": { lat: 5.9385125, lon: 10.1709219 },
         "saint frederick's comprehensive high school bamenda": { lat: 5.9507625, lon: 10.1543594 },
