@@ -123,6 +123,8 @@ const configBamenda = {
         "presbyterian secondary school mankon": { lat: 5.94454, lon: 10.1451 },
                 // --- ÉDUCATION : UNIVERSITÉS ET ÉTABLISSEMENTS SUPÉRIEURS ---
         "catholic university of cameroon (catuc) big mankon": { lat: 5.9495644, lon: 10.1560185 },
+                "bamenda university of science and technology (bust)": { lat: 5.9950000, lon: 10.2180000 },
+            
                 // --- ÉDUCATION : ÉTABLISSEMENTS SECONDAIRES ET ÉCOLES PRIMAIRES ---
         "sacred heart college mankon": { lat: 5.97533, lon: 10.13295 },
         "cbc school manda": { lat: 5.966519, lon: 10.170580 },
