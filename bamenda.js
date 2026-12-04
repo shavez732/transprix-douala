@@ -169,7 +169,19 @@ const configBamenda = {
         "star multipurpose nursery and primary school": { lat: 5.9533125, lon: 10.1406875 },
         "saint agnes nursery and primary school": { lat: 5.9595625, lon: 10.1568125 },
         "angels of bethany bilingual nursery and primary school abangoh": { lat: 5.9395625, lon: 10.1493125 },
-            
+                // --- ÉDUCATION : NOUVELLES ÉCOLES ET INSTITUTS GÉOLOCALISÉS ---
+        "catholic school njimafor": { lat: 5.9360625, lon: 10.1366875 },
+        "cbc primary school mile 3 nkwen": { lat: 5.9793125, lon: 10.1805625 },
+        "pauls computer higher institute of technology": { lat: 5.9913125, lon: 10.1201875 },
+        "cbc school musang": { lat: 5.96747, lon: 10.14700 },
+        "nacho bilingual comprehensive high school": { lat: 5.94239, lon: 10.15019 },
+        "presbyterian secondary school nkwen": { lat: 5.99644, lon: 10.16132 },
+        "government bilingual high school mankon": { lat: 6.0029353, lon: 10.1163628 },
+        "taniform higher institute of learning": { lat: 5.98232, lon: 10.20018 },
+        "gratitude bilingual nursery and primary school": { lat: 5.98188, lon: 10.17769 },
+        "national polytechnic bamenda (mile 7 nkwen)": { lat: 6.00805, lon: 10.21710 },
+        "baptist high school mankon": { lat: 5.944636, lon: 10.144603 },
+           
             // --- ADMINISTRATIONS ---
         "conseil urbain de bamenda (bamenda urban council)": { lat: 5.97356, lon: 10.13644 },
 
