@@ -2,7 +2,7 @@ const configYaounde = {
     nom: "Yaoundé",
     urlCSV: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTNMWnexeXBuXSxmOufonP_iXi2jEqhVvWNxjQrlscQJT55TfgyqpwAMJbxDXw_GbKAIRtCWZV__Tcn/pub?output=csv",
         bareme: function(km) {
-    if (km <= 2.5) return { moto: 100, taxi: 100 };
+    if (km <= 2.5) return { moto: 100, taxi: 100 }; 
     if (km <= 5.5) return { moto: 200, taxi: 200 };
     if (km <= 8.0) return { moto: 300, taxi: 300 };
     if (km <= 10.5) return { moto: 400, taxi: 400 };
