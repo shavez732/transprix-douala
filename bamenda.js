@@ -133,7 +133,33 @@ const configBamenda = {
         "government bilingual high school nitob": { lat: 5.9611875, lon: 10.1400625 },
         "cetic government technical college nkeung": { lat: 5.9685625, lon: 10.1945625 },
         "government bilingual primary school bamenda": { lat: 5.9553125, lon: 10.1588125 },
-        // --- ADMINISTRATIONS ---
+        // --- ÉDUCATION : ÉTABLISSEMENTS SECONDAIRES, MATERNELLES ET SUPÉRIEURS ---
+        "longla comprehensive college mankon (lcc)": { lat: 5.9708500, lon: 10.1466875 },
+        "starlight college nkwen": { lat: 5.9951750, lon: 10.2184375 },
+        "st michael's academy of science and arts (s.m.a.s.a) nkwen": { lat: 5.9638750, lon: 10.1765313 },
+        "government nursery school bamenda station": { lat: 5.9565000, lon: 10.1598125 },
+        "government bilingual primary school bamenda": { lat: 5.9553125, lon: 10.1588125 },
+        "solidarity higher institute of business science and technology (shibust)": { lat: 5.9526250, lon: 10.1409375 },
+         // --- ÉDUCATION : ÉTABLISSEMENTS SECONDAIRES ---
+        "government bilingual high school bamendankwe": { lat: 5.9385125, lon: 10.1709219 },
+        "saint frederick's comprehensive high school bamenda": { lat: 5.9507625, lon: 10.1543594 },
+               // --- ÉDUCATION : ÉCOLES PRIMAIRES, MATERNELLES ET COLLÈGES ---
+        "government bilingual primary school old town": { lat: 5.9553625, lon: 10.1561375 },
+        "presbyterian school ntamulung": { lat: 5.9686375, lon: 10.1521375 },
+        "pledge bilingual nursery and primary school": { lat: 5.9549125, lon: 10.1480750 },
+        "st joseph primary school big mankon": { lat: 5.9481875, lon: 10.1553563 },
+        "providence kindergarten nursery and primary school": { lat: 5.9724875, lon: 10.1626375 },
+        "islamic nursery and primary school old town": { lat: 5.9570625, lon: 10.1445625 },
+        "government bilingual nursery and primary school mulang": { lat: 5.9729375, lon: 10.1539188 },
+        "progressive comprehensive high school mankon": { lat: 5.9571625, lon: 10.1615438 },
+        "our lady of lourdes college mankon": { lat: 5.9450375, lon: 10.1551688 },
+        "city college of commerce mankon": { lat: 5.9593125, lon: 10.1440438 },
+                // --- ÉDUCATION : INSTITUTS SUPÉRIEURS ET ÉCOLES PRIMAIRES ---
+        "fonab polytechnic nkwen": { lat: 5.9836875, lon: 10.1819375 },
+        "experiential higher institute of science and technology (exhist) bamenda": { lat: 5.9536875, lon: 10.1581875 },
+        "educare bilingual nursery and primary school nkwen": { lat: 5.9684375, lon: 10.1719375 },
+            
+            // --- ADMINISTRATIONS ---
         "conseil urbain de bamenda (bamenda urban council)": { lat: 5.97356, lon: 10.13644 },
 
         // --- SPORTS & LOISIRS ---
