@@ -182,13 +182,14 @@ const configBamenda = {
         "national polytechnic bamenda (mile 7 nkwen)": { lat: 6.00805, lon: 10.21710 },
         "baptist high school mankon": { lat: 5.944636, lon: 10.144603 },
                 // --- ÉDUCATION : INSTITUTS ET ÉCOLES SUPPLÉMENTAIRES ---
-        "st jude's higher institute of nursing and biomedical studies": { lat: 5.9457125, lon: 10.1392969 },
-        "standard bilingual nursery and primary school": { lat: 5.9447875, lon: 10.1422344 },
+ "st jude's higher institute of nursing and biomedical studies": { lat: 5.9457125, lon: 10.1392969 }, "standard bilingual nursery and primary school": { lat: 5.9447875, lon: 10.1422344 },
                   // --- ÉDUCATION : INSTITUTS SUPÉRIEURS ET FORMATION DES ENSEIGNANTS ---
-        "laureate higher institute of business and administration (lahiba)": { lat: 5.9515875, lon: 10.1519844 },
-        "government bilingual teachers training college (gbttc) bamenda": { lat: 5.9686625, lon: 10.1816406 },
-        "government teachers training college (gttc) bamenda": { lat: 5.9826625, lon: 10.1707969 },
-
+ "laureate higher institute of business and administration (lahiba)": { lat: 5.9515875, lon: 10.1519844 },
+ "government bilingual teachers training college (gbttc) bamenda": { lat: 5.9686625, lon: 10.1816406 },
+ "government teachers training college (gttc) bamenda": { lat: 5.9826625, lon: 10.1707969 },
+ "ifamtech higher institute of professional studies": { lat: 5.9629077, lon: 10.1657865 },
+ // HIPDET — coordonnée publiée par InovEdu
+"higher institute for professional development and training (hipdet)": { lat: 5.9630513, lon: 10.159121299999999 },
             
             // --- ADMINISTRATIONS ---
         "conseil urbain de bamenda (bamenda urban council)": { lat: 5.97356, lon: 10.13644 },
