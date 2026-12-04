@@ -18,21 +18,11 @@ const configBamenda = {
         return { moto: 1500, taxi: 1500 };
     },
 
-    lieux: {
-        "marche principal de bamenda": {
-            lat: 5.95383, lon: 10.1509, axe: true
-        },
-        "marche alimentaire de bamenda": {
-            lat: 5.95766, lon: 10.14755, axe: false
-        },
-        "hopital regional de bamenda": {
-            lat: 5.95548, lon: 10.14415, axe: true
-        },
-        "stade municipal de bamenda": {
-            lat: 5.95636, lon: 10.14982, axe: true
-        },
-        "aeroport de bamenda": {
-            lat: 6.039239, lon: 10.122639, axe: true
-        }
+        lieux: {
+        "marche principal de bamenda": { lat: 5.95383, lon: 10.1509 },
+        "marche alimentaire de bamenda": { lat: 5.95766, lon: 10.14755 },
+        "hopital regional de bamenda": { lat: 5.95548, lon: 10.14415 },
+        "stade municipal de bamenda": { lat: 5.95636, lon: 10.14982 },
+        "aeroport de bamenda": { lat: 6.039239, lon: 10.122639 }
     }
 };
