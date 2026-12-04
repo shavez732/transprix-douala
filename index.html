@@ -1683,7 +1683,6 @@ const traductionsTP = {
 const traductionsTPInversees = Object.fromEntries(
     Object.entries(traductionsTP).map(([fr, en]) => [en, fr])
 );
-
 function traduireTexteTP(texte) {
     if (!texte) return texte;
 
@@ -1697,40 +1696,52 @@ function traduireTexteTP(texte) {
         "Aucune estimation Valhalla disponible pour ce trajet.": "No Valhalla estimate available for this route.",
         "Axes non nommés par Valhalla": "Road names not provided by Valhalla",
         "Itinéraire routier OSRM": "OSRM road route",
+        "Distance": "Distance",
+        "itinéraire(s) comparé(s)": "route(s) compared",
+
+        "Les tarifs estimés sont indicatifs. Sur le terrain, ils peuvent varier d'environ ":
+        "Estimated fares are indicative. In the field, they may vary by approximately ",
+
+        " Les Tarifs varient également selon la météo, l'heure et l'état de la route.":
+        " Fares also vary depending on weather, time of day and road conditions.",
+
         "* Les prix varient selon l'heure, l'état de la route ou la météo. les actuels tarifs estimés et affichés peuvent varier d'environ +/- 100F sur le terrain.*":
         "* Prices vary depending on the time, road conditions or weather. Current estimated prices may vary by approximately +/- 100 FCFA in the field.*"
     };
 
+    const toutesTraductions = {
+        ...traductionsTP,
+        ...correspondances
+    };
+
     const inverses = Object.fromEntries(
-        Object.entries(correspondances).map(([fr, en]) => [en, fr])
+        Object.entries(toutesTraductions).map(([fr, en]) => [en, fr])
     );
 
+    // Toujours repartir d'un texte français de référence.
+    let texteFrancais = String(texte);
+
+    Object.entries(inverses)
+        .sort(([a], [b]) => b.length - a.length)
+        .forEach(([anglais, francais]) => {
+            texteFrancais = texteFrancais.replaceAll(anglais, francais);
+        });
+
     if (langueActive === "fr") {
-        let resultat = texte;
-        Object.entries(inverses).forEach(([en, fr]) => {
-            resultat = resultat.replaceAll(en, fr);
-        });
-        Object.entries(traductionsTPInversees).forEach(([en, fr]) => {
-            resultat = resultat.replaceAll(en, fr);
-        });
-        return resultat;
+        return texteFrancais;
     }
 
-    let resultat = texte;
+    let resultat = texteFrancais;
 
-    Object.entries(traductionsTP).forEach(([fr, en]) => {
-        resultat = resultat.replaceAll(fr, en);
-    });
-
-    Object.entries(correspondances).forEach(([fr, en]) => {
-        resultat = resultat.replaceAll(fr, en);
-    });
+    Object.entries(toutesTraductions)
+        .sort(([a], [b]) => b.length - a.length)
+        .forEach(([francais, anglais]) => {
+            resultat = resultat.replaceAll(francais, anglais);
+        });
 
     resultat = resultat
-        .replace(/Moto\s*:/g, "Motorbike:")
         .replace(/Taxi\s*:/g, "Taxi:")
         .replace(/Distance\s*:/g, "Distance:")
-        .replace(/itinéraire\(s\) comparé\(s\)/g, "route(s) compared")
         .replace(/(\d)\s*F\b/g, "$1 FCFA");
 
     return resultat;
