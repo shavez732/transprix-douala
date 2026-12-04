@@ -466,10 +466,10 @@
                    placeholder="Ex : 9.688500">
 
         
-<label for="mapsNouveauLieu">Lien Google Maps ou OpenStreetMap</label>
+<label for="mapsNouveauLieu">Lien d'une carte ou d'un lieu</label>
 <input type="url" id="mapsNouveauLieu"
        name="lien_carte"
-       placeholder="Coller un lien Google Maps ou OpenStreetMap">
+       placeholder="Google Maps, OpenStreetMap, Apple Plans, Waze, Mapcarta...">
 
 <input type="hidden" id="sourceCarteNouveauLieu" name="source_carte">
 
@@ -1369,24 +1369,28 @@ async function analyserLienCarteLieu() {
 
     try {
         url = new URL(lien);
+        if (!["http:", "https:"].includes(url.protocol)) {
+            throw new Error("Le lien doit commencer par https:// ou http://.");
+        }
     } catch (erreur) {
         statut.style.display = "block";
-        statut.textContent = "❌ Adresse du lien invalide.";
+        statut.textContent = "❌ Lien invalide.";
         return;
     }
 
     const domaine = url.hostname.toLowerCase().replace(/^www\./, "");
 
-    let source = "";
+    // Détection de la source du lien
+    let source = "Autre service cartographique";
 
     if (
+        domaine === "google.com" ||
+        domaine.endsWith(".google.com") ||
         domaine === "maps.app.goo.gl" ||
         domaine === "goo.gl" ||
         domaine === "g.co" ||
         domaine === "g.page" ||
-        domaine === "share.google" ||
-        domaine === "google.com" ||
-        domaine.endsWith(".google.com")
+        domaine === "share.google"
     ) {
         source = "Google Maps";
     } else if (
@@ -1394,78 +1398,248 @@ async function analyserLienCarteLieu() {
         domaine === "osm.org"
     ) {
         source = "OpenStreetMap";
-    } else {
-        statut.style.display = "block";
-        statut.textContent =
-            "❌ Source non reconnue. Utilisez Google Maps ou OpenStreetMap.";
-        return;
+    } else if (
+        domaine === "maps.apple.com" ||
+        domaine === "maps.apple" ||
+        domaine === "apple.co"
+    ) {
+        source = "Apple Plans";
+    } else if (domaine === "waze.com" || domaine.endsWith(".waze.com")) {
+        source = "Waze";
+    } else if (
+        domaine.includes("yandex.") ||
+        domaine === "ya.cc" ||
+        domaine === "clck.ru"
+    ) {
+        source = "Yandex Maps";
+    } else if (
+        domaine === "2gis.com" ||
+        domaine.endsWith(".2gis.com") ||
+        domaine.includes("urbi.")
+    ) {
+        source = "2GIS / Urbi";
+    } else if (domaine === "mapy.com" || domaine.endsWith(".mapy.com")) {
+        source = "Mapy.com";
+    } else if (
+        domaine.includes("mapcarta.com")
+    ) {
+        source = "Mapcarta";
+    } else if (
+        domaine.includes("bing.com")
+    ) {
+        source = "Bing Maps";
+    } else if (
+        domaine.includes("mapquest.com")
+    ) {
+        source = "MapQuest";
+    } else if (
+        domaine.includes("wikidata.org")
+    ) {
+        source = "Wikidata";
+    } else if (
+        domaine.includes("wikipedia.org")
+    ) {
+        source = "Wikipédia";
     }
 
     analyseLienEnCours = true;
     boutonAnalyserLien.disabled = true;
-    boutonAnalyserLien.textContent = "⏳ Analyse en cours...";
+    boutonAnalyserLien.textContent = "⏳ Extraction en cours...";
+
+    // Effacer les anciennes coordonnées pour éviter de conserver
+    // accidentellement la position d'un précédent établissement.
+    document.getElementById("latitudeNouveauLieu").value = "";
+    document.getElementById("longitudeNouveauLieu").value = "";
+    champSourceCarte.value = "";
 
     statut.style.display = "block";
     statut.style.background = "#eef5fb";
     statut.style.color = "#245b80";
-    statut.textContent = "Source détectée : " + source + ". Recherche du lieu...";
+    statut.textContent = "Source détectée : " + source + ". Extraction de la position du lien...";
 
     try {
-        const api =
-            "https://mapu.retiolus.net/unshortener?link=" +
-            encodeURIComponent(lien);
+        let coordonneesDirectes = null;
+        let donnees = null;
 
-        const reponse = await fetch(api, {
-            headers: { "Accept": "application/json" }
-        });
+        // Vérification des coordonnées réellement présentes dans le lien.
+        function verifierCoordonnees(latBrute, lonBrute) {
+            const lat = Number(latBrute);
+            const lon = Number(lonBrute);
 
-        const donnees = await reponse.json();
+            if (
+                Number.isFinite(lat) &&
+                Number.isFinite(lon) &&
+                lat >= -90 && lat <= 90 &&
+                lon >= -180 && lon <= 180
+            ) {
+                return { lat, lon };
+            }
 
-        if (!reponse.ok || donnees.error) {
-            throw new Error(donnees.error || "Lien impossible à résoudre.");
+            return null;
         }
 
-        const lat = Number(donnees.lat);
-        const lon = Number(donnees.long);
+        // 1. Google Maps : coordonnées de la fiche du lieu (!3d et !4d).
+        if (source === "Google Maps") {
+            const correspondance = lien.match(
+                /!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/
+            );
 
-        if (
-            !Number.isFinite(lat) ||
-            !Number.isFinite(lon) ||
-            lat < -90 || lat > 90 ||
-            lon < -180 || lon > 180
-        ) {
-            throw new Error("Coordonnées GPS introuvables.");
+            if (correspondance) {
+                coordonneesDirectes = verifierCoordonnees(
+                    correspondance[1],
+                    correspondance[2]
+                );
+            }
+
+            // Une recherche Google contenant explicitement une paire GPS.
+            if (!coordonneesDirectes) {
+                const valeurQuery =
+                    url.searchParams.get("query") ||
+                    url.searchParams.get("q");
+
+                if (valeurQuery) {
+                    const paire = valeurQuery.match(
+                        /^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*$/
+                    );
+
+                    if (paire) {
+                        coordonneesDirectes = verifierCoordonnees(
+                            paire[1],
+                            paire[2]
+                        );
+                    }
+                }
+            }
         }
+
+        // 2. OpenStreetMap : marqueur explicitement placé.
+        if (source === "OpenStreetMap") {
+            const lat = url.searchParams.get("mlat");
+            const lon = url.searchParams.get("mlon");
+
+            if (lat !== null && lon !== null) {
+                coordonneesDirectes = verifierCoordonnees(lat, lon);
+            }
+        }
+
+        // 3. Résolution du lien auprès du service cartographique.
+        // Il reçoit le lien lui-même, jamais une recherche par nom.
+        try {
+            const api =
+                "https://mapu.retiolus.net/unshortener?link=" +
+                encodeURIComponent(lien);
+
+            const reponse = await fetch(api, {
+                headers: { "Accept": "application/json" }
+            });
+
+            const resultat = await reponse.json();
+
+            if (!reponse.ok || resultat.error) {
+                throw new Error(
+                    resultat.error || "Le service n'a pas pu résoudre ce lien."
+                );
+            }
+
+            donnees = resultat;
+
+         } catch (erreurAPI) {
+    // Une coordonnée explicite dans le lien reste exploitable.
+    if (!coordonneesDirectes) {
+        if (source === "Mapcarta") {
+            throw new Error(
+                "Mapcarta nécessite encore un connecteur spécifique. " +
+                "Son lien a été détecté, mais sa position n'a pas pu être extraite."
+            );
+        }
+
+        throw erreurAPI;
+    }
+}
+
+        let position = coordonneesDirectes;
+
+        // 4. Si le lien ne contient pas de coordonnées directes,
+        // accepter uniquement la position résolue depuis la source.
+        if (!position) {
+            if (!donnees) {
+                throw new Error("Aucune position exploitable dans ce lien.");
+            }
+
+            // Refuser formellement les coordonnées issues de Nominatim.
+            if (donnees.nominatim === true) {
+                throw new Error(
+                    "La source a fourni une position issue d'une recherche d'adresse (Nominatim). " +
+                    "Cette position n'est pas acceptée comme position exacte. " +
+                    "Fournissez le lien direct de la fiche ou de l'épingle."
+                );
+            }
+
+            position = verifierCoordonnees(donnees.lat, donnees.long);
+
+            if (!position) {
+                throw new Error("La source n'a fourni aucune coordonnée GPS valide.");
+            }
+        }
+
+        // Le nom n'est repris que si le résolveur l'a fourni
+        // sans géocodage Nominatim.
+        if (donnees && donnees.nominatim !== true && donnees.name) {
+            document.getElementById("nomNouveauLieu").value = donnees.name;
+        }
+
+        const lat = position.lat;
+        const lon = position.lon;
 
         document.getElementById("latitudeNouveauLieu").value = lat;
         document.getElementById("longitudeNouveauLieu").value = lon;
 
-        if (donnees.name) {
-            document.getElementById("nomNouveauLieu").value = donnees.name;
-        }
-
         champSourceCarte.value = source;
+
+        // Préparer une entrée JavaScript sur une seule ligne.
+        const nom = document.getElementById("nomNouveauLieu").value.trim();
+
+        let ligneCode = "";
+
+        if (nom) {
+            ligneCode =
+                JSON.stringify(nom) +
+                ": { lat: " + lat +
+                ", lon: " + lon + " },";
+        }
 
         statut.style.display = "block";
         statut.style.background = "#eafaf1";
         statut.style.color = "#1e8449";
 
         statut.textContent =
-            "✅ " + source + " reconnu ! Coordonnées récupérées." +
-            (donnees.name
-                ? " Lieu : " + donnees.name + "."
-                : " Nom non fourni : veuillez le saisir.") +
-            (donnees.nominatim
-                ? " Attention : coordonnées estimées à partir de l'adresse, vérifiez-les."
-                : " Vérifiez les informations avant l'envoi.");
+            "✅ Position extraite depuis " + source +
+            " — Latitude : " + lat +
+            " — Longitude : " + lon +
+            (nom
+                ? " — Code : " + ligneCode
+                : " — Nom non fourni : saisissez le nom du lieu.");
+
+        // Mapcarta n'est pas annoncé comme fournisseur pris en charge
+        // par le résolveur actuel : ne jamais simuler une extraction.
+        if (source === "Mapcarta" && !coordonneesDirectes && !donnees) {
+            throw new Error(
+                "La résolution Mapcarta nécessite un connecteur spécifique. " +
+                "Aucune coordonnée n'a été inventée."
+            );
+        }
 
     } catch (erreur) {
+        document.getElementById("latitudeNouveauLieu").value = "";
+        document.getElementById("longitudeNouveauLieu").value = "";
+        champSourceCarte.value = "";
+
         statut.style.display = "block";
         statut.style.background = "#fdecea";
         statut.style.color = "#c0392b";
         statut.textContent =
-            "❌ Récupération impossible : " + erreur.message +
-            " Vous pouvez renseigner les informations manuellement.";
+            "❌ Extraction refusée : " + erreur.message +
+            " Aucune coordonnée n'a été enregistrée.";
     } finally {
         analyseLienEnCours = false;
         boutonAnalyserLien.disabled = false;
@@ -1473,6 +1647,7 @@ async function analyserLienCarteLieu() {
             "🔎 Récupérer le nom et les coordonnées";
     }
 }
+
 
 boutonAnalyserLien.addEventListener("click", analyserLienCarteLieu);
 
