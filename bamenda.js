@@ -18,7 +18,7 @@ const configBamenda = {
         return { moto: 1500, taxi: 1500 };
     },
 
-        lieux: 
+        lieux: {
             
         // --- MARCHÉS & ESPACES COMMERCIAUX ---
         "marche principal de bamenda": { lat: 5.95383, lon: 10.1509 },
@@ -63,8 +63,15 @@ const configBamenda = {
         "new simplicity building": { lat: 5.9694125, lon: 10.1421719 },
         "kenwood business center": { lat: 5.9805125, lon: 10.1557969 },
         "911 mini supermarket": { lat: 5.9618375, lon: 10.1515469 },
-        "fabulous company": { lat: 5.958? , lon: 10.14? },
-
+        "fabulous company": { lat: 5.958 , lon: 10.14 },
+                // --- MARCHÉS ET MARCHÉS INTERNES AUX AGENCES DE TRANSPORT ---
+        "tarikum market strit": { lat: 5.9699375, lon: 10.1451875 },
+        "marche interne de vatican express": { lat: 5.9615625, lon: 10.1530625 },
+        "marche interne de guaranti express": { lat: 5.9605625, lon: 10.1493125 },
+        "marche interne de moghamo express": { lat: 5.9595625, lon: 10.1566875 },
+        "marche interne de mondial express": { lat: 5.9618125, lon: 10.1508125 },
+        "marche interne de nso boyz express": { lat: 5.9890625, lon: 10.1831875 },
+        "marche interne de symbol of unity express": { lat: 5.9524375, lon: 10.1470625 },
 // --- SANTÉ ---
         "hopital regional de bamenda": { lat: 5.95548, lon: 10.14415 },
         "st louis clinic": { lat: 5.98117, lon: 10.17944 },
