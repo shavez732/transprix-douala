@@ -117,6 +117,7 @@ const configBamenda = {
             
         // --- UNIVERSITÉS, LYCÉES & COLLÈGES ---
         "universite de bamenda (campus de bambili)": { lat: 6.01241, lon: 10.25744 },
+                "bamenda university of science and technology (bust)": { lat: 5.9950625, lon: 10.2180625 },
         "st louis university institute (bamenda)": { lat: 5.98149, lon: 10.17893 },
         "government bilingual high school (gbhs bamenda)": { lat: 5.96916, lon: 10.15725 },
         "presbyterian secondary school mankon": { lat: 5.94454, lon: 10.1451 },
@@ -137,7 +138,7 @@ const configBamenda = {
         "starlight college nkwen": { lat: 5.9951750, lon: 10.2184375 },
         "st michael's academy of science and arts (s.m.a.s.a) nkwen": { lat: 5.9638750, lon: 10.1765313 },
         "government nursery school bamenda station": { lat: 5.9565000, lon: 10.1598125 },
-        
+        "capitol higher institute of health sciences and beauty therapy": { lat: 5.9627135, lon: 10.1689404 },
         "solidarity higher institute of business science and technology (shibust)": { lat: 5.9526250, lon: 10.1409375 },
          // --- ÉDUCATION : ÉTABLISSEMENTS SECONDAIRES ---
         "government bilingual high school bamendankwe": { lat: 5.9385125, lon: 10.1709219 },
