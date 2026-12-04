@@ -27,6 +27,9 @@ const configBamenda = {
         "marche principal de bamenda": { lat: 5.95383, lon: 10.1509 },
         "marche alimentaire de bamenda": { lat: 5.95766, lon: 10.14755 },
         "congelcam bamenda": { lat: 5.95621, lon: 10.15132 },
+                // --- MARCHÉS PUBLICS (BAMENDA) - BLOC 1 ---
+        "marche de ntarinkon": { lat: 5.96872, lon: 10.14337 },
+        "marche principal de nkwen": { lat: 5.963158, lon: 10.16874 },
 
         // --- SANTÉ ---
         "hopital regional de bamenda": { lat: 5.95548, lon: 10.14415 },
