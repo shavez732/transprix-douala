@@ -18,21 +18,11 @@ const configNgaoundere = {
         return { moto: 1500, taxi: 1500 };
     },
 
-    lieux: {
-        "grand marche de ngaoundere": {
-            lat: 7.3208735, lon: 13.5851934, axe: true
-        },
-        "lamidat de ngaoundere": {
-            lat: 7.32094, lon: 13.58808, axe: true
-        },
-        "gare centrale de ngaoundere": {
-            lat: 7.33842, lon: 13.58976, axe: true
-        },
-        "hopital regional de ngaoundere": {
-            lat: 7.3264, lon: 13.5657, axe: true
-        },
-        "aeroport de ngaoundere": {
-            lat: 7.35906, lon: 13.56009, axe: true
-        }
+        lieux: {
+        "grand marche de ngaoundere": { lat: 7.3208735, lon: 13.5851934 },
+        "lamidat de ngaoundere": { lat: 7.32094, lon: 13.58808 },
+        "gare centrale de ngaoundere": { lat: 7.33842, lon: 13.58976 },
+        "hopital regional de ngaoundere": { lat: 7.3264, lon: 13.5657 },
+        "aeroport de ngaoundere": { lat: 7.35906, lon: 13.56009 }
     }
 };
