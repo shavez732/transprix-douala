@@ -117,18 +117,18 @@ const configBamenda = {
             
         // --- UNIVERSITÉS, LYCÉES & COLLÈGES ---
         "universite de bamenda (campus de bambili)": { lat: 6.01241, lon: 10.25744 },
-                "bamenda university of science and technology (bust)": { lat: 5.9950625, lon: 10.2180625 },
         "st louis university institute (bamenda)": { lat: 5.98149, lon: 10.17893 },
         "government bilingual high school (gbhs bamenda)": { lat: 5.96916, lon: 10.15725 },
         "presbyterian secondary school mankon": { lat: 5.94454, lon: 10.1451 },
                 // --- ÉDUCATION : UNIVERSITÉS ET ÉTABLISSEMENTS SUPÉRIEURS ---
         "catholic university of cameroon (catuc) big mankon": { lat: 5.9495644, lon: 10.1560185 },
-                "bamenda university of science and technology (bust)": { lat: 5.9950000, lon: 10.2180000 },
+         "bamenda university of science and technology (bust)": { lat: 5.9950000, lon: 10.2180000 },
             
                 // --- ÉDUCATION : ÉTABLISSEMENTS SECONDAIRES ET ÉCOLES PRIMAIRES ---
         "sacred heart college mankon": { lat: 5.97533, lon: 10.13295 },
         "cbc school manda": { lat: 5.966519, lon: 10.170580 },
         "presbyterian nursery school ntamulung church centre": { lat: 5.963051, lon: 10.159121 },
+            
         // --- ÉDUCATION : LYCÉES TECHNIQUES, GÉNÉRAUX ET ÉCOLES PUBLIQUES ---
         "government technical high school bamenda (gths nkwen)": { lat: 5.9863125, lon: 10.1678125 },
         "government bilingual high school bayelle nkwen": { lat: 5.9671875, lon: 10.1786875 },
