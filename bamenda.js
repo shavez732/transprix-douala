@@ -119,8 +119,7 @@ const configBamenda = {
         "universite de bamenda (campus de bambili)": { lat: 6.01241, lon: 10.25744 },
         "st louis university institute (bamenda)": { lat: 5.98149, lon: 10.17893 },
         "government bilingual high school (gbhs bamenda)": { lat: 5.96916, lon: 10.15725 },
-        "longla comprehensive college": { lat: 5.9708, lon: 10.14658 },
-        "presbyterian secondary school": { lat: 5.94454, lon: 10.1451 },
+        "presbyterian secondary school mankon": { lat: 5.94454, lon: 10.1451 },
                 // --- ÉDUCATION : UNIVERSITÉS ET ÉTABLISSEMENTS SUPÉRIEURS ---
         "catholic university of cameroon (catuc) big mankon": { lat: 5.9495644, lon: 10.1560185 },
                 // --- ÉDUCATION : ÉTABLISSEMENTS SECONDAIRES ET ÉCOLES PRIMAIRES ---
@@ -138,7 +137,7 @@ const configBamenda = {
         "starlight college nkwen": { lat: 5.9951750, lon: 10.2184375 },
         "st michael's academy of science and arts (s.m.a.s.a) nkwen": { lat: 5.9638750, lon: 10.1765313 },
         "government nursery school bamenda station": { lat: 5.9565000, lon: 10.1598125 },
-        "government bilingual primary school bamenda": { lat: 5.9553125, lon: 10.1588125 },
+        
         "solidarity higher institute of business science and technology (shibust)": { lat: 5.9526250, lon: 10.1409375 },
          // --- ÉDUCATION : ÉTABLISSEMENTS SECONDAIRES ---
         "government bilingual high school bamendankwe": { lat: 5.9385125, lon: 10.1709219 },
@@ -158,6 +157,11 @@ const configBamenda = {
         "fonab polytechnic nkwen": { lat: 5.9836875, lon: 10.1819375 },
         "experiential higher institute of science and technology (exhist) bamenda": { lat: 5.9536875, lon: 10.1581875 },
         "educare bilingual nursery and primary school nkwen": { lat: 5.9684375, lon: 10.1719375 },
+                // --- ÉDUCATION : ÉCOLES MATERNELLES ET PRIMAIRES ---
+        "all saints catholic bilingual nursery and primary school bayelle": { lat: 5.9643125, lon: 10.1716875 },
+        "star multipurpose nursery and primary school": { lat: 5.9533125, lon: 10.1406875 },
+        "saint agnes nursery and primary school": { lat: 5.9595625, lon: 10.1568125 },
+        "angels of bethany bilingual nursery and primary school abangoh": { lat: 5.9395625, lon: 10.1493125 },
             
             // --- ADMINISTRATIONS ---
         "conseil urbain de bamenda (bamenda urban council)": { lat: 5.97356, lon: 10.13644 },
