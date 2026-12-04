@@ -19,23 +19,11 @@ const configMaroua = {
     },
 
     lieux: {
-        "marche central de maroua": {
-            lat: 10.60421, lon: 14.33087, axe: true
-        },
-        "marche a betail de maroua": {
-            lat: 10.58596, lon: 14.32179, axe: true
-        },
-        "hotel de ville de maroua": {
-            lat: 10.58853, lon: 14.29283, axe: true
-        },
-        "hopital regional de maroua": {
-            lat: 10.6020576, lon: 14.3136658, axe: true
-        },
-        "universite de maroua (campus kongola)": {
-            lat: 10.64057, lon: 14.41454, axe: true
-        },
-        "aeroport de maroua-salak": {
-            lat: 10.4514, lon: 14.2574, axe: true
-        }
+        "marche central de maroua": { lat: 10.60421, lon: 14.33087 },
+        "marche a betail de maroua": { lat: 10.58596, lon: 14.32179 },
+        "hotel de ville de maroua": { lat: 10.58853, lon: 14.29283 },
+        "hopital regional de maroua": { lat: 10.6020576, lon: 14.3136658 },
+        "universite de maroua (campus kongola)": { lat: 10.64057, lon: 14.41454 },
+        "aeroport de maroua-salak": { lat: 10.4514, lon: 14.2574 }
     }
 };
