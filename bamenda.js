@@ -27,8 +27,45 @@ const configBamenda = {
                 // --- MARCHÉS PUBLICS (BAMENDA) - BLOC 1 ---
         "marche de ntarinkon": { lat: 5.96872, lon: 10.14337 },
         "marche principal de nkwen": { lat: 5.963158, lon: 10.16874 },
+        "marche de mile 4 nkwen": { lat: 5.99286, lon: 10.18436 },
+        // --- MARCHÉS PUBLICS & MARCHÉS DE PARCS (BAMENDA) - BLOC 2 ---
+        "marche de nkwen (yaounde park)": { lat: 5.960424, lon: 10.169202 },
+        "marche de mbengwi park": { lat: 5.955884, lon: 10.130364 },
+        "marche aux fruits (site de nkwen)": { lat: 5.974308, lon: 10.16264 },
+        "marche de bali (ntahturu park)": { lat: 5.97780, lon: 10.14320 },
+        "marche de mile 8 (muwatsu park)": { lat: 6.0102778, lon: 10.1333333 },
 
-        // --- SANTÉ ---
+                // --- SUPERMARKETS & COMMERCIAL SPACES (BAMENDA) - BLOC 7 ---
+        "samba market": { lat: 5.9391913, lon: 10.1604355 },
+        "the bunch supamarket": { lat: 5.948008, lon: 10.1675396 },
+        "njeiforbi supermarket bakery": { lat: 5.9703718, lon: 10.1749868 },
+        "keth shopping complex": { lat: 5.9735928, lon: 10.1762619 },
+        // --- MARCHÉS ET ESPACES COMMERCIAUX DE BAMENDA - BLOC 4 ---
+        "marche de ntarinkon (site food market)": { lat: 5.9545943, lon: 10.1471323 },
+        "marche de bali park": { lat: 5.97780, lon: 10.14320 },
+        "marche de mbengwi park": { lat: 5.955884, lon: 10.130364 },
+        // --- MARCHÉS DE QUARTIER ET ESPACES COMMERCIAUX - BLOC 5 ---
+        "marche de rendezvous junction": { lat: 5.969865, lon: 10.148758 },
+        "marche de hotspot junction": { lat: 5.95428, lon: 10.183893 },
+        "marche de back prison": { lat: 5.942728, lon: 10.164699 },
+
+        // --- ENGLISH-NAMED COMMERCIAL SPACES & SUPERMARKETS - BAMENDA ---
+        "new life supermarket": { lat: 5.9529042, lon: 10.1517647 },
+        // --- SUPERMARKETS & COMMERCIAL SPACES (BAMENDA) - BLOC 8 ---
+        "earlybird group international (ebg)": { lat: 5.9894321, lon: 10.1816152 },
+        "oscar shop bamenda": { lat: 5.9690917, lon: 10.1427109 },
+        "911 mini supermarket": { lat: 5.9590, lon: 10.1510 },
+        "vatican shopping": { lat: 5.9710, lon: 10.1540 },
+        // --- SHOPPING COMPLEXES & SUPERMARKETS (BAMENDA) - BLOC 9 ---
+        "menda shopping complex": { lat: 5.9840375, lon: 10.1808906 },
+        "kobi plaza building": { lat: 5.9587875, lon: 10.1484844 },
+        "tassa business center": { lat: 5.9580375, lon: 10.1483281 },
+        "new simplicity building": { lat: 5.9694125, lon: 10.1421719 },
+        "kenwood business center": { lat: 5.9805125, lon: 10.1557969 },
+        "911 mini supermarket": { lat: 5.9618375, lon: 10.1515469 },
+        "fabulous company": { lat: 5.958? , lon: 10.14? },
+
+// --- SANTÉ ---
         "hopital regional de bamenda": { lat: 5.95548, lon: 10.14415 },
         "st louis clinic": { lat: 5.98117, lon: 10.17944 },
 
