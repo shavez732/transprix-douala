@@ -75,7 +75,46 @@ const configBamenda = {
 // --- SANTÉ ---
         "hopital regional de bamenda": { lat: 5.95548, lon: 10.14415 },
         "st louis clinic": { lat: 5.98117, lon: 10.17944 },
-
+                // --- SANTÉ : HÔPITAUX, POLYCLINIQUES ET CLINIQUES DE BAMENDA ---
+        "bamenda polyclinic": { lat: 5.9459, lon: 10.13937 },
+        "military hospital up station bamenda": { lat: 5.9524759, lon: 10.1691609 },
+        "pmi district hospital bamenda (nkwen)": { lat: 5.9676649, lon: 10.1728875 },
+        "st francis of assisi hospital ntasen": { lat: 5.9903558, lon: 10.1547022 },
+        "the matins hospital": { lat: 5.9735789, lon: 10.1785116 },
+        "mezam polyclinic": { lat: 5.948872, lon: 10.1454174 },
+        "ringland medical": { lat: 5.9791453, lon: 10.1657596 },
+        "the people's health clinic bamenda": { lat: 5.9630513, lon: 10.1591213 },
+                // --- SANTÉ : HÔPITAUX, CLINIQUES ET CENTRES MÉDICAUX DE BAMENDA - BLOC SUIVANT ---
+        "st blaise catholic hospital": { lat: 5.9491875, lon: 10.1569375 },
+        "saint mary soledad catholic hospital": { lat: 5.9704375, lon: 10.1311875 },
+        "mendankwe district hospital": { lat: 5.9350625, lon: 10.1380625 },
+        "presbyterian hospital new acha annex": { lat: 5.9640625, lon: 10.1583125 },
+        "broad green clinic": { lat: 5.9628125, lon: 10.1441875 },
+        "get well medical centre ntambessi": { lat: 5.9715625, lon: 10.1703125 },
+        "medicity health clinic": { lat: 5.9676875, lon: 10.1425625 },
+        "providence polyclinic": { lat: 5.9719375, lon: 10.1736875 },
+        "abii specialist and referral foundation": { lat: 5.9628125, lon: 10.1460625 },
+        "nkwen baptist health centre": { lat: 5.9593125, lon: 10.1664375 },
+        "ntambag integrated health centre": { lat: 5.9530625, lon: 10.1586875 },
+        "azire integrated health centre": { lat: 5.9593125, lon: 10.1440625 },
+        "family foundation clinic and maternity": { lat: 5.9471875, lon: 10.1470625 },
+        "first choice medical clinic": { lat: 5.9354375, lon: 10.1439375 },
+        "mount zion clinic": { lat: 5.9606875, lon: 10.1490625 },
+                // --- SANTÉ : CLINIQUES ET CENTRES MÉDICAUX DE BAMENDA - BLOC SUIVANT ---
+        "bamenda station polyclinic (adeso clinic)": { lat: 5.9524375, lon: 10.1691875 },
+        "holistic community health centre nkwen": { lat: 5.9639375, lon: 10.1635625 },
+        "immaculate conception catholic medical center": { lat: 5.9404375, lon: 10.1398125 },
+        // --- SANTÉ : ÉTABLISSEMENTS HOSPITALIERS ET CENTRES MÉDICAUX DE BAMENDA ---
+        "acha eye hospital bamenda": { lat: 5.9640625, lon: 10.1583125 },
+        "senovia clinic": { lat: 5.9765625, lon: 10.1765625 },
+        "st pedro's healthcare clinic bangshie": { lat: 5.9665625, lon: 10.1803125 },
+        "doctor azang clinic": { lat: 5.9728125, lon: 10.1578125 },
+        "excellence health centre": { lat: 5.9484375, lon: 10.1365625 },
+        "global green health complex": { lat: 5.9928125, lon: 10.1840625 },
+                    // --- SANTÉ : CLINIQUES ET CENTRES SPÉCIALISÉS DE BAMENDA ---
+        "shalom clinic mile 1 upstation": { lat: 5.9630625, lon: 10.1590625 },
+        "st patrick health centre (food market road)": { lat: 5.9585625, lon: 10.1493125 },
+            
         // --- UNIVERSITÉS, LYCÉES & COLLÈGES ---
         "universite de bamenda (campus de bambili)": { lat: 6.01241, lon: 10.25744 },
         "st louis university institute (bamenda)": { lat: 5.98149, lon: 10.17893 },
