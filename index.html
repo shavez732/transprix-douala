@@ -228,6 +228,56 @@
     font-size: 15px;
     line-height: 1.2;
 }
+ 
+/* Bouton discret pour vider chaque champ */
+.champ-effacable {
+    position: relative;
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.champ-effacable > input,
+.champ-effacable > textarea,
+.champ-effacable > select {
+    width: 100%;
+    box-sizing: border-box;
+    padding-right: 42px !important;
+}
+
+.champ-effacable > .btn-effacer-champ {
+    position: absolute;
+    top: 50%;
+    right: 7px;
+    transform: translateY(-50%);
+    width: 27px;
+    height: 27px;
+    min-width: 27px;
+    padding: 0;
+    margin: 0;
+    border: 1px solid #d9dee3;
+    border-radius: 50%;
+    background: #f1f3f5;
+    color: #526273;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 5;
+}
+
+.champ-effacable > .btn-effacer-champ.visible {
+    display: flex;
+}
+
+.champ-effacable > .btn-effacer-champ:hover {
+    background: #e2e7eb;
+    color: #c0392b;
+}
+       
     </style> 
 </head>
 <body>
@@ -2041,5 +2091,92 @@ async function demarrerCompteur() {
 
 demarrerCompteur();
 </script>
+
+<script>
+(function() {
+    function installerBoutonsEffacement() {
+        const champs = document.querySelectorAll(
+            'input:not([type="hidden"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="image"]), textarea, form select'
+        );
+
+        champs.forEach(function(champ) {
+            if (champ.dataset.effacementInstalle === "oui") return;
+
+            // Ne pas modifier le sélecteur de ville principale.
+            if (champ.id === "selectVille") return;
+
+            // Pour les listes, il faut une option vide.
+            if (champ.tagName === "SELECT" &&
+                !Array.from(champ.options).some(option => option.value === "")) {
+                return;
+            }
+
+            champ.dataset.effacementInstalle = "oui";
+
+            const parent = champ.parentElement;
+            const wrapper = document.createElement("div");
+            wrapper.className = "champ-effacable";
+
+            parent.insertBefore(wrapper, champ);
+            wrapper.appendChild(champ);
+
+            const bouton = document.createElement("button");
+            bouton.type = "button";
+            bouton.className = "btn-effacer-champ";
+            bouton.textContent = "×";
+            bouton.setAttribute("aria-label", "Vider ce champ");
+            bouton.title = "Vider ce champ";
+            wrapper.appendChild(bouton);
+
+            function actualiserBouton() {
+                const rempli = champ.tagName === "SELECT"
+                    ? champ.value !== ""
+                    : champ.value.length > 0;
+
+                bouton.classList.toggle("visible", rempli);
+            }
+
+            champ.addEventListener("input", actualiserBouton);
+            champ.addEventListener("change", actualiserBouton);
+
+            bouton.addEventListener("click", function() {
+                champ.value = "";
+
+                champ.dispatchEvent(
+                    new Event("input", { bubbles: true })
+                );
+
+                champ.dispatchEvent(
+                    new Event("change", { bubbles: true })
+                );
+
+                if (champ.id === "searchDepart") {
+                    const liste = document.getElementById("optionsDepart");
+                    if (liste) liste.style.display = "none";
+                }
+
+                if (champ.id === "searchArrivee") {
+                    const liste = document.getElementById("optionsArrivee");
+                    if (liste) liste.style.display = "none";
+                }
+
+                champ.focus();
+                actualiserBouton();
+            });
+
+            actualiserBouton();
+        });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener(
+            "DOMContentLoaded",
+            installerBoutonsEffacement
+        );
+    } else {
+        installerBoutonsEffacement();
+    }
+})();
+</script>    
 </body>
 </html>
