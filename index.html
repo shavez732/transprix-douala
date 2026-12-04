@@ -1359,9 +1359,13 @@ const champSourceCarte = document.getElementById("sourceCarteNouveauLieu");
 
 let analyseLienEnCours = false;
 
+
 async function analyserLienCarteLieu() {
     const lien = champLienCarte.value.trim();
     const statut = document.getElementById("statutPropositionLieu");
+    const champNom = document.getElementById("nomNouveauLieu");
+    const champLat = document.getElementById("latitudeNouveauLieu");
+    const champLon = document.getElementById("longitudeNouveauLieu");
 
     if (!lien || analyseLienEnCours) return;
 
@@ -1369,6 +1373,7 @@ async function analyserLienCarteLieu() {
 
     try {
         url = new URL(lien);
+
         if (!["http:", "https:"].includes(url.protocol)) {
             throw new Error("Le lien doit commencer par https:// ou http://.");
         }
@@ -1379,8 +1384,6 @@ async function analyserLienCarteLieu() {
     }
 
     const domaine = url.hostname.toLowerCase().replace(/^www\./, "");
-
-    // Détection de la source du lien
     let source = "Autre service cartographique";
 
     if (
@@ -1420,226 +1423,120 @@ async function analyserLienCarteLieu() {
         source = "2GIS / Urbi";
     } else if (domaine === "mapy.com" || domaine.endsWith(".mapy.com")) {
         source = "Mapy.com";
-    } else if (
-        domaine.includes("mapcarta.com")
-    ) {
+    } else if (domaine.includes("mapcarta.com")) {
         source = "Mapcarta";
-    } else if (
-        domaine.includes("bing.com")
-    ) {
+    } else if (domaine.includes("bing.com")) {
         source = "Bing Maps";
-    } else if (
-        domaine.includes("mapquest.com")
-    ) {
+    } else if (domaine.includes("mapquest.com")) {
         source = "MapQuest";
-    } else if (
-        domaine.includes("wikidata.org")
-    ) {
+    } else if (domaine.includes("wikidata.org")) {
         source = "Wikidata";
-    } else if (
-        domaine.includes("wikipedia.org")
-    ) {
+    } else if (domaine.includes("wikipedia.org")) {
         source = "Wikipédia";
     }
 
     analyseLienEnCours = true;
     boutonAnalyserLien.disabled = true;
-    boutonAnalyserLien.textContent = "⏳ Extraction en cours...";
+    boutonAnalyserLien.textContent = "⏳ Résolution du lien...";
 
-    // Effacer les anciennes coordonnées pour éviter de conserver
-    // accidentellement la position d'un précédent établissement.
-    document.getElementById("latitudeNouveauLieu").value = "";
-    document.getElementById("longitudeNouveauLieu").value = "";
+    // Chaque nouvelle analyse repart de zéro.
+    champNom.value = "";
+    champLat.value = "";
+    champLon.value = "";
     champSourceCarte.value = "";
 
     statut.style.display = "block";
     statut.style.background = "#eef5fb";
     statut.style.color = "#245b80";
-    statut.textContent = "Source détectée : " + source + ". Extraction de la position du lien...";
+    statut.textContent =
+        "Source détectée : " + source +
+        ". Recherche du nom et des coordonnées auprès du service de résolution...";
 
     try {
-        let coordonneesDirectes = null;
-        let donnees = null;
+        const api =
+            "https://mapu.retiolus.net/unshortener?link=" +
+            encodeURIComponent(lien);
 
-        // Vérification des coordonnées réellement présentes dans le lien.
-        function verifierCoordonnees(latBrute, lonBrute) {
-            const lat = Number(latBrute);
-            const lon = Number(lonBrute);
-
-            if (
-                Number.isFinite(lat) &&
-                Number.isFinite(lon) &&
-                lat >= -90 && lat <= 90 &&
-                lon >= -180 && lon <= 180
-            ) {
-                return { lat, lon };
+        const reponse = await fetch(api, {
+            method: "GET",
+            cache: "no-store",
+            headers: {
+                "Accept": "application/json",
+                "Cache-Control": "no-cache"
             }
+        });
 
-            return null;
-        }
-
-        // 1. Google Maps : coordonnées de la fiche du lieu (!3d et !4d).
-        if (source === "Google Maps") {
-            const correspondance = lien.match(
-                /!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/
-            );
-
-            if (correspondance) {
-                coordonneesDirectes = verifierCoordonnees(
-                    correspondance[1],
-                    correspondance[2]
-                );
-            }
-
-            // Une recherche Google contenant explicitement une paire GPS.
-            if (!coordonneesDirectes) {
-                const valeurQuery =
-                    url.searchParams.get("query") ||
-                    url.searchParams.get("q");
-
-                if (valeurQuery) {
-                    const paire = valeurQuery.match(
-                        /^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*$/
-                    );
-
-                    if (paire) {
-                        coordonneesDirectes = verifierCoordonnees(
-                            paire[1],
-                            paire[2]
-                        );
-                    }
-                }
-            }
-        }
-
-        // 2. OpenStreetMap : marqueur explicitement placé.
-        if (source === "OpenStreetMap") {
-            const lat = url.searchParams.get("mlat");
-            const lon = url.searchParams.get("mlon");
-
-            if (lat !== null && lon !== null) {
-                coordonneesDirectes = verifierCoordonnees(lat, lon);
-            }
-        }
-
-        // 3. Résolution du lien auprès du service cartographique.
-        // Il reçoit le lien lui-même, jamais une recherche par nom.
-        try {
-            const api =
-                "https://mapu.retiolus.net/unshortener?link=" +
-                encodeURIComponent(lien);
-
-            const reponse = await fetch(api, {
-                headers: { "Accept": "application/json" }
-            });
-
-            const resultat = await reponse.json();
-
-            if (!reponse.ok || resultat.error) {
-                throw new Error(
-                    resultat.error || "Le service n'a pas pu résoudre ce lien."
-                );
-            }
-
-            donnees = resultat;
-
-         } catch (erreurAPI) {
-    // Une coordonnée explicite dans le lien reste exploitable.
-    if (!coordonneesDirectes) {
-        if (source === "Mapcarta") {
+        if (!reponse.ok) {
             throw new Error(
-                "Mapcarta nécessite encore un connecteur spécifique. " +
-                "Son lien a été détecté, mais sa position n'a pas pu être extraite."
+                "Le service de résolution a répondu avec le statut " +
+                reponse.status + "."
             );
         }
 
-        throw erreurAPI;
-    }
-}
+        const donnees = await reponse.json();
 
-        let position = coordonneesDirectes;
-
-        // 4. Si le lien ne contient pas de coordonnées directes,
-        // accepter uniquement la position résolue depuis la source.
-        if (!position) {
-            if (!donnees) {
-                throw new Error("Aucune position exploitable dans ce lien.");
-            }
-
-            // Refuser formellement les coordonnées issues de Nominatim.
-            if (donnees.nominatim === true) {
-                throw new Error(
-                    "La source a fourni une position issue d'une recherche d'adresse (Nominatim). " +
-                    "Cette position n'est pas acceptée comme position exacte. " +
-                    "Fournissez le lien direct de la fiche ou de l'épingle."
-                );
-            }
-
-            position = verifierCoordonnees(donnees.lat, donnees.long);
-
-            if (!position) {
-                throw new Error("La source n'a fourni aucune coordonnée GPS valide.");
-            }
+        if (!donnees || donnees.error) {
+            throw new Error(
+                donnees?.error || "Le service n'a fourni aucun résultat exploitable."
+            );
         }
 
-        // Le nom n'est repris que si le résolveur l'a fourni
-        // sans géocodage Nominatim.
-        if (donnees && donnees.nominatim !== true && donnees.name) {
-            document.getElementById("nomNouveauLieu").value = donnees.name;
+        // Le nom et les coordonnées doivent venir
+        // de cette même réponse du service.
+        const nom = typeof donnees.name === "string"
+            ? donnees.name.trim()
+            : "";
+
+        const lat = Number(donnees.lat);
+        const lon = Number(donnees.long);
+
+        if (!nom) {
+            throw new Error(
+                "Le service a trouvé une position, mais n'a pas identifié le nom du lieu. Aucun résultat n'est validé."
+            );
         }
 
-        const lat = position.lat;
-        const lon = position.lon;
+        if (
+            !Number.isFinite(lat) ||
+            !Number.isFinite(lon) ||
+            lat < -90 || lat > 90 ||
+            lon < -180 || lon > 180
+        ) {
+            throw new Error(
+                "Le service n'a pas fourni une paire de coordonnées GPS valide."
+            );
+        }
 
-        document.getElementById("latitudeNouveauLieu").value = lat;
-        document.getElementById("longitudeNouveauLieu").value = lon;
-
+        // Enregistrement simultané des trois informations.
+        champNom.value = nom;
+        champLat.value = lat;
+        champLon.value = lon;
         champSourceCarte.value = source;
-
-        // Préparer une entrée JavaScript sur une seule ligne.
-        const nom = document.getElementById("nomNouveauLieu").value.trim();
-
-        let ligneCode = "";
-
-        if (nom) {
-            ligneCode =
-                JSON.stringify(nom) +
-                ": { lat: " + lat +
-                ", lon: " + lon + " },";
-        }
 
         statut.style.display = "block";
         statut.style.background = "#eafaf1";
         statut.style.color = "#1e8449";
 
         statut.textContent =
-            "✅ Position extraite depuis " + source +
+            "✅ Lieu identifié par " + source +
+            " — Nom : " + nom +
             " — Latitude : " + lat +
             " — Longitude : " + lon +
-            (nom
-                ? " — Code : " + ligneCode
-                : " — Nom non fourni : saisissez le nom du lieu.");
-
-        // Mapcarta n'est pas annoncé comme fournisseur pris en charge
-        // par le résolveur actuel : ne jamais simuler une extraction.
-        if (source === "Mapcarta" && !coordonneesDirectes && !donnees) {
-            throw new Error(
-                "La résolution Mapcarta nécessite un connecteur spécifique. " +
-                "Aucune coordonnée n'a été inventée."
-            );
-        }
+            " — Les trois informations proviennent du même résultat de résolution.";
 
     } catch (erreur) {
-        document.getElementById("latitudeNouveauLieu").value = "";
-        document.getElementById("longitudeNouveauLieu").value = "";
+        // En cas d'échec, aucun ancien résultat ne doit subsister.
+        champNom.value = "";
+        champLat.value = "";
+        champLon.value = "";
         champSourceCarte.value = "";
 
         statut.style.display = "block";
         statut.style.background = "#fdecea";
         statut.style.color = "#c0392b";
         statut.textContent =
-            "❌ Extraction refusée : " + erreur.message +
-            " Aucune coordonnée n'a été enregistrée.";
+            "❌ Extraction non validée : " + erreur.message +
+            " Vérifiez le lien ou renseignez les informations manuellement.";
     } finally {
         analyseLienEnCours = false;
         boutonAnalyserLien.disabled = false;
