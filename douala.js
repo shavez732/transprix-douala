@@ -451,7 +451,7 @@ const configDouala = {
         "spar akwa (boulevard de la liberté)": { lat: 4.0515, lon: 9.7005, axe: true },
         "carrefour elf village (zone industrielle bassa)": { lat: 4.0280, lon: 9.7480, axe: true },
         "carrefour pk8 (entrée université)": { lat: 4.0560, lon: 9.7560, axe: true },
-        "carrefour pk10 (marché / génie militaire)": { lat: 4.0620, lon: 9.7680, axe: true },
+        "carrefour pk10 (marché / génie militaire)": { lat: 4.0499273, lon: 9.775172 },
         "carrefour vallée bessengué": { lat: 4.0535, lon: 9.7135, axe: true }
     }
 };
