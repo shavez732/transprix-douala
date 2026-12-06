@@ -1247,18 +1247,24 @@ async function calculerPrix() {
   document.getElementById("blocOfficiel").style.display =
     off ? "block" : "none";
 
+  
   if (off) {
     document.getElementById("prixMotoOfficiel").innerText =
       "🏍 Moto : " + off.moto + " FCFA";
 
     document.getElementById("prixTaxiOfficiel").innerText =
       "🚖 Taxi : " + off.taxi + " FCFA";
-      
+  }
+
   // Préparer la proposition ou la correction du tarif officiel.
   const actionTarif = document.getElementById("actionProposerTarif");
   const boutonTarif = document.getElementById("btnOuvrirPropositionTarif");
+  const formulaireTarif = document.getElementById("formPropositionTarif");
 
   actionTarif.style.display = "block";
+
+  // Réinitialiser avant de remplir les informations du trajet.
+  formulaireTarif.reset();
 
   document.getElementById("villePropositionTarif").value =
     villesConfig[villeActive].nom;
@@ -1282,9 +1288,7 @@ async function calculerPrix() {
           "📢 Proposer un tarif officiel pour ce trajet";
 
   document.getElementById("formulaireTarifOfficiel").style.display = "none";
-  document.getElementById("formPropositionTarif").reset();
 
-  }
 
   // Un seul cadre pour les deux moteurs estimés.
   const blocEstime = document.getElementById("blocEstime");
@@ -1889,6 +1893,23 @@ const traductionsTP = {
     "📢 Un trajet manquant ou un prix différent ?": "📢 Missing route or a different price?",
     "Ex: Yassa -> Bonabéri (Moto 600, Taxi 700)": "E.g. Yassa -> Bonabéri (Motorbike 600, Taxi 700)",
     "Envoyer ma suggestion": "Send my suggestion",
+    
+    "📢 Proposer un tarif officiel pour ce trajet": "📢 Suggest an official fare for this route",
+    "✏️ Proposer une correction ou un autre tarif": "✏️ Suggest a correction or alternative fare",
+    "✏️ Proposer une correction du tarif officiel": "✏️ Suggest a correction to the official fare",
+    "📢 Proposition de tarif officiel": "📢 Official fare proposal",
+    "🏍️ Tarif Moto (FCFA) :": "🏍️ Motorbike fare (FCFA):",
+    "🚖 Tarif Taxi (FCFA) :": "🚖 Taxi fare (FCFA):",
+    "Ex : 500": "E.g. 500",
+    "Ex : 700": "E.g. 700",
+    "Envoyer ma proposition": "Send my proposal",
+    "Correction ou proposition alternative de tarif": "Correction or alternative fare proposal",
+    "Proposition d'un nouveau tarif officiel": "Proposal for a new official fare",
+    "Merci ! Votre proposition a été envoyée pour vérification.": "Thank you! Your proposal has been sent for review.",
+    "Erreur lors de l'envoi. Réessayez.": "Error sending your proposal. Please try again.",
+    "Connexion impossible. Vérifiez votre Internet.": "Connection failed. Please check your internet connection.",
+    "⏳ Envoi en cours...": "⏳ Sending..."
+
     "🤝 Soutenir TransPrix Cameroun": "🤝 Support TransPrix Cameroon",
     "Aidez-nous à financer la maintenance et à étendre la couverture géographique (Bafoussam, Bamenda, Garoua...) Dès 100F.": "Help us fund maintenance and expand geographical coverage (Bafoussam, Bamenda, Garoua...) From 100 FCFA.",
     "👆 Toucher pour afficher": "👆 Tap to reveal",
