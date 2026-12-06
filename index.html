@@ -49,27 +49,39 @@
     text-align: center;
 }
 
+
 .lieu-proposition summary {
-    display: inline-block;
-    padding: 8px 12px;
-    border: 1px solid #e0e6ed;
-    border-radius: 20px;
-    background: #f7f9fa;
-    color: #526273;
-    font-size: 12px;
-    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 2px solid #d35400;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #f39c12, #e67e22);
+    color: white;
+    font-size: 15px;
+    font-weight: 800;
     cursor: pointer;
     list-style: none;
+    box-shadow: 0 4px 10px rgba(211, 84, 0, 0.25);
+    transition: 0.2s ease;
 }
 
 .lieu-proposition summary::-webkit-details-marker {
     display: none;
 }
 
+.lieu-proposition summary:hover {
+    background: #d35400;
+}
+
 .lieu-proposition[open] summary {
-    background: #fef5e7;
-    border-color: #fad7a0;
-    color: #d35400;
+    background: #d35400;
+    border-color: #a84300;
+    color: white;
 }
 
 .lieu-proposition-contenu {
@@ -510,7 +522,35 @@
     
 <!-- PROPOSITION D'UN NOUVEAU LIEU -->
 <details class="lieu-proposition" id="blocPropositionLieu">
-    <summary>🗺️🌐 Proposer un nouveau lieu</summary>
+    
+<summary>
+    <svg width="42" height="42" viewBox="0 0 64 64"
+         xmlns="http://www.w3.org/2000/svg"
+         aria-hidden="true">
+        <!-- Carte pliée -->
+        <path d="M6 19 L22 13 L42 19 L58 13 V47 L42 53 L22 47 L6 53 Z"
+              fill="#EAF4FF"
+              stroke="#526273"
+              stroke-width="2.5"
+              stroke-linejoin="round"/>
+        <path d="M22 13 V47 M42 19 V53"
+              fill="none"
+              stroke="#91A8BE"
+              stroke-width="2"/>
+
+        <!-- Repère rouge avec trou blanc -->
+        <path d="M34 5 C26.8 5 21 10.8 21 18
+                 C21 27.5 34 42 34 42
+                 C34 42 47 27.5 47 18
+                 C47 10.8 41.2 5 34 5 Z"
+              fill="#E53935"
+              stroke="#B71C1C"
+              stroke-width="1.5"/>
+        <circle cx="34" cy="18" r="4.5" fill="white"/>
+    </svg>
+    <span>Proposer un nouveau lieu</span>
+</summary>
+
 
     <div class="lieu-proposition-contenu">
         <button
@@ -1934,6 +1974,7 @@ const traductionsTP = {
     "📢 Un trajet manquant ou un prix différent ?": "📢 Missing route or a different price?",
     "Ex: Yassa -> Bonabéri (Moto 600, Taxi 700)": "E.g. Yassa -> Bonabéri (Motorbike 600, Taxi 700)",
     "Envoyer ma suggestion": "Send my suggestion",
+    "Proposer un nouveau lieu": "Suggest a new place",
     
     "📢 Proposer un tarif officiel pour ce trajet": "📢 Suggest an official fare for this route",
     "✏️ Proposer une correction ou un autre tarif": "✏️ Suggest a correction or alternative fare",
