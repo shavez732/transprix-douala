@@ -1187,14 +1187,41 @@ async function estimerTrajetValhalla(departKey, arriveeKey) {
 }
 
     
+
 function filtrerQuartiers(type) {
-      const input = document.getElementById("search" + type), box = document.getElementById("options" + type), txt = normaliser(input.value);
-     if (txt === "admincsv") {
-    document.getElementById("btnExportOSRM").style.display = "block";
-    box.style.display = "none";
-    return;
-  }
-    function masquerResultatsSiTrajetModifie() {
+    const input = document.getElementById("search" + type);
+    const box = document.getElementById("options" + type);
+    const txt = normaliser(input.value);
+
+    if (txt === "admincsv") {
+        document.getElementById("btnExportOSRM").style.display = "block";
+        box.style.display = "none";
+        return;
+    }
+
+    box.innerHTML = "";
+
+    if (!txt) {
+        box.style.display = "none";
+        return;
+    }
+
+    const matchs = listeQuartiers.filter(q => normaliser(q).includes(txt));
+
+    box.style.display = matchs.length ? "block" : "none";
+
+    matchs.forEach(q => {
+        const div = document.createElement("div");
+        div.innerText = q;
+        div.onclick = () => {
+            input.value = q;
+            box.style.display = "none";
+        };
+        box.appendChild(div);
+    });
+}
+
+function masquerResultatsSiTrajetModifie() {
     document.getElementById("resultatBox").style.display = "none";
     document.getElementById("blocOfficiel").style.display = "none";
     document.getElementById("blocEstime").style.display = "none";
@@ -1203,17 +1230,7 @@ function filtrerQuartiers(type) {
 
     textePartageGlobal = "";
 }
-    box.innerHTML = "";
-    if (!txt) { box.style.display = "none"; return; }
-    const matchs = listeQuartiers.filter(q => normaliser(q).includes(txt));
-    box.style.display = matchs.length ? "block" : "none";
-    matchs.forEach(q => {
-        const div = document.createElement("div");
-        div.innerText = q;
-        div.onclick = () => { input.value = q; box.style.display = "none"; };
-        box.appendChild(div);
-    });
-}
+
 
 document.addEventListener("click", (e) => {
     if (e.target && !e.target.id.startsWith("search")) {
