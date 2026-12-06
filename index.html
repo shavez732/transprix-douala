@@ -400,13 +400,19 @@
     <button id="btnPWAInstall" class="btn-pwa">📲 Installer l'application sur mon écran</button>
     <label for="searchDepart">📍 Lieu de Départ :</label>
     <div class="search-container">
-        <input type="text" id="searchDepart" placeholder="Entrez le point de départ..." oninput="filtrerQuartiers('Depart')" autocomplete="off">
+        <input type="text" id="searchDepart"
+    placeholder="Entrez le point de départ..."
+    oninput="masquerResultatsSiTrajetModifie(); filtrerQuartiers('Depart')"
+    autocomplete="off">
         <div id="optionsDepart" class="options-list"></div>
     </div>
     <button type="button" class="btn-swap" onclick="inverserLieux()">🔄 Inverser Départ et Arrivée</button>
     <label for="searchArrivee">🏁 Lieu d'Arrivée :</label>
     <div class="search-container">
-        <input type="text" id="searchArrivee" placeholder="Entrez la destination..." oninput="filtrerQuartiers('Arrivee')" autocomplete="off">
+        <input type="text" id="searchArrivee"
+    placeholder="Entrez la destination..."
+    oninput="masquerResultatsSiTrajetModifie(); filtrerQuartiers('Arrivee')"
+    autocomplete="off">
         <div id="optionsArrivee" class="options-list"></div>
     </div>
     <button onclick="calculerPrix()">Afficher les Tarifs</button>
@@ -426,12 +432,17 @@
         </div>
 
         <div id="formulaireTarifOfficiel" class="suggestion-box"
-            style="display:none; margin:12px 0;">
+    style="display:none; margin:12px 0;">
 
-            <h3 id="titreFormulaireTarif"
-                style="font-size:15px; color:#2c3e50;">
-                📢 Proposition de tarif officiel
-            </h3>
+    <button
+        type="button"
+        class="lieu-proposition-fermer"
+        aria-label="Fermer le formulaire"
+        onclick="fermerFormulaireTarif()">
+        ×
+    </button>
+
+    <h3 id="titreFormulaireTarif"
 
             <p id="resumeTrajetTarif"
                 style="font-size:13px; color:#555;"></p>
@@ -1183,6 +1194,15 @@ function filtrerQuartiers(type) {
     box.style.display = "none";
     return;
   }
+    function masquerResultatsSiTrajetModifie() {
+    document.getElementById("resultatBox").style.display = "none";
+    document.getElementById("blocOfficiel").style.display = "none";
+    document.getElementById("blocEstime").style.display = "none";
+    document.getElementById("actionProposerTarif").style.display = "none";
+    document.getElementById("formulaireTarifOfficiel").style.display = "none";
+
+    textePartageGlobal = "";
+}
     box.innerHTML = "";
     if (!txt) { box.style.display = "none"; return; }
     const matchs = listeQuartiers.filter(q => normaliser(q).includes(txt));
@@ -1780,6 +1800,10 @@ function ouvrirFormulaireTarif() {
         behavior: "smooth",
         block: "center"
     });
+}
+
+function fermerFormulaireTarif() {
+    document.getElementById("formulaireTarifOfficiel").style.display = "none";
 }
 
 document.getElementById("formPropositionTarif").addEventListener("submit", async function(e) {
