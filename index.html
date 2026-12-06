@@ -416,6 +416,51 @@
             <div id="prixMotoOfficiel" class="price-line">🏍️ Moto : -- FCFA</div>
             <div id="prixTaxiOfficiel" class="price-line">🚖 Taxi : -- FCFA</div>
         </div>  
+        
+        <div id="actionProposerTarif" style="display:none; margin:10px 0;">
+            <button type="button" id="btnOuvrirPropositionTarif"
+                onclick="ouvrirFormulaireTarif()"
+                style="background:#2874a6;">
+                📢 Proposer un tarif officiel pour ce trajet
+            </button>
+        </div>
+
+        <div id="formulaireTarifOfficiel" class="suggestion-box"
+            style="display:none; margin:12px 0;">
+
+            <h3 id="titreFormulaireTarif"
+                style="font-size:15px; color:#2c3e50;">
+                📢 Proposition de tarif officiel
+            </h3>
+
+            <p id="resumeTrajetTarif"
+                style="font-size:13px; color:#555;"></p>
+
+            <form id="formPropositionTarif">
+                <input type="hidden" name="type_proposition" id="typePropositionTarif">
+                <input type="hidden" name="ville" id="villePropositionTarif">
+                <input type="hidden" name="depart" id="departPropositionTarif">
+                <input type="hidden" name="arrivee" id="arriveePropositionTarif">
+
+                <label for="propositionMoto">🏍️ Tarif Moto (FCFA) :</label>
+                <input type="number" id="propositionMoto" name="tarif_moto"
+                    min="0" step="50" placeholder="Ex : 500">
+
+                <label for="propositionTaxi">🚖 Tarif Taxi (FCFA) :</label>
+                <input type="number" id="propositionTaxi" name="tarif_taxi"
+                    min="0" step="50" placeholder="Ex : 700" required>
+
+                <button type="submit" id="btnEnvoyerTarif"
+                    style="background:#2874a6; margin-top:10px;">
+                    Envoyer ma proposition
+                </button>
+
+                <div id="statutPropositionTarif"
+                    style="display:none; font-size:13px; font-weight:bold; margin-top:8px; text-align:center;">
+                </div>
+            </form>
+        </div>
+
 <div id="blocEstime" class="card-tarif card-estime" style="display: none;">
     <div class="card-title" style="color: #d68910;">
         🗺️ Tarif Estimé — Comparaison des itinéraires
@@ -454,7 +499,7 @@
     
 <!-- PROPOSITION D'UN NOUVEAU LIEU -->
 <details class="lieu-proposition" id="blocPropositionLieu">
-    <summary>📌🗺️🌐 Proposer un nouveau lieu</summary>
+    <summary>🗺️🌐 Proposer un nouveau lieu</summary>
 
     <div class="lieu-proposition-contenu">
         <button
@@ -1208,6 +1253,37 @@ async function calculerPrix() {
 
     document.getElementById("prixTaxiOfficiel").innerText =
       "🚖 Taxi : " + off.taxi + " FCFA";
+      
+  // Préparer la proposition ou la correction du tarif officiel.
+  const actionTarif = document.getElementById("actionProposerTarif");
+  const boutonTarif = document.getElementById("btnOuvrirPropositionTarif");
+
+  actionTarif.style.display = "block";
+
+  document.getElementById("villePropositionTarif").value =
+    villesConfig[villeActive].nom;
+
+  document.getElementById("departPropositionTarif").value = d;
+  document.getElementById("arriveePropositionTarif").value = a;
+
+  document.getElementById("resumeTrajetTarif").innerText =
+    villesConfig[villeActive].nom + " : " + d + " → " + a;
+
+  document.getElementById("typePropositionTarif").value =
+    off ? "Correction ou proposition alternative de tarif" :
+          "Proposition d'un nouveau tarif officiel";
+
+  document.getElementById("titreFormulaireTarif").innerText =
+    off ? "✏️ Proposer une correction du tarif officiel" :
+          "📢 Proposer un tarif officiel pour ce trajet";
+
+  boutonTarif.innerText =
+    off ? "✏️ Proposer une correction ou un autre tarif" :
+          "📢 Proposer un tarif officiel pour ce trajet";
+
+  document.getElementById("formulaireTarifOfficiel").style.display = "none";
+  document.getElementById("formPropositionTarif").reset();
+
   }
 
   // Un seul cadre pour les deux moteurs estimés.
@@ -1690,6 +1766,60 @@ document.getElementById("formSuggestion").addEventListener("submit", async funct
     }
     btn.disabled = false; btn.innerText = "Envoyer ma suggestion";
 });
+    
+function ouvrirFormulaireTarif() {
+    const formulaire = document.getElementById("formulaireTarifOfficiel");
+
+    formulaire.style.display = "block";
+
+    formulaire.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
+
+document.getElementById("formPropositionTarif").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const formulaire = this;
+    const bouton = document.getElementById("btnEnvoyerTarif");
+    const statut = document.getElementById("statutPropositionTarif");
+
+    bouton.disabled = true;
+    bouton.innerText = "⏳ Envoi en cours...";
+    statut.style.display = "none";
+
+    try {
+        const reponse = await fetch("https://formspree.io/f/xgawglkj", {
+            method: "POST",
+            body: new FormData(formulaire),
+            headers: { "Accept": "application/json" }
+        });
+
+        statut.style.display = "block";
+
+        if (reponse.ok) {
+            statut.style.color = "#27ae60";
+            statut.innerText =
+                "✅ Merci ! Votre proposition a été envoyée pour vérification.";
+
+            formulaire.reset();
+        } else {
+            statut.style.color = "#e74c3c";
+            statut.innerText = "❌ Erreur lors de l'envoi. Réessayez.";
+        }
+
+    } catch (erreur) {
+        statut.style.display = "block";
+        statut.style.color = "#e74c3c";
+        statut.innerText =
+            "❌ Connexion impossible. Vérifiez votre Internet.";
+    }
+
+    bouton.disabled = false;
+    bouton.innerText = "Envoyer ma proposition";
+});
+
 document.getElementById("formContactIndependant").addEventListener("submit", async function(e) {
     e.preventDefault();
 
