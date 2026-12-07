@@ -483,9 +483,9 @@ const configBamenda = {
 "Mbachongwa Integrated Health Centre Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
 "Mulang Integrated Health Centre Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
 "Ntankah Integrated Health Centre Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
-            1. https://www.google.com/maps/search/?api=1&query=CECDESA+Clinic+Mile+4+Nkwen+Bamenda
-2. https://www.google.com/maps/search/?api=1&query=Sisters+Servants+of+Mary+Ministers+to+the+Sick+Alakuma+Mankon+Bamenda
-3. https://www.google.com/maps/search/?api=1&query=PHC+Ntamulung+Bamenda
+            "CECDESA Clinic Mile 4 Nkwen Bamenda": { lat: 5.989364, lon: 10.181163 },
+"Sisters Servants of Mary Ministers to the Sick Alakuma Mankon Bamenda": { lat: 5.9629901, lon: 10.133080399999999 },
+"PHC Ntamulung Bamenda": { lat: 5.9640754, lon: 10.1542747 },
             // --- JUSTICE : GRANDES JURIDICTIONS ET INSTITUTIONS JUDICIAIRES ---
             "Court of Appeal North West Region Up Station Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
 "High Court of Mezam Up Station Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
