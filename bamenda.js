@@ -104,6 +104,9 @@ const configBamenda = {
 "Tchoubou Market Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
 "Avenue Fonstar Market Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
 "Akumbele Market Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+ "Mezam Shopping Mall MSM237 Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"Bamenda Regional Handicraft Village Mile 4 Nkwen": { lat: 5.9842454, lon: 10.186185799999999 },
+"UBA-Commerce Mile 5 Nkwen Bamenda": { lat: 5.9542582, lon: 10.1471089 },
 // --- SANTÉ ---
         "hopital regional de bamenda": { lat: 5.95548, lon: 10.14415 },
         "st louis clinic": { lat: 5.98117, lon: 10.17944 },
