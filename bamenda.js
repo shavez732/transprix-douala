@@ -251,6 +251,68 @@ const configBamenda = {
 "Taxation Building DGI Bamenda Cameroon": { lat: 5.9565472999999995, lon: 10.158985099999999 },
 "North West Regional Delegation National Security Bamenda": { lat: 5.9512979999999995, lon: 10.165240899999999 },
 "Commissariat Central Central Police Station Bamenda": { lat: 5.9553306, lon: 10.1566177 },
+// --- ADMINISTRATIONS PUBLIQUES : AUTRES DÉLÉGATIONS RÉGIONALES ---
+        "MINJEC Regional Delegation North West Bamenda Cameroon": { lat: 5.9524938, lon: 10.1579135 },
+"Regional Delegation of Labour and Social Security Bamenda Cameroon": { lat: 5.9558155, lon: 10.1597229 },
+"Regional Delegation of Livestock Fisheries and Animal Industries MINEPIA Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"Regional Delegation of Forestry and Wildlife MINFOF Bamenda Cameroon": { lat: 5.9500715, lon: 10.1659141 },
+"Regional Delegation of Tourism and Leisure MINTOUL Bamenda Cameroon": { lat: 5.9496018, lon: 10.1668711 },
+"Regional Delegation of Arts and Culture MINAC Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"Regional Delegation of Small and Medium Sized Enterprises MINPMEESA Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+            // --- ADMINISTRATIONS PUBLIQUES : AGRICULTURE, EMPLOI, AFFAIRES SOCIALES ET POSTES ---
+            "Regional Delegation of Agriculture and Rural Development MINADER Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"MINADER Regional Cooperative Registry Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"Regional Delegation of Employment and Vocational Training MINEFOP Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"MINEFOP Divisional Delegation Mezam Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"Regional Delegation of Social Affairs MINAS Bamenda Cameroon": { lat: 5.9447358, lon: 10.1713372 },
+"Regional Delegation of Womens Empowerment and the Family MINPROFF Bamenda Cameroon": { lat: 5.954714399999999, lon: 10.1583399 },
+"Regional Delegation of Posts and Telecommunications MINPOSTEL Bamenda Cameroon": { lat: 5.9482854, lon: 10.169069799999999 },
+            // --- ADMINISTRATIONS PUBLIQUES : ÉDUCATION, RECHERCHE ET ORGANISMES PUBLICS ---
+            "Regional Delegation of Basic Education MINEDUB Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"North West Regional Delegation of Secondary Education MINESEC Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"Regional Delegation of Scientific Research and Innovation MINRESI Bamenda Cameroon": { lat: 5.9486528, lon: 10.1669448 },
+"APME North West Branch Office Bamenda Cameroon": { lat: 5.9539947, lon: 10.1616236 },
+            // --- ADMINISTRATIONS PUBLIQUES : ÉLECTIONS, COMMUNICATION, FONCIER ET ENVIRONNEMENT ---
+
+ "ELECAM North West Regional Delegation New Road GRA Bamenda Cameroon": { lat: 5.9603889, lon: 10.1544024 },
+"ELECAM Mezam Divisional Agency Sonac Street Bamenda Cameroon": { lat: 5.9607898, lon: 10.1533088 },
+"MINCOM Regional Delegation North West Customs Street Up Station Bamenda": { lat: 5.9542582, lon: 10.1471089 },
+"MINDCAF Regional Delegation North West Bamenda Station Cameroon": { lat: 5.9603081, lon: 10.1542581 },
+"MINEPDED Regional Delegation North West Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+            // --- ADMINISTRATIONS PUBLIQUES : AGRICULTURE, ÉLEVAGE, DÉVELOPPEMENT RURAL ET DOUANES ---
+            "North West Customs Sector Sonac Street Bamenda Cameroon": { lat: 5.960119499999999, lon: 10.1542076 },
+"MINADER Cooperatives Common Initiative Groups Registry Bamenda Cameroon": { lat: 5.948982399999999, lon: 10.1682319 },
+"MINEPIA Regional Delegation Bamenda Cameroon": { lat: 5.9603081, lon: 10.1542581 },
+"CDENO North West Development Fund Veterinary Junction Bamenda": { lat: 5.9564875, lon: 10.1601719 },
+"MIDENO Ayaba Street Old Town Bamenda Cameroon": { lat: 5.953564, lon: 10.1582583 },
+"Centre de Fiscalite Locale et des Particuliers Bamenda DGI": { lat: 5.9542582, lon: 10.1471089 },
+            // --- SERVICES PUBLICS : SÉCURITÉ SOCIALE, POSTES, TÉLÉCOMMUNICATIONS ET MÉDIAS ---
+            "CNPS Centre de Prevoyance Sociale Bamenda Cameroon": { lat: 5.467257399999999, lon: 10.4175603 },
+"CAMTEL Agency Commercial Avenue Bamenda Cameroon": { lat: 5.954917099999999, lon: 10.1506286 },
+"CAMPOST Post Office Sonac Street Bamenda Cameroon": { lat: 5.9598581, lon: 10.155445199999999 },
+"CAMPOST Post Office Up Station Bamenda Cameroon": { lat: 5.9466193999999994, lon: 10.1638995 },
+"CAMPOST Post Office Nkwen Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"CRTV North West Regional Station Bamenda Cameroon": { lat: 5.9503075999999995, lon: 10.1672244 },
+            // --- SERVICES PUBLICS : DISTRIBUTION D'EAU ET D'ÉLECTRICITÉ ---
+            "CAMWATER Commercial Agency Up Station Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"ENEO Bamenda Headquarters Ntarinkon Cameroon": { lat: 5.9695366, lon: 10.1377782 },
+"ENEO Cow Street Agency Nkwen Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"ENEO Up Station Office Bafoussam Road Bamenda Cameroon": { lat: 5.9465008, lon: 10.1630332 },
+// --- INFRASTRUCTURES PUBLIQUES : ÉQUIPEMENTS MUNICIPAUX ET ASSAINISSEMENT ---
+            "Bamenda Municipal Library Library and Information Centre Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"Bamenda Municipal Abattoir Mile 4 Nkwen Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"The Empire Group Corporation TEGCO Bamenda Cameroon": { lat: 5.9466830999999996, lon: 10.176433399999999 },
+"Bamenda City Council Parking Control Office Cameroon": { lat: 5.955672, lon: 10.1509827 },
+   // --- SÉCURITÉ PUBLIQUE : SECOURS, GENDARMERIE ET ADMINISTRATION PÉNITENTIAIRE ---
+"Bamenda Fire Station Army Rescue Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"North West Gendarmerie Legion Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"Bamenda Central Prison Cameroon": { lat: 5.9425048, lon: 10.1654251 },
+            // --- CULTURE ET ÉQUIPEMENTS CIVIQUES : MUSÉES, BIBLIOTHÈQUES ET CENTRES CULTURELS ---
+            "Mankon Museum Mankon Palace Bamenda Cameroon": { lat: 6.0031479999999995, lon: 10.1044017 },
+"Alliance Francaise de Bamenda Cameroon": { lat: 5.9577582, lon: 10.1603573 },
+"Bamenda Congress Hall Bamenda Cameroon": { lat: 5.9549088, lon: 10.150193699999999 },
+"Bamenda I Council Library Atougoulah Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+            
         // --- SPORTS & LOISIRS ---
         "stade municipal de bamenda": { lat: 5.95636, lon: 10.14982 },
         "prescafe bamenda": { lat: 5.95672, lon: 10.15124 },
