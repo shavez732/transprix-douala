@@ -227,7 +227,14 @@ const configBamenda = {
 "higher institute for professional development and training (hipdet)": { lat: 5.9630513, lon: 10.159121299999999 },
             
             // --- ADMINISTRATIONS ---
-        "conseil urbain de bamenda (bamenda urban council)": { lat: 5.97356, lon: 10.13644 },
+"conseil urbain de bamenda (bamenda urban council)": { lat: 5.97356, lon: 10.13644 },
+"Governor's Office Bamenda Cameroon": { lat: 5.9521216, lon: 10.1677454 },
+"Mezam Senior Divisional Officer Office Bamenda Cameroon": { lat: 5.952353899999999, lon: 10.1652527 },
+"Bamenda I Council Up Station Cameroon": { lat: 7.369721999999999, lon: 12.354721999999999 },
+"Bamenda II Council Mankon Cameroon": { lat: 5.9785914, lon: 10.117528 },
+"Bamenda III Council Mile 4 Nkwen Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"Bamenda I Divisional Office Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"Bamenda II Divisional Office Cameroon": { lat: 5.9542582, lon: 10.1471089 },
 
         // --- SPORTS & LOISIRS ---
         "stade municipal de bamenda": { lat: 5.95636, lon: 10.14982 },
