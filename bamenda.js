@@ -74,7 +74,6 @@ const configBamenda = {
         // --- SUPERMARKETS & COMMERCIAL SPACES (BAMENDA) - BLOC 8 ---
         "earlybird group international (ebg)": { lat: 5.9894321, lon: 10.1816152 },
         "oscar shop bamenda": { lat: 5.9690917, lon: 10.1427109 },
-        "911 mini supermarket": { lat: 5.9590, lon: 10.1510 },
         "vatican shopping": { lat: 5.9710, lon: 10.1540 },
         // --- SHOPPING COMPLEXES & SUPERMARKETS (BAMENDA) - BLOC 9 ---
         "menda shopping complex": { lat: 5.9840375, lon: 10.1808906 },
@@ -159,19 +158,14 @@ const configBamenda = {
         "shalom clinic mile 1 upstation": { lat: 5.9630625, lon: 10.1590625 },
         "st patrick health centre (food market road)": { lat: 5.9585625, lon: 10.1493125 },
             // --- ÉDUCATION : LYCÉES PUBLICS ET GRANDS ÉTABLISSEMENTS SECONDAIRES GÉNÉRAUX ---
-            "Government Bilingual High School Down Town Bamenda": { lat: 5.9542582, lon: 10.1471089 },
-"Government Bilingual High School Atiela Bamenda": { lat: 5.9542582, lon: 10.1471089 },
-"Christ The King High School Nkwen Bamenda": { lat: 5.9542582, lon: 10.1471089 },
+            
 "Baptist Comprehensive High School Nkwen Bamenda": { lat: 5.960541399999999, lon: 10.164644599999999 },
 "St Pauls College Nkwen Bamenda": { lat: 5.9741507, lon: 10.1807222 },
-"St Michaels Academy of Sciences and Arts Nkwen Bamenda": { lat: 5.9542582, lon: 10.1471089 },
-            // --- ÉDUCATION : ÉTABLISSEMENTS SECONDAIRES TECHNIQUES ET PROFESSIONNELS ---
-            "Government Technical High School Bamendankwe Bamenda": { lat: 5.9542582, lon: 10.1471089 },
-"Presbyterian School of Science and Technology PSSTI Bamenda": { lat: 5.9542582, lon: 10.1471089 },
+// --- ÉDUCATION : ÉTABLISSEMENTS SECONDAIRES TECHNIQUES ET PROFESSIONNELS ---
+    
 // --- ÉDUCATION : UNIVERSITÉS D'ÉTAT ET GRANDES ÉCOLES PUBLIQUES ---
             "The University of Bamenda Main Campus Bambili Cameroon": { lat: 6.011006699999999, lon: 10.259008 },
         // --- UNIVERSITÉS, LYCÉES & COLLÈGES ---
-        "universite de bamenda (campus de bambili)": { lat: 6.01241, lon: 10.25744 },
         "st louis university institute (bamenda)": { lat: 5.98149, lon: 10.17893 },
         "government bilingual high school (gbhs bamenda)": { lat: 5.96916, lon: 10.15725 },
         "presbyterian secondary school mankon": { lat: 5.94454, lon: 10.1451 },
@@ -181,7 +175,6 @@ const configBamenda = {
 // --- ÉDUCATION : ÉCOLES PUBLIQUES SPÉCIALISÉES ET CENTRES DE FORMATION ---
             "National Cooperative College EFSC Bamenda": { lat: 5.9453719, lon: 10.1344849 },
 "Ecole des Infirmiers Diplomes d'Etat Bamenda": { lat: 5.9542582, lon: 10.1471089 },
-"Ecole des Sages Femmes Bamenda": { lat: 4.110294, lon: 9.6474387 },
 "Ecole des Techniciens Medico Sanitaires Bamenda": { lat: 5.9630513, lon: 10.159121299999999 },
             "Ecole Publique Les Champions Ntenefor Up Station Bamenda": { lat: 5.952704499999999, lon: 10.175557 },
 "Government Primary School Ngomgham Bamenda": { lat: 5.9750245, lon: 10.137950799999999 },
@@ -234,8 +227,6 @@ const configBamenda = {
         "angels of bethany bilingual nursery and primary school abangoh": { lat: 5.9395625, lon: 10.1493125 },
                 // --- ÉDUCATION : NOUVELLES ÉCOLES ET INSTITUTS GÉOLOCALISÉS ---
         "catholic school njimafor": { lat: 5.9360625, lon: 10.1366875 },
-        "cbc primary school mile 3 nkwen": { lat: 5.9793125, lon: 10.1805625 },
-        "pauls computer higher institute of technology": { lat: 5.9913125, lon: 10.1201875 },
         "cbc school musang": { lat: 5.96747, lon: 10.14700 },
         "nacho bilingual comprehensive high school": { lat: 5.94239, lon: 10.15019 },
         "presbyterian secondary school nkwen": { lat: 5.99644, lon: 10.16132 },
@@ -365,7 +356,6 @@ const configBamenda = {
 "Banque Atlantique Bamenda Commercial Avenue": { lat: 5.9591544999999995, lon: 10.1518897 },
 "BICEC Bank Bamenda Cameroon": { lat: 5.9576987, lon: 10.1513972 },
 "CCA Bank Savannah Junction Bamenda": { lat: 5.9535073, lon: 10.1554068 },
-"General Bank of Cameroon Bamenda Commercial Avenue": { lat: 5.9557262, lon: 10.1517691 },
         // --- LIEUX DE CULTE ---
         "eglise sainte-theresia (azire street)": { lat: 5.96315, lon: 10.14973 },
         // --- RELIGION : CATHÉDRALES, GRANDES PAROISSES ET LIEUX DE CULTE ---
