@@ -83,6 +83,12 @@ const configBamenda = {
         "new simplicity building": { lat: 5.9694125, lon: 10.1421719 },
         "kenwood business center": { lat: 5.9805125, lon: 10.1557969 },
         "911 mini supermarket": { lat: 5.9618375, lon: 10.1515469 },
+        "Amsterdam Shopping Center Bamenda Cameroon": { lat: 5.961367699999999, lon: 10.152734599999999 },
+"Charity Company Ltd Bamenda Cameroon": { lat: 5.9619373, lon: 10.1674232 },
+"Friendship Business Centre FBC Bamenda Cameroon": { lat: 5.9552135999999996, lon: 10.1517333 },
+"Roger GPS Shop Bamenda Cameroon": { lat: 5.9383995999999994, lon: 10.1318819 },
+"Mish Fashion Boutique Bamenda Cameroon": { lat: 5.973398899999999, lon: 10.176143699999999 },
+"Trading Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
         "fabulous company": { lat: 5.958 , lon: 10.14 },
                 // --- MARCHÉS ET MARCHÉS INTERNES AUX AGENCES DE TRANSPORT ---
         "tarikum market strit": { lat: 5.9699375, lon: 10.1451875 },
