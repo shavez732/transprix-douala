@@ -384,6 +384,13 @@ const configBamenda = {
 "Ngoh Phana Bambili Cameroon": { lat: 5.992297, lon: 10.2594867 },
         // --- PATRIMOINE ARCHÉOLOGIQUE : SITES PRÉHISTORIQUES ET ABRIS SOUS ROCHE ---    
             "Shum Laka Archaeological Site Mbu Baforchu Santa Cameroon": { lat: 5.8581091, lon: 10.076700299999999 },
+// --- TRANSPORT ET VOIRIE : GRANDS CARREFOURS ET JONCTIONS ---
+            "Veterinary Junction Bamenda Cameroon": { lat: 5.9575982, lon: 10.160075599999999 },
+"Ngeng Junction Bamenda Cameroon": { lat: 5.9611486, lon: 10.1619569 },
+"Finance Junction Nkwen Bamenda Cameroon": { lat: 5.9591414, lon: 10.167037299999999 },
+"City Chemist Roundabout Bamenda Cameroon": { lat: 5.961358499999999, lon: 10.1518225 },
+"Hospital Roundabout Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"Governors Junction Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
         // --- TRANSPORTS ---
         "Aéroport de Bamenda": { lat: 6.035478800000001, lon: 10.121316700000001 }
     }
