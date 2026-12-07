@@ -54,6 +54,10 @@ const configBamenda = {
         "marche de ntarinkon (site food market)": { lat: 5.9545943, lon: 10.1471323 },
         "marche de bali park": { lat: 5.97780, lon: 10.14320 },
         "marche de mbengwi park": { lat: 5.955884, lon: 10.130364 },
+ "Foncha Junction Market Bamenda Cameroon": { lat: 5.970498999999999, lon: 10.174968999999999 },
+"New Road Market Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"Ntatu Market Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"Mankon Livestock Market Bamenda Cameroon": { lat: 6.0523717999999995, lon: 10.1526064 },
         // --- MARCHÉS DE QUARTIER ET ESPACES COMMERCIAUX - BLOC 5 ---
         "marche de rendezvous junction": { lat: 5.969865, lon: 10.148758 },
         "marche de hotspot junction": { lat: 5.95428, lon: 10.183893 },
