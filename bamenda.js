@@ -322,6 +322,9 @@ const configBamenda = {
         "Atugolah Synthetic Turf Stadium Bamenda I Cameroon": { lat: 5.956478799999999, lon: 10.1497385 },
 // --- SPORTS : ACADÉMIES ET COMPLEXES DE FORMATION SPORTIVE ---
             "Yong Sports Academy Complex Mile 5 Nkwen Bamenda Cameroon": { lat: 5.9563507, lon: 10.1498672 },
+            // --- CULTURE ET PATRIMOINE : CHEFFERIES TRADITIONNELLES ET PALAIS ROYAUX ---
+            "Nkwen Fon's Palace Bamenda Cameroon": { lat: 5.994737499999999, lon: 10.1916406 },
+"Fons Palace Bamendankwe Bamenda Cameroon": { lat: 5.9292105, lon: 10.197226899999999 },
             
         // --- BANQUES ---
         "scb cameroun bamenda": { lat: 5.95748, lon: 10.15178 },
