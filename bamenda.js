@@ -24,6 +24,12 @@ const configBamenda = {
         "marche principal de bamenda": { lat: 5.95383, lon: 10.1509 },
         "marche alimentaire de bamenda": { lat: 5.95766, lon: 10.14755 },
         "congelcam bamenda": { lat: 5.95621, lon: 10.15132 },
+            "Ntasen Market Below Foncha Bamenda Cameroon": { lat: 5.9788328, lon: 10.163761 },
+"BBM Market Bamenda I Cameroon": { lat: 7.369721999999999, lon: 12.354721999999999 },
+"Nitob Market Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"Mbachongwa Food Market Bamenda Cameroon": { lat: 5.957234499999999, lon: 10.147743199999999 },
+"Mendankwe Livestock Market Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"Chomba Livestock Market Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
                 // --- MARCHÉS PUBLICS (BAMENDA) - BLOC 1 ---
         "marche de ntarinkon": { lat: 5.96872, lon: 10.14337 },
         "marche principal de nkwen": { lat: 5.963158, lon: 10.16874 },
