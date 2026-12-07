@@ -50,6 +50,12 @@ const configBamenda = {
         "the bunch supamarket": { lat: 5.948008, lon: 10.1675396 },
         "njeiforbi supermarket bakery": { lat: 5.9703718, lon: 10.1749868 },
         "keth shopping complex": { lat: 5.9735928, lon: 10.1762619 },
+        "E-Square Plaza Bamenda Cameroon": { lat: 5.9557321, lon: 10.1475937 },
+"Khobey Business Center Bamenda Cameroon": { lat: 5.9562735, lon: 10.1523188 },
+"COPIMAN Express Longrich Stockist Shopping Centre Bamenda Cameroon": { lat: 5.959708699999999, lon: 10.151488299999999 },
+"Agroshopping Enterprise Bamenda Cameroon": { lat: 5.9952290999999995, lon: 10.1934585 },
+"UBA-Commerce Bamenda Cameroon": { lat: 5.9994818, lon: 10.1967012 },
+"Akumawah Shopping Center Bamenda Cameroon": { lat: 5.9688612, lon: 10.1425518 },
         // --- MARCHÉS ET ESPACES COMMERCIAUX DE BAMENDA - BLOC 4 ---
         "marche de ntarinkon (site food market)": { lat: 5.9545943, lon: 10.1471323 },
         "marche de bali park": { lat: 5.97780, lon: 10.14320 },
