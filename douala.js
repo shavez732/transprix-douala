@@ -24,7 +24,7 @@ const configDouala = {
   "carrefour nyalla (rails)": { lat: 4.0342, lon: 9.7769, axe: true },
   "nyalla château": { lat: 4.0326, lon: 9.7882, axe: true },
   "nyalla": { lat: 4.0342, lon: 9.7769, axe: true },
-        "elf village": { lat: 4.0260, lon: 9.7580, axe: true },
+        "elf village": { lat: 4.0118545999999995, lon: 9.732284400000001 },
         "marché de village": { lat: 4.0290, lon: 9.7540, axe: false },
         "ndogpassi": { lat: 4.0150, lon: 9.7600, axe: false },
         "carrefour logbaba": { lat: 4.0360, lon: 9.7490, axe: true },
