@@ -436,6 +436,62 @@ const configBamenda = {
 "NDEFCAM Radio 94.9 Bamenda Cameroon": { lat: 5.962216, lon: 10.1639587 },
 "Radio Hot Cocoa 94.0 Bamenda Cameroon": { lat: 5.9490697, lon: 10.1431512 },
 "STAR TV Bamenda Meta Quarter Cameroon": { lat: 5.9511081, lon: 10.152175399999999 },
+        // --- SANTÉ : GRANDS HÔPITAUX DE RÉFÉRENCE ET CENTRES SPÉCIALISÉS ---
+            "Bamenda Regional Hospital Mbengwi Road Bamenda Cameroon": { lat: 5.9547297, lon: 10.143943499999999 },
+"Ringland Medical Center Foncha Street Nkwen Bamenda Cameroon": { lat: 5.9791453, lon: 10.1657596 },
+"ABII Specialist Referral Foundation Le Bien Road Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+            // --- SANTÉ : HÔPITAUX PUBLICS RÉGIONAUX, GÉNÉRAUX ET DE DISTRICT ---
+            "Bamenda Regional Hospital Mbengwi Road Cameroon": { lat: 5.9547297, lon: 10.143943499999999 },
+"Mankon District Hospital Bamenda Cameroon": { lat: 6.0046548, lon: 10.1062257 },
+            // --- SANTÉ : GRANDS LABORATOIRES ET CENTRES DE DIAGNOSTIC ---
+            "Family Medical Diagnostic Laboratory Opposite Bamenda Regional Hospital": { lat: 5.9547297, lon: 10.143943499999999 },
+"New Vision Medical Laboratory N11 Mankon Bamenda": { lat: 5.9594396, lon: 10.1457195 },
+"Mount Sinai Medical Diagnostic Centre Small Mankon City Chemist Bamenda": { lat: 5.9542582, lon: 10.1471089 },
+            // --- SANTÉ : GRANDS HÔPITAUX PRIVÉS, CONFESSIONNELS ET CENTRES MÉDICAUX ---
+            "Covenant Medical Center Ndamukong Bamenda Cameroon": { lat: 5.9697637, lon: 10.1643095 },
+"World Hospital Ayaba Up Station Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"Abdiel Specialist Medical Centre Bamenda Cameroon": { lat: 5.9529067, lon: 10.1763204 },
+"Saint Blaise Catholic Hospital Extension Ndamukong Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"Greenfield Dynamic Medical Centre Nkwen Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+            // --- SANTÉ : CENTRES DE SANTÉ PUBLICS ET INTÉGRÉS DE BAMENDA I ET II ---
+            "Bamendankwe Integrated Health Centre Akefu Bamenda Cameroon": { lat: 5.963931, lon: 10.1635537 },
+"Akumlam Integrated Health Centre Bamenda Cameroon": { lat: 5.960346299999999, lon: 10.1148093 },
+"Alabukam Integrated Health Centre Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"Alamandum Integrated Health Centre Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"Atuakom Integrated Health Centre Bamenda Cameroon": { lat: 5.9449251, lon: 10.1465724 },
+            // --- SANTÉ : CENTRES PUBLICS ET STRUCTURES SPÉCIALISÉES ---
+            "Kiyaka Health Centre Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"Ndzah Health Center Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"Police Medical Centre GMI Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"Dr Dee Hospital Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+            // --- SANTÉ : CENTRES DE DIAGNOSTIC ET D'IMAGERIE MÉDICALE ---
+            "Centre de Diagnostic de Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"Centre de Radiologie de Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+            // --- SANTÉ : CENTRES SPÉCIALISÉS EN OPHTALMOLOGIE ---
+            "Life Eye Optical Centre Azire New Church Bamenda Cameroon": { lat: 5.949745399999999, lon: 10.146848799999999 },
+"Quality Eye Care Mbengwi Road Bamenda Cameroon": { lat: 5.9550103, lon: 10.1377737 },
+"Tunnel Vision Optical Centre Meta Quarter Bamenda Cameroon": { lat: 5.9533993999999995, lon: 10.1489243 },
+            // --- SANTÉ : CENTRES SPÉCIALISÉS EN SOINS DENTAIRES ---
+            "Divine Dental Clinic Bamenda Cameroon": { lat: 5.9630513, lon: 10.159121299999999 },
+"Oxy Dental Clinic Council Market Bamenda Cameroon": { lat: 5.9415629, lon: 10.1714152 },
+        // --- SANTÉ : HÔPITAUX ET CENTRES MÉDICAUX PRIVÉS ET CONFESSIONNELS ---
+            "Alpha Royal Clinic Ntarinkon Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"Gods Glory Clinic Azire Bamenda Cameroon": { lat: 5.965934, lon: 10.1335334 },
+"Broadgreen Maternity Azire Bamenda Cameroon": { lat: 5.9522721999999995, lon: 10.1430173 },
+"CNPS Clinic Ntamba Bamenda Cameroon": { lat: 5.9593725, lon: 10.1664841 },
+"Nkwen Rural Integrated Health Centre Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"Mbachongwa Integrated Health Centre Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"Mulang Integrated Health Centre Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"Ntankah Integrated Health Centre Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+            1. https://www.google.com/maps/search/?api=1&query=CECDESA+Clinic+Mile+4+Nkwen+Bamenda
+2. https://www.google.com/maps/search/?api=1&query=Sisters+Servants+of+Mary+Ministers+to+the+Sick+Alakuma+Mankon+Bamenda
+3. https://www.google.com/maps/search/?api=1&query=PHC+Ntamulung+Bamenda
+            // --- JUSTICE : GRANDES JURIDICTIONS ET INSTITUTIONS JUDICIAIRES ---
+            "Court of Appeal North West Region Up Station Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"High Court of Mezam Up Station Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"Court of First Instance Up Station Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"Administrative Court Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"Procureur General Chambers Bamenda Cameroon": { lat: 5.9516868, lon: 10.169764299999999 },
             // --- TRANSPORTS ---
         "Aéroport de Bamenda": { lat: 6.035478800000001, lon: 10.121316700000001 }
     }
