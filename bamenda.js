@@ -1,4 +1,3 @@
-
 const configBamenda = {
     nom: "Bamenda",
     urlCSV: "",
@@ -21,25 +20,30 @@ const configBamenda = {
         lieux: {
             
         // --- MARCHÉS & ESPACES COMMERCIAUX ---
-        "marche principal de bamenda": { lat: 5.95383, lon: 10.1509 },
-        "marche alimentaire de bamenda": { lat: 5.95766, lon: 10.14755 },
-        "congelcam bamenda": { lat: 5.95621, lon: 10.15132 },
-            "Ntasen Market Below Foncha Bamenda Cameroon": { lat: 5.9788328, lon: 10.163761 },
+"marche principal de bamenda": { lat: 5.95383, lon: 10.1509 },
+"marche alimentaire de bamenda": { lat: 5.95766, lon: 10.14755 }, "congelcam bamenda": { lat: 5.95621, lon: 10.15132 },
+"Ntasen Market Below Foncha Bamenda Cameroon": { lat: 5.9788328, lon: 10.163761 },
 "BBM Market Bamenda I Cameroon": { lat: 7.369721999999999, lon: 12.354721999999999 },
 "Nitob Market Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
 "Mbachongwa Food Market Bamenda Cameroon": { lat: 5.957234499999999, lon: 10.147743199999999 },
 "Mendankwe Livestock Market Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
 "Chomba Livestock Market Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"Mulang Market Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"Baptist Market Sheds Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"Belle Supermarket Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"Janna Supermarket Bamenda Cameroon": { lat: 5.9529042, lon: 10.1517647 },
+"Chomba Market Square Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"Mile 6 Market Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"Ntamukong Market Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"Former BDA I Market Site Bamenda Cameroon": { lat: 5.9630513, lon: 10.159121299999999 },
                 // --- MARCHÉS PUBLICS (BAMENDA) - BLOC 1 ---
-        "marche de ntarinkon": { lat: 5.96872, lon: 10.14337 },
-        "marche principal de nkwen": { lat: 5.963158, lon: 10.16874 },
-        "marche de mile 4 nkwen": { lat: 5.99286, lon: 10.18436 },
+ "marche de ntarinkon": { lat: 5.96872, lon: 10.14337 },
+ "marche principal de nkwen": { lat: 5.963158, lon: 10.16874 },
+ "marche de mile 4 nkwen": { lat: 5.99286, lon: 10.18436 },
         // --- MARCHÉS PUBLICS & MARCHÉS DE PARCS (BAMENDA) - BLOC 2 ---
-        "marche de nkwen (yaounde park)": { lat: 5.960424, lon: 10.169202 },
-        "marche de mbengwi park": { lat: 5.955884, lon: 10.130364 },
-        "marche aux fruits (site de nkwen)": { lat: 5.974308, lon: 10.16264 },
-        "marche de bali (ntahturu park)": { lat: 5.97780, lon: 10.14320 },
-        "marche de mile 8 (muwatsu park)": { lat: 6.0102778, lon: 10.1333333 },
+"marche de nkwen (yaounde park)": { lat: 5.960424, lon: 10.169202 }, "marche de mbengwi park": { lat: 5.955884, lon: 10.130364 }, "marche aux fruits (site de nkwen)": { lat: 5.974308, lon: 10.16264 },
+"marche de bali (ntahturu park)": { lat: 5.97780, lon: 10.14320 },
+"marche de mile 8 (muwatsu park)": { lat: 6.0102778, lon: 10.1333333 },
 
                 // --- SUPERMARKETS & COMMERCIAL SPACES (BAMENDA) - BLOC 7 ---
         "samba market": { lat: 5.9391913, lon: 10.1604355 },
