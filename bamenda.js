@@ -332,8 +332,28 @@ const configBamenda = {
 
         // --- LIEUX DE CULTE ---
         "eglise sainte-theresia (azire street)": { lat: 5.96315, lon: 10.14973 },
-
+        // --- RELIGION : CATHÉDRALES, GRANDES PAROISSES ET LIEUX DE CULTE ---
+"Saint Joseph Metropolitan Cathedral Mankon Bamenda": { lat: 5.9477582, lon: 10.1566229 },
+"Presbyterian Church Ntamulung Bamenda": { lat: 5.9542582, lon: 10.1471089 },
+"Nkwen Baptist Church Finance Junction Bamenda": { lat: 5.9542582, lon: 10.1471089 },
+"Central Mosque Bamenda Cameroon": { lat: 5.9562465, lon: 10.1568392 },
+"All Saints Parish Bayelle Bamenda": { lat: 5.9643066, lon: 10.1705008 },
+"Our Lady Queen of Peace Parish Njimafor Bamenda": { lat: 5.9397378, lon: 10.1394314 },
+"Bethlehem Baptist Church GRA Up Station Bamenda": { lat: 5.9542582, lon: 10.1471089 },
+"St John the Baptist Church Foncha Street Bamenda": { lat: 5.9788393, lon: 10.1675227 },
+// --- RELIGION : AUTRES GRANDES ÉGLISES PRESBYTÉRIENNES ET BAPTISTES ---
+"Azire New Church PC Azire Bamenda Cameroon": { lat: 5.949212999999999, lon: 10.1464707 },
+"Presbyterian Church Ngomgham Bamenda Cameroon": { lat: 5.9741661, lon: 10.129281899999999 },
+"Hope Baptist Church Ndamukong Bamenda Cameroon": { lat: 5.9741111, lon: 10.1628742 },
+"Presbyterian Church Ntaghem Ntambese Bamenda Cameroon": { lat: 5.9717037, lon: 10.1696508 },
+"Full Gospel Bible Institute Full Gospel Hill Bamenda": { lat: 5.9800661999999996, lon: 10.1806515 },
+"Full Gospel Mission Cow Street Bamenda": { lat: 5.9637768, lon: 10.1661557 },
+"The Apostolic Church Ntamulung Bamenda": { lat: 5.9640754, lon: 10.1542747 },
+"Winners Chapel International Bamenda": { lat: 5.9542582, lon: 10.1471089 },
+"Bamenda Central Mosque Old Bamenda Cameroon": { lat: 5.9562465, lon: 10.1568392 },
+"Immaculate Conception Shrine Abangoh Bamenda Cameroon": { lat: 5.932996999999999, lon: 10.153404 },
+"Old Town Mosque Bamenda Cameroon": { lat: 5.9630513, lon: 10.159121299999999 },
         // --- TRANSPORTS ---
-        "aeroport de bamenda": { lat: 6.03932, lon: 10.12209 }
+        "Aéroport de Bamenda": { lat: 6.035478800000001, lon: 10.121316700000001 }
     }
 };
