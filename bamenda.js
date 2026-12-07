@@ -82,6 +82,12 @@ const configBamenda = {
         "marche interne de mondial express": { lat: 5.9618125, lon: 10.1508125 },
         "marche interne de nso boyz express": { lat: 5.9890625, lon: 10.1831875 },
         "marche interne de symbol of unity express": { lat: 5.9524375, lon: 10.1470625 },
+        "Amour Mezam Express Market Bamenda Cameroon": { lat: 5.9679645, lon: 10.1719267 },
+"Oasis Express Market Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"Cowboy Market Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"Tchoubou Market Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"Avenue Fonstar Market Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"Akumbele Market Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
 // --- SANTÉ ---
         "hopital regional de bamenda": { lat: 5.95548, lon: 10.14415 },
         "st louis clinic": { lat: 5.98117, lon: 10.17944 },
