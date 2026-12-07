@@ -90,6 +90,15 @@ const configBamenda = {
 "Mish Fashion Boutique Bamenda Cameroon": { lat: 5.973398899999999, lon: 10.176143699999999 },
 "Trading Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
         "fabulous company": { lat: 5.958 , lon: 10.14 },
+            // --- COMMERCE : GRANDS MARCHÉS ET PÔLES COMMERCIAUX ---
+            "Bamenda Main Market Cameroon": { lat: 5.9630513, lon: 10.159121299999999 },
+"Ntarinkon Market Bamenda Cameroon": { lat: 5.968882, lon: 10.143367399999999 },
+"Bamenda Food Market Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"Nkwen Main Market Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"Mile 4 Subsidiary Market Bamenda Cameroon": { lat: 5.9929375, lon: 10.184687499999999 },
+"Bamenda I Market BBM Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"Muwatsu Market Mile 8 Mankon Bamenda": { lat: 6.0105042, lon: 10.1296983 },
+"Commercial Avenue Bamenda Cameroon": { lat: 5.955472299999999, lon: 10.151565699999999 },
                 // --- MARCHÉS ET MARCHÉS INTERNES AUX AGENCES DE TRANSPORT ---
         "tarikum market strit": { lat: 5.9699375, lon: 10.1451875 },
         "marche interne de vatican express": { lat: 5.9615625, lon: 10.1530625 },
@@ -357,7 +366,25 @@ const configBamenda = {
             "German Graves Bamenda Cameroon": { lat: 5.953087399999999, lon: 10.166703199999999 },
 "Centenary Monument Bamenda near Central Prison Cameroon": { lat: 7.369721999999999, lon: 12.354721999999999 },
 "St Joseph Cathedral Graveyard Big Mankon Bamenda": { lat: 5.9542582, lon: 10.1471089 },
+            // --- PATRIMOINE HISTORIQUE : FORTS ALLEMANDS ET ARCHITECTURE COLONIALE ---
+"Bamenda German Fort Bamenda Station Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"German Colonial Administrative Building Bamenda Station Cameroon": { lat: 5.9611228999999994, lon: 10.1515811 },
+        // --- NATURE ET TOURISME : GRANDES CHUTES D’EAU ET CASCADES ---
+        "Abi Fall Resort": { lat: 6.003312500000001, lon: 10.017312500000001 },
+        // --- NATURE ET PATRIMOINE : GROTTES ET SITES SOUTERRAINS ---
+            "Abongphen Cave Kedjom Keku Cameroon": { lat: 6.131003499999999, lon: 10.2599232 },
+            // --- NATURE ET ENVIRONNEMENT : FORÊTS SACRÉES ET RÉSERVES FORESTIÈRES ---
+            "Mankon Sacred Forest Bamenda Cameroon": { lat: 6.0025024, lon: 10.1044822 },
+"Bafut Ngemba Forest Reserve Santa Cameroon": { lat: 6.0895579, lon: 10.091924299999999 },
+"Bali Ngemba Forest Reserve Cameroon": { lat: 4.2202228999999996, lon: 9.1456153 },
+            // --- NATURE ET PAYSAGES : BELVÉDÈRES, ESCARPEMENTS ET POINTS PANORAMIQUES ---
+            "Up Station Landscape Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"Sabga Escarpment Viewpoint Cameroon": { lat: 6.0134729, lon: 10.3203215 },
+"Sananga Scenic Spot Bamenda Cameroon": { lat: 5.9190362, lon: 10.177969299999999 },
+"Ngoh Phana Bambili Cameroon": { lat: 5.992297, lon: 10.2594867 },
+        // --- PATRIMOINE ARCHÉOLOGIQUE : SITES PRÉHISTORIQUES ET ABRIS SOUS ROCHE ---    
+            "Shum Laka Archaeological Site Mbu Baforchu Santa Cameroon": { lat: 5.8581091, lon: 10.076700299999999 },
         // --- TRANSPORTS ---
         "Aéroport de Bamenda": { lat: 6.035478800000001, lon: 10.121316700000001 }
     }
-};
+}
