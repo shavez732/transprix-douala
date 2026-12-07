@@ -316,7 +316,13 @@ const configBamenda = {
         // --- SPORTS & LOISIRS ---
         "stade municipal de bamenda": { lat: 5.95636, lon: 10.14982 },
         "prescafe bamenda": { lat: 5.95672, lon: 10.15124 },
-
+            // --- SPORTS ET LOISIRS : ESPACES SPORTIFS ET DE RASSEMBLEMENT ---
+            "Parcours Vita Ntamulung Bamenda Cameroon": { lat: 5.970256, lon: 10.1549134 },
+"Bamenda Grandstand Place des Fetes City Chemists Roundabout Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+        "Atugolah Synthetic Turf Stadium Bamenda I Cameroon": { lat: 5.956478799999999, lon: 10.1497385 },
+// --- SPORTS : ACADÉMIES ET COMPLEXES DE FORMATION SPORTIVE ---
+            "Yong Sports Academy Complex Mile 5 Nkwen Bamenda Cameroon": { lat: 5.9563507, lon: 10.1498672 },
+            
         // --- BANQUES ---
         "scb cameroun bamenda": { lat: 5.95748, lon: 10.15178 },
         "afriland first bank bamenda": { lat: 5.95729, lon: 10.15179 },
