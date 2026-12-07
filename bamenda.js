@@ -338,7 +338,15 @@ const configBamenda = {
         // --- BANQUES ---
         "scb cameroun bamenda": { lat: 5.95748, lon: 10.15178 },
         "afriland first bank bamenda": { lat: 5.95729, lon: 10.15179 },
-
+            // --- BANQUES : GRANDES AGENCES BANCAIRES ET FINANCIÈRES ---
+"UBA Bank Bamenda Cameroon": { lat: 5.9516553, lon: 10.1524193 },
+"General Bank of Cameroon Bamenda Commercial Avenue": { lat: 5.9557262, lon: 10.1517691 },
+"Union Bank of Cameroon Commercial Avenue Bamenda": { lat: 5.9587416, lon: 10.151584399999999 },
+"Ecobank Bamenda Agency Commercial Avenue": { lat: 5.9587373999999995, lon: 10.1517605 },
+"Banque Atlantique Bamenda Commercial Avenue": { lat: 5.9591544999999995, lon: 10.1518897 },
+"BICEC Bank Bamenda Cameroon": { lat: 5.9576987, lon: 10.1513972 },
+"CCA Bank Savannah Junction Bamenda": { lat: 5.9535073, lon: 10.1554068 },
+"General Bank of Cameroon Bamenda Commercial Avenue": { lat: 5.9557262, lon: 10.1517691 },
         // --- LIEUX DE CULTE ---
         "eglise sainte-theresia (azire street)": { lat: 5.96315, lon: 10.14973 },
         // --- RELIGION : CATHÉDRALES, GRANDES PAROISSES ET LIEUX DE CULTE ---
@@ -391,7 +399,44 @@ const configBamenda = {
 "City Chemist Roundabout Bamenda Cameroon": { lat: 5.961358499999999, lon: 10.1518225 },
 "Hospital Roundabout Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
 "Governors Junction Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
-        // --- TRANSPORTS ---
+// --- TRANSPORT INTERURBAIN : GRANDES GARES ROUTIÈRES ---
+           "Amour Mezam Express Mile 2 Nkwen Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"Vatican Express Bus Station Sonac Street Bamenda Cameroon": { lat: 5.9615013999999995, lon: 10.1520646 },
+"Guaranti Express Bus Station Food Market Road Bamenda Cameroon": { lat: 5.961602699999999, lon: 10.1528049 },
+"Nso Boyz Express Mile 4 Nkwen Bamenda Cameroon": { lat: 5.9892303, lon: 10.183313499999999 },
+"Moghamo Express Bus Station Sonac Street Bamenda Cameroon": { lat: 5.9598581, lon: 10.155445199999999 }, 
+            // --- HÉBERGEMENT : GRANDS HÔTELS DE BAMENDA ---
+            "Ayaba Hotel Big Mankon Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"Azam Hotel Ghana Street Bamenda Cameroon": { lat: 5.9431375, lon: 10.1347344 },
+"Mansfield Plaza Hotel Ayaba Road Bamenda Cameroon": { lat: 5.956951, lon: 10.158650399999999 },
+"Mondial Hotel Sonac Road Bamenda Cameroon": { lat: 5.9560967, lon: 10.1606513 },
+"Mawa Hotel Mile 6 Nkwen Bamenda Cameroon": { lat: 6.002090099999999, lon: 10.2070894 },
+"International Hotel Commercial Avenue Bamenda Cameroon": { lat: 5.9592078, lon: 10.1511657 },
+"Blue Pearl Hotel Mile 3 Nkwen Bamenda Cameroon": { lat: 5.9721063999999995, lon: 10.1762415 },
+       // --- INDUSTRIE ET ÉNERGIE : GRANDES INFRASTRUCTURES ÉCONOMIQUES ---
+            "MAGZI Industrial Zone Nkwen Bamenda Cameroon": { lat: 5.994737499999999, lon: 10.1916406 },
+"Bamenda Domestic Gas Filling Plant Bangshie Bamendankwe Cameroon": { lat: 5.9388308, lon: 10.2061034 },
+"Bamenda Thermal Power Plant Cameroon": { lat: 5.9692381999999995, lon: 10.1379182 },
+"Les Brasseries du Cameroun Distribution Centre Bamenda": { lat: 5.962057799999999, lon: 10.1464819 },
+            // --- INDUSTRIE ET ÉNERGIE : GRANDES INFRASTRUCTURES ÉCONOMIQUES ---
+            "Bamenda LPG Filling Centre CSPH Bangshie Bamendankwe Cameroon": { lat: 5.9742048, lon: 10.1807213 },
+"MAGZI Industrial Zone Bamenda Starlight Junction Nkwen Cameroon": { lat: 5.9999535999999996, lon: 10.205434799999999 },
+            // --- POSTE ET TÉLÉCOMMUNICATIONS : GRANDES INFRASTRUCTURES ---
+            "CAMPOST Main Post Office Sonac Street Bamenda Cameroon": { lat: 5.9598581, lon: 10.155445199999999 },
+"CAMTEL Office Main Market Bamenda Cameroon": { lat: 5.954917099999999, lon: 10.1506286 },
+"MTN Cameroon Bamenda Service Center Commercial Avenue": { lat: 5.9611228999999994, lon: 10.1515811 },
+"Orange Cameroon Bamenda Shopping Avenue": { lat: 5.9534156, lon: 10.1520234 },
+"Nexttel Bamenda Commercial Avenue": { lat: 5.9542582, lon: 10.1471089 },
+"Delegation of Posts and Telecommunications Bamenda Up Station Cameroon": { lat: 5.9482854, lon: 10.169069799999999 },
+            // --- MÉDIAS : GRANDES STATIONS DE RADIO ET DE TÉLÉVISION ---
+            "CRTV Bamenda North West Cameroon": { lat: 5.9503075999999995, lon: 10.1672244 },
+"CBC Radio Bamenda FM 97.2 Nkwen Cameroon": { lat: 5.9605118, lon: 10.1660004 },
+"CBS Radio Bamenda Cameroon": { lat: 5.9636225, lon: 10.1586777 },
+"City FM Radio 88.9 Bamenda Cameroon": { lat: 5.9646089, lon: 10.1438208 },
+"NDEFCAM Radio 94.9 Bamenda Cameroon": { lat: 5.962216, lon: 10.1639587 },
+"Radio Hot Cocoa 94.0 Bamenda Cameroon": { lat: 5.9490697, lon: 10.1431512 },
+"STAR TV Bamenda Meta Quarter Cameroon": { lat: 5.9511081, lon: 10.152175399999999 },
+            // --- TRANSPORTS ---
         "Aéroport de Bamenda": { lat: 6.035478800000001, lon: 10.121316700000001 }
     }
 }
