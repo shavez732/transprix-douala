@@ -243,7 +243,7 @@ const configBamenda = {
 "Commissariat Central Central Police Station Bamenda": { lat: 5.9553306, lon: 10.1566177 },
 // --- ADMINISTRATIONS PUBLIQUES : AUTRES DÉLÉGATIONS RÉGIONALES ---
         "MINJEC Regional Delegation North West Bamenda Cameroon": { lat: 5.9524938, lon: 10.1579135 },
-"Regional Delegation of Labour and Social Security Bamenda Cameroon": { lat: 5.9558155, lon: 10.159722,},
+"Regional Delegation of Labour and Social Security Bamenda Cameroon": { lat: 5.9558155, lon: 10.159722 },
 "Regional Delegation of Forestry and Wildlife MINFOF Bamenda Cameroon": { lat: 5.9500715, lon: 10.1659141 },
 "Regional Delegation of Tourism and Leisure MINTOUL Bamenda Cameroon": { lat: 5.9496018, lon: 10.1668711 },
             // --- ADMINISTRATIONS PUBLIQUES : AGRICULTURE, EMPLOI, AFFAIRES SOCIALES ET POSTES ---
@@ -350,13 +350,11 @@ const configBamenda = {
 "Finance Junction Nkwen Bamenda Cameroon": { lat: 5.9591414, lon: 10.167037299999999 },
 "City Chemist Roundabout Bamenda Cameroon": { lat: 5.961358499999999, lon: 10.1518225 },
 // --- TRANSPORT INTERURBAIN : GRANDES GARES ROUTIÈRES ---
-           "Amour Mezam Express Mile 2 Nkwen Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
 "Vatican Express Bus Station Sonac Street Bamenda Cameroon": { lat: 5.9615013999999995, lon: 10.1520646 },
 "Guaranti Express Bus Station Food Market Road Bamenda Cameroon": { lat: 5.961602699999999, lon: 10.1528049 },
 "Nso Boyz Express Mile 4 Nkwen Bamenda Cameroon": { lat: 5.9892303, lon: 10.183313499999999 },
 "Moghamo Express Bus Station Sonac Street Bamenda Cameroon": { lat: 5.9598581, lon: 10.155445199999999 }, 
             // --- HÉBERGEMENT : GRANDS HÔTELS DE BAMENDA ---
-            "Ayaba Hotel Big Mankon Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
 "Azam Hotel Ghana Street Bamenda Cameroon": { lat: 5.9431375, lon: 10.1347344 },
 "Mansfield Plaza Hotel Ayaba Road Bamenda Cameroon": { lat: 5.956951, lon: 10.158650399999999 },
 "Mondial Hotel Sonac Road Bamenda Cameroon": { lat: 5.9560967, lon: 10.1606513 },
@@ -403,7 +401,6 @@ const configBamenda = {
 "Atuakom Integrated Health Centre Bamenda Cameroon": { lat: 5.9449251, lon: 10.1465724 },
     
             // --- SANTÉ : CENTRES DE DIAGNOSTIC ET D'IMAGERIE MÉDICALE ---
-"Centre de Radiologie de Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
             // --- SANTÉ : CENTRES SPÉCIALISÉS EN OPHTALMOLOGIE ---
             "Life Eye Optical Centre Azire New Church Bamenda Cameroon": { lat: 5.949745399999999, lon: 10.146848799999999 },
 "Quality Eye Care Mbengwi Road Bamenda Cameroon": { lat: 5.9550103, lon: 10.1377737 },
