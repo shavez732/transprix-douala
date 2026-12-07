@@ -353,6 +353,10 @@ const configBamenda = {
 "Bamenda Central Mosque Old Bamenda Cameroon": { lat: 5.9562465, lon: 10.1568392 },
 "Immaculate Conception Shrine Abangoh Bamenda Cameroon": { lat: 5.932996999999999, lon: 10.153404 },
 "Old Town Mosque Bamenda Cameroon": { lat: 5.9630513, lon: 10.159121299999999 },
+            // --- PATRIMOINE ET MÉMOIRE : CIMETIÈRES ET MONUMENTS COMMÉMORATIFS ---
+            "German Graves Bamenda Cameroon": { lat: 5.953087399999999, lon: 10.166703199999999 },
+"Centenary Monument Bamenda near Central Prison Cameroon": { lat: 7.369721999999999, lon: 12.354721999999999 },
+"St Joseph Cathedral Graveyard Big Mankon Bamenda": { lat: 5.9542582, lon: 10.1471089 },
         // --- TRANSPORTS ---
         "Aéroport de Bamenda": { lat: 6.035478800000001, lon: 10.121316700000001 }
     }
