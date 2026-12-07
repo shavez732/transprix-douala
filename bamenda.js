@@ -167,7 +167,11 @@ const configBamenda = {
                 // --- ÉDUCATION : UNIVERSITÉS ET ÉTABLISSEMENTS SUPÉRIEURS ---
         "catholic university of cameroon (catuc) big mankon": { lat: 5.9495644, lon: 10.1560185 },
          "bamenda university of science and technology (bust)": { lat: 5.9950000, lon: 10.2180000 },
-            
+
+            "Ecole Publique Les Champions Ntenefor Up Station Bamenda": { lat: 5.952704499999999, lon: 10.175557 },
+"Government Primary School Ngomgham Bamenda": { lat: 5.9750245, lon: 10.137950799999999 },
+"Alfred Saker Primary School Sonac Street Bamenda": { lat: 5.9594233999999995, lon: 10.1569886 },
+"Morning Star School Bamenda": { lat: 5.9542582, lon: 10.1471089 },
                 // --- ÉDUCATION : ÉTABLISSEMENTS SECONDAIRES ET ÉCOLES PRIMAIRES ---
         "sacred heart college mankon": { lat: 5.97533, lon: 10.13295 },
         "cbc school manda": { lat: 5.966519, lon: 10.170580 },
