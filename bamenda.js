@@ -158,7 +158,18 @@ const configBamenda = {
                     // --- SANTÉ : CLINIQUES ET CENTRES SPÉCIALISÉS DE BAMENDA ---
         "shalom clinic mile 1 upstation": { lat: 5.9630625, lon: 10.1590625 },
         "st patrick health centre (food market road)": { lat: 5.9585625, lon: 10.1493125 },
-            
+            // --- ÉDUCATION : LYCÉES PUBLICS ET GRANDS ÉTABLISSEMENTS SECONDAIRES GÉNÉRAUX ---
+            "Government Bilingual High School Down Town Bamenda": { lat: 5.9542582, lon: 10.1471089 },
+"Government Bilingual High School Atiela Bamenda": { lat: 5.9542582, lon: 10.1471089 },
+"Christ The King High School Nkwen Bamenda": { lat: 5.9542582, lon: 10.1471089 },
+"Baptist Comprehensive High School Nkwen Bamenda": { lat: 5.960541399999999, lon: 10.164644599999999 },
+"St Pauls College Nkwen Bamenda": { lat: 5.9741507, lon: 10.1807222 },
+"St Michaels Academy of Sciences and Arts Nkwen Bamenda": { lat: 5.9542582, lon: 10.1471089 },
+            // --- ÉDUCATION : ÉTABLISSEMENTS SECONDAIRES TECHNIQUES ET PROFESSIONNELS ---
+            "Government Technical High School Bamendankwe Bamenda": { lat: 5.9542582, lon: 10.1471089 },
+"Presbyterian School of Science and Technology PSSTI Bamenda": { lat: 5.9542582, lon: 10.1471089 },
+// --- ÉDUCATION : UNIVERSITÉS D'ÉTAT ET GRANDES ÉCOLES PUBLIQUES ---
+            "The University of Bamenda Main Campus Bambili Cameroon": { lat: 6.011006699999999, lon: 10.259008 },
         // --- UNIVERSITÉS, LYCÉES & COLLÈGES ---
         "universite de bamenda (campus de bambili)": { lat: 6.01241, lon: 10.25744 },
         "st louis university institute (bamenda)": { lat: 5.98149, lon: 10.17893 },
@@ -167,7 +178,11 @@ const configBamenda = {
                 // --- ÉDUCATION : UNIVERSITÉS ET ÉTABLISSEMENTS SUPÉRIEURS ---
         "catholic university of cameroon (catuc) big mankon": { lat: 5.9495644, lon: 10.1560185 },
          "bamenda university of science and technology (bust)": { lat: 5.9950000, lon: 10.2180000 },
-
+// --- ÉDUCATION : ÉCOLES PUBLIQUES SPÉCIALISÉES ET CENTRES DE FORMATION ---
+            "National Cooperative College EFSC Bamenda": { lat: 5.9453719, lon: 10.1344849 },
+"Ecole des Infirmiers Diplomes d'Etat Bamenda": { lat: 5.9542582, lon: 10.1471089 },
+"Ecole des Sages Femmes Bamenda": { lat: 4.110294, lon: 9.6474387 },
+"Ecole des Techniciens Medico Sanitaires Bamenda": { lat: 5.9630513, lon: 10.159121299999999 },
             "Ecole Publique Les Champions Ntenefor Up Station Bamenda": { lat: 5.952704499999999, lon: 10.175557 },
 "Government Primary School Ngomgham Bamenda": { lat: 5.9750245, lon: 10.137950799999999 },
 "Alfred Saker Primary School Sonac Street Bamenda": { lat: 5.9594233999999995, lon: 10.1569886 },
