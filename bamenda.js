@@ -235,7 +235,22 @@ const configBamenda = {
 "Bamenda III Council Mile 4 Nkwen Cameroon": { lat: 5.9542582, lon: 10.1471089 },
 "Bamenda I Divisional Office Cameroon": { lat: 5.9542582, lon: 10.1471089 },
 "Bamenda II Divisional Office Cameroon": { lat: 5.9542582, lon: 10.1471089 },
-
+// --- ADMINISTRATIONS PUBLIQUES : DÉLÉGATIONS RÉGIONALES ET SERVICES PUBLICS ---
+"Regional Delegation of Public Contracts MINMAP Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"Regional Delegation of Public Service MINFOPRA Bamenda Cameroon": { lat: 5.9542582, lon: 10.1471089 },
+"Regional Delegation of Economy Planning MINEPAT Bamenda Cameroon": { lat: 5.950099, lon: 10.1667764 },
+"Regional Delegation of Water Resources and Energy MINEE Bamenda Cameroon": { lat: 5.9524759, lon: 10.1691609 },
+"Regional Delegation of Public Works MINTP Bamenda Cameroon": { lat: 5.9513365, lon: 10.1663681 },
+"Regional Delegation of Public Health MINSANTE Bamenda Cameroon": { lat: 5.9537289, lon: 10.146082 },
+"Regional Delegation of Urban Development and Housing MINHDU Bamenda Cameroon": { lat: 5.9493224, lon: 10.1669475 },
+"Regional Delegation of Transport MINTRANSPORT Bamenda Cameroon": { lat: 5.9454629, lon: 10.169069799999999 },
+"North West Regional Assembly Bamenda Cameroon": { lat: 5.9495594999999994, lon: 10.1669219 },
+"Bamenda Courthouse Palais de Justice Cameroon": { lat: 5.949475199999999, lon: 10.1675034 },
+"Court of First Instance Bamenda Cameroon": { lat: 5.948087999999999, lon: 10.1707404 },
+"Treasury General Hôtel des Finances Bamenda Cameroon": { lat: 5.956525, lon: 10.1588817 },
+"Taxation Building DGI Bamenda Cameroon": { lat: 5.9565472999999995, lon: 10.158985099999999 },
+"North West Regional Delegation National Security Bamenda": { lat: 5.9512979999999995, lon: 10.165240899999999 },
+"Commissariat Central Central Police Station Bamenda": { lat: 5.9553306, lon: 10.1566177 },
         // --- SPORTS & LOISIRS ---
         "stade municipal de bamenda": { lat: 5.95636, lon: 10.14982 },
         "prescafe bamenda": { lat: 5.95672, lon: 10.15124 },
