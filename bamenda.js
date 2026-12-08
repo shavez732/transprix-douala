@@ -428,7 +428,6 @@ const configBamenda = {
 "Mile 4 junction": { lat: 5.990921, lon: 10.18537 },
 "Government school Junction": { lat: 6.0086246, lon: 10.2607462 },
 "Catholic Church Bambili": { lat: 6.0097115, lon: 10.2598796 },
-"Bambui Coopération credit": { lat: 4.0886644, lon: 9.3222229 },
             // --- CARREFOURS, ROND-POINTS ET JONCTIONS MAJEURS (BAMENDA) - BLOC 1 ---
 "Hospital Roundabout": { lat: 5.954207510526316, lon: 10.147067594736843 },
 "Mile 2 Junction": { lat: 5.9657723, lon: 10.1695625 },
@@ -450,12 +449,19 @@ const configBamenda = {
 "mile 1 junction up station (up station - bamenda)": { lat: 5.94069, lon: 10.16194 },
         // --- STATIONS-SERVICE ET DÉPÔTS DE GAZ (BAMENDA) ---
  "Total Nkwen": { lat: 5.9628527, lon: 10.16812745 },
-"Oilibya": { lat: 5.961594533333333, lon: 10.151321133333335 },
-"Oilibya": { lat: 5.9622333, lon: 10.168072024999999 },
+"Oilibya city chemist": { lat: 5.961594533333333, lon: 10.151321133333335 },
+"Oilibya nkwen": { lat: 5.9622333, lon: 10.168072024999999 },
 "MRS": { lat: 5.959291185714285, lon: 10.151408285714286 },  
             "Total": { lat: 5.9579948499999995, lon: 10.151821575 },
 "Camoco": { lat: 5.932331328571429, lon: 10.158203742857143 },
-        
+        // --- HÔTELS, RESTAURANTS ET BOULANGERIES MAJEURS (BAMENDA) ---
+"Ambit Hotel": { lat: 5.9561254, lon: 10.1474565 },
+"Top Star Hôtel": { lat: 5.96371495, lon: 10.162992633333333 },
+"Metropole Restaurant": { lat: 5.9752633, lon: 10.17766 },
+"Bamenda Handicraft Cooperative Restaurant": { lat: 5.956472, lon: 10.1677246 },
+            "Bamenda City Main Market": { lat: 5.953922736363637, lon: 10.150727945454543 },
+"Mother Care Cafe Restaurant": { lat: 5.9634366, lon: 10.144201 },
+"Doctor Azang": { lat: 5.9836417, lon: 10.135345 },
             // --- COMMISSARIATS, BRIGADES DE GENDARMERIE ET SÉCURITÉ (BAMENDA) ---
 "3rd District Police Station": { lat: 5.9542097, lon: 10.1484395 },
 "Comisaría de Policia": { lat: 5.908909275000001, lon: 10.036752425 },
@@ -463,7 +469,19 @@ const configBamenda = {
 // --- QUARTIERS RÉSIDENTIELS & SECTEURS POPULAIRES (BAMENDA) ---
             "Mulang": { lat: 5.9784147, lon: 10.1523677 },
 "PCC Azire": { lat: 5.950514621428572, lon: 10.145987442857145 },
+            // --- PHARMACIES MAJEURES ET LABORATOIRES DE QUARTIER (BAMENDA) ---
+"Ambit Hotel": { lat: 5.9561254, lon: 10.1474565 },
+"Bamenda Handicraft Cooperative Restaurant": { lat: 5.956472, lon: 10.1677246 },
+            // --- GRANDS AXES ROUTIERS ET ENTRÉES/SORTIES DE VILLE (BAMENDA) ---
+"Up Station": { lat: 5.9499366, lon: 10.1655641 },
+            "Alatakoh, Bamenda": { lat: 5.9634115, lon: 10.0959108 },
+"Bafut Central Market": { lat: 6.0873433909090915, lon: 10.11758311818182 },
+"Upstation": { lat: 5.951071288235294, lon: 10.174167276470587 },
+"Veterinary junction": { lat: 5.9582398, lon: 10.160079 },
+            // --- PARCS DE TRANSPORT, AGENCES DE VOYAGES ET TERMINUS URBAINS (BAMENDA) ---
+           "Nkwen Park": { lat: 5.992703, lon: 10.1848591 },
             // --- TRANSPORTS ---
+            
         "Aéroport de Bamenda": { lat: 6.035478800000001, lon: 10.121316700000001 }
     }
 }
