@@ -417,6 +417,33 @@ const configBamenda = {
 "PHC Ntamulung Bamenda": { lat: 5.9640754, lon: 10.1542747 },
             // --- JUSTICE : GRANDES JURIDICTIONS ET INSTITUTIONS JUDICIAIRES ---
 "Procureur General Chambers Bamenda Cameroon": { lat: 5.9516868, lon: 10.169764299999999 },
+            
+            // --- QUARTIERS ET SECTEURS POPULAIRES (BAMENDA) - BLOC 1 ---
+"Alakuma Junction": { lat: 5.9710628, lon: 10.1343097 },
+"Nchoubu Junction": { lat: 5.9735196, lon: 10.1279791 },
+"PC Ngomgham": { lat: 5.97424805, lon: 10.129173675 },
+"CS Bayelle soccer field": { lat: 5.964243037499999, lon: 10.171930324999998 },
+"Bamenda Urban Council": { lat: 5.973667833333333, lon: 10.136307024999999 },
+            "Bamendankwe": { lat: 5.9326578, lon: 10.1970425 },
+"Mile 4 junction": { lat: 5.990921, lon: 10.18537 },
+"Government school Junction": { lat: 6.0086246, lon: 10.2607462 },
+"Catholic Church Bambili": { lat: 6.0097115, lon: 10.2598796 },
+"Bambui Coopération credit": { lat: 4.0886644, lon: 9.3222229 },
+            // --- CARREFOURS, ROND-POINTS ET JONCTIONS MAJEURS (BAMENDA) - BLOC 1 ---
+"Hospital Roundabout": { lat: 5.954207510526316, lon: 10.147067594736843 },
+"Mile 2 Junction": { lat: 5.9657723, lon: 10.1695625 },
+"T-junction": { lat: 5.950264, lon: 10.1524458 },
+"Nangah Junction": { lat: 5.9434958, lon: 10.1379786 },
+"Mile 4 junction": { lat: 5.990921, lon: 10.18537 },
+
+"Ngeng Junction": { lat: 5.961177005263158, lon: 10.161946489473685 },
+"Bamenda Regional Hospital": { lat: 5.955315635714285, lon: 10.14413224642857 },
+"Bamenda Nkwen Post Office": { lat: 5.959514, lon: 10.1673217 },
+"Nkwen Market": { lat: 5.961356958333333, lon: 10.16903835 },
+            
+// --- QUARTIERS RÉSIDENTIELS & SECTEURS POPULAIRES (BAMENDA) ---
+            "Mulang": { lat: 5.9784147, lon: 10.1523677 },
+"PCC Azire": { lat: 5.950514621428572, lon: 10.145987442857145 },
             // --- TRANSPORTS ---
         "Aéroport de Bamenda": { lat: 6.035478800000001, lon: 10.121316700000001 }
     }
