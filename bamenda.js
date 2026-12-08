@@ -483,7 +483,17 @@ const configBamenda = {
             // --- MICROFINANCES, COOPÉRATIVES D'ÉPARGNE ET TRANSFERTS D'ARGENT (BAMENDA) ---
 "Express Union": { lat: 5.9498949, lon: 10.1528505 },
             // --- PLACES PUBLIQUES, TRIBUNE OFFICIELLE ET MONUMENTS (BAMENDA) ---
+"Mankon Palace": { lat: 6.002716921428572, lon: 10.104371700000002 },
+"Bamenda Regional Handicraft Village": { lat: 5.984007833333333, lon: 10.186088933333334 },
+"Museum": { lat: 6.0031518, lon: 10.1046988 },
+            // --- PONTS, RIVIÈRES ET COURS D'EAU (BAMENDA) ---
+            // --- CITÉS RÉSIDENTIELLES, MINI-CITÉS ET CAMPS DES FONCTIONNAIRES (BAMENDA) ---
 
+// --- CAMPS MILITAIRES, CASERNES ET BASES DE SÉCURITÉ (BAMENDA) ---
+            "12e bataillon de comandement et de soutien": { lat: 5.950445376923076, lon: 10.168659426923076 },
+"Bataillon d'Intervention Rapide": { lat: 6.033065376470589, lon: 10.117764211764708 },
+"Bamenda Rescue Center": { lat: 5.972973675, lon: 10.15446605 },
+            
             // --- TRANSPORTS ---
         "Aéroport de Bamenda": { lat: 6.035478800000001, lon: 10.121316700000001 }
     }
