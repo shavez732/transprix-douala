@@ -439,8 +439,24 @@ const configBamenda = {
 "Ngeng Junction": { lat: 5.961177005263158, lon: 10.161946489473685 },
 "Bamenda Regional Hospital": { lat: 5.955315635714285, lon: 10.14413224642857 },
 "Bamenda Nkwen Post Office": { lat: 5.959514, lon: 10.1673217 },
-"Nkwen Market": { lat: 5.961356958333333, lon: 10.16903835 },
-            
+"Nkwen Market":  { lat: 5.961356958333333, lon: 10.16903835 },
+"Farmers House": { lat: 5.975023500000001, lon: 10.177687 },
+"Ayaba Hotel":   {   lat: 5.9512591, lon: 10.1586375 },
+"Bamenda III Townhall": { lat: 5.9801087850000005, lon: 10.189495834999999 },
+ // --- CARREFOURS, ROND-POINTS ET JONCTIONS MAJEURS (BAMENDA) ---
+"secteur mankon central (abakwa - bamenda)": { lat: 5.97473, lon: 10.05804 },
+"secteur mankon ouest (axe nchoubu - alakuma)": { lat: 6.00563, lon: 10.10389 },
+"axe bamenda iii (nkwen - bamenda)": { lat: 5.99056, lon: 10.18444 },
+"mile 1 junction up station (up station - bamenda)": { lat: 5.94069, lon: 10.16194 },
+        // --- STATIONS-SERVICE ET DÉPÔTS DE GAZ (BAMENDA) ---
+ "Total Nkwen": { lat: 5.9628527, lon: 10.16812745 },
+"Oilibya": { lat: 5.961594533333333, lon: 10.151321133333335 },
+"Oilibya": { lat: 5.9622333, lon: 10.168072024999999 },
+"MRS": { lat: 5.959291185714285, lon: 10.151408285714286 },  
+            "Total": { lat: 5.9579948499999995, lon: 10.151821575 },
+"Camoco": { lat: 5.932331328571429, lon: 10.158203742857143 },
+            // --- COMMISSARIATS, BRIGADES DE GENDARMERIE ET SÉCURITÉ (BAMENDA) ---
+
 // --- QUARTIERS RÉSIDENTIELS & SECTEURS POPULAIRES (BAMENDA) ---
             "Mulang": { lat: 5.9784147, lon: 10.1523677 },
 "PCC Azire": { lat: 5.950514621428572, lon: 10.145987442857145 },
