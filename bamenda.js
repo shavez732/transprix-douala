@@ -23,16 +23,16 @@ const configBamenda = {
 "marche principal de bamenda": { lat: 5.95383, lon: 10.1509 },
 "marche alimentaire de bamenda": { lat: 5.95766, lon: 10.14755 }, "congelcam bamenda": { lat: 5.95621, lon: 10.15132 },
 "Ntasen Market Below Foncha Bamenda Cameroon": { lat: 5.9788328, lon: 10.163761 },
-"BBM Market Bamenda I Cameroon": { lat: 7.369721999999999, lon: 12.354721999999999 },
 "Mbachongwa Food Market Bamenda Cameroon": { lat: 5.957234499999999, lon: 10.147743199999999 },
 "Janna Supermarket Bamenda Cameroon": { lat: 5.9529042, lon: 10.1517647 },
-"Former BDA I Market Site Bamenda Cameroon": { lat: 5.9630513, lon: 10.159121299999999 },
                 // --- MARCHÉS PUBLICS (BAMENDA) - BLOC 1 ---
  "marche de ntarinkon": { lat: 5.96872, lon: 10.14337 },
  "marche principal de nkwen": { lat: 5.963158, lon: 10.16874 },
  "marche de mile 4 nkwen": { lat: 5.99286, lon: 10.18436 },
         // --- MARCHÉS PUBLICS & MARCHÉS DE PARCS (BAMENDA) - BLOC 2 ---
-"marche de nkwen (yaounde park)": { lat: 5.960424, lon: 10.169202 }, "marche de mbengwi park": { lat: 5.955884, lon: 10.130364 }, "marche aux fruits (site de nkwen)": { lat: 5.974308, lon: 10.16264 },
+"marche de nkwen (yaounde park)": { lat: 5.960424, lon: 10.169202 },
+"marche de mbengwi park": { lat: 5.955884, lon: 10.130364 }, 
+"marche aux fruits (site de nkwen)": { lat: 5.974308, lon: 10.16264 },
 "marche de bali (ntahturu park)": { lat: 5.97780, lon: 10.14320 },
 "marche de mile 8 (muwatsu park)": { lat: 6.0102778, lon: 10.1333333 },
 
@@ -50,7 +50,6 @@ const configBamenda = {
         // --- MARCHÉS ET ESPACES COMMERCIAUX DE BAMENDA - BLOC 4 ---
         "marche de ntarinkon (site food market)": { lat: 5.9545943, lon: 10.1471323 },
         "marche de bali park": { lat: 5.97780, lon: 10.14320 },
-        "marche de mbengwi park": { lat: 5.955884, lon: 10.130364 },
  "Foncha Junction Market Bamenda Cameroon": { lat: 5.970498999999999, lon: 10.174968999999999 },
 "Mankon Livestock Market Bamenda Cameroon": { lat: 6.0523717999999995, lon: 10.1526064 },
         // --- MARCHÉS DE QUARTIER ET ESPACES COMMERCIAUX - BLOC 5 ---
@@ -78,7 +77,6 @@ const configBamenda = {
 "Mish Fashion Boutique Bamenda Cameroon": { lat: 5.973398899999999, lon: 10.176143699999999 },
         "fabulous company": { lat: 5.958 , lon: 10.14 },
             // --- COMMERCE : GRANDS MARCHÉS ET PÔLES COMMERCIAUX ---
-            "Bamenda Main Market Cameroon": { lat: 5.9630513, lon: 10.159121299999999 },
 "Ntarinkon Market Bamenda Cameroon": { lat: 5.968882, lon: 10.143367399999999 },
 "Mile 4 Subsidiary Market Bamenda Cameroon": { lat: 5.9929375, lon: 10.184687499999999 },
 "Muwatsu Market Mile 8 Mankon Bamenda": { lat: 6.0105042, lon: 10.1296983 },
@@ -152,7 +150,6 @@ const configBamenda = {
          "bamenda university of science and technology (bust)": { lat: 5.9950000, lon: 10.2180000 },
 // --- ÉDUCATION : ÉCOLES PUBLIQUES SPÉCIALISÉES ET CENTRES DE FORMATION ---
             "National Cooperative College EFSC Bamenda": { lat: 5.9453719, lon: 10.1344849 },
-"Ecole des Techniciens Medico Sanitaires Bamenda": { lat: 5.9630513, lon: 10.159121299999999 },
             "Ecole Publique Les Champions Ntenefor Up Station Bamenda": { lat: 5.952704499999999, lon: 10.175557 },
 "Government Primary School Ngomgham Bamenda": { lat: 5.9750245, lon: 10.137950799999999 },
 "Alfred Saker Primary School Sonac Street Bamenda": { lat: 5.9594233999999995, lon: 10.1569886 },
@@ -202,7 +199,6 @@ const configBamenda = {
         "saint agnes nursery and primary school": { lat: 5.9595625, lon: 10.1568125 },
         "angels of bethany bilingual nursery and primary school abangoh": { lat: 5.9395625, lon: 10.1493125 },
                 // --- ÉDUCATION : NOUVELLES ÉCOLES ET INSTITUTS GÉOLOCALISÉS ---
-        "catholic school njimafor": { lat: 5.9360625, lon: 10.1366875 },
         "cbc school musang": { lat: 5.96747, lon: 10.14700 },
         "nacho bilingual comprehensive high school": { lat: 5.94239, lon: 10.15019 },
         "presbyterian secondary school nkwen": { lat: 5.99644, lon: 10.16132 },
@@ -218,14 +214,12 @@ const configBamenda = {
  "government bilingual teachers training college (gbttc) bamenda": { lat: 5.9686625, lon: 10.1816406 },
  "government teachers training college (gttc) bamenda": { lat: 5.9826625, lon: 10.1707969 },
  "ifamtech higher institute of professional studies": { lat: 5.9629077, lon: 10.1657865 },
- // HIPDET — coordonnée publiée par InovEdu
-"higher institute for professional development and training (hipdet)": { lat: 5.9630513, lon: 10.159121299999999 },
+
             
             // --- ADMINISTRATIONS ---
 "conseil urbain de bamenda (bamenda urban council)": { lat: 5.97356, lon: 10.13644 },
 "Governor's Office Bamenda Cameroon": { lat: 5.9521216, lon: 10.1677454 },
 "Mezam Senior Divisional Officer Office Bamenda Cameroon": { lat: 5.952353899999999, lon: 10.1652527 },
-"Bamenda I Council Up Station Cameroon": { lat: 7.369721999999999, lon: 12.354721999999999 },
 "Bamenda II Council Mankon Cameroon": { lat: 5.9785914, lon: 10.117528 },
 // --- ADMINISTRATIONS PUBLIQUES : DÉLÉGATIONS RÉGIONALES ET SERVICES PUBLICS ---
 "Regional Delegation of Economy Planning MINEPAT Bamenda Cameroon": { lat: 5.950099, lon: 10.1667764 },
@@ -265,7 +259,6 @@ const configBamenda = {
 "CDENO North West Development Fund Veterinary Junction Bamenda": { lat: 5.9564875, lon: 10.1601719 },
 "MIDENO Ayaba Street Old Town Bamenda Cameroon": { lat: 5.953564, lon: 10.1582583 },
             // --- SERVICES PUBLICS : SÉCURITÉ SOCIALE, POSTES, TÉLÉCOMMUNICATIONS ET MÉDIAS ---
-            "CNPS Centre de Prevoyance Sociale Bamenda Cameroon": { lat: 5.467257399999999, lon: 10.4175603 },
 "CAMTEL Agency Commercial Avenue Bamenda Cameroon": { lat: 5.954917099999999, lon: 10.1506286 },
 "CAMPOST Post Office Sonac Street Bamenda Cameroon": { lat: 5.9598581, lon: 10.155445199999999 },
 "CAMPOST Post Office Up Station Bamenda Cameroon": { lat: 5.9466193999999994, lon: 10.1638995 },
@@ -324,10 +317,8 @@ const configBamenda = {
 "The Apostolic Church Ntamulung Bamenda": { lat: 5.9640754, lon: 10.1542747 },
 "Bamenda Central Mosque Old Bamenda Cameroon": { lat: 5.9562465, lon: 10.1568392 },
 "Immaculate Conception Shrine Abangoh Bamenda Cameroon": { lat: 5.932996999999999, lon: 10.153404 },
-"Old Town Mosque Bamenda Cameroon": { lat: 5.9630513, lon: 10.159121299999999 },
             // --- PATRIMOINE ET MÉMOIRE : CIMETIÈRES ET MONUMENTS COMMÉMORATIFS ---
             "German Graves Bamenda Cameroon": { lat: 5.953087399999999, lon: 10.166703199999999 },
-"Centenary Monument Bamenda near Central Prison Cameroon": { lat: 7.369721999999999, lon: 12.354721999999999 },
             // --- PATRIMOINE HISTORIQUE : FORTS ALLEMANDS ET ARCHITECTURE COLONIALE ---
 "German Colonial Administrative Building Bamenda Station Cameroon": { lat: 5.9611228999999994, lon: 10.1515811 },
         // --- NATURE ET TOURISME : GRANDES CHUTES D’EAU ET CASCADES ---
@@ -337,7 +328,6 @@ const configBamenda = {
             // --- NATURE ET ENVIRONNEMENT : FORÊTS SACRÉES ET RÉSERVES FORESTIÈRES ---
             "Mankon Sacred Forest Bamenda Cameroon": { lat: 6.0025024, lon: 10.1044822 },
 "Bafut Ngemba Forest Reserve Santa Cameroon": { lat: 6.0895579, lon: 10.091924299999999 },
-"Bali Ngemba Forest Reserve Cameroon": { lat: 4.2202228999999996, lon: 9.1456153 },
             // --- NATURE ET PAYSAGES : BELVÉDÈRES, ESCARPEMENTS ET POINTS PANORAMIQUES ---
 "Sabga Escarpment Viewpoint Cameroon": { lat: 6.0134729, lon: 10.3203215 },
 "Sananga Scenic Spot Bamenda Cameroon": { lat: 5.9190362, lon: 10.177969299999999 },
@@ -387,7 +377,6 @@ const configBamenda = {
             "Bamenda Regional Hospital Mbengwi Road Bamenda Cameroon": { lat: 5.9547297, lon: 10.143943499999999 },
 "Ringland Medical Center Foncha Street Nkwen Bamenda Cameroon": { lat: 5.9791453, lon: 10.1657596 },
             // --- SANTÉ : HÔPITAUX PUBLICS RÉGIONAUX, GÉNÉRAUX ET DE DISTRICT ---
-            "Bamenda Regional Hospital Mbengwi Road Cameroon": { lat: 5.9547297, lon: 10.143943499999999 },
 "Mankon District Hospital Bamenda Cameroon": { lat: 6.0046548, lon: 10.1062257 },
             // --- SANTÉ : GRANDS LABORATOIRES ET CENTRES DE DIAGNOSTIC ---
             "Family Medical Diagnostic Laboratory Opposite Bamenda Regional Hospital": { lat: 5.9547297, lon: 10.143943499999999 },
@@ -406,7 +395,6 @@ const configBamenda = {
 "Quality Eye Care Mbengwi Road Bamenda Cameroon": { lat: 5.9550103, lon: 10.1377737 },
 "Tunnel Vision Optical Centre Meta Quarter Bamenda Cameroon": { lat: 5.9533993999999995, lon: 10.1489243 },
             // --- SANTÉ : CENTRES SPÉCIALISÉS EN SOINS DENTAIRES ---
-            "Divine Dental Clinic Bamenda Cameroon": { lat: 5.9630513, lon: 10.159121299999999 },
 "Oxy Dental Clinic Council Market Bamenda Cameroon": { lat: 5.9415629, lon: 10.1714152 },
         // --- SANTÉ : HÔPITAUX ET CENTRES MÉDICAUX PRIVÉS ET CONFESSIONNELS ---
 "Gods Glory Clinic Azire Bamenda Cameroon": { lat: 5.965934, lon: 10.1335334 },
@@ -433,7 +421,6 @@ const configBamenda = {
 "Mile 2 Junction": { lat: 5.9657723, lon: 10.1695625 },
 "T-junction": { lat: 5.950264, lon: 10.1524458 },
 "Nangah Junction": { lat: 5.9434958, lon: 10.1379786 },
-"Mile 4 junction": { lat: 5.990921, lon: 10.18537 },
 
 "Ngeng Junction": { lat: 5.961177005263158, lon: 10.161946489473685 },
 "Bamenda Regional Hospital": { lat: 5.955315635714285, lon: 10.14413224642857 },
@@ -469,11 +456,7 @@ const configBamenda = {
 // --- QUARTIERS RÉSIDENTIELS & SECTEURS POPULAIRES (BAMENDA) ---
             "Mulang": { lat: 5.9784147, lon: 10.1523677 },
 "PCC Azire": { lat: 5.950514621428572, lon: 10.145987442857145 },
-            // --- PHARMACIES MAJEURES ET LABORATOIRES DE QUARTIER (BAMENDA) ---
-"Ambit Hotel": { lat: 5.9561254, lon: 10.1474565 },
-"Bamenda Handicraft Cooperative Restaurant": { lat: 5.956472, lon: 10.1677246 },
             // --- GRANDS AXES ROUTIERS ET ENTRÉES/SORTIES DE VILLE (BAMENDA) ---
-"Up Station": { lat: 5.9499366, lon: 10.1655641 },
             "Alatakoh, Bamenda": { lat: 5.9634115, lon: 10.0959108 },
 "Bafut Central Market": { lat: 6.0873433909090915, lon: 10.11758311818182 },
 "Upstation": { lat: 5.951071288235294, lon: 10.174167276470587 },
