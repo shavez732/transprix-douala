@@ -480,8 +480,11 @@ const configBamenda = {
 "Veterinary junction": { lat: 5.9582398, lon: 10.160079 },
             // --- PARCS DE TRANSPORT, AGENCES DE VOYAGES ET TERMINUS URBAINS (BAMENDA) ---
            "Nkwen Park": { lat: 5.992703, lon: 10.1848591 },
+            // --- MICROFINANCES, COOPÉRATIVES D'ÉPARGNE ET TRANSFERTS D'ARGENT (BAMENDA) ---
+"Express Union": { lat: 5.9498949, lon: 10.1528505 },
+            // --- PLACES PUBLIQUES, TRIBUNE OFFICIELLE ET MONUMENTS (BAMENDA) ---
+
             // --- TRANSPORTS ---
-            
         "Aéroport de Bamenda": { lat: 6.035478800000001, lon: 10.121316700000001 }
     }
 }
