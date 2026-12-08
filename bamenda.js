@@ -455,8 +455,11 @@ const configBamenda = {
 "MRS": { lat: 5.959291185714285, lon: 10.151408285714286 },  
             "Total": { lat: 5.9579948499999995, lon: 10.151821575 },
 "Camoco": { lat: 5.932331328571429, lon: 10.158203742857143 },
+        
             // --- COMMISSARIATS, BRIGADES DE GENDARMERIE ET SÉCURITÉ (BAMENDA) ---
-
+"3rd District Police Station": { lat: 5.9542097, lon: 10.1484395 },
+"Comisaría de Policia": { lat: 5.908909275000001, lon: 10.036752425 },
+"Up Station": { lat: 5.9499366, lon: 10.1655641 },
 // --- QUARTIERS RÉSIDENTIELS & SECTEURS POPULAIRES (BAMENDA) ---
             "Mulang": { lat: 5.9784147, lon: 10.1523677 },
 "PCC Azire": { lat: 5.950514621428572, lon: 10.145987442857145 },
