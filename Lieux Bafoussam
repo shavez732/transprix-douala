@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Affichage de texte</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 20px;
+      color: #222;
+    }
+    .contenu-texte {
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="contenu-texte"></div>
+@type|@id|name|amenity|shop|tourism|leisure|office|place|historic|landuse|highway|junction|man_made|aeroway|military|natural|waterway|power|railway|bridge|barrier|public_transport|industrial|@lat|@lon
+node|249672732|Carrefour Ndiengdam||||||||||yes||||||||||||5.4592476|10.4278714
+node|401815955|Carrefour Madelon||||||||||yes||||||||||||5.4641772|10.4244470
+node|2248565137|Chefferie de Bamougoum|||attraction||||castle|||||||||||||||5.5090540|10.3586097
+node|2250820796|Mont Doumdi||||||||||||||peak||||||||5.4763914|10.3755972
+node|2257552821|Njunang Métè||||||locality||||||||||||||||5.4444948|10.3810541
+node|2324226929|Carrefour Explosif||||||||||yes||||||||||||5.4668229|10.4010050
+node|2339088122|Chefferie Baleng|||||||castle|||||||||||||||5.5125400|10.4113083
+node|2342133203|Carrefour PMUC||||||||||yes||||||||||||5.4666779|10.4234650
+node|2343211926|Carrefour le Maire||||||||||yes||||||||||||5.4632226|10.4261340
+node|2343211942|3ème Carrefour Évêché||||||||||yes||||||||||||5.4698790|10.4302378
+node|2343211952|2ème Carrefour Évêché||||||||||yes||||||||||||5.4711766|10.4331138
+node|2343211969|Carrefour Sekem||||||||||yes||||||||||||5.4779810|10.4393265
+node|2343211983|Carrefour Cami Toyota||||||||||yes||||||||||||5.4805789|10.4473771
+node|2363029229|Carrefour Mairie Rurale||||||||||yes||||||||||||5.4971239|10.3968576
+node|2363033146|Carrefour Tambah||||||||||yes||||||||||||5.5106738|10.4033514
+node|2449321310|Carrefour Feu Rouge||||||||||yes||||||||||||5.4831356|10.4117220
+node|2461015853|Bamesseng||||||village||||||||||||||||5.4245504|10.3629738
+node|2461015940|Batoukop||||||village||||||||||||||||5.4730836|10.4766602
+node|2461016239|Fombé||||||village||||||||||||||||5.4656358|10.3465063
+node|2461016275|Fou'sap||||||village||||||||||||||||5.4723460|10.4593937
+node|2461016384|La'tsit||||||village||||||||||||||||5.4980890|10.3656986
+node|2461016613|Mbing||||||village||||||||||||||||5.4216660|10.4113849
+node|2461016647|Mbwo||||||village||||||||||||||||5.4331895|10.4479588
+node|2461016650|Mefe||||||village||||||||||||||||5.4472572|10.3731729
+node|2461016652|Megom||||||village||||||||||||||||5.4428220|10.4143597
+node|2461016770|Ndembou Menjo||||||village||||||||||||||||5.4452665|10.4622131
+node|2461016772|Ndiangdam||||||neighbourhood||||||||||||||||5.4567540|10.4339932
+node|2461016781|Ndjinga||||||village||||||||||||||||5.4738420|10.4799807
+node|2461016989|Nkwabang||||||village||||||||||||||||5.4711055|10.3615096
+node|2461017533|Tchouo||||||village||||||||||||||||5.4627268|10.3840234
+node|2467813754|Balengou||||||village||||||||||||||||5.5245539|10.4997827
+node|2877654095|1er Carrefour Évêché||||||||||yes||||||||||||5.4762282|10.4322347
+node|3021902094|Nouvelle Pharmacie du Bénin|pharmacy|||||||||||||||||||||5.4808768|10.4130095
+node|3168297009|Carrefour scierie||||||||||yes||||||||||||5.4800822|10.3996005
+node|3174832746|Porte|||||||city_gate|||||||||||||||5.5105990|10.4096921
+node|3174832751|Porte|||||||city_gate|||||||||||||||5.5106497|10.4113001
+node|3182971767|Carrefour Auberge||||||||||yes||||||||||||5.4806726|10.4134882
+node|3194889137|Porte|||||||city_gate|||||||||||||||5.5113305|10.4109460
+node|3195481973|Carrefour Nkam||||||||||yes||||||||||||5.4396340|10.4511486
+node|3205373149|Carrefour Congelcam||||||||||yes||||||||||||5.4695906|10.3928049
+node|3205373153|Carrefour Playboy||||||||||yes||||||||||||5.4697438|10.3952108
+node|3207472170|Tchouwong||||||village||||||||||||||||5.4558792|10.3961282
+node|3236015621|Altitel Hôtel|||hotel|||||||||||||||||||5.4944961|10.3992477
+node|3236015623|MRS|fuel|||||||||||||||||||||5.4955121|10.3991268
+node|3290306486|Banengo||||||suburb||||||||||||||||5.4643101|10.4167828
+node|3290306487|Toket||||||neighbourhood||||||||||||||||5.4676418|10.3964678
+node|3700854097|Nkièt||||||locality||||||||||||||||5.4456982|10.3440343
+node|3700926508|Koung||||||locality||||||||||||||||5.4269738|10.3906156
+node|3700934158|Njunang La'tsit||||||locality||||||||||||||||5.4346147|10.3918244
+node|3764176694|EEC Ndiengdam|place_of_worship|||||||||||||||||||||5.4592744|10.4373350
+node|3766971010|Monument du Cinquantenaire|||||||monument|||||||||||||||5.4719828|10.4201891
+node|3767437341|Monument Wanko|||||||monument|||||||||||||||5.4691940|10.4225051
+node|3813631291|Petrolex|fuel|||||||||||||||||||||5.4325299|10.4199957
+node|3813631292|Bocom Mbouo|fuel|||||||||||||||||||||5.4394108|10.4197261
+node|3967929406|Bassinté||||||village||||||||||||||||5.5189330|10.4523249
+node|3967929408|Famleng||||||village||||||||||||||||5.4889371|10.4701708
+node|3967929409|Famtchuèt||||||village||||||||||||||||5.5087387|10.4842337
+node|3967929410|Fantja||||||village||||||||||||||||5.4991677|10.4787106
+node|3967929413|Langoueng||||||village||||||||||||||||5.5093125|10.4404567
+node|3967929416|Ndenbou-Melam||||||village||||||||||||||||5.4571127|10.4648089
+node|3967929417|Njassa||||||village||||||||||||||||5.4936293|10.4558466
+node|3967929418|Njinga I||||||village||||||||||||||||5.4869961|10.4762589
+node|3967929419|Njinga II||||||village||||||||||||||||5.4761911|10.4819627
+node|3967929425|Toungang II||||||village||||||||||||||||5.4931631|10.4466267
+node|3970781383|La'rsit||||||locality||||||||||||||||5.4362933|10.3740667
+node|3970781384|Tobang||||||village||||||||||||||||5.4530744|10.3874436
+node|3970781385|Tsewong||||||village||||||||||||||||5.4467761|10.4002314
+node|3970810970|La'fié||||||locality||||||||||||||||5.4612080|10.3690123
+node|3970810974|Tchibé||||||locality||||||||||||||||5.4733152|10.3521722
+node|3970810978|Topou||||||locality||||||||||||||||5.4370736|10.3651762
+node|3970862071|Ndem'long||||||locality||||||||||||||||5.4485687|10.3470856
+node|3970862072|Nkouoké||||||locality||||||||||||||||5.4498309|10.3745020
+node|3970862073|Peng||||||locality||||||||||||||||5.4295837|10.3519246
+node|3971440659|Ngwang||||||locality||||||||||||||||5.4404259|10.3522323
+node|3971440660|Nkwabang I||||||locality||||||||||||||||5.4777731|10.3609240
+node|3971440661|Nkwabang II||||||locality||||||||||||||||5.4588166|10.3473794
+node|3975777057|Balaafi||||||locality||||||||||||||||5.5224778|10.4023915
+node|3975777060|Kamkop I||||||locality||||||||||||||||5.5096191|10.3793874
+node|3975777061|Keuleu||||||locality||||||||||||||||5.5301027|10.3853607
+node|3975777062|Tieuche Nki||||||||||||||peak||||||||5.5273849|10.3973546
+node|3975777063|Wounong III||||||locality||||||||||||||||5.5483685|10.3596589
+node|3975950258|Bametou||||||locality||||||||||||||||5.5384378|10.3731327
+node|3975950264|Latsit-Djeutsa||||||locality||||||||||||||||5.5079210|10.3442429
+node|3975950265|Latsit-Djeutsa||||||locality||||||||||||||||5.5152679|10.3403570
+node|3981461874|Chokè||||||locality||||||||||||||||5.4445866|10.4518639
+node|3981461877|Mbouo||||||locality||||||||||||||||5.4344718|10.4228591
+node|3981461878|Ndenso||||||locality||||||||||||||||5.4448799|10.4348300
+node|3981461879|To' mlem||||||locality||||||||||||||||5.4233634|10.4361118
+node|3982107109|Kong-Mékè||||||locality||||||||||||||||5.4363363|10.4712545
+node|3982107110|Kong-Nkeng||||||locality||||||||||||||||5.4469486|10.4756123
+node|3982107111|Tesse||||||locality||||||||||||||||5.4352994|10.4593016
+node|4237107849|Petite mosquée|place_of_worship|||||||||||||||||||||5.4838287|10.4395383
+node|4237480466|Marché Oignon|marketplace|||||||||||||||||||||5.4804902|10.4149776
+node|4237488432|Station Petrol|fuel|||||||||||||||||||||5.4803861|10.4139275
+node|4241239410|Carrefour Marché des Fruits||||||||||yes||||||||||||5.4779413|10.4196082
+node|4241405006|SOCAM|||||government|||||||||||||||||5.4664354|10.4232813
+node|4242953632|Express Union|bank|||||||||||||||||||||5.4663837|10.4232968
+node|4244175837|Radio Batcham|||||telecommunication|||||||||||||||||5.4663312|10.4233224
+node|4362447789|Cristal Coffee|cafe|||||||||||||||||||||5.4694705|10.4223250
+node|4404298342|Hôpital Protestant de Mbouo|hospital|||||||||||||||||||||5.4347125|10.4190031
+node|4468655089|Boulangerie du Peuple||bakery||||||||||||||||||||5.4863017|10.4051274
+node|4468655189|lycée bilingue de Ngouache|school|||||||||||||||||||||5.4880008|10.4003847
+node|4474472789|avenir de la Menoua (Bafoussam - Dschang - Bamenda)||travel_agency||||||||||||||||||||5.4894712|10.4052788
+node|4474472890|"Général voyages (Bafoussam - Dschang, Bafoussam - Mbouda)"||travel_agency||||||||||||||||||||5.4897696|10.4049889
+node|4639496091|Tatchom Gabriel bameka|||guest_house|||||||||||||||||||5.4309942|10.3915058
+node|4880159522|Groupe PASSION SARL|restaurant|||||||||||||||||||||5.4770933|10.4159100
+node|4982549489|Famla||||||neighbourhood||||||||||||||||5.4777340|10.4194794
+node|5655218821|TOTAL Route Bamenda|fuel|||||||||||||||||||||5.4984473|10.3935763
+node|5789869221|Carrefour TPO||||||||||yes||||||||||||5.4820254|10.4442718
+node|5795704675|Carrefour Tseusim||||||||||yes||||||||||||5.4726604|10.4624189
+node|5796656175|Carrefour Ndiengdam||||||||||yes||||||||||||5.4592482|10.4279572
+node|5801393916|Camp sable||||||||||yes||||||||||||5.4822710|10.4104947
+node|5801393949|Carrefour Marché B||||||||||yes||||||||||||5.4863233|10.4090678
+node|5802802448|Carrefour Petit Marché du Stade||||||||||yes||||||||||||5.4752473|10.4274104
+node|5886060885|Mahel hotel|||apartment|||||||||||||||||||5.4698378|10.4205345
+node|6435034888|appartements Ariane|||apartment|||||||||||||||||||5.4839779|10.4237909
+node|6581098486|Express Union|bank|||||||||||||||||||||5.4769828|10.4338933
+node|6620894085|SECA Secrétariat à l'éducation catholique|||||government|||||||||||||||||5.4743348|10.4329393
+node|6620894088|École maternelle les Passereaux|school|||||||||||||||||||||5.4974202|10.4268711
+node|6620894185|English Standard School|school|||||||||||||||||||||5.4940692|10.4299320
+node|6620894186|Église Presbytérienne|place_of_worship|||||||||||||||||||||5.4911854|10.4328247
+node|6620894485|Groupe scolaire Les Supra|school|||||||||||||||||||||5.4891060|10.4267304
+node|6639999185|Enseignement secondaire bilingue Moyopo|school|||||||||||||||||||||5.4902650|10.4336216
+node|6745199885|École publique bilingue de Koptchou Maetur|school|||||||||||||||||||||5.4896072|10.4337750
+node|6745199892|Procure des missions|place_of_worship|||||||||||||||||||||5.4891846|10.4072063
+node|6745200085|Paroisse Saint Fidèle de Tyo|place_of_worship|||||||||||||||||||||5.5007958|10.4054465
+node|6745200087|Hôpital Catholique de Djunang|hospital|||||||||||||||||||||5.4444678|10.3886389
+node|6786934686|Olaxx|fuel|||||||||||||||||||||5.4646452|10.4079567
+node|6786934687|MRS|fuel|||||||||||||||||||||5.4875190|10.4080331
+node|6849249085|La miniature||bakery||||||||||||||||||||5.4820580|10.4061594
+node|6853780795|Quotidien +||bakery||||||||||||||||||||5.4820341|10.4058002
+node|6987059838|Paroisse Saint Albert Le Grand de Tamdja|place_of_worship|||||||||||||||||||||5.4691527|10.4196793
+node|7219166987|Paroisse St Damien de Lafe|place_of_worship|||||||||||||||||||||5.5068337|10.3960559
+node|7219166988|Services Évêché|||||government|||||||||||||||||5.4747452|10.4327409
+node|7219353985|Presbytère Gouache|place_of_worship|||||||||||||||||||||5.4881070|10.3928445
+node|7219354685|École primaire privée|school|||||||||||||||||||||5.4796975|10.4008302
+node|7519587185|Groupe Maga||bakery||||||||||||||||||||5.4980403|10.3934188
+node|7724570586|Boulangerie le peuple||bakery||||||||||||||||||||5.4631012|10.4256853
+node|7730413188|Mission Catholique St Charles de Tougang|place_of_worship|||||||||||||||||||||5.4885081|10.4462834
+node|7730436685|École primaire|school|||||||||||||||||||||5.5183370|10.4377750
+node|7815408409|Hôtel Champion Palace|||hotel|||||||||||||||||||5.4339113|10.4206955
+node|7815408410|Hotel_Mont_St_Pierre|||hotel|||||||||||||||||||5.4377149|10.4209316
+node|7815408411|Hôtel Ascot Plus|||hotel|||||||||||||||||||5.4369161|10.4208826
+node|7891036986|SCB Cameroun|bank|||||||||||||||||||||5.4797845|10.4193077
+node|8205334578|Carrefour Socada||||||||||yes||||||||||||5.4649380|10.4079604
+node|8205334592|Carrefour Omnisports Toket||||||||||yes||||||||||||5.4694618|10.4046388
+node|8293825626|Oukaha||||||neighbourhood||||||||||||||||5.4730089|10.4420800
+node|8321956851|Kouogouo||||||neighbourhood||||||||||||||||5.4844707|10.4037848
+node|8322053900|Gouache||||||neighbourhood||||||||||||||||5.4880384|10.3937889
+node|8328967317|Centre médical BINAM|doctors|||||||||||||||||||||5.4828071|10.4291724
+node|8639500317|Hitech Multiservices|||||company|||||||||||||||||5.4843802|10.4134209
+node|8676482528|Pharmacie BINAM|pharmacy|||||||||||||||||||||5.4827335|10.4291904
+node|8726408350|Demsiem||||||village||||||||||||||||5.4635366|10.4685759
+node|9037993779|Ola Energy|fuel|||||||||||||||||||||5.4468132|10.4234162
+node|9120569417|Compagnie de Jésus (Jésuites)|place_of_worship|||||||||||||||||||||5.5174497|10.3609038
+node|9152499718|TOTAL Unité|fuel|||||||||||||||||||||5.4770980|10.4176539
+node|9152499817|TOTAL Centre Commercial Bfa|fuel|||||||||||||||||||||5.4788830|10.4156166
+node|9152500217|TOTAL Chefferie Bfa|fuel|||||||||||||||||||||5.4688117|10.4222359
+node|9152500317|TOTAL Bamendzi|fuel|||||||||||||||||||||5.4595052|10.4276743
+node|9159484017|TOTAL Route Foumban|fuel|||||||||||||||||||||5.4846897|10.4367340
+node|9177627517|Chantier Cathédrale de Bafoussam|place_of_worship|||||||||||||||||||||5.4743479|10.4425706
+node|9392473018|Paroisse Christ-Roi de Mbouo|place_of_worship|||||||||||||||||||||5.4242592|10.4311002
+node|10215240525|Transport to Dschang and Bamenda|bus_station|||||||||||||||||||||5.5204584|10.3424158
+node|10790775006|Supermarché Yatch Center||supermarket||||||||||||||||||||5.4755872|10.4187008
+node|12451519701|Boulangerie la Paix||bakery||||||||||||||||||||5.4610113|10.4273515
+node|12451519702|Complexe l'Himalaya|bar|||||||||||||||||||||5.4652928|10.4081364
+node|12453461101|Bluebird Express|bus_station|||||||||||||||||||||5.4586626|10.4380964
+node|13753156366|Kings Food|restaurant|||||||||||||||||||||5.4813455|10.4268686
+node|13755436670|Teka|||hotel|||||||||||||||||||5.4819547|10.4272480
+node|13757918370|Nefar Palace Hotel|||hotel|||||||||||||||||||5.4788188|10.4473048
+node|13774945686|GSB ANGRA|school|||||||||||||||||||||5.5003568|10.4347718
+way|23242335|Carr Bamougoum (Axe Carr Bamougoum-Dschang 'Provinciale 17')|||||||||primary|||||||||||||5.5237475|10.3403637
+way|23324852|Rue Motel des Tuileries|||||||||tertiary|||||||||||||5.4591098|10.4283036
+way|77112977|Rond-Point ds Total|||||||||trunk|roundabout||||||||||||5.4794484|10.4196846
+way|96308298|Rond-Point BIAO|||||||||trunk|roundabout||||||||||||5.4775360|10.4176150
+way|96308300|Bafoussam-Mbouda|||||||||trunk|||||||||||||5.4800840|10.4165138
+way|211043932|Axe Ecole publique de Ndiendam I|||||||||trunk|||||||||||||5.4586280|10.4278457
+way|219927962|AES SONEL|||||government|||||||||||||||||5.4809937|10.4266636
+way|219927963|Collège Evangelique|school|||||||||||||||||||||5.4812060|10.4233155
+way|219927965|Ets NZIKO||supermarket||||||||||||||||||||5.4802638|10.4253928
+way|219927966|Lycee Classique de Bafoussam|school|||||||||||||||||||||5.4672731|10.4203707
+way|223845489|Avenue du 20 Mai|||||||||secondary|||||||||||||5.4553762|10.4045540
+way|223845507|Mlem|||||||||||||||river|||||||5.4434140|10.4205803
+way|225094075|Bafoussam-Mbouda|||||||||trunk|||||||||||||5.5189053|10.3544279
+way|225094076|Bafoussam-Mbouda|||||||||trunk|||||||||yes||||5.5187365|10.3548727
+way|225257669|Mifi Sud|||||||||||||||river|||||||5.4015800|10.3878009
+way|225553146|Proleg SA||||||||industrial||||||||||||||5.4253509|10.4284822
+way|227653968|Carrefour Marie Rurale(Entree College Binlingue la Reussite Maak Paulo)|||||||||tertiary|||||||||||||5.4970971|10.3958572
+way|232639802|SGBC|bank|||||||||||||||||||||5.4791701|10.4190649
+way|236978953|Avenue de l'Hôtel Élysée|||||||||tertiary|||||||||||||5.4844836|10.4136421
+way|276591358|Groupe Scolaire Bilingue la Cordialité|school|||||||||||||||||||||5.4696002|10.4094149
+way|279840105|La Baleine|nightclub|||||||||||||||||||||5.4773050|10.4186343
+way|279840112|Tourne dos AKWA|restaurant|||||||||||||||||||||5.4772954|10.4184393
+way|279840161|Muffa Cameroun|bank|||||||||||||||||||||5.4773458|10.4179332
+way|279991394|Paroisse Marie Reine des Apôtres Kamkop|place_of_worship|||||||||||||||||||||5.4971054|10.3882606
+way|283970660|Tournant Derrière le Stade|||||||||tertiary|||||||||||||5.4752660|10.4312979
+way|283970667|Boulevard de l'Évêché|||||||||primary|||||||||||||5.4716021|10.4333994
+way|286590728|Poala FM|||||telecommunication|||||||||||||||||5.4631634|10.4067409
+way|289026439|Église Evangélique du Cameroun|place_of_worship|||||||||||||||||||||5.4669087|10.4186256
+way|298281722|Boulevard du Renouveau|||||||||trunk|||||||||||||5.4836353|10.4112691
+way|298998809|Carrefour Auberge|||||||||trunk|roundabout||||||||||||5.4807631|10.4134113
+way|311238315|Entree College St Thomas|||||||||tertiary|||||||||||||5.4702164|10.4040004
+way|311238316|Rue Tennis Club de Bafoussam|||||||||tertiary|||||||||||||5.4736686|10.4195656
+way|311238326|Route du Lycée Bilingue de Gouache|||||||||tertiary|||||||||||||5.4841781|10.4032653
+way|311761263|Rue du Cimetière Catholique|||||||||tertiary|||||||||||||5.4875976|10.4090108
+way|311771897|Rue Ecole de Tchitchap|||||||||tertiary|||||||||||||5.4844183|10.4325646
+way|312431239|Stade Municipal de Bamendzi||||stadium||||||||||||||||||5.4743358|10.4278162
+way|312431242|Bafoussam-Foumban|||||||||trunk|||||||||||||5.4805396|10.4234949
+way|312431261|Bafoussam Dépot Pétrolier||||||||industrial|||||||||||||fuel_depot|5.4890981|10.4403837
+way|312431403|Rue du Depot|||||||||tertiary|||||||||||||5.4881474|10.4397294
+way|312435897|Rue de l'Espace pour la Santé|||||||||tertiary|||||||||||||5.4653289|10.4414448
+way|312572822|Vers le carrefour le maire|||||||||unclassified|||||||||||||5.4515011|10.4407361
+way|312587162|Entrer Ecole Primaire|||||||||tertiary|||||||||||||5.4860108|10.4681036
+way|312616734|Aéroport de Bafoussam||||||||||||aerodrome||||||||||5.5377347|10.3542924
+way|312755122|Rue Saint-Pierre Damien|||||||||tertiary|||||||||||||5.5057620|10.3967243
+way|313421655|Rue Saint-Charles|||||||||tertiary|||||||||||||5.5057217|10.4614581
+way|317201853|Chefferie Supérieure de Bafoussam|||attraction||||castle|||||||||||||||5.4679852|10.4247803
+way|317201857|Stade Chefferie||||pitch||||||||||||||||||5.4651871|10.4246579
+way|317206192|Cathedrale St Joseph de Baleng|place_of_worship|||||||||||||||||||||5.4885657|10.4074788
+way|317206196|Hôpital Régional de Bafoussam|hospital||||||||||||||||||wall|||5.4898280|10.4078902
+way|317354501|College de la reunification Tankou|school|||||||||||||||||||||5.4954622|10.3996364
+way|317354502|Marché Casablanca|marketplace|||||||retail||||||||||||||5.4922989|10.3981272
+way|317357566|Centre climatique de Bandjoun|||hotel|||||retail||||||||||||||5.4246950|10.4241719
+way|317357567|Centre climatique de Bandjoun|||hotel|||||retail||||||||||||||5.4240198|10.4252253
+way|317361326|Institut Catholique de Bafoussam|school|||||||||||||||||||||5.4703325|10.4022937
+way|317361328|Lycée technique de Bafoussam|school|||||||||||||||||||||5.4638618|10.3945900
+way|322259347|Société Anonyme des Brasseries du Cameroun||||||||industrial|||works|||||||||||5.4602572|10.4068129
+way|325032769|Mifi Sud|||||||||||||||river|||||||5.4955022|10.3608916
+way|325174178|Rue Mission du Plein Évangile|||||||||tertiary|||||||||||||5.4714553|10.4387783
+way|325174183|Entrer Famleng|||||||||tertiary|||||||||||||5.4871182|10.4665714
+way|326590902|Boulevard de l'Évêché|||||||||primary|||||||||||||5.4739674|10.4360639
+way|371929847|Route du Lycée Bilingue de Gouache|||||||||tertiary|||||||||||||5.4887200|10.3980133
+way|372730691|Caisse Nationale de Prévoyance Sociale|||||government|||||||||||||||||5.4671554|10.4174502
+way|372730720|Banque ecobank|bank|||||||||||||||||||||5.4775307|10.4170419
+way|372730733|First Trust|bank|||||||||||||||||||||5.4799439|10.4210121
+way|372730734|La Paix||bakery||||||||||||||||||||5.4798253|10.4202272
+way|372730738|Église Évangélique du Plateau|place_of_worship|||||||||||||||||||||5.4819843|10.4215085
+way|372730743|Le Point Plus||supermarket||||||||||||||||||||5.4774571|10.4172918
+way|372730751|COFECI|bank|||||||||||||||||||||5.4798904|10.4206482
+way|372730781|Saha et Cie||department_store||||||||||||||||||||5.4799657|10.4212076
+way|372730804|Hôtel Trésor|||hostel|||||||||||||||||||5.4799291|10.4208798
+way|372811088|Centre de sante de l'horizon|clinic|||||||||||||||||||||5.4558536|10.4434263
+way|372855175|Express Union Ndienddam 1|bank|||||||||||||||||||||5.4590678|10.4387104
+way|372956626|Pharmacie des Martyrs|pharmacy|||||||||||||||||||||5.4777978|10.4167420
+way|372956835|Pharmacie des Martyrs|pharmacy|||||||||||||||||||||5.4785929|10.4152140
+way|372956866|CBC Banque|bank|||||||||||||||||||||5.4776477|10.4168547
+way|372966961|Shy Garden|||hotel|||||||||||||||||||5.4787262|10.4207558
+way|372966969|Hôtel Fédéral|||hostel|||||||||||||||||||5.4794188|10.4212388
+way|372966971|Direction Régionale Orange||mobile_phone|||telecommunication|||||||||||||||||5.4795940|10.4231219
+way|372966977|Final House|bank|||||||||||||||||||||5.4794396|10.4213984
+way|372966993|Direction Régonale MINEE|||||government|||||||||||||||||5.4795341|10.4223145
+way|372966998|Direction Régionale FODEC|bank|||||||||||||||||||||5.4795492|10.4225005
+way|372967005|Le Repère||supermarket||||||||||||||||||||5.4797439|10.4237887
+way|372967015|Direction Régoionale ACEP|bank|||||||||||||||||||||5.4796065|10.4228541
+way|372967102|Hôtel Potala|||hostel|||||||||||||||||||5.4800011|10.4247642
+way|372967186|Avenir du Noun|bus_station|||||||||||||||||||||5.4794168|10.4210737
+way|372967285|Hôtel Fédéral|||hotel|||||||||||||||||||5.4794108|10.4206521
+way|372967303|SCECOC|bank|||||||||||||||||||||5.4791194|10.4204470
+way|372972858|Camerounaise des eaux|||||government|||||||||||||||||5.4823085|10.4281016
+way|372975478|Pharmacie la grace|pharmacy|||||||||||||||||||||5.4801771|10.4228954
+way|372975490|Institut Belle Idée|school|||||||||||||||||||||5.4811679|10.4258963
+way|372978460|Hôtel du Centre|||hotel|||||||||||||||||||5.4795882|10.4187846
+way|373208114|Stade Football||||pitch||||||||||||||||||5.4678890|10.4210106
+way|373208115|Stade Handball||||pitch||||||||||||||||||5.4681274|10.4197437
+way|373208116|Stade basket||||pitch||||||||||||||||||5.4667762|10.4209128
+way|373216059|SPC (Bafoussam-Foumban)|||||||||trunk|||||||||||||5.4788397|10.4582535
+way|373216060|Bafoussam-Foumban|||||||||trunk|||||||||||||5.4799843|10.4492797
+way|373216062|Avenue du 20 Mai|||||||||secondary|||||||||||||5.4602779|10.4074225
+way|373216066|Axe College Mifi (Bafoussam-Foumba)|||||||||trunk|||||||||||||5.4802141|10.4520663
+way|373218846|Hôtel Mare Hebergement|||hotel|||||||||||||||||||5.4694095|10.4214047
+way|373218985|Institut Universitaire de l'Estuaire|school|||||||||||||||||||||5.4686759|10.4215978
+way|373219913|Axe Famleng(Bafoussam-Foumba)|||||||||trunk|||||||||||||5.4861784|10.4645472
+way|373219914|Axe SACTA (Bafoussam-Foumban)|||||||||trunk|||||||||||||5.4864788|10.4673690
+way|373244621|Frendt Palace|||hostel|||||||||||||||||||5.4686374|10.4228596
+way|373246757|Sim Delice||supermarket||||||||||||||||||||5.4651267|10.4242683
+way|373246773|Dunamis FM|||||telecommunication|||||||||||||||||5.4640103|10.4248612
+way|373246857|Rural Invest Credit|bank|||||||||||||||||||||5.4677922|10.4231756
+way|374686205|Paroisse St Bonifasse de Kynengo|place_of_worship|||||||||||||||||||||5.4556468|10.4164289
+way|375384489|École Publique de Mvoutsa'a|school|||||||||||||||||||||5.4756431|10.4922135
+way|377878326|Marché B|marketplace|||||||retail||||||||||||||5.4875434|10.4101018
+way|377883707|Rond-Point BIAO||||||||grass||||||||||||||5.4775463|10.4176218
+way|381189838|Centre de Radiologie et d'Imagerie Medicale de l'Ouest|clinic|||||||||||||||||||||5.4556672|10.4297803
+way|381189839|Claire Fontaine|school|||||||||||||||||||||5.4571203|10.4300302
+way|381189840|College la Noblesse|school|||||||||||||||||||||5.4570687|10.4293431
+way|381194409|CEPCA Plateau Bafoussam|school|||||||||||||||||||||5.4812157|10.4212531
+way|381194410|École Publique de Ndemsiem|school|||||||||||||||||||||5.4659692|10.4710545
+way|381200271|École Saint Louis|school|||||||||||||||||||||5.4719105|10.4024367
+way|381202771|College Saint-Thomas d'Aquin|school|||||||||||||||||||||5.4709151|10.4029035
+way|381202773|Paroisse Saint Barnabe|place_of_worship|||||||||||||||||||||5.4693987|10.4028614
+way|384479420|Pharmacie la vision|pharmacy|||||||||||||||||||||5.4800769|10.4161428
+way|384490359|Boulangerie Hananah||bakery||||||||||||||||||||5.4818908|10.4285628
+way|384495731|Église Adventiste du 7ème Jour|place_of_worship|||||||||||||||||||||5.4686589|10.4121361
+way|384496514|Nouvelle Brigade de Bamendzi|police|||||||||||||||||||||5.4736688|10.4365839
+way|384503030|Bar|bar|||||||||||||||||||||5.4715809|10.4331534
+way|384503203|Hôtel le Confident|||hostel|||||||||||||||||||5.4700684|10.4340655
+way|384508963|Maa K Hotel|||hostel|||||||||||||||||||5.4630479|10.4247702
+way|384509008|Boulangerie le Peuple||bakery||||||||||||||||||||5.4631100|10.4256777
+way|384509034|Église Évangelique du Cameroun|place_of_worship|||||||||||||||||||||5.4745393|10.4312887
+way|384695491|Guins Palace Hôtel|||hotel|||||||||||||||||||5.4835024|10.4207668
+way|384820131|Le Sénat|nightclub|||||||||||||||||||||5.4773005|10.4180805
+way|384821283|Centre Commercial Tchuente||supermarket||||||||||||||||||||5.4785251|10.4189411
+way|384821289|CCPC Finance|bank|||||||||||||||||||||5.4774307|10.4193047
+way|384821293|Centre Départemental des Impôts|||||government|||||||||||||||||5.4771771|10.4194837
+way|384821294|Afriland First Bank|bank|||||||||||||||||||||5.4786810|10.4191000
+way|384821298|Face Booke Sarl|nightclub|||||||||||||||||||||5.4772384|10.4190642
+way|384822849|Pharmacie pierre Moyo|pharmacy|||||||||||||||||||||5.4781648|10.4189688
+way|384964681|Pharmacie du Benin|pharmacy|||||||||||||||||||||5.4800181|10.4135681
+way|384964704|Brigade de Djeleng 5|police|||||||||||||||||||||5.4785521|10.4144478
+way|384964720|Hôtel Jean et Pauline|||hostel|||||||||||||||||||5.4782971|10.4144478
+way|384964746|Nouvele Pharmacie du Benin|pharmacy|||||||||||||||||||||5.4798952|10.4136871
+way|384978511|NKE Hôtel|||hostel|||||||||||||||||||5.4841176|10.4343746
+way|384989744|Royaume des Témoins de Jehova|place_of_worship|||||||||||||||||||||5.4593033|10.4166316
+way|385102314|École Maternelle et Primaire Franco-Arabe|school|||||||||||||||||||||5.4844307|10.4385205
+way|385112778|Express Union Haoussa|bank|||||||||||||||||||||5.4833130|10.4409036
+way|385114196|SEKEM|||hotel|||||||||||||||||||5.4777834|10.4394276
+way|385115376|Recette Municipale de Bafoussam 1er|||||government|||||||||||||||||5.4625509|10.4274846
+way|385129044|Ancien Hotel Jardin de cooperant|||hotel|||||||||||||||||||5.4840740|10.4112584
+way|385130339|Motel Dagne|||motel|||||||||||||||||||5.4583273|10.4314149
+way|385130441|Express Exchange|bank|||||||||||||||||||||5.4587505|10.4282621
+way|385130466|Brigarde de Ndiengdam|police|||||||||||||||||||||5.4584516|10.4309059
+way|385134221|Costa de Azur|||hostel|||||||||||||||||||5.4782323|10.4348019
+way|385137865|La Vraie Eglise de Dieu du Cameroun|place_of_worship|||||||||||||||||||||5.4589645|10.4227452
+way|385225951|DD MINDAF|||||government|||||||||||||||||5.4828769|10.4120692
+way|385233868|Centre de Santé la Prudence|doctors|||||||||||||||||||||5.4579663|10.4381250
+way|385259899|College d'enseignement Technique MARA|school|||||||||||||||||||||5.4541181|10.4197072
+way|385268840|ACHA School Presbyterian|kindergarten|||||||||||||||||||||5.4567459|10.4230138
+way|385279814|Centre de Santé humanitaire de Batoukop|doctors|||||||||||||||||||||5.4743212|10.4765092
+way|385388766|Mbatkam Hôtel|||hostel|||||||||||||||||||5.4542851|10.4273491
+way|385399559|Hôtel LA'ASSI Palace|||hostel|||||||||||||||||||5.4474720|10.4252497
+way|385399573|Hôtel Nkoute Junior|||hotel|||||||||||||||||||5.4500050|10.4251406
+way|385427683|Motel Romantica|||motel|||||||||||||||||||5.4805033|10.4535300
+way|385427762|Cabinet de Soins les Beatitudes|doctors|||||||||||||||||||||5.4823117|10.4521507
+way|385428728|Maison du Curé|place_of_worship|||||||||||||||||||||5.4819528|10.4486297
+way|385490934|Centre de Santé Intégré de Bamendzi III|doctors|||||||||||||||||||||5.4802684|10.4574825
+way|385541910|Boulangerie la Conjoncture||bakery||||||||||||||||||||5.4810962|10.4134469
+way|385542734|École St Pierre de Badiembou|school|||||||||||||||||||||5.4485531|10.4465832
+way|385543580|UBA|bank|||||||||||||||||||||5.4816736|10.4128532
+way|385565926|Centre de Santé Intégré de Batoukop|doctors|||||||||||||||||||||5.4816759|10.4843025
+way|389507287|Express Union|bank|||||||||||||||||||||5.4789729|10.4148924
+way|389507686|Les Arcades de l'Ouest|restaurant|||||||||||||||||||||5.4779889|10.4163836
+way|389507742|Le Piment Sucré|restaurant|||||||||||||||||||||5.4789966|10.4144485
+way|389507799|UBC Océanic|bank|||||||||||||||||||||5.4792102|10.4146214
+way|389512298|Marche A|marketplace|||||||retail||||||||||||||5.4790820|10.4166558
+way|393587321|Tchomfé|||||||||||||||river|||||||5.4591582|10.4718884
+way|393587332|Foumbot|||||||||||||||river|||||||5.4515655|10.5019926
+way|394043793|Mabé|||||||||||||||stream|||||||5.4635254|10.3522577
+way|394051709|Tchounkièt|||||||||||||||river|||||||5.4324515|10.3505298
+way|394594086|Meteu|||||||||||||||stream|||||||5.5065963|10.3859369
+way|394596522|École Maternelle de Lafe II|kindergarten|||||||||||||||||||||5.5106922|10.3903086
+way|394596554|Centre de Soins Palliatifs et de Maladies de Lafe|hospital|||||||||||||||||||||5.5104474|10.3912276
+way|394598756|College Socrate|kindergarten|||||||||||||||||||||5.5110189|10.3921143
+way|394600023|College Bilingue le Sagittaire|kindergarten|||||||||||||||||||||5.5044530|10.3915395
+way|394609979|Paroisse EEC de Toungang|place_of_worship|||||||||||||||||||||5.4918780|10.4197830
+way|394639570|Centre medico chirurgical maetur|hospital|||||||||||||||||||||5.4954194|10.4317631
+way|394654636|Sous-Préfecture de Bafoussam II|||||government|||||||||||||||||5.5047170|10.3981737
+way|394656689|Mairie de Bafoussam II|townhall|||||||||||||||||||||5.5060169|10.4000273
+way|395200499|Hôtel Doux Séjour|||hotel|||||||||||||||||||5.5026332|10.3990870
+way|395234025|Sa' kwop|||||||||||||||stream|||||||5.4221382|10.4098893
+way|395283536|École Catholique St Charles|school|||||||||||||||||||||5.4883000|10.4461077
+way|395300512|Toungwèn|||||||||||||||river|||||||5.4556810|10.4663651
+way|395340372|Paroisse Saint Patrick Maetur|place_of_worship|||||||||||||||||||||5.4982926|10.4319333
+way|395447253|Pharmacie SALVIA|pharmacy|||||||||||||||||||||5.4894513|10.4056805
+way|395447479|Centre Medical de TYO-Ville|hospital|||||||||||||||||||||5.4877804|10.4091506
+way|395447717|Avenir Express Voyages||travel_agency||||||||||||||||||||5.4895570|10.4053795
+way|395447738|DR MINSANTE|||||government|||||||||||||||||5.4886177|10.4093939
+way|395464971|École Sainte-Thérèse de Baleng|school|||||||||||||||||||||5.4889377|10.4066128
+way|395465452|Pharmacie du Marché B|pharmacy|||||||||||||||||||||5.4859965|10.4091119
+way|395466226|Hôtel Élysée|||hotel|||||||||||||||||||5.4852270|10.4145041
+way|395501383|Che Demobinjum|||||||||||||||stream|||||||5.4195542|10.4750989
+way|395571706|EEC Paroise de Kamkop Centre|place_of_worship|||||||||||||||||||||5.5005994|10.3861551
+way|395598231|Mairie de Bafoussam III|townhall|||||||||||||||||||||5.5108436|10.3709568
+way|395604832|Paroisse Christ-Roi de Mbouo|place_of_worship|||||||||||||||||||||5.4243137|10.4311402
+way|395604947|Bandjoun Station|||museum|||||||||||||||||||5.4228517|10.4269011
+way|395607512|Salle de Ceremonies Fotso Victor|community_centre|||||||||||||||||||||5.4244727|10.4316112
+way|396251043|Paroisse Saint Philippe de Bameka|place_of_worship|||||||||||||||||||||5.4316724|10.3625058
+way|397480894|Antenne Télé|||||telecommunication|||||||||||||||||5.4561468|10.4215325
+way|397480895|Avenir du Haut-Kam|bus_station|||||||||||||||||||station||5.4550431|10.4275329
+way|397480897|Bansoa Voyage|bus_station|||||||||||||||||||||5.4464517|10.4225430
+way|397480899|Binam Voyage|bus_station|||||||||||||||||||station||5.4472537|10.4245750
+way|397480901|Confort Voyage|bus_station|||||||||||||||||||station||5.4535250|10.4270713
+way|397480904|Esperance|driving_school|||||||||||||||||||||5.4622216|10.4271966
+way|397480906|FERIC Voyage|bus_station|||||||||||||||||||station||5.4542668|10.4266874
+way|397480908|Gare Routiere de Ndiengdam|bus_station|||||||||||||||||||station||5.4572428|10.4274739
+way|397480910|Géneral Voyage|bus_station|||||||||||||||||||station||5.4540340|10.4263807
+way|397480912|Maison religieuse Bethanie|place_of_worship|||||||||||||||||||||5.4569361|10.4324719
+way|397480916|Noblesse Voyage|bus_station|||||||||||||||||||station||5.4527748|10.4269057
+way|397480917|Pacifique Voyage|bus_station|||||||||||||||||||station||5.4539078|10.4273540
+way|397480919|Super Grand MIFI Voyage|bus_station|||||||||||||||||||station||5.4535707|10.4273486
+way|397480921|Tresor Voyage|bus_station|||||||||||||||||||station||5.4540756|10.4272947
+way|397480923|Tresor Voyages|bus_station|||||||||||||||||||station||5.4629487|10.4239208
+way|397480925|Visite Technique|bus_station|||||||||||||||||||||5.4496516|10.4253394
+way|403492653|Tradex Kamkop|fuel|||||||||||||||||||||5.5016861|10.3859132
+way|403492654|Camp Militaire||||||||military||||||||||||||5.4990896|10.3819080
+way|403499413|Lycée bilingue de Baleng|school|||||||||||||||||||||5.5091031|10.4190776
+way|403499414|École Publique de Baleng|school|||||||||||||||||||||5.5099594|10.4162862
+way|424078895|Hopital king place|hospital|||||||||||||||||||||5.4688504|10.4276919
+way|424079830|École Publique de l'Évêché|school|||||||||||||||||||||5.4730928|10.4349714
+way|424080867|Hôtel Sekem|||hotel|||||||||||||||||||5.4778096|10.4389441
+way|424738511|Hopital Famla|hospital|||||||||||||||||||||5.4770605|10.4199882
+way|424738520|ARMP|||||government|||||||||||||||||5.4744632|10.4199723
+way|424738521|Agence Departementale d'ELECAM|||||government|||||||||||||||||5.4701504|10.4176551
+way|424738522|Agence Régionale Fond National de l'Emploi|||||government|||||||||||||||||5.4759179|10.4171402
+way|424738525|Avenue Wanko|||||||||trunk|||||||||||||5.4748396|10.4193978
+way|424738529|Bibliotheque Pilote Municipale|library|||||||||||||||||||||5.4703556|10.4194369
+way|424738531|BICEC|bank|||||||||||||||||||||5.4747704|10.4196456
+way|424738532|CAMPOST|post_office|||||||commercial||||||||||||||5.4713032|10.4203814
+way|424738533|CAPLAMI||||||||industrial||||||||||||||5.4676093|10.4105318
+way|424738534|CRTV|||||telecommunication|||||||||||||||||5.4721756|10.4164812
+way|424738535|Centre Linguistique Régional|library|||||||||||||||||||||5.4729622|10.4182966
+way|424738536|Centre de Promotion de la Femme|school|||||||||||||||||||||5.4723868|10.4146964
+way|424738537|College Sacre Coeur|school|||||||||||||||||||||5.4691349|10.4203485
+way|424738538|Comisariat Central aux Renseignements Généraux de la Mifi|police|||||||||||||||||||||5.4741150|10.4185663
+way|424738539|Commissariat de l'Emi-Immigration|police|||||||||||||||||||||5.4710801|10.4207819
+way|424738540|Commissariat du 1er Arrondissement|police|||||||||||||||||||||5.4722320|10.4226192
+way|424738541|Community Credit Company|bank|||||||||||||||||||||5.4742728|10.4200945
+way|424738543|Avenue du 20 Mai|||||||||secondary|||||||||||||5.4687036|10.4136468
+way|424738545|Direction Générale de la Sureté Nationale de l'Ouest|police|||||||||||||||||||||5.4742705|10.4194030
+way|424738546|Direction Régionale MINEFOP|||||government|||||||||||||||||5.4754710|10.4163248
+way|424738547|Direction Régionale MINTSS|||||government|||||||||||||||||5.4743386|10.4160701
+way|424738548|Direction Departementale d'ELECAM|||||government|||||||||||||||||5.4710701|10.4225248
+way|424738549|Direction Régionale de l'Ouest et du Nord-Ouest ENEO|||||government|||||||||||||||||5.4750486|10.4189127
+way|424738550|Direction Regionale du MINEFOP (PIASSI)|||||government|||||||||||||||||5.4698956|10.4195489
+way|424738551|Direction Regionale du MINHDU|||||government|||||||||||||||||5.4698632|10.4194895
+way|424738553|Direction Régionale du MINPROFF|||||government|||||||||||||||||5.4698789|10.4195191
+way|424738554|Direction Régionale du MINTOUR|||||government|||||||||||||||||5.4738703|10.4187268
+way|424738557|Direction Régonale MINFOF|||||government|||||||||||||||||5.4743483|10.4175935
+way|424738558|Driection Régionale de la Chambre de Commerce d'Industrie des Mines et de l'Artisanat|||||government|||||||||||||||||5.4759559|10.4187985
+way|424738560|Délégation Régionale de l'Enseignement Secondaire|public_building||||government|||||||||||||||||5.4706113|10.4137610
+way|424738561|Délégation Régionale de l'Ouest|||||government|||||||||||||||||5.4690867|10.4228860
+way|424738563|École Primaire Maternelle de Djeleng 5 Groupe A1/A2/B1/B2|school|||||||||||||||||||||5.4768531|10.4145786
+way|424738564|École Primaire et Maternelle de Banengo NBC|school|||||||||||||||||||||5.4754509|10.4106042
+way|424738565|École publique Du Centre III B|school|||||||||||||||||||||5.4739672|10.4148843
+way|424738567|École la Colombe|school|||||||||||||||||||||5.4706533|10.4229538
+way|424738569|FEICOM|||||government|||||||||||||||||5.4732839|10.4182637
+way|424738570|Foyer Communautaire de Baham|arts_centre|||||||||||||||||||||5.4762596|10.4134606
+way|424738571|Foyer Social de Bamendjou|arts_centre|||||||||||||||||||||5.4757917|10.4129022
+way|424738572|Gendarmerie Nationale Brigade Terre|police||||||||||||||||||fence|||5.4732828|10.4212280
+way|424738573|Gendarmerie Nationale Brigade de Recherche|police||||||||||||||||||fence|||5.4729412|10.4214751
+way|424738574|Gendarmerie Nationale Légion de l'Ouest|police||||||||||||||||||fence|||5.4727398|10.4220092
+way|424738575|Hôtel Golden Center|||hotel|||||||||||||||||||5.4765203|10.4195675
+way|424738578|Communauté Urbaine de Bafoussam|townhall|||||||||||||||||||||5.4724616|10.4190440
+way|424738579|Les Roitelets|school|||||||||||||||||||||5.4751827|10.4147632
+way|424738580|Lycée Bilingue de Bafoussam|school|||||||||||||||||||||5.4718825|10.4157120
+way|424738581|MINACULT|||||government|||||||||||||||||5.4747321|10.4185322
+way|424738582|MINADER|||||government|||||||||||||||||5.4750007|10.4181447
+way|424738583|MINEPIA|||||government|||||||||||||||||5.4749403|10.4182244
+way|424738584|MINJUSTICE|||||government|||||||||||||||||5.4748861|10.4182977
+way|424738585|MINMESA|||||government|||||||||||||||||5.4748226|10.4186538
+way|424738586|MINMIDT|||||government|||||||||||||||||5.4746004|10.4184210
+way|424738587|MINSEP|||||government|||||||||||||||||5.4748085|10.4183975
+way|424738591|Ministère des Finances DGT|||||government|||||||||||||||||5.4754218|10.4162603
+way|424738593|Montée de Famla|||||||||tertiary|||||||||||||5.4694275|10.4226465
+way|424738596|Avenue du 20 Mai|||||||||trunk|||||||||||||5.4725846|10.4198955
+way|424738597|Avenue du 20 Mai|||||||||trunk|||||||||||||5.4726256|10.4197669
+way|424738598|Boulevard Pachong Adolphe|||||||||trunk|||||||||||||5.4698243|10.4213855
+way|424738600|Palais de Justice|courthouse|||||||||||||||||||||5.4738718|10.4206120
+way|424738603|Phamarcie du Secours|pharmacy|||||||||||||||||||||5.4703727|10.4214663
+way|424738604|Pharmacie des Montagnes|pharmacy|||||||||||||||||||||5.4761661|10.4187008
+way|424738606|Police Judiciaire|police|||||||||||||||||||||5.4753174|10.4204000
+way|424738609|Rond-Point du Palais de Justice|||||||||trunk|roundabout||||||||||||5.4737608|10.4200462
+way|424738610|Entrée du Stade|||||||||tertiary|||||||||||||5.4726866|10.4248549
+way|424738616|Services du Gouverneur|||||government|||||||||||||||||5.4730961|10.4175226
+way|424738622|Banque Atlantique|bank|||||||||||||||||||||5.4754960|10.4185708
+way|424738634|Rond-Point du Palais de Justice||||||||grass||||||||||||||5.4737484|10.4200741
+way|424738635|Rond-Point de l'Hôtel de Ville||||||||grass||||||||||||||5.4714954|10.4195936
+way|424738914|Express Union|bank|||||||||||||||||||||5.4699069|10.4212299
+way|424739056|Hôtel Émergence|||hostel|||||||||||||||||||5.4715555|10.4211598
+way|424739114|Hôtel la Retraite New Look|||hotel|||||||||||||||||||5.4745962|10.4211488
+way|424739250|Express Exchange|bank|||||||||||||||||||||5.4749222|10.4195327
+way|424739322|Pharmacie Noubissi|pharmacy|||||||||||||||||||||5.4717794|10.4212428
+way|424739464|Cabinet de Soin l'Etoile|doctors|||||||||||||||||||||5.4761458|10.4109396
+way|424739545|Restaurant le Buffet Bambou|restaurant|||||||||||||||||||||5.4716683|10.4225088
+way|424739920|Hôtel Nicotel|||hostel|||||||||||||||||||5.4716844|10.4220363
+way|424739957|CCA|bank|||||||||||||||||||||5.4764559|10.4184513
+way|424740417|Pharmacie Amienoise|pharmacy|||||||||||||||||||||5.4700680|10.4174216
+way|424740604|La Paix-Plus||bakery||||||||||||||||||||5.4690369|10.4219861
+way|424740656|Malewa-House|bar|||||||||||||||||||||5.4762339|10.4197795
+way|424744739|DR ELECAM|||||government|||||||||||||||||5.4763019|10.4213283
+way|424745132|École Publique de Famla|school|||||||||||||||||||||5.4762208|10.4237849
+way|424751680|Rond-Point de l'Hôtel de Ville|||||||||trunk|roundabout||||||||||||5.4714899|10.4196039
+way|424751685|Rue Complexe Multisport de Bafoussam|||||||||tertiary|||||||||||||5.4729939|10.4185533
+way|424753318|Bureau de Poste de Djemoun|post_office||||government|||||||||||||||||5.4809873|10.4256179
+way|424753319|Direction Départementale MINEPDEP|||||government|||||||||||||||||5.4804138|10.4244160
+way|424753320|Direction Départementale MINTRANSPORT|||||government|||||||||||||||||5.4803884|10.4243285
+way|424753321|Direction Régionale MINEPDEP|||||government|||||||||||||||||5.4803658|10.4242507
+way|424754945|Commisariat du 2éme|police|||||||||||||||||||||5.4837112|10.4389221
+way|424758166|Chefferie de Badiembou-Medjo|||||government|||||||||||||||||5.4281954|10.4482965
+way|424758167|GMI Police|police|||||||||||||||||||||5.4568148|10.4311616
+way|424758169|Mairie de de Bafoussam 1|townhall|||||||||||||||||||||5.4569324|10.4367390
+way|424764854|Abattoir Municipal|||||||||||works|||||||||||5.4662983|10.4087862
+way|424896902|Direction Générale de la Douane Secteur Ouest|public_building||||government|||||||||||||||||5.4745672|10.4152043
+way|424896910|Direction Régionale du Ministère de la Recherche Scientifique et de l'Inovation|||||government|||||||||||||||||5.4698935|10.4120631
+way|424896911|Direction Régionale du PNDP|public_building||||government|||||||||||||||||5.4692721|10.4141889
+way|424896913|Direction Régionale du MINFOP|||||government|||||||||||||||||5.4695439|10.4124599
+way|424896917|École Publique du Cenre III A 1|school|||||||||||||||||||||5.4722403|10.4169668
+way|424896942|Palais de Justice|courthouse|||||||||||||||||||||5.4738423|10.4206098
+way|424896957|Tribunal Administratif|courthouse|||||||||||||||||||||5.4709629|10.4150680
+way|424897786|Hôtel la belle epoque|||motel|||||||||||||||||||5.4696259|10.4166758
+way|424898905|Camtel Ouest||mobile_phone|||telecommunication|||||||||||||||||5.4747860|10.4166228
+way|424899384|DD MINADER|||||government|||||||||||||||||5.4700105|10.4114775
+way|424919036|C.B.C nursery and Primary School|school|||||||||||||||||||||5.4762111|10.4333461
+way|424919431|Super Salamoun|bus_station|||||||||||||||||||||5.4795068|10.4220351
+way|424919665|Mayo-Bnyo Voyages|bus_station|||||||||||||||||||||5.4813713|10.4263590
+way|424919666|Narral Voyages|bus_station|||||||||||||||||||||5.4808212|10.4263569
+way|424932178|Diosece de Bafoussam|place_of_worship|||||||||||||||||||||5.4777727|10.4485905
+way|424940901|Pharmacie Madelon|pharmacy|||||||||||||||||||||5.4635963|10.4243995
+way|424940902|Brasseries du Cameroun||||||||industrial||||||||||||||5.4619927|10.4079274
+way|424940903|Douffe||bakery||||||||||||||||||||5.4632337|10.4267177
+way|424940904|Dovv||department_store||||||||||||||||||||5.4621049|10.4237233
+way|424940905|Express Union Ndiengso|bank|||||||||||||||||||||5.4526453|10.4268693
+way|424940906|Express Union SOCADA|bank|||||||||||||||||||||5.4661157|10.4093092
+way|424940907|M C²|bank|||||||||||||||||||||5.4464427|10.4236588
+way|424940908|M R S|fuel|||||||||||||||||||||5.4500597|10.4255447
+way|424940909|Marché SOCADA|marketplace|||||||||||||||||||||5.4655407|10.4076172
+way|424940910|Marché de Ndiembou-Kam|marketplace|||||||retail||||||||||||||5.4385877|10.4513020
+way|424940911|Oilibya Tamdja|fuel|||||||||||||||||||||5.4667898|10.4230170
+way|424940912|Petit Marché de Ndiandam|marketplace|||||||retail||||||||||||||5.4596956|10.4283497
+way|424940913|Supermarché Fokou||supermarket||||||||||||||||||||5.4639930|10.4080102
+way|424940914|Total Tamdja|fuel|||||||||||||||||||||5.4688536|10.4223041
+way|424940915|Total|fuel|||||||||||||||||||||5.4594556|10.4276902
+way|424941615|Express Union|bank|||||||||||||||||||||5.4757037|10.4189794
+way|424942049|TOTAL|fuel|||||||||||||||||||||5.4788831|10.4155712
+way|424942891|MRS|fuel|||||||||||||||||||||5.4772299|10.4174907
+way|424942892|Marché des Fruits|marketplace|||||||retail||||||||||||||5.4779969|10.4192145
+way|424942893|Total|fuel|||||||||||||||||||||5.4770595|10.4176464
+way|424944254|Beneficial Life|bank|||||||||||||||||||||5.4800637|10.4220935
+way|424944255|COMECI|bank|||||||||||||||||||||5.4793990|10.4203834
+way|424944257|MRS|fuel|||||||||||||||||||||5.4793639|10.4201769
+way|424944258|MRS|fuel|||||||||||||||||||||5.4791875|10.4197795
+way|424944260|Oilibya|fuel|||||||||||||||||||||5.4790575|10.4193727
+way|424945458|Boulangerie de la Mosquée Centrale||bakery||||||||||||||||||||5.4840197|10.4385413
+way|424945460|CAMOCO|fuel|||||||||||||||||||||5.4794781|10.4495513
+way|424945461|CAMOCO|fuel|||||||||||||||||||||5.4799517|10.4553807
+way|424945462|Express Union|bank|||||||||||||||||||||5.4810606|10.4257407
+way|424945463|Expresse Union Eveché|bank|||||||||||||||||||||5.4772496|10.4327418
+way|424945464|OILIBYA|fuel|||||||||||||||||||||5.4830861|10.4316644
+way|424945465|Total|fuel|||||||||||||||||||||5.4846634|10.4367788
+way|424945862|Marché de Famleng|marketplace|||||||retail||||||||||||||5.4897591|10.4675825
+way|424945864|Marché|marketplace|||||||retail||||||||||||||5.4725190|10.4759879
+way|424947214|École Maternelle de Ndiengso II|school|||||||||||||||||||||5.4531785|10.4469997
+way|424947217|École Maternelle et Primaire|school|||||||||||||||||||||5.4580114|10.4375814
+way|424947219|École Primaire de Ndiengso II|school|||||||||||||||||||||5.4530214|10.4466008
+way|424947221|École Publique de Kouop-Fo|school|||||||||||||||||||||5.4415975|10.4548930
+way|424947224|École Publique de Ndiembou Medjo|school|||||||||||||||||||||5.4274796|10.4485880
+way|424947226|Lycée Bilingue de Ndiengdam|school|||||||||||||||||||||5.4577325|10.4410134
+way|424947631|(CO.BIE.BAF)|school|||||||||||||||||||||5.4497492|10.4269859
+way|424947633|Collége de Volontaires du Progrés|school|||||||||||||||||||||5.4524518|10.4284099
+way|424949201|Collège Evangelique|school|||||||||||||||||||||5.4558560|10.4133264
+way|424949202|Complexe Polyvalent Bilengue TAMA COPOBIT|school|||||||||||||||||||||5.4523395|10.4174831
+way|424949203|École Maternelle Alpha Bilingual|school|||||||||||||||||||||5.4578142|10.4206004
+way|424949204|École publique de Banengo|school|||||||||||||||||||||5.4578463|10.4174708
+way|424950553|CISPAM|school|||||||||||||||||||||5.4589165|10.4100469
+way|424950554|Collège Voltaire|school|||||||||||||||||||||5.4619136|10.4125954
+way|424950555|École Maternelle Bilingue les Princes|school|||||||||||||||||||||5.4637343|10.4121242
+way|424950556|École Maternelle Privée Laique de Banengo|school|||||||||||||||||||||5.4617630|10.4107416
+way|424950558|École Primaire Maternelle de Banengo II|school|||||||||||||||||||||5.4606853|10.4084827
+way|424950559|École publique bilingue La Rive|school|||||||||||||||||||||5.4609360|10.4128958
+way|424950560|Institut Supérieur de Bafoussam|college|||||||||||||||||||||5.4649266|10.4092613
+way|424953409|Collège de l'Ethique Educative|school|||||||||||||||||||||5.4596490|10.4187022
+way|424953410|Collège de la Cité de Bafoussam|school|||||||||||||||||||||5.4651176|10.4266649
+way|424953411|École Primaire de Ndiengdam|school|||||||||||||||||||||5.4581617|10.4316416
+way|424953412|École Publique Bilingue Le Laboureur|school|||||||||||||||||||||5.4623084|10.4233326
+way|424953413|École Publique Bilingue les Bambinos|school|||||||||||||||||||||5.4632439|10.4198816
+way|424953415|École Publique de Ndiengdam I|school|||||||||||||||||||||5.4586539|10.4273365
+way|424953416|École Publique les Moineaux du Pont|school|||||||||||||||||||||5.4553316|10.4090516
+way|424953417|INSSAS|university|||||||||||||||||||||5.4615822|10.4280023
+way|424953418|ISSTECO|university|||||||||||||||||||||5.4620089|10.4271556
+way|424954272|Saint Kisito|school|||||||||||||||||||||5.4689906|10.4188594
+way|424954823|COBILACO|school|||||||||||||||||||||5.4657206|10.4146976
+way|424954825|École Publique de la Gendarmerie|school|||||||||||||||||||||5.4712983|10.4079747
+way|424954828|Penap Education|school|||||||||||||||||||||5.4693120|10.4182873
+way|424956047|Crèche Garderie Source Vitale|kindergarten|||||||||||||||||||||5.4702134|10.4179097
+way|424956049|École Maternelle du Centre Administratif|kindergarten|||||||||||||||||||||5.4734449|10.4198283
+way|424956052|École Nationale des Eaux et Forêts|school|||||||||||||||||||||5.4714047|10.4213834
+way|424956054|École Primaire Bilingue d'Application de Bafoussam|school|||||||||||||||||||||5.4730313|10.4143890
+way|424956059|École Publique Bilingue La Colombe|school|||||||||||||||||||||5.4708193|10.4229726
+way|424956062|École du Centre|school|||||||||||||||||||||5.4715792|10.4169194
+way|424956064|Lycee Technique de Banengo|school|||||||||||||||||||||5.4712363|10.4133408
+way|424956991|Collège Martin Luther King|school|||||||||||||||||||||5.4707895|10.4306356
+way|424992188|École Publique Internationale le Baobab|school|||||||||||||||||||||5.4605725|10.4280260
+way|425000959|Talotel Country|||hotel|||||||||||||||||||5.4764884|10.4166826
+way|425000967|Talotel City|||hotel|||||||||||||||||||5.4767239|10.4171200
+way|425061002|ENIEG St Marie|school|||||||||||||||||||||5.4699631|10.4340196
+way|425061003|Glory|school|||||||||||||||||||||5.4714196|10.4303650
+way|425061004|Institu Nanfah|university|||||||||||||||||||||5.4702365|10.4306440
+way|425061005|Institut Money Keng|university|||||||||||||||||||||5.4702383|10.4304943
+way|425061006|Promisse Bilingual Primary School|school|||||||||||||||||||||5.4710779|10.4282782
+way|425062247|École Publique de Bamendzi II|school|||||||||||||||||||||5.4777023|10.4276871
+way|425062248|École Publique de Djemoun I|school|||||||||||||||||||||5.4796370|10.4239594
+way|425069883|ENIEG les Bosons|school|||||||||||||||||||||5.4771771|10.4381805
+way|425069884|École Catholique Saint-Paul|school|||||||||||||||||||||5.4772166|10.4343335
+way|425069885|École Maternelle et Primaire le Prestige|school|||||||||||||||||||||5.4734389|10.4372413
+way|425069886|École Primaire Odilias|school|||||||||||||||||||||5.4772423|10.4380726
+way|425069887|École Publique Maternelle|kindergarten|||||||||||||||||||||5.4734319|10.4414555
+way|425070172|Complexe 3i Santé|university|||||||||||||||||||||5.4786883|10.4445353
+way|425070173|École Privée laïque les Bourgeons|school|||||||||||||||||||||5.4766160|10.4444933
+way|425076234|École Maternelle|kindergarten|||||||||||||||||||||5.4694647|10.4481227
+way|425076235|École Primaire de Demgouo|school|||||||||||||||||||||5.4722671|10.4512348
+way|425076236|École Publique Groupe 1|school|||||||||||||||||||||5.4698678|10.4482145
+way|425076237|École Publique Groupe 2|school|||||||||||||||||||||5.4692399|10.4485143
+way|425076238|INSAM|university|||||||||||||||||||||5.4743035|10.4496985
+way|425076671|Complexe Scolaire Bilengue Charles et Julliette|school|||||||||||||||||||||5.4774101|10.4485896
+way|425076672|ENIET Privée les Fermions|school|||||||||||||||||||||5.4781695|10.4492223
+way|425077380|École Maternelle St Jean Baptiste|school|||||||||||||||||||||5.4817702|10.4478624
+way|425077381|École Maternelle Mambou|kindergarten|||||||||||||||||||||5.4838216|10.4453568
+way|425077382|École Primaire St Jean Baptiste|school|||||||||||||||||||||5.4823375|10.4481917
+way|425077383|Groupe Scolaire Laïc Mambou|school|||||||||||||||||||||5.4837897|10.4451773
+way|425077879|L'Arche des Photons|school|||||||||||||||||||||5.4824725|10.4390366
+way|425078204|École Primaire Groupe A1/A2/B|school|||||||||||||||||||||5.4825244|10.4345871
+way|425078205|École Maternelle de Bamendzi I|kindergarten|||||||||||||||||||||5.4824636|10.4349504
+way|425078583|Nouveau Stade||||pitch||||||||||||||||||5.4726077|10.4766624
+way|425078584|École Maternelle de Batoukop|kindergarten|||||||||||||||||||||5.4731726|10.4762228
+way|425078585|École Primaire Bilengue de Batoukop|school|||||||||||||||||||||5.4730535|10.4758535
+way|425078586|Lycée Bilengue de Batoukop|school|||||||||||||||||||||5.4720874|10.4767782
+way|425079737|École Cebec de Tayim|school|||||||||||||||||||||5.4739841|10.4652201
+way|425079738|École Maternelle de Bamendzi III|school|||||||||||||||||||||5.4825972|10.4597402
+way|425079739|École Primaire de Bamendzi III|school|||||||||||||||||||||5.4825850|10.4592257
+way|425079740|Lycée Technique de Tayim|school|||||||||||||||||||||5.4746425|10.4628165
+way|425079864|École Primaire de Vava|school|||||||||||||||||||||5.4832822|10.4686255
+way|425080823|École primaire de Famtchouet|school|||||||||||||||||||||5.5008888|10.4821913
+way|425080824|Lycée Bilengue de Famtchouet|school|||||||||||||||||||||5.5001002|10.4802367
+way|425081925|CRTV Télé|||||telecommunication|||||||||||||||||5.4572621|10.4220238
+way|425081926|Hôte Aurore|||hostel|||||||||||||||||||5.4553595|10.4278277
+way|425081927|Hôtel INO|||hostel|||||||||||||||||||5.4458355|10.4227141
+way|425081928|Impérial Hôtel|||hostel|||||||||||||||||||5.4567061|10.4331397
+way|425087277|Hôtel St Robert|||hostel|||||||||||||||||||5.4696854|10.4186670
+way|425087278|Hôtel la Confiance|||hostel|||||||||||||||||||5.4702414|10.4073589
+way|425087279|Manoir Hotel|||hotel|||||||||||||||||||5.4695909|10.4229030
+way|425087281|Office Régional du Tourisme de l'Ouest|arts_centre|||||||||||||||||||||5.4705786|10.4183703
+way|425090767|Golden Center|||hostel|||||||||||||||||||5.4765719|10.4195378
+way|425090769|Hôtel Riviera|||hotel|||||||||||||||||||5.4774285|10.4211878
+way|425090771|Hôtel le Président|bar|||||||||||||||||||||5.4760298|10.4195327
+way|425090774|Si-Dze-Hotel|||hotel|||||||||||||||||||5.4774342|10.4213440
+way|425090776|Sky Garden Hotel|||hostel|||||||||||||||||||5.4784968|10.4211458
+way|425093343|Prison centrale de Bafoussam|prison|||||||||||||||||||||5.4725780|10.4100256
+way|425097483|École de la CNPS de Bafoussam|school|||||||||||||||||||||5.4675410|10.4174084
+way|425105875|Boulevard Hôtel|||hostel|||||||||||||||||||5.4742278|10.4356781
+way|425105876|Makabou Hôtel|||hostel|||||||||||||||||||5.4736399|10.4363293
+way|425105877|OASIS Hôtel|||hostel|||||||||||||||||||5.4755710|10.4339699
+way|425105929|École Catholique Saint Trinité de Toungang|school|||||||||||||||||||||5.4885068|10.4193250
+way|425105930|Procure Saint Trinite de Toungang|place_of_worship|||||||||||||||||||||5.4879719|10.4199733
+way|425105931|Paroisse Saint Trinite de Toungang|place_of_worship|||||||||||||||||||||5.4883391|10.4199663
+way|425105932|École Primaire EEC de Toungang|school|||||||||||||||||||||5.4913114|10.4195161
+way|425105933|École Publique de Toungang Village III|school|||||||||||||||||||||5.4974626|10.4193402
+way|425108806|École Primaire de Fadaq|school|||||||||||||||||||||5.5048191|10.4343097
+way|425115505|Groupe Scolaire TYO-Village|kindergarten|||||||||||||||||||||5.5031278|10.4135359
+way|425115506|École Maternelle les Alouettes|kindergarten|||||||||||||||||||||5.5010613|10.4093866
+way|425115508|College Nelson Mandela|school|||||||||||||||||||||5.5012509|10.4102824
+way|425115509|École Maternelle de Toungang Ville|kindergarten|||||||||||||||||||||5.4894463|10.4151340
+way|425117045|Coeurtis Hôtel|||hostel|||||||||||||||||||5.4802406|10.4452117
+way|425117046|Hôtel CAMPIA|||hostel|||||||||||||||||||5.4790340|10.4487561
+way|425117047|Hôtel le Caféier|||hostel|||||||||||||||||||5.4818134|10.4321034
+way|425117048|Immeuble Rose|||motel|||||||||||||||||||5.4818679|10.4509450
+way|425117049|NBEOTEL Hôtel|||hostel|||||||||||||||||||5.4828874|10.4513744
+way|425117051|Stade de Football||||pitch||||||||||||||||||5.4584082|10.4412043
+way|425117055|stade de Handball||||pitch||||||||||||||||||5.4579989|10.4405456
+way|425124381|Belgocam|||||||||||works|||||||||||5.4783332|10.4199876
+way|425124382|Camlait|||||||||||works|||||||||||5.4715014|10.4226386
+way|425124383|Camwater|||||||||||works|||||||||||5.4684455|10.4220528
+way|425124384|Complexe Avicole Mvog-Betsi|||||||||||works|||||||||||5.4809067|10.4264985
+way|425124385|Dépôt Guiness||department_store||||||industrial||||||||||||||5.4806910|10.4553255
+way|425124392|SOTICAM|||||||||||works|||||||||||5.4762352|10.4213504
+way|425124393|SOTUOCAM||||||||industrial|||works|||||||||||5.4799317|10.4543790
+way|425124394|Sté des Provenderies du Cameroun||||||||industrial|||works|||||||||||5.4790346|10.4584388
+way|425124395|UCCAO|||||||||||works|||||||||||5.4760078|10.4182562
+way|425124396|Place Saint François|community_centre|||||||||||||||||||||5.4799366|10.4546510
+way|425124931|Mélangeur|||||||||||works|||||||||||5.4872369|10.4670905
+way|425124932|Mélangeur|||||||||||works|||||||||||5.4860769|10.4668824
+way|425124933|Savonerie Giraphe||||||||industrial|||works|||||||||||5.4853045|10.4638667
+way|425125684|École Publique de Toungang Ville|school|||||||||||||||||||||5.4888282|10.4164457
+way|425125685|École des Infirmiers Diplômes d'état et des Aides-soignants|school|||||||||||||||||||||5.4883996|10.4101036
+way|425125687|École|school|||||||||||||||||||||5.4883863|10.4108210
+way|425125690|École Bilingue Lumière|school|||||||||||||||||||||5.4885190|10.4110460
+way|425125693|École St Pierre Damien|school|||||||||||||||||||||5.4880646|10.4084956
+way|425129161|Mélangeur|||||||||||works|||||||||||5.4845022|10.4743412
+way|425129165|Mélangeur|||||||||||works|||||||||||5.4838970|10.4725818
+way|425129168|Mélangeur|||||||||||works|||||||||||5.4834976|10.4752841
+way|425139391|École Publique de Djeleng|school|||||||||||||||||||||5.4821306|10.4158012
+way|425139392|Centre médical de Djeleng(Grandes Endemies)|clinic|||||||||||||||||||||5.4833528|10.4155606
+way|425140539|SACTA||||||||industrial|||works|||||||||||5.4816717|10.4821087
+way|425149110|Acha Annex|hospital|||||||||||||||||||||5.4566776|10.4232129
+way|425149111|Cabinet de Soins Agapé|doctors|||||||||||||||||||||5.4566196|10.4359175
+way|425149112|Cabinet de Soins la Prudence|doctors|||||||||||||||||||||5.4587627|10.4383534
+way|425149113|Centre de Santé Intégré de Ndiembou-Kam|doctors|||||||||||||||||||||5.4405521|10.4512608
+way|425149114|Centre de Santé Intégré|doctors|||||||||||||||||||||5.4531401|10.4094767
+way|425149115|Hôpital de la Police|hospital|||||||||||||||||||||5.4572948|10.4306680
+way|425149116|Presbyterian Church|place_of_worship|||||||||||||||||||||5.4572719|10.4233237
+way|425149117|Pharmacie Sainte Monique|pharmacy|||||||||||||||||||||5.4618517|10.4277697
+way|425152125|Pharmacie Noubissi|pharmacy|||||||||||||||||||||5.4719666|10.4215761
+way|425152127|Pharmacie Pierre Moyo|pharmacy|||||||||||||||||||||5.4782911|10.4189548
+way|425155465|Centre de Santé Ngom Passam|doctors|||||||||||||||||||||5.4723748|10.4268625
+way|425155467|Hopital Protestant Petit Mbouo|hospital|||||||||||||||||||||5.4821879|10.4208209
+way|425155470|Pharmacie la Grâce|pharmacy|||||||||||||||||||||5.4802001|10.4232115
+way|425155472|Polypharma|pharmacy|||||||||||||||||||||5.4806769|10.4251086
+way|425159778|Mbingo Baptist Hospital|hospital|||||||||||||||||||||5.4781766|10.4346322
+way|425159779|Cabinet de Soins Belle Idée|doctors|||||||||||||||||||||5.4811365|10.4308167
+way|425159780|Centre de Santé Islamique|doctors|||||||||||||||||||||5.4832983|10.4393807
+way|425159781|Espace pour la santé|clinic|||||||||||||||||||||5.4718098|10.4405774
+way|425159783|Pharmacie Nectar|pharmacy|||||||||||||||||||||5.4844189|10.4377372
+way|425159784|Polyclinique Bienveillence|clinic|||||||||||||||||||||5.4791409|10.4446065
+way|425160351|Centre de Santé Intégré de Demgoug|doctors|||||||||||||||||||||5.4725594|10.4519477
+way|425160352|SOS Santé|hospital|||||||||||||||||||||5.4801528|10.4493514
+way|425278664|Camp de Gendamerie||||||||military||||||||||||||5.4708997|10.4098044
+way|425278666|École les Champs Élysées|kindergarten|||||||||||||||||||||5.4657877|10.4128710
+way|425278667|Mosquee de Banengo|place_of_worship|||||||||||||||||||||5.4662964|10.4163249
+way|425278668|Foben Hotel|||motel|||||||||||||||||||5.4629054|10.4103275
+way|425278669|Complexe Bilingue la Volonte|kindergarten|||||||||||||||||||||5.4637451|10.4162171
+way|425283805|Groupe Scolaire Petit Ange|kindergarten|||||||||||||||||||||5.4574492|10.4123640
+way|425283806|Groupe Scolaire FOKAM|kindergarten|||||||||||||||||||||5.4576134|10.4132787
+way|425283807|Hôtel le Talvec|||motel|||||||||||||||||||5.4569419|10.4151093
+way|425283808|Église Evangélique du Cameroun|place_of_worship|||||||||||||||||||||5.4557716|10.4133635
+way|425283809|Église ECC de Bamengo|place_of_worship|||||||||||||||||||||5.4563157|10.4132545
+way|425283810|College Technique Calasanz|kindergarten|||||||||||||||||||||5.4464284|10.4162492
+way|425286965|SOC||||||||industrial||||||||||||||5.4580610|10.4054236
+way|425286966|Union Centrale des Coopératives Agricoles de l’Ouest||||||||industrial|||works|||||||||||5.4544000|10.4017411
+way|425286968|École Maternelle de Tocket II|kindergarten|||||||||||||||||||||5.4675715|10.3946151
+way|425286969|Lycee Bolingue la Citadelle|kindergarten|||||||||||||||||||||5.4656103|10.3959996
+way|425292399|Église Evangelique de Toket|place_of_worship|||||||||||||||||||||5.4659717|10.3989595
+way|425292402|École Bilingue Kemtsa de Toket|kindergarten|||||||||||||||||||||5.4610123|10.3973512
+way|425292404|École|kindergarten|||||||||||||||||||||5.4595493|10.3942270
+way|425292406|MATGENIE||||||||industrial||||||||||||||5.4654864|10.4064761
+way|425292409|Garage MINTP||||||||industrial||||||||||||||5.4646796|10.4046659
+way|425292411|DR MINTP|||||government|||||||||||||||||5.4648135|10.4071861
+way|425292413|École Publique de Kouogouo|kindergarten|||||||||||||||||||||5.4749114|10.4070999
+way|425292415|École St Cecille de Kouogouo|kindergarten|||||||||||||||||||||5.4791914|10.4050803
+way|425292418|École Martenelle de Kouogouo|kindergarten|||||||||||||||||||||5.4810870|10.4007324
+way|425298482|Collège la maitrise de Kouogouo|school|||||||||||||||||||||5.4835194|10.4059422
+way|425298483|Groupe Laic de l'Esperance|kindergarten|||||||||||||||||||||5.4839653|10.4053414
+way|425298484|ENIEG de Bafoussam|college|||||||||||||||||||||5.4888086|10.4004034
+way|425298485|CETIC Ste Famille de Baleng|kindergarten|||||||||||||||||||||5.4896483|10.4066181
+way|425302873|Lycee Bilingue de Gouache|kindergarten|||||||||||||||||||||5.4903971|10.4005992
+way|425302875|Hôtel de l'Unité|||motel|||||||||||||||||||5.4929523|10.4008943
+way|425302877|Commissariat du 3e arrondissement|police|||||||||||||||||||||5.4936918|10.4013342
+way|425302878|Nacheb Hotel|||motel|||||||||||||||||||5.4936678|10.4030911
+way|425302879|École Maternelle TYO-Baleng|kindergarten|||||||||||||||||||||5.4971093|10.4015274
+way|425302880|Collège Privé de l'Ouest|school|||||||||||||||||||||5.4964658|10.4080263
+way|425302881|École Sainte Thérèse de Tyo|school|||||||||||||||||||||5.5012663|10.4053602
+way|425302882|ENIEG Saint Andre|university|||||||||||||||||||||5.5013383|10.4051215
+way|425306943|Brigade de Lafe|police|||||||||||||||||||||5.5081224|10.4018009
+way|425306944|Hôtel le Grand Lac|||motel|||||||||||||||||||5.5094840|10.4024366
+way|425306945|École Primaire Magne Wabo|kindergarten|||||||||||||||||||||5.5126557|10.3998026
+way|425308951|Centre Medical d'Arrondissement de Lafe Baleng|hospital|||||||||||||||||||||5.5079275|10.3938107
+way|425310371|Église Evangelique du Cameroun|place_of_worship|||||||||||||||||||||5.4575592|10.4367621
+way|425310372|Église Évangelique du Cameroun|place_of_worship|||||||||||||||||||||5.4384471|10.4508897
+way|425310373|Foyer EEC|place_of_worship|||||||||||||||||||||5.4582130|10.4369201
+way|425310374|Paroisse St Pierre de Badiembou|place_of_worship|||||||||||||||||||||5.4481897|10.4466846
+way|425311764|École Saint Pierre Damien|school|||||||||||||||||||||5.5059384|10.3970963
+way|425311765|Dortoir et Garage Militaire||||||||military||||||||||||||5.5022140|10.3984455
+way|425328362|Creche de la Goutte d'Eau|kindergarten|||||||||||||||||||||5.5017367|10.3913202
+way|425328363|Centre Medical la Trinite|hospital|||||||||||||||||||||5.5016800|10.3921784
+way|425328364|École Bilingue le Petit Monde|kindergarten|||||||||||||||||||||5.5023395|10.3937865
+way|425328365|Hôtel Jardin des Coopérants|||motel|||||||||||||||||||5.5005097|10.3951355
+way|425328366|Linda Hotel|||motel|||||||||||||||||||5.4986711|10.3952427
+way|425328367|École Primaire ENIEG de Baleng|kindergarten|||||||||||||||||||||5.4982357|10.3956644
+way|425334088|Collège Bilingue la Reussite Maak Paulo|kindergarten|||||||||||||||||||||5.4972080|10.3935507
+way|425334089|École Bilingue les Colibris|kindergarten|||||||||||||||||||||5.4966244|10.3940567
+way|425334090|Nursery and Primary School les Oiselets|kindergarten|||||||||||||||||||||5.4957730|10.3943444
+way|425334091|Institut Moderne Tutchouo de Ngouache|kindergarten|||||||||||||||||||||5.4902035|10.3954012
+way|425334094|École Primaire et Maternelle la Grace|kindergarten|||||||||||||||||||||5.4870723|10.3902379
+way|425338617|CES de Toket|kindergarten|||||||||||||||||||||5.4796504|10.3926613
+way|425338618|École Primaire d'application ENIEG de Toket|kindergarten|||||||||||||||||||||5.4789275|10.3925615
+way|425338619|École Publique de Toket-Village|kindergarten|||||||||||||||||||||5.4789066|10.3928359
+way|425338620|École Publique de Kouogouo-Village|kindergarten|||||||||||||||||||||5.4774173|10.3985903
+way|425339131|Savonnerie SCS||||||||industrial||||||||||||||5.4938359|10.3855360
+way|425339132|Hôtel Mbe So Mbe|||motel|||||||||||||||||||5.5052617|10.3793240
+way|425339133|College Mbe So Mbe|school|||||||||||||||||||||5.5049786|10.3786239
+way|425352729|École Publiqie Saint Paul Batye-Lagoueng|school|||||||||||||||||||||5.5076538|10.4384721
+way|425352730|Instiut Privee Tyo-lagoueng III|school|||||||||||||||||||||5.5080357|10.4335985
+way|425352731|École Publique de Toungang I|school|||||||||||||||||||||5.4989395|10.4429782
+way|425352732|Lycee de Toungang II|school|||||||||||||||||||||5.5022635|10.4515264
+way|425352733|École Bilingue Chedjou Kue|school|||||||||||||||||||||5.4970838|10.4390354
+way|425506950|École de Formation Lafofani Foright|college|||||||||||||||||||||5.4880318|10.4320455
+way|425506951|SOTA Hotel|||motel|||||||||||||||||||5.4879757|10.4323729
+way|425506952|Magnetoscope Hotel|||hotel|||||||||||||||||||5.4869344|10.4321960
+way|425506953|École ECC de Tchitchap|school|||||||||||||||||||||5.4854954|10.4328504
+way|425506954|École Bilingue la Prudence|school|||||||||||||||||||||5.4867609|10.4298865
+way|425506955|Paroisse ECC de Tchitchap|place_of_worship|||||||||||||||||||||5.4848089|10.4328464
+way|425506959|École St Pierre de Kopchou|school|||||||||||||||||||||5.4850712|10.4366824
+way|425510249|Commissariat de 2e Arrondissement|police|||||||||||||||||||||5.4839429|10.4385956
+way|425510250|Centre de Sante Islamique|doctors|||||||||||||||||||||5.4831858|10.4393869
+way|425510252|Ancienne Savonnerie||||||||industrial||||||||||||||5.4801382|10.4438220
+way|425510253|Hôtel Sekem|||motel|||||||||||||||||||5.4777111|10.4387338
+way|425510254|École Bilingue Odilias|kindergarten|||||||||||||||||||||5.4772039|10.4381115
+way|425510255|École Bilingue CBC|kindergarten|||||||||||||||||||||5.4777605|10.4344986
+way|425513435|Motel des Tuileries|||motel|||||||||||||||||||5.4588048|10.4283161
+way|425513436|École Maternelle de Ndiengdam|kindergarten|||||||||||||||||||||5.4559757|10.4343417
+way|425514480|Institut Supérieur de Gestion D'économie|college|||||||||||||||||||||5.4512593|10.4324467
+way|425550072|Paroisse Jean Paul II des Brasseries|place_of_worship|||||||||||||||||||||5.4599421|10.4117522
+way|425550073|Paroisse Mont Carmel|place_of_worship|||||||||||||||||||||5.4541566|10.4218270
+way|425557548|Convention Baptiste de Cameroun|place_of_worship|||||||||||||||||||||5.4778231|10.4347625
+way|425557549|Église Apostholique du Cameroun|place_of_worship|||||||||||||||||||||5.4707107|10.4299916
+way|425557550|Église de Célébration Allegresse Matinale|place_of_worship|||||||||||||||||||||5.4759702|10.4213818
+way|425557551|Mission du Plein Evangile|place_of_worship|||||||||||||||||||||5.4713838|10.4396108
+way|425557552|Mission du Plein Evangile|place_of_worship|||||||||||||||||||||5.4701490|10.4314910
+way|425557553|Mosquée du Stade|place_of_worship|||||||||||||||||||||5.4721688|10.4257325
+way|425557554|Paroisse Saint-Paul|place_of_worship|||||||||||||||||||||5.4767746|10.4342243
+way|425557556|Royaume des Temoins de Jehovah|place_of_worship|||||||||||||||||||||5.4704706|10.4323895
+way|425559027|Église Apostolique du Cameroun|place_of_worship|||||||||||||||||||||5.4834122|10.4361190
+way|425559029|Église Évangelique du Cameroun|place_of_worship|||||||||||||||||||||5.4835500|10.4459821
+way|425559030|Minner's Chapel|place_of_worship|||||||||||||||||||||5.4752015|10.4155963
+way|425559031|Mosquée Centrale de Bafoussam|place_of_worship|||||||||||||||||||||5.4845450|10.4386030
+way|425559035|Paroisse St Jean Bosco de l'Aumonerie|place_of_worship|||||||||||||||||||||5.4765217|10.4156019
+way|425559037|Petite Mosquée|place_of_worship|||||||||||||||||||||5.4850284|10.4369800
+way|425559039|Tabernacle de la Voix du 7éme Ange|place_of_worship|||||||||||||||||||||5.4769632|10.4402547
+way|425559041|Worldwide Mission of Cameroon|place_of_worship|||||||||||||||||||||5.4823782|10.4309998
+way|425559043|Saint François Xavier de Koptchou|place_of_worship|||||||||||||||||||||5.4854881|10.4358030
+way|425560695|Église Catholique St Jean Baptiste|place_of_worship|||||||||||||||||||||5.4819350|10.4482841
+way|425560697|Église Évangelique du Cameroun|place_of_worship|||||||||||||||||||||5.4740001|10.4651019
+way|425560698|Église Presbytérienne du Cameroun|place_of_worship|||||||||||||||||||||5.4860488|10.4617545
+way|425560699|La Vrai Eglise de Dieu du cameroun|place_of_worship|||||||||||||||||||||5.4831557|10.4764177
+way|425560700|Mission Catholique de Djingah|place_of_worship|||||||||||||||||||||5.4821512|10.4780568
+way|425560701|Mission du Plein Evangile|place_of_worship|||||||||||||||||||||5.4838354|10.4747898
+way|425560702|Petite Mosquée|place_of_worship|||||||||||||||||||||5.4814663|10.4531928
+way|425560703|Union des Eglises Baptistes du Cameroun|place_of_worship|||||||||||||||||||||5.4802036|10.4477313
+way|425585870|Marché C|marketplace|||||||retail||||||||||||||5.4827132|10.4187068
+way|426597418|Boulangerie Le Peuple||bakery||||||||||||||||||||5.4668049|10.4012302
+way|426605978|Bur Transport|||||government|||||||||||||||||5.4672029|10.4021833
+way|426606921|École Maternelle la Citadelle|kindergarten|||||||||||||||||||||5.4668360|10.4017474
+way|426607386|Aide Maman Toket|restaurant|||||||||||||||||||||5.4664612|10.3987608
+way|426608364|Mere Chaud|restaurant|||||||||||||||||||||5.4670397|10.4009506
+way|426738091|Usine Eneo||||||||industrial|||works|||||||||||5.5087808|10.3748636
+way|427076904|MRS Tankou|fuel|||||||||||||||||||||5.4955934|10.3992103
+way|427579644|Ancienne Dépôt Brasserie||||||||industrial||||||||||||||5.4824448|10.4419904
+way|431521812|Axe Hotel Sekem (Nouvelle Route Eveche)|||||||||tertiary|||||||||||||5.4780531|10.4384869
+way|431522216|Route du 1er Carrefour Évêché|||||||||tertiary|||||||||||||5.4758150|10.4324895
+way|431950454|Tournant Derrière le Stade|||||||||tertiary|||||||||||||5.4760162|10.4320221
+way|435663861|Hôtel Zingana|||hotel|||||||||||||||||||5.4707117|10.4224811
+way|435908481|Montée de Famla|||||||||tertiary|||||||||||||5.4703047|10.4227262
+way|435908634|Montée de Famla|||||||||tertiary|||||||||||||5.4719555|10.4227725
+way|435908636|Montée de Famla|||||||||tertiary|||||||||||||5.4713377|10.4228016
+way|435908637|Montée de Famla|||||||||tertiary|||||||||||||5.4741495|10.4220824
+way|435908714|Tournant Derrière le Stade|||||||||tertiary|||||||||||||5.4744707|10.4285761
+way|436053792|Rue ENIEG de Bafoussam|||||||||tertiary|||||||||||||5.4901209|10.4028586
+way|436053793|Route du Lycée Bilingue de Gouache|||||||||tertiary|||||||||||||5.4897219|10.4003588
+way|436054050|Rue du Cimetière Catholique|||||||||tertiary|||||||||||||5.4898169|10.4071936
+way|436055254|Montée de Famla|||||||||tertiary|||||||||||||5.4785503|10.4202516
+way|436055255|Montée de Famla|||||||||tertiary|||||||||||||5.4769233|10.4210568
+way|436078484|Stade omnisports de Toket||||stadium||||||||||||||||||5.4683357|10.4065895
+way|436078649|Route stade Omnisport de Bafoussam|||||||||tertiary|||||||||||||5.4698359|10.4075444
+way|436081740|Avenue du 20 Mai|||||||||secondary|||||||||||||5.4667876|10.4097727
+way|436081741|Avenue du 20 Mai|||||||||secondary|||||||||||||5.4706222|10.4180519
+way|436082473|Avenue du 20 Mai|||||||||secondary|||||||||||||5.4641254|10.4080886
+way|436425505|Bafoussam-Foumban|||||||||trunk|||||||||||||5.4806291|10.4234600
+way|436839500|Boulevard de l'Évêché|||||||||primary|||||||||||||5.4713946|10.4333512
+way|436860531|Tradex|fuel|||||||||||||||||||||5.4260424|10.4226102
+way|437730559|Bafoussam-Mbouda|||||||||trunk|||||||||||||5.5228607|10.3417084
+way|437730565|Bafoussam-Mbouda|||||||||trunk|||||||||||||5.5255025|10.3399366
+way|437774711|Bafoussam-Bamegoum|||||||||trunk|||||||||||||5.5172489|10.3590064
+way|437774712|Bafoussam-Mbouda|||||||||trunk|||||||||||||5.5202847|10.3481952
+way|437973140|Axe Sacta (Bafoussam-Foumban)|||||||||trunk|||||||||||||5.4841697|10.4764758
+way|437973141|Entree Lycee de Batoucop|||||||||tertiary|||||||||||||5.4822746|10.4777163
+way|437973374|Axe Encient Depot Brasserie (Bafoussam-Foumban)|||||||||trunk|||||||||||||5.4825079|10.4432834
+way|437973375|Carr TPO(Bafoussam-Foumban)|||||||||trunk|||||||||||||5.4820340|10.4442818
+way|437974358|Bafoussam-Foumban|||||||||trunk|||||||||||||5.4814906|10.4454366
+way|437981718|Rue Saint-Charles|||||||||tertiary|||||||||||||5.4882159|10.4464320
+way|437981719|Rue Tougang Village|||||||||tertiary|||||||||||||5.5084261|10.4593742
+way|437989869|SOTUOCAM (Bafoussam-Foumba)|||||||||trunk|||||||||||||5.4806056|10.4544200
+way|437989870|Laborex (Bafoussam-Foumban)|||||||||trunk|||||||||||||5.4797319|10.4563297
+way|437989871|Dépot Guinesse (Bafoussam-Foumba)|||||||||trunk|||||||||||||5.4802832|10.4554224
+way|437997420|Axe Famleng (Bafoussam-Foumba)|||||||||trunk|||||||||||||5.4820416|10.4615411
+way|438120019|Axe Banefo (Bafoussam-Foumban)|||||||||trunk|||||||||||||5.4837625|10.4955142
+way|438506536|Axe coptchou (Bafoussam-Foumban)|||||||||trunk|||||||||||||5.4845992|10.4357625
+way|438512456|Axe Bigmop (Bafoussam-Foumban)|||||||||trunk|||||||||||||5.4840698|10.4333820
+way|438512457|Axe Bigmop (Bafoussam-Foumban)|||||||||trunk|||||||||||||5.4837387|10.4323727
+way|438512458|Rue Ecole de Tchitchap|||||||||tertiary|||||||||||||5.4854602|10.4325110
+way|438512460|Rue Ecole de Formation LAFOFANI|||||||||tertiary|||||||||||||5.4887419|10.4325344
+way|438512462|Rue Magnetoscope Hotel|||||||||tertiary|||||||||||||5.4866755|10.4325103
+way|438512463|Axe Oilibya|||||||||trunk|||||||||||||5.4832234|10.4310913
+way|438512464|Axe TOTAL (Bafoussam-Foumban)|||||||||trunk|||||||||||||5.4821886|10.4285746
+way|438512465|Entree group 3|||||||||tertiary|||||||||||||5.4840197|10.4342906
+way|438519212|Axe Qtier Haoussa (Bafoussam-Foumban)|||||||||trunk|||||||||||||5.4838422|10.4394573
+way|438519213|Boulevard de l'Évêché|||||||||primary|||||||||||||5.4800765|10.4453263
+way|438554523|Boulevard de l'Évêché|||||||||primary|||||||||||||5.4774891|10.4390844
+way|438554524|Boulevard de l'Évêché|||||||||primary|||||||||||||5.4787507|10.4412483
+way|438554525|Boulevard de l'Évêché|||||||||primary|||||||||||||5.4766597|10.4386907
+way|438554527|Route du 1er Carrefour Évêché|||||||||tertiary|||||||||||||5.4724078|10.4334297
+way|438554530|Boulevard de l'Évêché|||||||||primary|||||||||||||5.4707908|10.4324295
+way|438554531|Boulevard de l'Évêché|||||||||primary|||||||||||||5.4701420|10.4309915
+way|438554532|Boulevard de l'Évêché|||||||||primary|||||||||||||5.4665056|10.4281756
+way|438759380|Carrefour le Maire|||||||||trunk|||||||||||||5.4632490|10.4260084
+way|438772390|Axe Gare Routiere|||||||||trunk|||||||||||||5.4553502|10.4271899
+way|438772391|Axe (CO.BIE.BAF)|||||||||trunk|||||||||||||5.4516333|10.4261991
+way|438772392|Axe (CO.BIE.BAF)|||||||||trunk|||||||||||||5.4491998|10.4252586
+way|438772393|Axe Bansoa Voyage|||||||||trunk|||||||||||||5.4460705|10.4224942
+way|438772394|Axe Binam Voyage|||||||||trunk|||||||||||||5.4472256|10.4240181
+way|438775060|Axe Centre Climatique de Bandjoun|||||||||trunk|||||||||||||5.4233815|10.4253998
+way|438775061|Axe Tradex|||||||||trunk|||||||||||||5.4262393|10.4228563
+way|438785050|Rue Paroisse Sacré-Coeur Ndiengdam|||||||||tertiary|||||||||||||5.4587948|10.4292581
+way|438785051|Rue Hôpital de la Police|||||||||tertiary|||||||||||||5.4580869|10.4310237
+way|438785053|Rue Maison religieuse Bethanie|||||||||tertiary|||||||||||||5.4568900|10.4332224
+way|438785054|Rue Cabinet de Soins Agapé|||||||||tertiary|||||||||||||5.4563226|10.4347573
+way|438785055|Rue Mairie de Bafoussam 1|||||||||tertiary|||||||||||||5.4573399|10.4368300
+way|438785056|Rue Mairie de Bafoussam 1|||||||||tertiary|||||||||||||5.4567492|10.4358497
+way|438785057|Rue Ecole primaire de bafoussam 1|||||||||tertiary|||||||||||||5.4581262|10.4379101
+way|438785058|Rue Express Union Ndiengdam|||||||||tertiary|||||||||||||5.4592603|10.4391848
+way|438965007|Nouvelle Route Eveche|||||||||tertiary|||||||||||||5.4764344|10.4322488
+way|438965023|Route du 1er Carrefour Évêché|||||||||tertiary|||||||||||||5.4745828|10.4330896
+way|438965026|Expresse Union (Nouvelle Route Eveche)|||||||||tertiary|||||||||||||5.4770562|10.4325633
+way|438965032|École Catholique Saint-Paul|||||||||tertiary|||||||||||||5.4776756|10.4334270
+way|438965038|Axe Bingo Baptist Hospital (Nouvelle Route Eveche)|||||||||tertiary|||||||||||||5.4781532|10.4348015
+way|438965042|Axe Bingo Baptist Hospital (Nouvelle Route Eveche)|||||||||tertiary|||||||||||||5.4783975|10.4366301
+way|438965052|Route du 1er Carrefour Évêché|||||||||tertiary|||||||||||||5.4732415|10.4334665
+way|438965054|Route du 1er Carrefour Évêché|||||||||tertiary|||||||||||||5.4718037|10.4333270
+way|438977414|Tournant Derrière le Stade|||||||||tertiary|||||||||||||5.4745488|10.4305254
+way|439138785|Rue Ecole Primaire Groupe A1/A2/B|||||||||tertiary|||||||||||||5.4831020|10.4347500
+way|439998682|Rue André Wouking|||||||||tertiary|||||||||||||5.5038989|10.3999899
+way|440000997|Boulevard du Renouveau|||||||||trunk|||||||||||||5.4951953|10.3952079
+way|440054630|Route du Collège Bilingue la Reussite Maak Paulo|||||||||tertiary|||||||||||||5.4962686|10.3939841
+way|440163428|Entree Nouvelle Brigade de Bamendzi|||||||||tertiary|||||||||||||5.4728958|10.4369472
+way|440163429|Rue de l'Espace pour la Santé|||||||||tertiary|||||||||||||5.4718317|10.4407065
+way|440163430|Rue de l'École Publique Maternelle|||||||||tertiary|||||||||||||5.4737910|10.4416502
+way|440163431|Rue de la Cathédrale|||||||||tertiary|||||||||||||5.4767948|10.4414358
+way|440896537|Avenue Wanko|||||||||trunk|||||||||||||5.4773251|10.4177117
+way|448045295|Citizen's Oil|fuel|||||||||||||||||||||5.5109844|10.3702121
+way|481369126|Marché Big Mop|marketplace|||||||retail||||||||||||||5.4845671|10.4326021
+way|611265951|Route Bandjoun - Kouekong|||||||||tertiary|||||||||||||5.4572517|10.4973702
+way|611566690|Boulevard de l'Évêché|||||||||primary|||||||||||||5.4713438|10.4331932
+way|611566704|Boulevard de l'Évêché|||||||||primary|||||||||||||5.4740221|10.4359973
+way|611566705|Boulevard de l'Évêché|||||||||primary|||||||||||||5.4766944|10.4386214
+way|611566706|Boulevard de l'Évêché|||||||||primary|||||||||||||5.4776069|10.4390886
+way|611566708|Boulevard de l'Évêché|||||||||primary|||||||||||||5.4788899|10.4412758
+way|611566710|Boulevard de l'Évêché|||||||||primary|||||||||||||5.4801390|10.4452741
+way|611577381|Axe Total (Bafoussam-Foumban)|||||||||trunk|||||||||||||5.4822645|10.4285659
+way|611577384|Axe Oilibya|||||||||trunk|||||||||||||5.4832904|10.4310643
+way|611577385|Axe Bigmop (Bafoussam-Foumban)|||||||||trunk|||||||||||||5.4838038|10.4323530
+way|611577386|Axe Bigmop (Bafoussam-Foumban)|||||||||trunk|||||||||||||5.4841397|10.4333707
+way|611577388|Axe coptchou (Bafoussam-Foumban)|||||||||trunk|||||||||||||5.4846714|10.4357623
+way|611577390|Axe Qtier Haoussa (Bafoussam-Foumban)|||||||||trunk|||||||||||||5.4839147|10.4394705
+way|611577393|Axe Encient Depot Brasserie (Bafoussam-Foumban)|||||||||trunk|||||||||||||5.4825743|10.4433436
+way|611577395|Carr TPO(Bafoussam-Foumban)|||||||||trunk|||||||||||||5.4821076|10.4443209
+way|611577396|Bafoussam-Foumban|||||||||trunk|||||||||||||5.4815685|10.4454601
+way|611577401|Bafoussam-Foumban|||||||||trunk|||||||||||||5.4803306|10.4480023
+way|612361210|Montée de Famla|||||||||tertiary|||||||||||||5.4690012|10.4225637
+way|612361211|Montée de Famla|||||||||tertiary|||||||||||||5.4690430|10.4225315
+way|612361215|Carrefour le maire|||||||||trunk|||||||||||||5.4634607|10.4256082
+way|612361221|Boulevard Pachong Adolphe|||||||||trunk|||||||||||||5.4697920|10.4213190
+way|612457003|Route du Collège Bilingue la Reussite Maak Paulo|||||||||tertiary|||||||||||||5.4950735|10.3928622
+way|612982155|Rue Saint-Pierre Damien|||||||||tertiary|||||||||||||5.5073815|10.3936565
+way|613009731|Rue du Marché B|||||||||tertiary|||||||||||||5.4863551|10.4091110
+way|613009734|Avenue de l'Hôtel Élysée|||||||||tertiary|||||||||||||5.4844307|10.4136944
+way|613009735|Boulevard du Renouveau|||||||||trunk|||||||||||||5.4918118|10.3980695
+way|613404925|Rue Tennis Club de Bafoussam|||||||||tertiary|||||||||||||5.4737533|10.4195559
+way|613404932|Route stade Omnisport de Bafoussam|||||||||tertiary|||||||||||||5.4699122|10.4075142
+way|613813567|Avenue Wanko|||||||||trunk|||||||||||||5.4757699|10.4187317
+way|613813570|Avenue Wanko|||||||||trunk|||||||||||||5.4757780|10.4187456
+way|613813572|Avenue Wanko|||||||||trunk|||||||||||||5.4748216|10.4193540
+way|613813577|Avenue Wanko|||||||||trunk|||||||||||||5.4764973|10.4182333
+way|613813583|Avenue du 20 Mai|||||||||secondary|||||||||||||5.4713766|10.4193521
+way|613813585|Avenue du 20 Mai|||||||||secondary|||||||||||||5.4713232|10.4193843
+way|625006209|Avenue Wanko|||||||||trunk|||||||||||||5.4773217|10.4176520
+way|625745486|Centre Polyvalent de Formation de Mbouo|school|||||||||||||||||||||5.4352575|10.4151866
+way|626071236|Axe Bansoa Voyage|||||||||trunk|||||||||||||5.4444466|10.4206689
+way|626071237|Axe Bansoa Voyage|||||||||trunk|||||||||yes||||5.4447918|10.4209140
+way|626071238|Axe Famleng(Bafoussam-Foumba)|||||||||trunk|||||||||||||5.4861784|10.4645472
+way|626071239|Axe Famleng(Bafoussam-Foumba)|||||||||trunk|||||||||||||5.4864467|10.4658582
+way|626071240|Axe Famleng(Bafoussam-Foumba)|||||||||trunk|||||||||||||5.4858509|10.4637016
+way|648162744|Lac de Baleng||||||||||||||water||||||||5.5503272|10.4212672
+way|802506407|Université Evangélique du Cameroun (UEC)|university|||||||||||||||||||||5.4377184|10.4150926
+way|866684365|Toungwèn|||||||||||||||river|||||||5.4526029|10.4806884
+way|866684366|Toungwèn|||||||||||||||river|||||||5.4511701|10.4786074
+way|866684367|Tchomfé|||||||||||||||river|||||||5.4540882|10.4823333
+way|866684368|Tchomfé|||||||||||||||river|||||||5.4541919|10.4821168
+way|869909021|Église Sacré-Cœur de Ndiandam|place_of_worship|||||||||||||||||||||5.4577831|10.4293198
+way|894954917|Lycée de Djunang|school|||||||||||||||||||||5.4439554|10.3889211
+way|894959594|Décharge de Banefo||||||||landfill||||||||||||||5.4835505|10.4962590
+way|895212495|The Genius School|school|||||||||||||||||||||5.5073259|10.3956098
+way|895225700|Collège Catholique Bilingue|school|||||||||||||||||||||5.5038573|10.3976059
+way|895232819|Groupement de Sapeurs-Pompiers|fire_station|||||||||||||||||||||5.4979795|10.3963521
+way|896021881|Laborex-Cameroun||||||||industrial|||works|||||||||||5.4795525|10.4574531
+way|896571257|Hôtel des finances|||||government|||commercial||||||||||||||5.4707851|10.4193442
+way|896571258|BEAC agence Régional de l'Ouest|||||financial|||commercial||||||||||||||5.4713722|10.4182879
+way|896605703|Résidence Sare Hôtel|||hotel|||||||||||||||||||5.4971613|10.3917479
+way|901242062|Camwater||||||||industrial||||||||||||||5.4529273|10.4029030
+way|917061872|Conseil Régional de l'Ouest|||||government|||||||||||||||||5.4673921|10.4059979
+way|935613864|Pont Pacdu|||||||||residential|||||||||yes||||5.4916155|10.3958466
+way|935613876|Route du Lycée Bilingue de Gouache|||||||||tertiary|||||||||||||5.4826596|10.4097880
+way|935613877|Route du Lycée Bilingue de Gouache|||||||||tertiary|||||||||yes||||5.4824835|10.4094785
+way|936337995|Carrefour Bamougoum|||||||||trunk|roundabout||||||||||||5.5243400|10.3409419
+way|936359063|Cimetière Catholique de Bafoussam||||||||cemetery||||||||||||||5.4905404|10.4067356
+way|942380257|Centre de Santé Intégré de Demsiem|doctors|||||||||||||||||||||5.4615192|10.4616228
+way|956543732|Lycée Technique de Tchada|school|||||||||||||||||||||5.5491699|10.4277548
+way|966385477|Axe Ecole publique de Ndiendam I|||||||||trunk|||||||||||||5.4586268|10.4279350
+way|966385480|Axe Gare Routiere|||||||||trunk|||||||||||||5.4553371|10.4272650
+way|966385482|Axe (CO.BIE.BAF)|||||||||trunk|||||||||||||5.4516071|10.4262620
+way|966385483|Axe (CO.BIE.BAF)|||||||||trunk|||||||||||||5.4491684|10.4253281
+way|966385486|Axe Binam Voyage|||||||||trunk|||||||||||||5.4471780|10.4240732
+way|966385488|Axe Bansoa Voyage|||||||||trunk|||||||||||||5.4460396|10.4225127
+way|966385489|Axe Bansoa Voyage|||||||||trunk|||||||||||||5.4451933|10.4213101
+way|1097192230|Bafoussam-Bamegoum|||||||||trunk|||||||||||||5.5160064|10.3634949
+way|1098490995|raccourci vers les carrefour eveche|||||||||footway|||||||||||||5.4496945|10.4410372
+way|1110970154|Route stade Omnisport de Bafoussam|||||||||tertiary|||||||||||||5.4693385|10.4043169
+way|1110970155|Route stade Omnisport de Bafoussam|||||||||tertiary|||||||||||||5.4692637|10.4043621
+way|1113471708|Rue du Marché B|||||||||tertiary|||||||||||||5.4864840|10.4092651
+way|1349639266|Avenue du 20 Mai|||||||||secondary|||||||||||||5.4584653|10.4074066
+way|1349639267|Avenue du 20 Mai|||||||||secondary|||||||||||||5.4617078|10.4071501
+way|1349639880|Centrale Thermique de Bafoussam||||||||industrial||||||||||||||5.4418624|10.3911207
+way|1350993735|Toungwèn|||||||||||||||river|||||||5.4511673|10.4787804
+way|1350993736|Mlem|||||||||||||||river|||||||5.4162983|10.4353834
+way|1350993737|Mlem|||||||||||||||river|||||||5.4514459|10.3950764
+way|1351520811|Mifi Sud|||||||||||||||river|||||||5.4272725|10.3806035
+way|1351520812|Mifi Sud|||||||||||||||river|||||||5.4257670|10.3949745
+way|1351520814|Mifi Sud|||||||||||||||river|||||||5.4407484|10.3954477
+way|1463795129|Notable WEMBE NJIH||||||village||||||||||||||||5.4813333|10.4615152
+way|1554722446|Axe Centre de Visite Technique|||||||||trunk|||||||||||||5.4399824|10.4198934
+
+
+</body>
+</html>
