@@ -59,12 +59,84 @@ main {
   width:min(100% - 28px,1000px);
   margin:22px auto 45px;
 }
+
 .hero {
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
   padding:25px 20px;
   border-radius:18px;
   color:white;
   background:linear-gradient(120deg,#102d50,#24618f);
 }
+
+.hero-content {
+  position:relative;
+  z-index:2;
+}
+
+.hero-map {
+  position:absolute;
+  z-index:1;
+  width:250px;
+  height:220px;
+  right:12px;
+  top:50%;
+  transform:translateY(-50%);
+  opacity:.17;
+  pointer-events:none;
+}
+
+.hero-signature {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  margin-top:17px;
+  color:#ffffff;
+  font-size:13px;
+  font-weight:bold;
+  letter-spacing:.2px;
+}
+
+.hero-signature-lines {
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  flex:none;
+}
+
+.hero-signature-lines span {
+  display:block;
+  width:4px;
+  height:9px;
+  border-radius:4px;
+}
+
+.hero-signature-lines span:nth-child(1) {
+  background:#35a866;
+}
+
+.hero-signature-lines span:nth-child(2) {
+  background:#e34a4a;
+}
+
+.hero-signature-lines span:nth-child(3) {
+  background:#f4c542;
+}
+
+@media(max-width:620px) {
+  .hero-map {
+    width:175px;
+    height:165px;
+    right:-12px;
+    opacity:.13;
+  }
+
+  .hero-signature {
+    font-size:12px;
+  }
+}
+
 .hero small {
   color:#ffd49d;
   font-weight:bold;
@@ -241,13 +313,97 @@ footer {
 
 <main>
 
+
 <section class="hero">
-  <small>DÉCOUVRIR LE CAMEROUN</small>
-  <h1>Explorer les lieux</h1>
-  <p>
-    Parcourez les villes, leurs catégories et leurs sous-catégories
-    pour retrouver facilement les lieux enregistrés.
-  </p>
+
+  <svg class="hero-map"
+       viewBox="0 0 260 230"
+       xmlns="http://www.w3.org/2000/svg"
+       aria-hidden="true"
+       focusable="false">
+
+    <!-- Silhouette décorative du Cameroun -->
+    <path
+      d="M105 9
+         L137 19
+         L151 39
+         L181 48
+         L190 69
+         L215 83
+         L207 105
+         L226 125
+         L211 144
+         L196 165
+         L181 184
+         L159 195
+         L151 218
+         L128 209
+         L112 190
+         L96 181
+         L84 158
+         L65 146
+         L51 123
+         L32 110
+         L42 88
+         L27 69
+         L48 57
+         L59 35
+         L83 28
+         Z"
+      fill="#ffffff"
+      fill-opacity=".10"
+      stroke="#ffffff"
+      stroke-opacity=".65"
+      stroke-width="2.2"
+      stroke-linejoin="round"/>
+
+    <!-- Routes discrètes -->
+    <g fill="none"
+       stroke="#ffffff"
+       stroke-width="2.2"
+       stroke-linecap="round"
+       stroke-opacity=".85"
+       stroke-dasharray="5 5">
+
+      <path d="M42 88 L91 105 L133 120 L190 165"/>
+      <path d="M83 28 L91 105 L112 190"/>
+      <path d="M91 105 L151 39"/>
+      <path d="M91 105 L211 144"/>
+    </g>
+
+    <!-- Points symbolisant les villes -->
+    <g fill="#ffffff">
+      <circle cx="91" cy="105" r="4"/>
+      <circle cx="42" cy="88" r="3"/>
+      <circle cx="151" cy="39" r="3"/>
+      <circle cx="190" cy="165" r="3"/>
+      <circle cx="112" cy="190" r="3"/>
+    </g>
+  </svg>
+
+  <div class="hero-content">
+
+    <small>DÉCOUVRIR LE CAMEROUN</small>
+
+    <h1>Explorer les lieux</h1>
+
+    <p>
+      Parcourez les villes, leurs catégories et leurs sous-catégories
+      pour retrouver facilement les lieux enregistrés.
+    </p>
+
+    <div class="hero-signature">
+      <span class="hero-signature-lines" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+
+      <span>Le Cameroun, à portée de route.</span>
+    </div>
+
+  </div>
+
 </section>
 
 <section class="controls">
