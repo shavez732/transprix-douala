@@ -1,4 +1,4 @@
-const configBamenda = {
+var configBamenda = {
     nom: "Bamenda",
     urlCSV: "",
 
