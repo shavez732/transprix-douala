@@ -1,4 +1,4 @@
-const configYaounde = {
+var configYaounde = {
     nom: "Yaoundé",
     urlCSV: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTNMWnexeXBuXSxmOufonP_iXi2jEqhVvWNxjQrlscQJT55TfgyqpwAMJbxDXw_GbKAIRtCWZV__Tcn/pub?output=csv",
     bareme: function(km) {
