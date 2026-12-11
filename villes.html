@@ -27,6 +27,7 @@ body {
   background:var(--bg);
 }
 
+
 /* FILIGRANE GEOGRAPHIQUE DU CAMEROUN */
 body::before {
   content:"";
@@ -41,24 +42,14 @@ body::before {
   opacity:.035;
 }
 
-/* FILIGRANE GEOGRAPHIQUE DU CAMEROUN */
-
-/* FILIGRANE GEOGRAPHIQUE DU CAMEROUN */
-body::before {
-  content:"";
-  position:fixed;
-  inset:0;
-  z-index:0;
-  pointer-events:none;
-
-  background-image:url("cameroon-regions.svg");
-  background-repeat:no-repeat;
-  background-position:center 55%;
-  background-size:min(72vw,480px) auto;
-
-  opacity:.04;
-  filter:grayscale(1);
+/* LE CONTENU RESTE AU-DESSUS DE LA CARTE */
+header,
+main,
+footer {
+  position:relative;
+  z-index:1;
 }
+
 
 /* LE CONTENU RESTE AU-DESSUS DE LA CARTE */
 header,
@@ -160,10 +151,6 @@ main {
 }
 
 @media(max-width:620px) {
-body::before {
-  background-size:min(94vw,390px) auto;
-  background-position:center 50%;
-}
   .hero-signature {
     font-size:12px;
   }
@@ -322,13 +309,20 @@ footer {
   text-align:center;
   font-size:11px;
 }
+
 @media(max-width:620px) {
   .controls { grid-template-columns:1fr; }
   .grid { grid-template-columns:1fr 1fr; gap:9px; }
   .tile { padding:13px; }
   .tile h3 { font-size:13px; }
   .hero h1 { font-size:26px; }
+
+  body::before {
+    background-size:min(94vw,390px) auto;
+    background-position:center 50%;
+  }
 }
+
 @media(max-width:370px) {
   .grid { grid-template-columns:1fr; }
 }
