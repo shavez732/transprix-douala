@@ -1,4 +1,4 @@
-const configDouala = {
+var configDouala = {
     nom: "Douala",
     urlCSV: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSq9OEZUP1AT0zs08bc4G3Z4gmirf0g8tRq0WztCRCXsOfMf_tZTZI9qupwPm-8sPMDvGvHnTzGjaCo/pub?output=csv",
       bareme: function(km) {
