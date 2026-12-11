@@ -78,15 +78,16 @@ main {
 .hero-map {
   position:absolute;
   z-index:1;
-  width:250px;
-  height:220px;
-  right:12px;
+  width:145px;
+  height:195px;
+  right:22px;
   top:50%;
   transform:translateY(-50%);
-  opacity:.17;
+  object-fit:contain;
+  opacity:.23;
+  filter:grayscale(1) brightness(0) invert(1);
   pointer-events:none;
 }
-
 .hero-signature {
   display:flex;
   align-items:center;
@@ -126,11 +127,11 @@ main {
 
 @media(max-width:620px) {
   .hero-map {
-    width:175px;
-    height:165px;
-    right:-12px;
-    opacity:.13;
-  }
+  width:125px;
+  height:175px;
+  right:8px;
+  opacity:.19;
+}
 
   .hero-signature {
     font-size:12px;
@@ -316,70 +317,11 @@ footer {
 
 <section class="hero">
 
-  <svg class="hero-map"
-       viewBox="0 0 260 230"
-       xmlns="http://www.w3.org/2000/svg"
-       aria-hidden="true"
-       focusable="false">
-
-    <!-- Silhouette décorative du Cameroun -->
-    <path
-      d="M105 9
-         L137 19
-         L151 39
-         L181 48
-         L190 69
-         L215 83
-         L207 105
-         L226 125
-         L211 144
-         L196 165
-         L181 184
-         L159 195
-         L151 218
-         L128 209
-         L112 190
-         L96 181
-         L84 158
-         L65 146
-         L51 123
-         L32 110
-         L42 88
-         L27 69
-         L48 57
-         L59 35
-         L83 28
-         Z"
-      fill="#ffffff"
-      fill-opacity=".10"
-      stroke="#ffffff"
-      stroke-opacity=".65"
-      stroke-width="2.2"
-      stroke-linejoin="round"/>
-
-    <!-- Routes discrètes -->
-    <g fill="none"
-       stroke="#ffffff"
-       stroke-width="2.2"
-       stroke-linecap="round"
-       stroke-opacity=".85"
-       stroke-dasharray="5 5">
-
-      <path d="M42 88 L91 105 L133 120 L190 165"/>
-      <path d="M83 28 L91 105 L112 190"/>
-      <path d="M91 105 L151 39"/>
-      <path d="M91 105 L211 144"/>
-    </g>
-
-    <!-- Points symbolisant les villes -->
-    <g fill="#ffffff">
-      <circle cx="91" cy="105" r="4"/>
-      <circle cx="42" cy="88" r="3"/>
-      <circle cx="151" cy="39" r="3"/>
-      <circle cx="190" cy="165" r="3"/>
-      <circle cx="112" cy="190" r="3"/>
-    </g>
-  </svg>
+  <img
+  class="hero-map"
+  src="cameroon.svg"
+  alt=""
+  aria-hidden="true">
 
   <div class="hero-content">
 
