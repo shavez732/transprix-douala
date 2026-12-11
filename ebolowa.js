@@ -1,4 +1,4 @@
-const configEbolowa = {
+var configEbolowa = {
     nom: "Ebolowa",
     urlCSV: "",
     bareme: function(km) {
