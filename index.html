@@ -1324,12 +1324,89 @@ async function estimerTrajetValhalla(departKey, arriveeKey) {
 
     
 
+// Normalisation réservée à la recherche : accents, casse et ponctuation.
+function normaliserRecherche(texte) {
+    return String(texte || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9\s]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+}
+
+// Distance de Levenshtein : mesure les petites fautes de frappe.
+function distanceEdition(a, b) {
+    const ligne = Array.from(
+        { length: b.length + 1 },
+        (_, i) => i
+    );
+
+    for (let i = 1; i <= a.length; i++) {
+        let diagonale = ligne[0];
+        ligne[0] = i;
+
+        for (let j = 1; j <= b.length; j++) {
+            const ancienne = ligne[j];
+
+            ligne[j] = Math.min(
+                ligne[j] + 1,
+                ligne[j - 1] + 1,
+                diagonale + (a[i - 1] === b[j - 1] ? 0 : 1)
+            );
+
+            diagonale = ancienne;
+        }
+    }
+
+    return ligne[b.length];
+}
+
+// Classe un lieu selon sa ressemblance avec la recherche.
+function scoreSuggestion(nom, recherche) {
+    const nomNormalise = normaliserRecherche(nom);
+    const motsRecherche = recherche.split(" ");
+    const motsNom = nomNormalise.split(" ");
+
+    if (nomNormalise === recherche) return 0;
+
+    if (nomNormalise.startsWith(recherche)) return 10;
+
+    if (nomNormalise.includes(recherche)) return 20;
+
+    // Tous les mots recherchés doivent correspondre.
+    const tousLesMotsCorrespondent = motsRecherche.every(mot =>
+        motsNom.some(motNom =>
+            motNom.startsWith(mot) || motNom.includes(mot)
+        )
+    );
+
+    if (tousLesMotsCorrespondent) return 30;
+
+    // Tolérance aux petites fautes de frappe.
+    const fautesTolerees = motsRecherche.every(mot => {
+        if (mot.length < 4) return false;
+
+        const seuil = mot.length <= 6 ? 1 : 2;
+
+        return motsNom.some(motNom =>
+            Math.abs(motNom.length - mot.length) <= seuil &&
+            distanceEdition(mot, motNom) <= seuil
+        );
+    });
+
+    if (fautesTolerees) return 40;
+
+    return Infinity;
+}
+
+
 function filtrerQuartiers(type) {
     const input = document.getElementById("search" + type);
     const box = document.getElementById("options" + type);
-    const txt = normaliser(input.value);
+    const recherche = normaliserRecherche(input.value);
 
-    if (txt === "admincsv") {
+    if (recherche === "admincsv") {
         document.getElementById("btnExportOSRM").style.display = "block";
         box.style.display = "none";
         return;
@@ -1337,35 +1414,40 @@ function filtrerQuartiers(type) {
 
     box.innerHTML = "";
 
-    if (!txt) {
+    if (!recherche) {
         box.style.display = "none";
         return;
     }
 
-    const matchs = listeQuartiers.filter(q => normaliser(q).includes(txt));
+    // Calculer le score de chaque lieu sans modifier la base.
+    const matchs = listeQuartiers
+        .map(nom => ({
+            nom,
+            score: scoreSuggestion(nom, recherche)
+        }))
+        .filter(item => Number.isFinite(item.score))
+        .sort((a, b) =>
+            a.score - b.score ||
+            a.nom.localeCompare(b.nom, "fr")
+        )
+        .slice(0, 30);
 
     box.style.display = matchs.length ? "block" : "none";
 
-    matchs.forEach(q => {
+    matchs.forEach(item => {
         const div = document.createElement("div");
-        div.innerText = q;
+
+        div.textContent = item.nom;
+
         div.onclick = () => {
-            input.value = q;
+            input.value = item.nom;
             box.style.display = "none";
         };
+
         box.appendChild(div);
     });
 }
 
-function masquerResultatsSiTrajetModifie() {
-    document.getElementById("resultatBox").style.display = "none";
-    document.getElementById("blocOfficiel").style.display = "none";
-    document.getElementById("blocEstime").style.display = "none";
-    document.getElementById("actionProposerTarif").style.display = "none";
-    document.getElementById("formulaireTarifOfficiel").style.display = "none";
-
-    textePartageGlobal = "";
-}
 
 
 document.addEventListener("click", (e) => {
