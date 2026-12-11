@@ -18,11 +18,54 @@
   --border:#e3eaf1;
 }
 * { box-sizing:border-box; }
+
 body {
+  position:relative;
   margin:0;
   font-family:Arial,Helvetica,sans-serif;
   color:var(--text);
   background:var(--bg);
+}
+
+/* FILIGRANE GEOGRAPHIQUE DU CAMEROUN */
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background-image:url("cameroon-regions.svg");
+  background-repeat:no-repeat;
+  background-position:center 55%;
+  background-size:min(82vw,560px) auto;
+  opacity:.035;
+}
+
+/* FILIGRANE GEOGRAPHIQUE DU CAMEROUN */
+
+/* FILIGRANE GEOGRAPHIQUE DU CAMEROUN */
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+
+  background-image:url("cameroon-regions.svg");
+  background-repeat:no-repeat;
+  background-position:center 55%;
+  background-size:min(72vw,480px) auto;
+
+  opacity:.04;
+  filter:grayscale(1);
+}
+
+/* LE CONTENU RESTE AU-DESSUS DE LA CARTE */
+header,
+main,
+footer {
+  position:relative;
+  z-index:1;
 }
 header {
   position:sticky;
@@ -55,10 +98,14 @@ header {
   font-size:11px;
   font-weight:normal;
 }
+
 main {
+  position:relative;
+  z-index:1;
   width:min(100% - 28px,1000px);
   margin:22px auto 45px;
 }
+
 
 .hero {
   position:relative;
@@ -75,19 +122,6 @@ main {
   z-index:2;
 }
 
-.hero-map {
-  position:absolute;
-  z-index:1;
-  width:145px;
-  height:195px;
-  right:22px;
-  top:50%;
-  transform:translateY(-50%);
-  object-fit:contain;
-  opacity:.23;
-  filter:grayscale(1) brightness(0) invert(1);
-  pointer-events:none;
-}
 .hero-signature {
   display:flex;
   align-items:center;
@@ -126,13 +160,10 @@ main {
 }
 
 @media(max-width:620px) {
-  .hero-map {
-  width:125px;
-  height:175px;
-  right:8px;
-  opacity:.19;
+body::before {
+  background-size:min(94vw,390px) auto;
+  background-position:center 50%;
 }
-
   .hero-signature {
     font-size:12px;
   }
@@ -283,6 +314,8 @@ main {
   line-height:1.5;
 }
 footer {
+  position:relative;
+  z-index:1;
   padding:22px 12px;
   background:var(--navy);
   color:#d6e1ec;
@@ -316,12 +349,6 @@ footer {
 
 
 <section class="hero">
-
-  <img
-  class="hero-map"
-  src="cameroon.svg"
-  alt=""
-  aria-hidden="true">
 
   <div class="hero-content">
 
