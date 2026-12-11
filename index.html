@@ -1447,7 +1447,16 @@ function filtrerQuartiers(type) {
         box.appendChild(div);
     });
 }
+// Masquer les anciens résultats dès que le trajet est modifié.
+function masquerResultatsSiTrajetModifie() {
+    document.getElementById("resultatBox").style.display = "none";
+    document.getElementById("blocOfficiel").style.display = "none";
+    document.getElementById("blocEstime").style.display = "none";
+    document.getElementById("actionProposerTarif").style.display = "none";
+    document.getElementById("formulaireTarifOfficiel").style.display = "none";
 
+    textePartageGlobal = "";
+}
 
 
 document.addEventListener("click", (e) => {
