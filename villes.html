@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102d50">
+<title>Explorer les villes - TransPrix Cameroun</title>
+
+<style>
+:root {
+  --navy:#102d50;
+  --blue:#1c5685;
+  --orange:#ed8b23;
+  --bg:#f3f6fa;
+  --white:#fff;
+  --text:#25384c;
+  --muted:#748397;
+  --border:#e3eaf1;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--text);
+  background:var(--bg);
+}
+header {
+  position:sticky;
+  top:0;
+  z-index:10;
+  display:flex;
+  align-items:center;
+  gap:13px;
+  padding:12px 16px;
+  background:var(--navy);
+  color:white;
+  box-shadow:0 3px 12px #102d5025;
+}
+.back {
+  width:40px;
+  height:40px;
+  display:grid;
+  place-items:center;
+  border:1px solid #ffffff55;
+  border-radius:12px;
+  color:white;
+  text-decoration:none;
+  font-size:26px;
+}
+.brand { font-weight:bold; }
+.brand small {
+  display:block;
+  margin-top:3px;
+  color:#cbd9e7;
+  font-size:11px;
+  font-weight:normal;
+}
+main {
+  width:min(100% - 28px,1000px);
+  margin:22px auto 45px;
+}
+.hero {
+  padding:25px 20px;
+  border-radius:18px;
+  color:white;
+  background:linear-gradient(120deg,#102d50,#24618f);
+}
+.hero small {
+  color:#ffd49d;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+.hero h1 { margin:10px 0 7px; font-size:30px; }
+.hero p { margin:0; color:#e2edf7; line-height:1.5; font-size:14px; }
+.controls {
+  display:grid;
+  grid-template-columns:1fr 1.5fr;
+  gap:12px;
+  margin:18px 0;
+}
+.field label {
+  display:block;
+  margin-bottom:7px;
+  color:#586c80;
+  font-size:11px;
+  font-weight:bold;
+}
+.field input,.field select {
+  width:100%;
+  min-height:48px;
+  padding:10px 13px;
+  border:1px solid var(--border);
+  border-radius:11px;
+  background:white;
+  color:var(--text);
+  outline:none;
+}
+.field input:focus,.field select:focus {
+  border-color:#4385b8;
+  box-shadow:0 0 0 3px #4385b822;
+}
+.breadcrumbs {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+  margin:17px 0;
+  font-size:13px;
+  color:var(--muted);
+}
+.breadcrumbs button {
+  padding:0;
+  border:0;
+  background:none;
+  color:var(--blue);
+  font-weight:bold;
+  cursor:pointer;
+}
+.heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin:20px 2px 12px;
+}
+.heading h2 { margin:0; color:var(--navy); font-size:20px; }
+.heading span { color:var(--muted); font-size:12px; }
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:12px;
+}
+.tile {
+  width:100%;
+  padding:16px;
+  border:1px solid var(--border);
+  border-radius:15px;
+  background:white;
+  color:var(--text);
+  text-align:left;
+  cursor:pointer;
+  transition:.15s;
+}
+.tile:hover {
+  transform:translateY(-2px);
+  border-color:#b5cadd;
+  box-shadow:0 7px 20px #102d5012;
+}
+.tile-top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.tile-icon {
+  display:grid;
+  place-items:center;
+  width:40px;
+  height:40px;
+  border-radius:12px;
+  background:#edf4fa;
+  font-size:20px;
+}
+.tile-count { color:var(--muted); font-size:11px; }
+.tile h3 { margin:12px 0 5px; color:var(--navy); font-size:15px; }
+.tile p { margin:0; color:var(--muted); font-size:12px; line-height:1.4; }
+.subhint {
+  display:inline-block;
+  margin-top:10px;
+  padding:5px 8px;
+  border-radius:20px;
+  background:#eaf3fa;
+  color:#17527f;
+  font-size:10px;
+  font-weight:bold;
+}
+.list {
+  overflow:hidden;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:white;
+}
+.place {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:13px 15px;
+  border-bottom:1px solid #edf1f5;
+}
+.place:last-child { border-bottom:0; }
+.place-name { font-size:13px; font-weight:bold; overflow-wrap:anywhere; }
+.place-meta { margin-top:4px; color:var(--muted); font-size:11px; }
+.coords { flex:none; color:#8190a0; font-size:10px; text-align:right; }
+.message {
+  padding:24px 16px;
+  border:1px dashed #cbd6e1;
+  border-radius:14px;
+  background:white;
+  color:var(--muted);
+  text-align:center;
+  font-size:13px;
+  line-height:1.5;
+}
+.notice {
+  margin-top:17px;
+  padding:12px;
+  border-radius:11px;
+  background:#eaf1f7;
+  color:#536b80;
+  font-size:11px;
+  line-height:1.5;
+}
+footer {
+  padding:22px 12px;
+  background:var(--navy);
+  color:#d6e1ec;
+  text-align:center;
+  font-size:11px;
+}
+@media(max-width:620px) {
+  .controls { grid-template-columns:1fr; }
+  .grid { grid-template-columns:1fr 1fr; gap:9px; }
+  .tile { padding:13px; }
+  .tile h3 { font-size:13px; }
+  .hero h1 { font-size:26px; }
+}
+@media(max-width:370px) {
+  .grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="back" href="index.html" aria-label="Retour au simulateur">‹</a>
+  <div class="brand">
+    🇨🇲 TransPrix Cameroun
+    <small>Explorer les villes et les lieux</small>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <small>DÉCOUVRIR LE CAMEROUN</small>
+  <h1>Explorer les lieux</h1>
+  <p>
+    Parcourez les villes, leurs catégories et leurs sous-catégories
+    pour retrouver facilement les lieux enregistrés.
+  </p>
+</section>
+
+<section class="controls">
+  <div class="field">
+    <label for="citySelect">VILLE</label>
+    <select id="citySelect">
+      <option value="yaounde">Yaoundé</option>
+      <option value="douala">Douala</option>
+      <option value="bafoussam">Bafoussam</option>
+      <option value="garoua">Garoua</option>
+      <option value="bertoua">Bertoua</option>
+      <option value="buea">Buéa</option>
+      <option value="ebolowa">Ebolowa</option>
+      <option value="bamenda">Bamenda</option>
+      <option value="ngaoundere">Ngaoundéré</option>
+      <option value="maroua">Maroua</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="searchInput">RECHERCHER UN LIEU OU UNE CATÉGORIE</label>
+    <input id="searchInput" type="search"
+      placeholder="Ex. : hôpital, école, marché, quartier…">
+  </div>
+</section>
+
+<nav class="breadcrumbs" id="breadcrumbs"></nav>
+
+<div class="heading">
+  <h2 id="viewTitle">Catégories</h2>
+  <span id="totalCount"></span>
+</div>
+
+<div id="content" class="message">Chargement des lieux…</div>
+
+<div class="notice">
+  Certaines catégories possèdent plusieurs sous-catégories.
+  Elles sont signalées et peuvent être ouvertes séparément.
+  Les lieux sans sous-catégorie restent accessibles directement
+  depuis leur catégorie générale.
+</div>
+
+</main>
+
+<footer>© TransPrix Cameroun — Tous droits réservés</footer>
+
+<script>
+(() => {
+"use strict";
+
+/* FICHIERS DES VILLES */
+const CITY_FILES = {
+  douala:"douala.js",
+  yaounde:"yaounde.js",
+  bafoussam:"bafoussam.js",
+  garoua:"garoua.js",
+  bertoua:"bertoua.js",
+  buea:"buea.js",
+  ebolowa:"ebolowa.js",
+  bamenda:"bamenda.js",
+  ngaoundere:"ngaoundere.js",
+  maroua:"maroua.js"
+};
+
+const CITY_NAMES = {
+  douala:"Douala",
+  yaounde:"Yaoundé",
+  bafoussam:"Bafoussam",
+  garoua:"Garoua",
+  bertoua:"Bertoua",
+  buea:"Buéa",
+  ebolowa:"Ebolowa",
+  bamenda:"Bamenda",
+  ngaoundere:"Ngaoundéré",
+  maroua:"Maroua"
+};
+
+/*
+  REGROUPEMENT DES RUBRIQUES DE YAOUNDÉ.
+  Les rubriques du fichier deviennent des sous-catégories.
+*/
+const GROUPS = [
+  [/ÉCOLES PRIMAIRES ET SECONDAIRES|COLLÈGES|UNIVERSITÉS ET GRANDES ÉCOLES|FORMATION PROFESSIONNELLE/i,"Éducation et formation","🎓"],
+  [/HÔPITAUX, CLINIQUES ET SERVICES DE SANTÉ/i,"Santé","🏥"],
+  [/MARCHÉS PUBLICS|SUPERMARCHÉS ET GRANDS COMMERCES/i,"Commerce et marchés","🛍️"],
+  [/STATIONS-SERVICE|ÉLECTRICITÉ ET ÉNERGIE/i,"Énergie et carburant","⛽"],
+  [/TRANSPORT ET GARES/i,"Transport et mobilité","🚌"],
+  [/ADMINISTRATIONS ET DIPLOMATIE|SERVICES PUBLICS ET UTILITÉS/i,"Administration et services publics","🏛️"],
+  [/EAU ET ASSAINISSEMENT/i,"Eau et assainissement","💧"],
+  [/ZONES INDUSTRIELLES, USINES ET ATELIERS/i,"Industrie et artisanat","🏭"],
+  [/RIVIÈRES ET PLANS D’EAU MAJEURS/i,"Nature et plans d’eau","🌿"],
+  [/RESTAURANTS ET RESTAURATION|HÔTELS ET HÉBERGEMENT/i,"Restauration et hébergement","🍽️"],
+  [/CINÉMAS, CULTURE ET BIBLIOTHÈQUES|PATRIMOINE ET SITES TOURISTIQUES/i,"Culture et tourisme","🏛️"],
+  [/LIEUX DE CULTE/i,"Lieux de culte","🕌"],
+  [/QUARTIERS ET SECTEURS/i,"Quartiers et secteurs","📍"],
+  [/PARCS ET ÉQUIPEMENTS DE LOISIRS/i,"Loisirs et espaces verts","🌳"],
+  [/SÉCURITÉ ET JUSTICE/i,"Sécurité et justice","⚖️"],
+  [/ENTREPRISES, SIÈGES ET ORGANISMES/i,"Entreprises et organisations","🏢"]
+];
+
+const $ = id => document.getElementById(id);
+
+const normalize = value =>
+  String(value || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g,"")
+    .toLowerCase()
+    .trim();
+
+const escapeHTML = value =>
+  String(value).replace(/[&<>"']/g,c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
+  }[c]));
+
+const state = {
+  city:"yaounde",
+  categories:[],
+  allPlaces:[],
+  category:null,
+  subcategory:null
+};
+
+function configName(city) {
+  return "config" + city.charAt(0).toUpperCase() + city.slice(1);
+}
+
+/* CHARGEMENT DU FICHIER JS DE LA VILLE */
+function loadCityScript(city) {
+  return new Promise((resolve,reject) => {
+    const name = configName(city);
+
+    if (window[name] && window[name].lieux &&
+        typeof window[name].lieux === "object") {
+      resolve(window[name]);
+      return;
+    }
+
+    const script = document.createElement("script");
+    script.src = CITY_FILES[city];
+
+    script.onload = () => {
+      const config = window[name];
+
+      if (config && config.lieux &&
+          typeof config.lieux === "object") {
+        resolve(config);
+      } else {
+        reject(new Error(
+          "Configuration " + name +
+          " introuvable. Vérifie que le fichier commence par var " +
+          name + " = {"
+        ));
+      }
+    };
+
+    script.onerror = () => reject(new Error(
+      "Impossible de charger " + CITY_FILES[city] +
+      ". Vérifie que ce fichier existe à côté de villes.html."
+    ));
+
+    document.head.appendChild(script);
+  });
+}
+
+/*
+  LECTURE DES RUBRIQUES DU FICHIER.
+  Les commentaires de séparation servent à retrouver
+  les catégories générales et leurs sous-catégories.
+*/
+function parseCityFile(rawText,config) {
+  const lines = rawText.split(/\r?\n/);
+
+  const start = lines.findIndex(line =>
+    /^\s*lieux\s*:\s*\{/.test(line)
+  );
+
+  if (start < 0) {
+    throw new Error("La rubrique lieux: { est introuvable.");
+  }
+
+  const sections = [];
+  let current = null;
+
+  for (let i=start+1;i<lines.length;i++) {
+    const line = lines[i];
+
+    if (/^\s*\}\s*,?\s*$/.test(line)) break;
+
+    const heading = line.match(
+      /^\s*\/\/\s*---\s*(.*?)\s*\(\d+\s+lieux?\)\s*---/i
+    );
+
+    if (heading) {
+      current = {title:heading[1].trim(),places:[]};
+      sections.push(current);
+      continue;
+    }
+
+    if (!current) {
+      current = {title:"Autres lieux",places:[]};
+      sections.push(current);
+    }
+
+    const item = line.match(
+      /^\s*"((?:\\.|[^"])*)"\s*:\s*\{\s*lat\s*:\s*(-?\d+(?:\.\d+)?)\s*,\s*lon\s*:\s*(-?\d+(?:\.\d+)?)/
+    );
+
+    if (item) {
+      let name = item[1];
+
+      try {
+        name = JSON.parse('"' + name + '"');
+      } catch(e) {
+        name = name.replace(/\\"/g,'"');
+      }
+
+      current.places.push({
+        name:name,
+        lat:Number(item[2]),
+        lon:Number(item[3])
+      });
+    }
+  }
+
+  const classifications = config.classificationEntreprises || {};
+  const result = [];
+  const seen = new Set();
+
+  for (const section of sections) {
+    for (const place of section.places) {
+      const key = normalize(place.name);
+
+      if (seen.has(key)) continue;
+      seen.add(key);
+
+      const classified = Object.entries(classifications)
+        .find(([name]) => normalize(name) === key);
+
+      if (classified && classified[1] &&
+          classified[1].categorie &&
+          classified[1].categorie !== "À vérifier") {
+
+        result.push({
+          ...place,
+          category:classified[1].categorie,
+          subcategory:classified[1].sousCategorie || section.title,
+          icon:"🏢"
+        });
+
+      } else {
+        const group = GROUPS.find(g => g[0].test(section.title));
+
+        result.push({
+          ...place,
+          category:group ? group[1] : section.title,
+          subcategory:section.title,
+          icon:group ? group[2] : "📌"
+        });
+      }
+    }
+  }
+
+  return result;
+}
+
+/* CONSTRUCTION DES CATÉGORIES ET SOUS-CATÉGORIES */
+function buildCategories(places) {
+  const map = new Map();
+
+  for (const place of places) {
+    if (!map.has(place.category)) {
+      map.set(place.category,{
+        name:place.category,
+        icon:place.icon || "📌",
+        direct:[],
+        subs:new Map()
+      });
+    }
+
+    const category = map.get(place.category);
+
+    if (place.subcategory &&
+        place.subcategory !== place.category) {
+
+      if (!category.subs.has(place.subcategory)) {
+        category.subs.set(place.subcategory,[]);
+      }
+
+      category.subs.get(place.subcategory).push(place);
+
+    } else {
+      category.direct.push(place);
+    }
+  }
+
+  return [...map.values()].map(category => ({
+    name:category.name,
+    icon:category.icon,
+    direct:category.direct,
+    subs:[...category.subs.entries()].map(([name,places]) => ({
+      name,
+      places
+    }))
+  }));
+}
+
+function cityLabel(city) {
+  return CITY_NAMES[city] || city;
+}
+
+/* CHARGEMENT COMPLET D'UNE VILLE */
+async function loadCity(city) {
+  state.city = city;
+  state.category = null;
+  state.subcategory = null;
+
+  $("content").className = "message";
+  $("content").textContent = "Chargement de " + cityLabel(city) + "…";
+
+  try {
+    const [config,response] = await Promise.all([
+      loadCityScript(city),
+      fetch(CITY_FILES[city],{cache:"no-cache"})
+    ]);
+
+    if (!response.ok) {
+      throw new Error("Le fichier " + CITY_FILES[city] +
+        " n'a pas pu être lu.");
+    }
+
+    const rawText = await response.text();
+    const places = parseCityFile(rawText,config);
+
+    state.categories = buildCategories(places);
+    state.allPlaces = places;
+
+    $("totalCount").textContent =
+      places.length.toLocaleString("fr-FR") + " lieux";
+
+    $("searchInput").value = "";
+    showCategories();
+
+  } catch(error) {
+    $("content").className = "message";
+    $("content").textContent = error.message;
+    $("totalCount").textContent = "";
+  }
+}
+
+/* FIL D'ARIANE */
+function setBreadcrumb(items) {
+  const nav = $("breadcrumbs");
+  nav.replaceChildren();
+
+  items.forEach((item,index) => {
+    if (index) {
+      const separator = document.createElement("span");
+      separator.textContent = "›";
+      nav.appendChild(separator);
+    }
+
+    if (item.action) {
+      const button = document.createElement("button");
+      button.textContent = item.label;
+      button.addEventListener("click",item.action);
+      nav.appendChild(button);
+    } else {
+      const strong = document.createElement("strong");
+      strong.textContent = item.label;
+      nav.appendChild(strong);
+    }
+  });
+}
+
+/* AFFICHAGE DES CATÉGORIES */
+function showCategories() {
+  state.category = null;
+  state.subcategory = null;
+
+  $("viewTitle").textContent = "Catégories de " + cityLabel(state.city);
+  $("totalCount").textContent =
+    state.allPlaces.length.toLocaleString("fr-FR") + " lieux";
+
+  setBreadcrumb([{label:cityLabel(state.city)}]);
+
+  const grid = document.createElement("div");
+  grid.className = "grid";
+
+  for (const category of state.categories) {
+    const count = category.direct.length +
+      category.subs.reduce((n,s) => n+s.places.length,0);
+
+    const button = document.createElement("button");
+    button.className = "tile";
+
+    button.innerHTML =
+      '<div class="tile-top">' +
+        '<span class="tile-icon">' + category.icon + '</span>' +
+        '<span class="tile-count">' + count.toLocaleString("fr-FR") + ' lieux</span>' +
+      '</div>' +
+      '<h3>' + escapeHTML(category.name) + '</h3>' +
+      '<p>' + (category.subs.length
+        ? category.subs.length + ' sous-catégories disponibles'
+        : 'Consulter les lieux de cette catégorie') + '</p>' +
+      (category.subs.length
+        ? '<span class="subhint">CONTIENT DES SOUS-CATÉGORIES</span>'
+        : '');
+
+    button.addEventListener("click",() => openCategory(category.name));
+    grid.appendChild(button);
+  }
+
+  $("content").className = "";
+  $("content").replaceChildren(grid);
+}
+
+/* OUVERTURE D'UNE CATÉGORIE */
+function openCategory(name) {
+  const category = state.categories.find(c => c.name === name);
+  if (!category) return;
+
+  state.category = name;
+  state.subcategory = null;
+
+  if (!category.subs.length) {
+    showPlaces(category.direct,name);
+    return;
+  }
+
+  $("viewTitle").textContent = category.name;
+  setBreadcrumb([
+    {label:cityLabel(state.city),action:showCategories},
+    {label:category.name}
+  ]);
+
+  const grid = document.createElement("div");
+  grid.className = "grid";
+
+  for (const sub of category.subs) {
+    const button = document.createElement("button");
+    button.className = "tile";
+
+    button.innerHTML =
+      '<div class="tile-top">' +
+        '<span class="tile-icon">📂</span>' +
+        '<span class="tile-count">' +
+        sub.places.length.toLocaleString("fr-FR") + ' lieux</span>' +
+      '</div>' +
+      '<h3>' + escapeHTML(sub.name) + '</h3>' +
+      '<p>Afficher les lieux de cette sous-catégorie</p>';
+
+    button.addEventListener("click",() =>
+      openSubcategory(sub.name)
+    );
+
+    grid.appendChild(button);
+  }
+
+  if (category.direct.length) {
+    const button = document.createElement("button");
+    button.className = "tile";
+    button.innerHTML =
+      '<div class="tile-top"><span class="tile-icon">📍</span></div>' +
+      '<h3>Autres lieux de cette catégorie</h3>' +
+      '<p>' + category.direct.length + ' lieux sans sous-catégorie particulière</p>';
+
+    button.addEventListener("click",() =>
+      showPlaces(category.direct,"Autres lieux")
+    );
+
+    grid.appendChild(button);
+  }
+
+  $("content").replaceChildren(grid);
+}
+
+/* OUVERTURE D'UNE SOUS-CATÉGORIE */
+function openSubcategory(name) {
+  const category = state.categories.find(c => c.name === state.category);
+  const sub = category && category.subs.find(s => s.name === name);
+
+  if (!sub) return;
+
+  state.subcategory = name;
+  showPlaces(sub.places,name);
+}
+
+/* AFFICHAGE DES LIEUX */
+function showPlaces(places,title) {
+  $("viewTitle").textContent = title;
+
+  setBreadcrumb([
+    {label:cityLabel(state.city),action:showCategories},
+    {label:state.category,action:() => openCategory(state.category)},
+    ...(state.subcategory ? [{label:state.subcategory}] : [])
+  ]);
+
+  const list = document.createElement("div");
+  list.className = "list";
+
+  const sorted = places.slice().sort((a,b) =>
+    a.name.localeCompare(b.name,"fr")
+  );
+
+  if (!sorted.length) {
+    list.className = "message";
+    list.textContent = "Aucun lieu dans cette rubrique.";
+  }
+
+  for (const place of sorted) {
+    const row = document.createElement("div");
+    row.className = "place";
+
+    row.innerHTML =
+      '<div>' +
+        '<div class="place-name">' + escapeHTML(place.name) + '</div>' +
+        '<div class="place-meta">' + escapeHTML(place.category) +
+        (place.subcategory ? ' · ' + escapeHTML(place.subcategory) : '') +
+        '</div>' +
+      '</div>' +
+      '<div class="coords">' +
+        place.lat.toFixed(5) + '<br>' + place.lon.toFixed(5) +
+      '</div>';
+
+    list.appendChild(row);
+  }
+
+  $("content").replaceChildren(list);
+  $("totalCount").textContent =
+    places.length.toLocaleString("fr-FR") + " lieux affichés";
+}
+
+/* RECHERCHE DANS TOUS LES LIEUX DE LA VILLE */
+function searchPlaces() {
+  const query = normalize($("searchInput").value);
+
+  if (!query) {
+    showCategories();
+    return;
+  }
+
+  const matches = state.allPlaces.filter(place =>
+    normalize(place.name).includes(query) ||
+    normalize(place.category).includes(query) ||
+    normalize(place.subcategory).includes(query)
+  );
+
+  $("viewTitle").textContent = "Résultats de recherche";
+
+  setBreadcrumb([
+    {label:cityLabel(state.city),action:showCategories},
+    {label:"Recherche"}
+  ]);
+
+  const list = document.createElement("div");
+  list.className = matches.length ? "list" : "message";
+
+  if (!matches.length) {
+    list.textContent = "Aucun résultat. Essaie un autre mot.";
+  }
+
+  for (const place of matches.slice(0,300)) {
+    const row = document.createElement("div");
+    row.className = "place";
+
+    row.innerHTML =
+      '<div>' +
+        '<div class="place-name">' + escapeHTML(place.name) + '</div>' +
+        '<div class="place-meta">' + escapeHTML(place.category) +
+        (place.subcategory ? ' · ' + escapeHTML(place.subcategory) : '') +
+        '</div>' +
+      '</div>' +
+      '<div class="coords">' +
+        place.lat.toFixed(5) + '<br>' + place.lon.toFixed(5) +
+      '</div>';
+
+    list.appendChild(row);
+  }
+
+  $("content").replaceChildren(list);
+  $("totalCount").textContent =
+    matches.length.toLocaleString("fr-FR") + " résultat(s)" +
+    (matches.length > 300 ? " — 300 premiers affichés" : "");
+}
+
+/* ÉVÉNEMENTS */
+$("citySelect").addEventListener("change",event => {
+  loadCity(event.target.value);
+});
+
+$("searchInput").addEventListener("input",searchPlaces);
+
+/* PREMIER CHARGEMENT */
+loadCity("yaounde");
+
+})();
+</script>
+
+</body>
+</html>
