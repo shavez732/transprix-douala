@@ -1,4 +1,4 @@
-const configNgaoundere = {
+var configNgaoundere = {
     nom: "Ngaoundéré",
     urlCSV: "",
     bareme: function(km) {
