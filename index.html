@@ -784,29 +784,86 @@
     Tous droits réservés — TransPrix Cameroun 2027 🇨🇲
   </div>
 </footer>
-<script src="douala.js"></script>
-<script src="yaounde.js"></script>
-<script src="bafoussam.js"></script>
-<script src="garoua.js"></script>
-<script src="bertoua.js"></script>
-<script src="buea.js"></script>
-<script src="ebolowa.js"></script>
-<script src="bamenda.js"></script>
-<script src="ngaoundere.js"></script>
-<script src="maroua.js"></script>
 <script>
 const URL_CSV_DOUALA_SECOURS = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSq9OEZUP1AT0zs08bc4G3Z4gmirf0g8tRq0WztCRCXsOfMf_tZTZI9qupwPm-8sPMDvGvHnTzGjaCo/pub?output=csv";
+// =============================================
+// CHARGEMENT INTELLIGENT DES FICHIERS VILLES
+// =============================================
+
 const villesConfig = {};
-if (typeof configDouala !== "undefined") villesConfig.douala = configDouala;
-if (typeof configYaounde !== "undefined") villesConfig.yaounde = configYaounde;
-if (typeof configBafoussam !== "undefined") villesConfig.bafoussam = configBafoussam;
-if (typeof configGaroua !== "undefined") villesConfig.garoua = configGaroua;
-if (typeof configBertoua !== "undefined") villesConfig.bertoua = configBertoua;
-if (typeof configBuea !== "undefined") villesConfig.buea = configBuea;
-if (typeof configEbolowa !== "undefined") villesConfig.ebolowa = configEbolowa;
-if (typeof configBamenda !== "undefined") villesConfig.bamenda = configBamenda;
-if (typeof configNgaoundere !== "undefined") villesConfig.ngaoundere = configNgaoundere;
-if (typeof configMaroua !== "undefined") villesConfig.maroua = configMaroua;
+
+const villeFichiers = {
+    douala: "douala.js",
+    yaounde: "yaounde.js",
+    bafoussam: "bafoussam.js",
+    garoua: "garoua.js",
+    bertoua: "bertoua.js",
+    buea: "buea.js",
+    ebolowa: "ebolowa.js",
+    bamenda: "bamenda.js",
+    ngaoundere: "ngaoundere.js",
+    maroua: "maroua.js"
+};
+
+const chargementsVilles = {};
+
+function chargerScriptVille(ville) {
+    if (villesConfig[ville]) {
+        return Promise.resolve(villesConfig[ville]);
+    }
+
+    if (chargementsVilles[ville]) {
+        return chargementsVilles[ville];
+    }
+
+    const fichier = villeFichiers[ville];
+
+    if (!fichier) {
+        return Promise.reject(
+            new Error("Ville inconnue : " + ville)
+        );
+    }
+
+    chargementsVilles[ville] = new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+
+        script.src = fichier;
+        script.async = true;
+
+        script.onload = () => {
+            const nomConfig =
+                "config" + ville.charAt(0).toUpperCase() + ville.slice(1);
+
+            const config = window[nomConfig];
+
+            if (!config || !config.lieux || !config.bareme) {
+                delete chargementsVilles[ville];
+                script.remove();
+
+                reject(
+                    new Error("Configuration invalide pour " + ville)
+                );
+                return;
+            }
+
+            villesConfig[ville] = config;
+            resolve(config);
+        };
+
+        script.onerror = () => {
+            delete chargementsVilles[ville];
+            script.remove();
+
+            reject(
+                new Error("Impossible de charger " + fichier)
+            );
+        };
+
+        document.head.appendChild(script);
+    });
+
+    return chargementsVilles[ville];
+}
 let villeActive = "douala";
 const memoireVilles = {};
 let listeQuartiers = [], tarifs = {}, grapheReseau = {}, mapNomsPropres = new Map(), textePartageGlobal = "";
@@ -956,13 +1013,44 @@ async function chargerDonneesVille(ville = villeActive) {
     }
 }
 
-function changerVille() {
-    villeActive = document.getElementById("selectVille").value;
-    document.getElementById("titreApp").innerText = "🇨🇲 TransPrix " + (villesConfig[villeActive]?.nom || villeActive);
+async function changerVille() {
+    const nouvelleVille =
+        document.getElementById("selectVille").value;
+
+    villeActive = nouvelleVille;
+
+    document.getElementById("titreApp").innerText =
+        "🇨🇲 TransPrix " +
+        (villesConfig[nouvelleVille]?.nom || nouvelleVille);
+
     document.getElementById("searchDepart").value = "";
     document.getElementById("searchArrivee").value = "";
+
     document.getElementById("resultatBox").style.display = "none";
-    chargerDonneesVille(villeActive);
+
+    const statut = document.getElementById("statutChargement");
+
+    statut.innerText = "⏳ Chargement de " + nouvelleVille + "...";
+    statut.style.color = "#f39c12";
+
+    try {
+        await chargerScriptVille(nouvelleVille);
+
+        // Éviter d'afficher une ancienne ville si
+        // l'utilisateur a changé de sélection entre-temps.
+        if (villeActive !== nouvelleVille) return;
+
+        document.getElementById("titreApp").innerText =
+            "🇨🇲 TransPrix " + villesConfig[nouvelleVille].nom;
+
+        await chargerDonneesVille(nouvelleVille);
+
+    } catch (erreur) {
+        if (villeActive === nouvelleVille) {
+            statut.innerText = "❌ " + erreur.message;
+            statut.style.color = "#e74c3c";
+        }
+    }
 }
 
 function inverserLieux() {
@@ -1464,7 +1552,7 @@ function exporterCacheOSRM() {
   const ajouterCelluleCSV = valeur =>
     '"' + String(valeur ?? "").replace(/"/g, '""') + '"';
 
-  const villes = Object.keys(villesConfig);
+  const villes = Object.keys(villeFichiers);
 
   for (let i = 0; i < localStorage.length; i++) {
     const cle = localStorage.key(i);
@@ -2207,11 +2295,15 @@ if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 }
 
-// Initialisation Douala immédiate + pré-chargement Yaoundé en arrière-plan
-chargerDonneesVille("douala");
-if (villesConfig.yaounde) {
-    setTimeout(() => preparerDonneesVille("yaounde", localStorage.getItem("transprix_csv_yaounde")), 300);
-} 
+ // Initialisation : charger uniquement Douala au démarrage.
+chargerScriptVille("douala")
+    .then(() => chargerDonneesVille("douala"))
+    .catch(erreur => {
+        const statut = document.getElementById("statutChargement");
+        statut.innerText = "❌ " + erreur.message;
+        statut.style.color = "#e74c3c";
+    });
+    
     let numerosVisibles = false;
 function basculerNumeros() {
     numerosVisibles = !numerosVisibles;
