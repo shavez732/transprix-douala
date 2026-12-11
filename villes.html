@@ -98,7 +98,18 @@ main {
   color:white;
   background:linear-gradient(120deg,#102d50,#24618f);
 }
-
+.hero::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  background-image:url("cameroon-regions.png");
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:min(75vw,430px) auto;
+  opacity:.16;
+}
 .hero-content {
   position:relative;
   z-index:2;
