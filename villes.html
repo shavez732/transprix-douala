@@ -59,6 +59,17 @@ header {
   color:white;
   box-shadow:0 3px 12px #102d5025;
 }
+ .lang-toggle-villes {
+  margin-left:auto;
+  padding:8px 11px;
+  border:1px solid #ffffff66;
+  border-radius:10px;
+  background:#ffffff14;
+  color:#fff;
+  font-weight:bold;
+  cursor:pointer;
+  flex:none;
+} 
 .back {
   width:40px;
   height:40px;
@@ -338,6 +349,9 @@ footer {
     🇨🇲 TransPrix Cameroun
     <small>Explorer les villes et les lieux</small>
   </div>
+
+  <button id="btnLangueVilles" class="lang-toggle-villes"
+    type="button" aria-label="Passer en anglais">EN</button>
 </header>
 
 <main>
@@ -469,6 +483,194 @@ const GROUPS = [
 ];
 
 const $ = id => document.getElementById(id);
+
+/* =========================================
+   TRANSPRIX — LANGUE FRANÇAIS / ANGLAIS
+   Synchronisée avec index.html
+========================================= */
+
+let langueVilles = localStorage.getItem("transprix_langue") || "fr";
+
+const TRADUCTIONS_VILLES = {
+  "TransPrix Cameroun": "TransPrix Cameroon",
+  "Explorer les villes et les lieux": "Explore cities and places",
+  "DÉCOUVRIR LE CAMEROUN": "DISCOVER CAMEROON",
+  "Explorer les lieux": "Explore places",
+  "Parcourez les villes, leurs catégories et leurs sous-catégories": "Browse cities, categories and subcategories",
+  "pour retrouver facilement les lieux enregistrés.": "to easily find registered places.",
+  "Le Cameroun, à portée de route.": "Cameroon, within reach.",
+  "VILLE": "CITY",
+  "RECHERCHER UN LIEU OU UNE CATÉGORIE": "SEARCH FOR A PLACE OR CATEGORY",
+  "Ex. : hôpital, école, marché, quartier…": "E.g. hospital, school, market, neighborhood…",
+  "Catégories": "Categories",
+  "Catégories de ": "Categories in ",
+  "Chargement des lieux…": "Loading places…",
+  "Chargement de ": "Loading ",
+  "lieux": "places",
+  "lieu": "place",
+  "lieux affichés": "places displayed",
+  "résultat(s)": "result(s)",
+  "sous-catégories disponibles": "subcategories available",
+  "Consulter les lieux de cette catégorie": "Browse places in this category",
+  "CONTIENT DES SOUS-CATÉGORIES": "CONTAINS SUBCATEGORIES",
+  "Afficher les lieux de cette sous-catégorie": "Show places in this subcategory",
+  "Autres lieux de cette catégorie": "Other places in this category",
+  "lieux sans sous-catégorie particulière": "places without a specific subcategory",
+  "Aucun lieu dans cette rubrique.": "No places in this section.",
+  "Résultats de recherche": "Search results",
+  "Recherche": "Search",
+  "Aucun résultat. Essaie un autre mot.": "No results. Try another word.",
+  "premiers affichés": "first shown",
+  "Certaines catégories possèdent plusieurs sous-catégories.": "Some categories contain several subcategories.",
+  "Elles sont signalées et peuvent être ouvertes séparément.": "They are marked and can be opened separately.",
+  "Les lieux sans sous-catégorie restent accessibles directement": "Places without a subcategory remain directly accessible",
+  "depuis leur catégorie générale.": "from their main category.",
+  "Tous droits réservés": "All rights reserved",
+  "Retour au simulateur": "Back to fare calculator",
+  "Passer en anglais": "Switch to English",
+  "Passer en français": "Switch to French",
+
+  /* CATÉGORIES GÉNÉRALES */
+  "Éducation et formation": "Education and training",
+  "Santé": "Healthcare",
+  "Commerce et marchés": "Shopping and markets",
+  "Énergie et carburant": "Energy and fuel",
+  "Transport et mobilité": "Transport and mobility",
+  "Administration et services publics": "Administration and public services",
+  "Eau et assainissement": "Water and sanitation",
+  "Industrie et artisanat": "Industry and crafts",
+  "Nature et plans d’eau": "Nature and waterways",
+  "Restauration et hébergement": "Food and accommodation",
+  "Culture et tourisme": "Culture and tourism",
+  "Lieux de culte": "Places of worship",
+  "Quartiers et secteurs": "Neighborhoods and districts",
+  "Loisirs et espaces verts": "Leisure and green spaces",
+  "Sécurité et justice": "Security and justice",
+  "Entreprises et organisations": "Businesses and organizations",
+
+  /* SOUS-CATÉGORIES */
+  "ÉCOLES PRIMAIRES ET SECONDAIRES": "PRIMARY AND SECONDARY SCHOOLS",
+  "COLLÈGES": "MIDDLE SCHOOLS",
+  "UNIVERSITÉS ET GRANDES ÉCOLES": "UNIVERSITIES AND HIGHER EDUCATION",
+  "FORMATION PROFESSIONNELLE": "VOCATIONAL TRAINING",
+  "HÔPITAUX, CLINIQUES ET SERVICES DE SANTÉ": "HOSPITALS, CLINICS AND HEALTH SERVICES",
+  "MARCHÉS PUBLICS": "PUBLIC MARKETS",
+  "SUPERMARCHÉS ET GRANDS COMMERCES": "SUPERMARKETS AND LARGE STORES",
+  "STATIONS-SERVICE": "FUEL STATIONS",
+  "ÉLECTRICITÉ ET ÉNERGIE": "ELECTRICITY AND ENERGY",
+  "TRANSPORT ET GARES": "TRANSPORT AND STATIONS",
+  "ADMINISTRATIONS ET DIPLOMATIE": "GOVERNMENT AND DIPLOMATIC SERVICES",
+  "SERVICES PUBLICS ET UTILITÉS": "PUBLIC SERVICES AND UTILITIES",
+  "ZONES INDUSTRIELLES, USINES ET ATELIERS": "INDUSTRIAL AREAS, FACTORIES AND WORKSHOPS",
+  "RIVIÈRES ET PLANS D’EAU MAJEURS": "RIVERS AND MAJOR WATERWAYS",
+  "RESTAURANTS ET RESTAURATION": "RESTAURANTS AND FOOD SERVICES",
+  "HÔTELS ET HÉBERGEMENT": "HOTELS AND ACCOMMODATION",
+  "CINÉMAS, CULTURE ET BIBLIOTHÈQUES": "CINEMAS, CULTURE AND LIBRARIES",
+  "PATRIMOINE ET SITES TOURISTIQUES": "HERITAGE AND TOURIST SITES",
+  "PARCS ET ÉQUIPEMENTS DE LOISIRS": "PARKS AND RECREATION FACILITIES",
+  "SÉCURITÉ ET JUSTICE": "SECURITY AND JUSTICE",
+  "ENTREPRISES, SIÈGES ET ORGANISMES": "BUSINESSES, HEAD OFFICES AND ORGANIZATIONS"
+};
+
+/* Revenir d'abord au français avant chaque traduction */
+function traduireInterfaceVilles(texte) {
+  if (!texte) return texte;
+
+  let francais = String(texte);
+
+  Object.entries(TRADUCTIONS_VILLES)
+    .map(([fr,en]) => [en,fr])
+    .sort((a,b) => b[0].length - a[0].length)
+    .forEach(([en,fr]) => {
+      francais = francais.replaceAll(en,fr);
+    });
+
+  if (langueVilles !== "en") return francais;
+
+  let anglais = francais;
+
+  Object.entries(TRADUCTIONS_VILLES)
+    .sort((a,b) => b[0].length - a[0].length)
+    .forEach(([fr,en]) => {
+      anglais = anglais.replaceAll(fr,en);
+    });
+
+  return anglais;
+}
+
+/* Appliquer la langue à toute l'interface */
+function appliquerLangueVilles() {
+  document.documentElement.lang = langueVilles;
+
+  document.title = langueVilles === "fr"
+    ? "Explorer les villes - TransPrix Cameroun"
+    : "Explore cities - TransPrix Cameroon";
+
+  const bouton = $("btnLangueVilles");
+
+  if (bouton) {
+    bouton.textContent = langueVilles === "fr" ? "EN" : "FR";
+    bouton.setAttribute(
+      "aria-label",
+      langueVilles === "fr"
+        ? "Passer en anglais"
+        : "Passer en français"
+    );
+  }
+
+  document.querySelectorAll(
+    "body *:not(script):not(style):not(option)"
+  ).forEach(element => {
+
+    /* Ne jamais traduire les noms réels des lieux */
+    if (element.closest(".place-name")) return;
+
+    element.childNodes.forEach(noeud => {
+      if (
+        noeud.nodeType === Node.TEXT_NODE &&
+        noeud.nodeValue.trim()
+      ) {
+        noeud.nodeValue =
+          traduireInterfaceVilles(noeud.nodeValue);
+      }
+    });
+
+    ["placeholder", "aria-label", "title"].forEach(attribut => {
+      if (element.hasAttribute(attribut)) {
+        element.setAttribute(
+          attribut,
+          traduireInterfaceVilles(
+            element.getAttribute(attribut)
+          )
+        );
+      }
+    });
+  });
+}
+
+/* Changer de langue et mémoriser le choix */
+function basculerLangueVilles() {
+  langueVilles = langueVilles === "fr" ? "en" : "fr";
+
+  localStorage.setItem("transprix_langue", langueVilles);
+
+  appliquerLangueVilles();
+}
+
+/* Traduire aussi les éléments créés après le chargement */
+const observateurLangueVilles = new MutationObserver(() => {
+  observateurLangueVilles.disconnect();
+
+  try {
+    appliquerLangueVilles();
+  } finally {
+    observateurLangueVilles.observe(document.body, {
+      childList: true,
+      subtree: true,
+      characterData: true
+    });
+  }
+});
 
 const normalize = value =>
   String(value || "")
@@ -960,6 +1162,29 @@ $("citySelect").addEventListener("change",event => {
 });
 
 $("searchInput").addEventListener("input",searchPlaces);
+
+/* BOUTON FRANÇAIS / ANGLAIS */
+$("btnLangueVilles").addEventListener(
+  "click",
+  basculerLangueVilles
+);
+
+/* APPLIQUER LA LANGUE DÉJÀ CHOISIE SUR INDEX.HTML */
+appliquerLangueVilles();
+
+observateurLangueVilles.observe(document.body, {
+  childList:true,
+  subtree:true,
+  characterData:true
+});
+
+/* SYNCHRONISATION SI LA LANGUE CHANGE DANS UN AUTRE ONGLET */
+window.addEventListener("storage", event => {
+  if (event.key === "transprix_langue" && event.newValue) {
+    langueVilles = event.newValue === "en" ? "en" : "fr";
+    appliquerLangueVilles();
+  }
+});
 
 /* PREMIER CHARGEMENT */
 loadCity("yaounde");
