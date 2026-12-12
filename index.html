@@ -332,16 +332,16 @@
     <button class="close-btn" onclick="fermerMenu()">✕</button>
   </div>
   <a href="#titreApp" onclick="fermerMenu()">🚖 Simulateur de tarifs</a>
-  <a href="#selectVille" onclick="choisirVilleMenu('douala')">🏙 Douala (428 lieux)</a>
-  <a href="#selectVille" onclick="choisirVilleMenu('yaounde')">🏙 Yaoundé (473 lieux)</a>
-  <a href="#selectVille" onclick="choisirVilleMenu('bafoussam')">🏙 Bafoussam (224 lieux)</a>
-  <a href="#selectVille" onclick="choisirVilleMenu('garoua')">🏙 Garoua (256 lieux)</a>
-  <a href="#selectVille" onclick="choisirVilleMenu('bertoua')">🏙 Bertoua (295 lieux)</a>
-  <a href="#selectVille" onclick="choisirVilleMenu('buea')">🏙 Buéa (445 lieux)</a>
-  <a href="#selectVille" onclick="choisirVilleMenu('ebolowa')">🏙 Ebolowa — Capitale du Sud (... lieux)</a>
-  <a href="#selectVille" onclick="choisirVilleMenu('bamenda')">🏙 Bamenda — Capitale du Nord-Ouest (... lieux)</a>
-  <a href="#selectVille" onclick="choisirVilleMenu('ngaoundere')">🏙 Ngaoundéré — Capitale de l'Adamaoua (... lieux)</a>
-  <a href="#selectVille" onclick="choisirVilleMenu('maroua')">🏙 Maroua — Capitale de l'Extrême-Nord (... lieux)</a>
+  <a href="#selectVille" data-compteur-ville="douala" onclick="choisirVilleMenu('douala')">🏙 Douala (chargement...)</a>
+    <a href="#selectVille" data-compteur-ville="yaounde" onclick="choisirVilleMenu('yaounde')">🏙 Yaoundé (chargement...)</a>
+  <a href="#selectVille" data-compteur-ville="bafoussam" onclick="choisirVilleMenu('bafoussam')">🏙 Bafoussam (chargement...)</a>
+  <a href="#selectVille" data-compteur-ville="garoua" onclick="choisirVilleMenu('garoua')">🏙 Garoua (chargement...)</a>
+  <a href="#selectVille" data-compteur-ville="bertoua" onclick="choisirVilleMenu('bertoua')">🏙 Bertoua (chargement...)</a>
+  <a href="#selectVille" data-compteur-ville="buea" onclick="choisirVilleMenu('buea')">🏙 Buéa (chargement...)</a>
+  <a href="#selectVille" data-compteur-ville="ebolowa" onclick="choisirVilleMenu('ebolowa')">🏙 Ebolowa — Capitale du Sud (chargement...)</a>
+  <a href="#selectVille" data-compteur-ville="bamenda" onclick="choisirVilleMenu('bamenda')">🏙 Bamenda — Capitale du Nord-Ouest (chargement...)</a>
+  <a href="#selectVille" data-compteur-ville="ngaoundere" onclick="choisirVilleMenu('ngaoundere')">🏙 Ngaoundéré — Capitale de l'Adamaoua (chargement...)</a>
+  <a href="#selectVille" data-compteur-ville="maroua" onclick="choisirVilleMenu('maroua')">🏙 Maroua — Capitale de l'Extrême-Nord (chargement...)</a>
   <a href="#formSuggestion" onclick="fermerMenu()">📢 Suggérer un tarif</a>
   <a href="#boxNumeros" onclick="fermerMenu()">🤝 Soutenir le projet</a>
   <a href="#footerContact" onclick="fermerMenu()">📩 À propos & Contacts</a>
@@ -353,27 +353,27 @@
   <div id="carouselTrack" class="carousel-track">
     <div class="carousel-slide" style="background: linear-gradient(135deg, #d35400, #e67e22);">
       <img src="images/douala.jpg" alt="Douala" onerror="this.style.display='none'">
-      <div class="slide-caption">🏙 Douala — Capitale économique (428 lieux)</div>
+      <div class="slide-caption">🏙 Douala — Capitale économique (...lieux)</div>
     </div>
     <div class="carousel-slide" style="background: linear-gradient(135deg, #16a085, #27ae60);">
       <img src="images/yaounde.jpg" alt="Yaoundé" onerror="this.style.display='none'">
-      <div class="slide-caption">🏛 Yaoundé — Capitale politique (473 lieux)</div>
+      <div class="slide-caption">🏛 Yaoundé — Capitale politique (... lieux)</div>
     </div>
     <div class="carousel-slide" style="background: linear-gradient(135deg, #2c3e50, #2980b9);">
       <img src="images/bafoussam.jpg" alt="Bafoussam" onerror="this.style.display='none'">
-      <div class="slide-caption">⛰ Bafoussam — Capitale de l'Ouest (224 lieux)</div>
+      <div class="slide-caption">⛰ Bafoussam — Capitale de l'Ouest (... lieux)</div>
     </div>
       <div class="carousel-slide" style="background: linear-gradient(135deg, #d35400, #e67e22);">
   <img src="images/garoua.jpg" alt="Garoua" onerror="this.style.display='none'">
-  <div class="slide-caption">🏙 Garoua — Capitale du Nord (256 lieux)</div>
+  <div class="slide-caption">🏙 Garoua — Capitale du Nord (...lieux)</div>
 </div>
       <div class="carousel-slide" style="background: linear-gradient(135deg, #d35400, #e67e22);">
   <img src="images/bertoua.jpg" alt="Bertoua" onerror="this.style.display='none'">
-  <div class="slide-caption">🌅 Bertoua — Capitale de l'Est (295 lieux)</div>
+  <div class="slide-caption">🌅 Bertoua — Capitale de l'Est (lieux)</div>
 </div>
       <div class="carousel-slide" style="background: linear-gradient(135deg, #d35400, #e67e22);">
   <img src="images/buea.jpg" alt="Buéa" onerror="this.style.display='none'">
-  <div class="slide-caption">🚵🧗 Buéa — Capitale du Sud-Ouest (445 lieux)</div>
+  <div class="slide-caption">🚵🧗 Buéa — Capitale du Sud-Ouest ( lieux)</div>
 </div>
     <div class="carousel-slide" style="background: linear-gradient(135deg, #8e44ad, #9b59b6);">
       <img src="images/ebolowa.jpg" alt="Ebolowa" onerror="this.style.display='none'">
@@ -865,6 +865,7 @@ function chargerScriptVille(ville) {
             }
 
             villesConfig[ville] = config;
+            actualiserCompteurMenu(ville);
             resolve(config);
         };
 
@@ -903,7 +904,17 @@ function formaterNomLieu(cle) {
     .replace(/Pk(\d+)/g, "PK$1")
     .replace(/\b(Iut|Iug|Essec|Ccc|Cnps|Beac|Feicom|Camtel|Enspd|Rmia2|Ifc|Chu|Meec)\b/gi, m => m.toUpperCase());
 }
-    
+    function actualiserCompteurMenu(ville) {
+  const config = villesConfig[ville];
+  const lien = document.querySelector('[data-compteur-ville="' + ville + '"]');
+
+  if (!config || !lien) return;
+
+  const total = Object.keys(config.lieux || {}).length;
+
+  lien.textContent =
+    "🏙 " + config.nom + " (" + total.toLocaleString("fr-FR") + " lieux)";
+}
 function preparerDonneesVille(ville, texteCSV) {
   const localTarifs = {};
   const localNoms = new Map();
@@ -932,8 +943,8 @@ function preparerDonneesVille(ville, texteCSV) {
           const dKey = normaliser(d);
           const aKey = normaliser(a);
 
-          if (!localNoms.has(dKey)) localNoms.set(dKey, d);
-          if (!localNoms.has(aKey)) localNoms.set(aKey, a);
+          // Le CSV ne peut pas créer ou réintroduire un lieu absent du fichier ville.
+if (!carte[dKey] || !carte[aKey]) continue;
 
           localTarifs[dKey + "_" + aKey] =
           localTarifs[aKey + "_" + dKey] = {
@@ -1011,7 +1022,7 @@ async function chargerDonneesVille(ville = villeActive) {
 
     // 2. Synchronisation Google Sheets sans option bloquante
     try {
-        const response = await fetch(lienCSV);
+        const response = await fetch(lienCSV, { cache: "no-store" });
         if (!response.ok) throw new Error("HTTP " + response.status);
         const texteCSV = await response.text();
         if (texteCSV && texteCSV.includes(",")) {
