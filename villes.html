@@ -1057,10 +1057,13 @@ function cityLabel(city) {
 }
 
 /* CHARGEMENT COMPLET D'UNE VILLE */
-async function loadCity(city) {
+/* CHARGEMENT COMPLET D'UNE VILLE */
+async function loadCity(city,enregistrer = true) {
   state.city = city;
   state.category = null;
   state.subcategory = null;
+
+  $("citySelect").value = city;
 
   $("content").className = "message";
   $("content").textContent = "Chargement de " + cityLabel(city) + "…";
@@ -1086,7 +1089,12 @@ async function loadCity(city) {
       places.length.toLocaleString("fr-FR") + " lieux";
 
     $("searchInput").value = "";
-    showCategories();
+
+    showCategories(false);
+
+    if (enregistrer) {
+      enregistrerNavigation();
+    }
 
   } catch(error) {
     $("content").className = "message";
@@ -1094,6 +1102,7 @@ async function loadCity(city) {
     $("totalCount").textContent = "";
   }
 }
+
 
 /* FIL D'ARIANE */
 function setBreadcrumb(items) {
