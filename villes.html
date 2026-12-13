@@ -721,9 +721,153 @@ const state = {
   categories:[],
   allPlaces:[],
   category:null,
-  subcategory:null
+  subcategory:null,
+  view:"categories",
+  listMode:null,
+  listTitle:null
 };
+/* HISTORIQUE DE NAVIGATION DANS L'EXPLORATEUR */
+let historiqueVilles = [];
+let positionHistorique = 0;
+let restaurationHistorique = false;
 
+/* MÉMORISER L'ÉCRAN ACTUEL */
+function capturerVue() {
+  return {
+    city:state.city,
+    category:state.category,
+    subcategory:state.subcategory,
+    view:state.view,
+    listMode:state.listMode,
+    listTitle:state.listTitle,
+    query:$("searchInput").value
+  };
+}
+
+/* ACTUALISER LES BOUTONS PRÉCÉDENT / SUIVANT */
+function actualiserBoutonsHistorique() {
+  $("btnPrecedent").disabled = positionHistorique <= 0;
+
+  $("btnSuivant").disabled =
+    positionHistorique >= historiqueVilles.length - 1;
+}
+
+/* INITIALISER L'HISTORIQUE */
+function initialiserHistorique() {
+  historiqueVilles = [capturerVue()];
+  positionHistorique = 0;
+
+  history.replaceState({
+    transpixVilles:true,
+    index:0
+  },"",location.href);
+
+  actualiserBoutonsHistorique();
+}
+
+/* ENREGISTRER UNE NOUVELLE ÉTAPE */
+function enregistrerNavigation(remplacer = false) {
+  if (restaurationHistorique) return;
+
+  const vue = capturerVue();
+
+  if (remplacer && historiqueVilles.length) {
+    historiqueVilles[positionHistorique] = vue;
+
+    history.replaceState({
+      transpixVilles:true,
+      index:positionHistorique
+    },"",location.href);
+
+  } else {
+    historiqueVilles =
+      historiqueVilles.slice(0,positionHistorique + 1);
+
+    historiqueVilles.push(vue);
+    positionHistorique++;
+
+    history.pushState({
+      transpixVilles:true,
+      index:positionHistorique
+    },"",location.href);
+  }
+
+  actualiserBoutonsHistorique();
+}
+
+/* RESTAURER UN ÉCRAN PRÉCÉDEMMENT VISITÉ */
+async function restaurerVue(vue) {
+  if (!vue) return;
+
+  restaurationHistorique = true;
+
+  try {
+    await loadCity(vue.city,false);
+
+    $("searchInput").value = vue.query || "";
+
+    if (vue.view === "categories") {
+      showCategories(false);
+    }
+
+    else if (vue.view === "category") {
+      openCategory(vue.category,false);
+    }
+
+    else if (vue.view === "places") {
+      const category = state.categories.find(
+        item => item.name === vue.category
+      );
+
+      let places = [];
+
+      if (category) {
+        if (vue.subcategory) {
+          const sub = category.subs.find(
+            item => item.name === vue.subcategory
+          );
+
+          places = sub ? sub.places : [];
+        } else {
+          places = category.direct;
+        }
+      }
+
+      state.category = vue.category;
+      state.subcategory = vue.subcategory;
+
+      showPlaces(
+        places,
+        vue.listTitle || vue.category,
+        false
+      );
+    }
+
+    else if (vue.view === "search") {
+      searchPlaces(false);
+    }
+
+  } finally {
+    restaurationHistorique = false;
+    actualiserBoutonsHistorique();
+  }
+}
+
+/* RETOUR ET AVANCE DU NAVIGATEUR */
+window.addEventListener("popstate",async event => {
+  if (!event.state ||
+      event.state.transpixVilles !== true) {
+    return;
+  }
+
+  positionHistorique = event.state.index;
+
+  await restaurerVue(
+    historiqueVilles[positionHistorique]
+  );
+
+  actualiserBoutonsHistorique();
+});
 function configName(city) {
   return "config" + city.charAt(0).toUpperCase() + city.slice(1);
 }
