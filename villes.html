@@ -70,16 +70,37 @@ header {
   cursor:pointer;
   flex:none;
 } 
-.back {
-  width:40px;
-  height:40px;
+.navigation-villes {
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex:none;
+}
+
+.navigation-villes button,
+.navigation-villes a {
+  width:36px;
+  height:36px;
   display:grid;
   place-items:center;
   border:1px solid #ffffff55;
-  border-radius:12px;
+  border-radius:10px;
+  background:#ffffff12;
   color:white;
   text-decoration:none;
-  font-size:26px;
+  font-size:23px;
+  line-height:1;
+  cursor:pointer;
+}
+
+.navigation-villes button:disabled {
+  opacity:.35;
+  cursor:not-allowed;
+}
+
+.navigation-villes button:not(:disabled):active,
+.navigation-villes a:active {
+  background:#ffffff30;
 }
 .brand { font-weight:bold; }
 .brand small {
@@ -344,7 +365,17 @@ footer {
   <div class="filigrane-carte" aria-hidden="true"></div>
 
 <header>
-  <a class="back" href="index.html" aria-label="Retour au simulateur">‹</a>
+  <nav class="navigation-villes" aria-label="Navigation dans les villes">
+    <button id="btnPrecedent" type="button"
+      aria-label="Page précédente" disabled>‹</button>
+
+    <button id="btnSuivant" type="button"
+      aria-label="Page suivante" disabled>›</button>
+
+    <a id="btnAccueil" href="index.html"
+      aria-label="Accueil TransPrix">⌂</a>
+  </nav>
+
   <div class="brand">
     🇨🇲 TransPrix Cameroun
     <small>Explorer les villes et les lieux</small>
