@@ -2415,14 +2415,44 @@ if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 }
 
- // Initialisation : charger uniquement Douala au démarrage.
-chargerScriptVille("douala")
-    .then(() => chargerDonneesVille("douala"))
-    .catch(erreur => {
-        const statut = document.getElementById("statutChargement");
-        statut.innerText = "❌ " + erreur.message;
-        statut.style.color = "#e74c3c";
-    });
+ 
+// Vérifier si un trajet préparé attend depuis villes.html.
+let trajetEnAttente = false;
+
+try {
+    const trajet = JSON.parse(
+        localStorage.getItem("transprix_trajet_villes") || "null"
+    );
+
+    const selectVille = document.getElementById("selectVille");
+
+    trajetEnAttente = Boolean(
+        trajet &&
+        trajet.pret &&
+        trajet.departNom &&
+        trajet.arriveeNom &&
+        trajet.departVille &&
+        trajet.departVille === trajet.arriveeVille &&
+        selectVille &&
+        [...selectVille.options].some(
+            option => option.value === trajet.departVille
+        )
+    );
+} catch (erreur) {
+    console.error("Vérification du trajet en attente :", erreur);
+}
+
+// Charger Douala uniquement lorsqu'aucun trajet préparé n'attend.
+if (!trajetEnAttente) {
+    chargerScriptVille("douala")
+        .then(() => chargerDonneesVille("douala"))
+        .catch(erreur => {
+            const statut = document.getElementById("statutChargement");
+            statut.innerText = "❌ " + erreur.message;
+            statut.style.color = "#e74c3c";
+        });
+}
+
     
     let numerosVisibles = false;
 function basculerNumeros() {
