@@ -202,39 +202,101 @@ main {
   margin:18px 0;
 }
 .trajet-panel {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
   margin:-5px 0 18px;
-  padding:13px;
   border:1px solid #d8e4ef;
   border-radius:13px;
   background:#ffffffed;
   box-shadow:0 3px 12px #102d500a;
+  overflow:hidden;
 }
-.trajet-panel-title {
-  grid-column:1 / -1;
-  margin:0;
+.trajet-toggle {
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-height:52px;
+  padding:11px 14px;
+  border:0;
+  background:transparent;
   color:var(--navy);
+  text-align:left;
+  cursor:pointer;
+}
+.trajet-toggle-title {
+  flex:none;
   font-size:13px;
   font-weight:bold;
 }
+.trajet-toggle-summary {
+  min-width:0;
+  flex:1;
+  overflow:hidden;
+  color:#60758a;
+  font-size:11px;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.trajet-toggle-chevron {
+  flex:none;
+  font-size:20px;
+  transition:transform .18s ease;
+}
+.trajet-panel:not(.is-collapsed) .trajet-toggle-chevron {
+  transform:rotate(180deg);
+}
+.trajet-details {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  padding:0 13px 13px;
+  border-top:1px solid #edf1f5;
+}
 .trajet-field label {
   display:block;
-  margin-bottom:6px;
+  margin:11px 0 6px;
   color:#586c80;
   font-size:11px;
   font-weight:bold;
 }
+.trajet-value {
+  display:flex;
+  align-items:center;
+  gap:5px;
+}
 .trajet-field input {
   width:100%;
-  min-height:42px;
-  padding:9px 11px;
+  min-width:0;
+  min-height:40px;
+  padding:8px 10px;
   border:1px solid var(--border);
   border-radius:9px;
   background:#f8fafc;
   color:var(--text);
   font-size:12px;
+}
+.trajet-clear {
+  flex:none;
+  width:32px;
+  height:32px;
+  border:1px solid #dbe4ec;
+  border-radius:50%;
+  background:#f5f8fb;
+  color:#60758a;
+  font-size:21px;
+  line-height:1;
+  cursor:pointer;
+}
+.trajet-clear:disabled { opacity:.28; cursor:default; }
+.trajet-hint {
+  grid-column:1/-1;
+  margin:0;
+  color:#718196;
+  font-size:11px;
+  line-height:1.4;
+}
+@media(max-width:420px) {
+  .trajet-details { grid-template-columns:1fr; gap:2px; }
+  .trajet-hint { grid-column:auto; }
 }
 .field label {
   display:block;
@@ -508,15 +570,29 @@ footer {
   </div>
 </section>
 
-<section class="trajet-panel" aria-label="Préparation du trajet">
-  <h2 class="trajet-panel-title">Préparer un trajet</h2>
-  <div class="trajet-field">
-    <label for="lieuDepart">DÉPART</label>
-    <input id="lieuDepart" type="text" placeholder="Choisir un lieu de départ" readonly>
-  </div>
-  <div class="trajet-field">
-    <label for="lieuArrivee">ARRIVÉE</label>
-    <input id="lieuArrivee" type="text" placeholder="Choisir un lieu d’arrivée" readonly>
+<section class="trajet-panel is-collapsed" id="trajetPanel" aria-label="Préparation du trajet">
+  <button class="trajet-toggle" id="trajetToggle" type="button"
+    aria-expanded="false" aria-controls="trajetDetails">
+    <span class="trajet-toggle-title">Préparer un trajet</span>
+    <span class="trajet-toggle-summary" id="trajetSummary">Départ et arrivée à choisir</span>
+    <span class="trajet-toggle-chevron" aria-hidden="true">⌄</span>
+  </button>
+  <div class="trajet-details" id="trajetDetails" hidden>
+    <div class="trajet-field">
+      <label for="lieuDepart">DÉPART</label>
+      <div class="trajet-value">
+        <input id="lieuDepart" type="text" placeholder="Choisir un lieu de départ" readonly>
+        <button class="trajet-clear" id="clearDepart" type="button" aria-label="Effacer le départ" title="Effacer">×</button>
+      </div>
+    </div>
+    <div class="trajet-field">
+      <label for="lieuArrivee">ARRIVÉE</label>
+      <div class="trajet-value">
+        <input id="lieuArrivee" type="text" placeholder="Choisir un lieu d’arrivée" readonly>
+        <button class="trajet-clear" id="clearArrivee" type="button" aria-label="Effacer l’arrivée" title="Effacer">×</button>
+      </div>
+    </div>
+    <p class="trajet-hint" id="trajetHint">Choisissez un lieu dans les catégories pour remplir le départ puis l’arrivée.</p>
   </div>
 </section>
 
@@ -572,26 +648,27 @@ const CITY_NAMES = {
 };
 
 /*
-  REGROUPEMENT DES RUBRIQUES DE YAOUNDÉ.
-  Les rubriques du fichier deviennent des sous-catégories.
+  REGROUPEMENT COMMUN DES RUBRIQUES DES 10 VILLES.
+  Chaque intitulé original reste une sous-catégorie afin de préserver
+  les distinctions propres à chaque ville.
 */
 const GROUPS = [
-  [/ÉCOLES PRIMAIRES ET SECONDAIRES|COLLÈGES|UNIVERSITÉS ET GRANDES ÉCOLES|FORMATION PROFESSIONNELLE/i,"Éducation et formation","🎓"],
-  [/HÔPITAUX, CLINIQUES ET SERVICES DE SANTÉ/i,"Santé","🏥"],
-  [/MARCHÉS PUBLICS|SUPERMARCHÉS ET GRANDS COMMERCES/i,"Commerce et marchés","🛍️"],
-  [/STATIONS-SERVICE|ÉLECTRICITÉ ET ÉNERGIE/i,"Énergie et carburant","⛽"],
-  [/TRANSPORT ET GARES/i,"Transport et mobilité","🚌"],
-  [/ADMINISTRATIONS ET DIPLOMATIE|SERVICES PUBLICS ET UTILITÉS/i,"Administration et services publics","🏛️"],
-  [/EAU ET ASSAINISSEMENT/i,"Eau et assainissement","💧"],
-  [/ZONES INDUSTRIELLES, USINES ET ATELIERS/i,"Industrie et artisanat","🏭"],
-  [/RIVIÈRES ET PLANS D’EAU MAJEURS/i,"Nature et plans d’eau","🌿"],
-  [/RESTAURANTS ET RESTAURATION|HÔTELS ET HÉBERGEMENT/i,"Restauration et hébergement","🍽️"],
-  [/CINÉMAS, CULTURE ET BIBLIOTHÈQUES|PATRIMOINE ET SITES TOURISTIQUES/i,"Culture et tourisme","🏛️"],
-  [/LIEUX DE CULTE/i,"Lieux de culte","🕌"],
-  [/QUARTIERS ET SECTEURS/i,"Quartiers et secteurs","📍"],
-  [/PARCS ET ÉQUIPEMENTS DE LOISIRS/i,"Loisirs et espaces verts","🌳"],
-  [/SÉCURITÉ ET JUSTICE/i,"Sécurité et justice","⚖️"],
-  [/ENTREPRISES, SIÈGES ET ORGANISMES/i,"Entreprises et organisations","🏢"]
+  [/ÉCOLES|COLLÈGES|LYCÉES|UNIVERSITÉS|ENSEIGNEMENT|FORMATION|ÉTABLISSEMENTS SCOLAIRES/i,"Éducation et formation","🎓"],
+  [/SANTÉ|HÔPITAUX|CLINIQUES|PHARMACIES|MÉDICO-SOCIAUX/i,"Santé","🏥"],
+  [/MARCHÉS|COMMERCES|SUPERMARCHÉS|ESPACES COMMERCIAUX/i,"Commerce et marchés","🛍️"],
+  [/STATIONS-SERVICE|CARBURANT|ÉNERGÉTIQUES|ÉLECTRICITÉ|INFRASTRUCTURES TECHNIQUES/i,"Énergie et carburant","⛽"],
+  [/TRANSPORT|AGENCES DE VOYAGE|GARES|ROUTES|RUES|AVENUES|BOULEVARDS|PONTS|CARREFOURS|AXES DE CIRCULATION/i,"Transport et mobilité","🚌"],
+  [/ADMINISTRATIONS|DIPLOMATIE|SERVICES PUBLICS|INSTITUTIONS|JUSTICE|JUDICIAIRES/i,"Administration et services publics","🏛️"],
+  [/EAU ET ASSAINISSEMENT|COURS D.?EAU|RIVIÈRES|PLANS D.?EAU|HYDRAULIQUES/i,"Eau et environnement","💧"],
+  [/ZONES INDUSTRIELLES|USINES|ATELIERS|INDUSTRIES|SITES DE PRODUCTION/i,"Industrie et artisanat","🏭"],
+  [/RESTAURANTS|RESTAURATION|BARS|CAFÉS|HÔTELS|HÉBERGEMENTS|AUBERGES|MOTELS|RÉSIDENCES/i,"Restauration et hébergement","🍽️"],
+  [/CULTURE|BIBLIOTHÈQUES|CINÉMAS|PATRIMOINE|MONUMENTS|SITES HISTORIQUES|TOURISTIQUES/i,"Culture et tourisme","🏛️"],
+  [/LIEUX DE CULTE|ÉDIFICES RELIGIEUX|ÉTABLISSEMENTS RELIGIEUX/i,"Lieux de culte","🕌"],
+  [/QUARTIERS|VILLAGES|LOCALITÉS|SECTEURS HABITÉS|SECTEURS/i,"Quartiers et secteurs","📍"],
+  [/LOISIRS|SPORTS|JARDINS|PARCS|MONTAGNES|SOMMETS|RELIEFS NATURELS/i,"Loisirs et espaces naturels","🌳"],
+  [/SÉCURITÉ|POLICE|GENDARMERIE|SECOURS|DÉFENSE CIVILE|CIMETIÈRES|FUNÉRAIRES/i,"Sécurité et services spécialisés","🛡️"],
+  [/ENTREPRISES|SIÈGES|ORGANISMES|BANQUES|FINANCES|TÉLÉCOMMUNICATIONS|COMMUNICATION|SERVICES NUMÉRIQUES|SERVICES PROFESSIONNELS/i,"Entreprises et services","🏢"],
+  [/CENTRES COMMUNAUTAIRES|ÉQUIPEMENTS COLLECTIFS|AUTRES SERVICES|ÉQUIPEMENTS DE PROXIMITÉ/i,"Services de proximité","🤝"]
 ];
 
 const $ = id => document.getElementById(id);
@@ -641,7 +718,19 @@ const TRADUCTIONS_VILLES = {
   "Retour au simulateur": "Back to fare calculator",
   "Passer en anglais": "Switch to English",
   "Passer en français": "Switch to French",
-  "Préparer un trajet": "Prepare a trip",
+   "Préparer un trajet": "Prepare a trip",
+  "Départ et arrivée à choisir": "Choose departure and arrival",
+  "Départ : ": "Departure: ",
+  " · arrivée à choisir": " · choose arrival",
+  "Arrivée : ": "Arrival: ",
+  " · départ à choisir": " · choose departure",
+  "Départ choisi. Continuez à explorer et sélectionnez le lieu d’arrivée.": "Departure selected. Keep exploring and choose the arrival place.",
+  "Arrivée choisie. Vous pouvez encore choisir le lieu de départ.": "Arrival selected. You can still choose the departure place.",
+  "Les deux lieux sont sélectionnés. Vous pouvez continuer à explorer.": "Both places are selected. You can keep exploring.",
+  "Choisissez un lieu dans les catégories pour remplir le départ puis l’arrivée.": "Choose a place in the categories for departure and then arrival.",
+  "Effacer le départ": "Clear departure",
+  "Effacer l’arrivée": "Clear arrival",
+  "Les deux lieux sont déjà choisis. Effacez un champ avec × avant d’en sélectionner un autre.": "Both places are already selected. Clear one field with × before selecting another.",
   "DÉPART": "DEPARTURE",
   "ARRIVÉE": "ARRIVAL",
   "Choisir un lieu de départ": "Choose a departure place",
@@ -669,6 +758,12 @@ const TRADUCTIONS_VILLES = {
   "Loisirs et espaces verts": "Leisure and green spaces",
   "Sécurité et justice": "Security and justice",
   "Entreprises et organisations": "Businesses and organizations",
+  "Eau et environnement": "Water and environment",
+  "Loisirs et espaces naturels": "Leisure and natural spaces",
+  "Sécurité et services spécialisés": "Security and specialized services",
+  "Entreprises et services": "Businesses and services",
+  "Services de proximité": "Community services",
+
 
   /* SOUS-CATÉGORIES */
   "ÉCOLES PRIMAIRES ET SECONDAIRES": "PRIMARY AND SECONDARY SCHOOLS",
@@ -691,7 +786,73 @@ const TRADUCTIONS_VILLES = {
   "PATRIMOINE ET SITES TOURISTIQUES": "HERITAGE AND TOURIST SITES",
   "PARCS ET ÉQUIPEMENTS DE LOISIRS": "PARKS AND RECREATION FACILITIES",
   "SÉCURITÉ ET JUSTICE": "SECURITY AND JUSTICE",
-  "ENTREPRISES, SIÈGES ET ORGANISMES": "BUSINESSES, HEAD OFFICES AND ORGANIZATIONS"
+  "ENTREPRISES, SIÈGES ET ORGANISMES": "BUSINESSES, HEAD OFFICES AND ORGANIZATIONS",
+  "FORMATION PROFESSIONNELLE ET SPÉCIALISÉE": "VOCATIONAL AND SPECIALIZED TRAINING",
+  "MARCHÉS PUBLICS ET GRANDS COMMERCES": "PUBLIC MARKETS AND LARGE STORES",
+  "STATIONS-SERVICE ET ÉNERGIE": "FUEL STATIONS AND ENERGY",
+  "HÔTELS ET HÉBERGEMENT": "HOTELS AND ACCOMMODATION",
+  "RESTAURANTS ET RESTAURATION": "RESTAURANTS AND FOOD SERVICES",
+  "RESTAURANTS ET RESTAURATION — BARS ET VIE NOCTURNE": "RESTAURANTS — BARS AND NIGHTLIFE",
+  "PATRIMOINE ET SITES TOURISTIQUES — CIMETIÈRES ET LIEUX FUNÉRAIRES": "HERITAGE AND TOURIST SITES — CEMETERIES AND FUNERAL SITES",
+  "LOISIRS, SPORTS, JARDINS ET LIEUX TOURISTIQUES": "LEISURE, SPORTS, GARDENS AND TOURIST SITES",
+  "AGENCES DE VOYAGE ET TRANSPORT": "TRAVEL AGENCIES AND TRANSPORT",
+  "MARCHÉS, COMMERCES, SUPERMARCHÉS ET ESPACES COMMERCIAUX": "MARKETS, SHOPS, SUPERMARKETS AND COMMERCIAL AREAS",
+  "RESTAURANTS, BARS, CAFÉS ET RESTAURATION": "RESTAURANTS, BARS, CAFÉS AND FOOD SERVICES",
+  "QUARTIERS, VILLAGES, LOCALITÉS ET SECTEURS HABITÉS": "NEIGHBORHOODS, VILLAGES, LOCALITIES AND SETTLED AREAS",
+  "MONTAGNES, SOMMETS ET RELIEFS NATURELS": "MOUNTAINS, PEAKS AND NATURAL RELIEF",
+  "HÔTELS, AUBERGES ET HÉBERGEMENTS": "HOTELS, INNS AND ACCOMMODATION",
+  "STATIONS-SERVICE ET CARBURANT": "FUEL STATIONS",
+  "BIBLIOTHÈQUES, CULTURE ET ÉQUIPEMENTS COMMUNAUTAIRES": "LIBRARIES, CULTURE AND COMMUNITY FACILITIES",
+  "POSTES ET SERVICES DE COMMUNICATION": "POST OFFICES AND COMMUNICATION SERVICES",
+  "SANTÉ, HÔPITAUX, CLINIQUES, PHARMACIES ET SERVICES MÉDICO-SOCIAUX": "HEALTH, HOSPITALS, CLINICS, PHARMACIES AND MEDICAL-SOCIAL SERVICES",
+  "COLLÈGES, LYCÉES ET ENSEIGNEMENT SECONDAIRE/TECHNIQUE": "MIDDLE SCHOOLS, HIGH SCHOOLS AND SECONDARY/TECHNICAL EDUCATION",
+  "UNIVERSITÉS ET ENSEIGNEMENT SUPÉRIEUR": "UNIVERSITIES AND HIGHER EDUCATION",
+  "ROUTES, RUES, AVENUES, BOULEVARDS ET PONTS": "ROADS, STREETS, AVENUES, BOULEVARDS AND BRIDGES",
+  "COURS D’EAU, RIVIÈRES ET PLANS D’EAU": "WATERCOURSES, RIVERS AND WATER BODIES",
+  "SÉCURITÉ, POLICE, SECOURS ET DÉFENSE CIVILE": "SECURITY, POLICE, RESCUE AND CIVIL DEFENSE",
+  "JUSTICE ET INSTITUTIONS JUDICIAIRES": "JUSTICE AND JUDICIAL INSTITUTIONS",
+  "ZONES INDUSTRIELLES, ENTREPRISES ET SITES DE PRODUCTION": "INDUSTRIAL AREAS, BUSINESSES AND PRODUCTION SITES",
+  "CIMETIÈRES ET LIEUX FUNÉRAIRES": "CEMETERIES AND FUNERAL SITES",
+  "INFRASTRUCTURES TECHNIQUES ET ÉNERGÉTIQUES": "TECHNICAL AND ENERGY INFRASTRUCTURE",
+  "ADMINISTRATIONS PUBLIQUES ET INSTITUTIONS": "PUBLIC ADMINISTRATION AND INSTITUTIONS",
+  "ÉCOLES, ENSEIGNEMENT PRIMAIRE ET FORMATION": "SCHOOLS, PRIMARY EDUCATION AND TRAINING",
+  "BANQUES, FINANCES ET SERVICES DE TRANSFERT D’ARGENT": "BANKS, FINANCE AND MONEY TRANSFER SERVICES",
+  "MONUMENTS, PATRIMOINE ET SITES HISTORIQUES": "MONUMENTS, HERITAGE AND HISTORICAL SITES",
+  "ENTREPRISES, BUREAUX ET TÉLÉCOMMUNICATIONS": "BUSINESSES, OFFICES AND TELECOMMUNICATIONS",
+  "LIEUX DE CULTE ET ÉTABLISSEMENTS RELIGIEUX": "PLACES OF WORSHIP AND RELIGIOUS INSTITUTIONS",
+  "HÔTELS, HÉBERGEMENTS ET RÉSIDENCES": "HOTELS, ACCOMMODATION AND RESIDENCES",
+  "TRANSPORT, GARES ET STATIONS": "TRANSPORT, TERMINALS AND STATIONS",
+  "ADMINISTRATIONS, SERVICES PUBLICS ET INSTITUTIONS": "ADMINISTRATION, PUBLIC SERVICES AND INSTITUTIONS",
+  "ÉTABLISSEMENTS SCOLAIRES, UNIVERSITÉS ET FORMATION": "SCHOOLS, UNIVERSITIES AND TRAINING",
+  "ROUTES, CARREFOURS, PONTS ET INFRASTRUCTURES ROUTIÈRES": "ROADS, JUNCTIONS, BRIDGES AND ROAD INFRASTRUCTURE",
+  "COURS D’EAU ET INFRASTRUCTURES HYDRAULIQUES": "WATERCOURSES AND WATER INFRASTRUCTURE",
+  "AUTRES SERVICES ET ÉQUIPEMENTS DE PROXIMITÉ": "OTHER LOCAL SERVICES AND FACILITIES",
+  "ADMINISTRATIONS, SERVICES PUBLICS ET JUSTICE": "ADMINISTRATION, PUBLIC SERVICES AND JUSTICE",
+  "BANQUES, FINANCES ET TRANSFERTS D’ARGENT": "BANKS, FINANCE AND MONEY TRANSFERS",
+  "BIBLIOTHÈQUES ET LIEUX CULTURELS": "LIBRARIES AND CULTURAL PLACES",
+  "CENTRES COMMUNAUTAIRES ET ÉQUIPEMENTS COLLECTIFS": "COMMUNITY CENTERS AND COLLECTIVE FACILITIES",
+  "ENTREPRISES, INDUSTRIES ET ACTIVITÉS PROFESSIONNELLES": "BUSINESSES, INDUSTRIES AND PROFESSIONAL ACTIVITIES",
+  "ESPACES NATURELS, PLANS D’EAU ET RELIEFS": "NATURAL AREAS, WATER BODIES AND RELIEF",
+  "HÔTELS, MOTELS ET HÉBERGEMENTS": "HOTELS, MOTELS AND ACCOMMODATION",
+  "LIEUX DE CULTE ET ÉDIFICES RELIGIEUX": "PLACES OF WORSHIP AND RELIGIOUS BUILDINGS",
+  "LOISIRS, SPORTS, JARDINS, MONUMENTS ET LIEUX TOURISTIQUES": "LEISURE, SPORTS, GARDENS, MONUMENTS AND TOURIST SITES",
+  "MARCHÉS, COMMERCES ET ESPACES COMMERCIAUX": "MARKETS, SHOPS AND COMMERCIAL AREAS",
+  "ROUTES, AXES DE CIRCULATION ET CARREFOURS": "ROADS, TRAFFIC ROUTES AND JUNCTIONS",
+  "SANTÉ, HÔPITAUX, CLINIQUES ET PHARMACIES": "HEALTH, HOSPITALS, CLINICS AND PHARMACIES",
+  "SERVICES DIPLOMATIQUES": "DIPLOMATIC SERVICES",
+  "SÉCURITÉ, POLICE, GENDARMERIE ET DÉFENSE": "SECURITY, POLICE, GENDARMERIE AND DEFENSE",
+  "ÉTABLISSEMENTS SCOLAIRES ET UNIVERSITAIRES": "SCHOOLS AND UNIVERSITIES",
+  "AGENCES DE VOYAGE, TRANSPORT, GARES ET INFRASTRUCTURES": "TRAVEL AGENCIES, TRANSPORT, STATIONS AND INFRASTRUCTURE",
+  "MARCHÉS, COMMERCES, SUPERMARCHÉS ET ESPACES COMMERCIAUX": "MARKETS, SHOPS, SUPERMARKETS AND COMMERCIAL AREAS",
+  "TÉLÉCOMMUNICATIONS ET SERVICES NUMÉRIQUES": "TELECOMMUNICATIONS AND DIGITAL SERVICES",
+  "STATIONS-SERVICE ET DISTRIBUTION DE CARBURANT": "FUEL STATIONS AND FUEL DISTRIBUTION",
+  "SANTÉ, HÔPITAUX, CLINIQUES ET PHARMACIES": "HEALTH, HOSPITALS, CLINICS AND PHARMACIES",
+  "ADMINISTRATIONS, SERVICES PUBLICS ET INSTITUTIONS": "ADMINISTRATION, PUBLIC SERVICES AND INSTITUTIONS",
+  "ÉCOLES, ENSEIGNEMENT ET FORMATION": "SCHOOLS, EDUCATION AND TRAINING",
+  "BANQUES ET SERVICES FINANCIERS": "BANKS AND FINANCIAL SERVICES",
+  "STATIONS-SERVICE ET DISTRIBUTION DE CARBURANT": "FUEL STATIONS AND FUEL DISTRIBUTION",
+  "RESTAURANTS, BARS, CAFÉS ET ÉTABLISSEMENTS DE RESTAURATION": "RESTAURANTS, BARS, CAFÉS AND FOOD ESTABLISHMENTS",
+  "ADMINISTRATIONS, SERVICES PUBLICS ET INSTITUTIONS": "ADMINISTRATION, PUBLIC SERVICES AND INSTITUTIONS"
 };
 
 /* Revenir d'abord au français avant chaque traduction */
@@ -1162,7 +1323,7 @@ async function loadCity(city,enregistrer = true) {
   try {
     const [config,response] = await Promise.all([
       loadCityScript(city),
-      fetch(CITY_FILES[city],{cache:"no-cache"})
+      fetch(CITY_FILES[city])
     ]);
 
     if (!response.ok) {
@@ -1348,34 +1509,95 @@ function openSubcategory(name,trackHistory = true) {
   showPlaces(sub.places,name,trackHistory);
 }
 
+/* PANNEAU DE TRAJET DISCRET ET REPLIABLE */
+function actualiserPanneauTrajet(replierAutomatiquement = false) {
+  const depart = $("lieuDepart");
+  const arrivee = $("lieuArrivee");
+  const panel = $("trajetPanel");
+  const summary = $("trajetSummary");
+  const details = $("trajetDetails");
+  const toggle = $("trajetToggle");
+
+  const d = depart.value.trim();
+  const a = arrivee.value.trim();
+
+  summary.textContent = d && a
+    ? d + "  →  " + a
+    : d
+      ? "Départ : " + d + " · arrivée à choisir"
+      : a
+        ? "Arrivée : " + a + " · départ à choisir"
+        : "Départ et arrivée à choisir";
+
+  $("clearDepart").disabled = !d;
+  $("clearArrivee").disabled = !a;
+
+  if (replierAutomatiquement && (d || a)) {
+    panel.classList.add("is-collapsed");
+    details.hidden = true;
+    toggle.setAttribute("aria-expanded","false");
+  }
+
+  $("trajetHint").textContent = d && a
+    ? "Les deux lieux sont sélectionnés. Vous pouvez continuer à explorer."
+    : d
+      ? "Départ choisi. Continuez à explorer et sélectionnez le lieu d’arrivée."
+      : a
+        ? "Arrivée choisie. Vous pouvez encore choisir le lieu de départ."
+        : "Choisissez un lieu dans les catégories pour remplir le départ puis l’arrivée.";
+}
+
+function ouvrirPanneauTrajet() {
+  $("trajetPanel").classList.remove("is-collapsed");
+  $("trajetDetails").hidden = false;
+  $("trajetToggle").setAttribute("aria-expanded","true");
+}
+
+function effacerLieuTrajet(slot) {
+  const input = slot === "depart" ? $("lieuDepart") : $("lieuArrivee");
+  input.value = "";
+  delete input.dataset.placeName;
+  delete input.dataset.city;
+  ouvrirPanneauTrajet();
+  actualiserPanneauTrajet(false);
+}
+
+$("trajetToggle").addEventListener("click",() => {
+  const ouvert = $("trajetToggle").getAttribute("aria-expanded") === "true";
+  if (ouvert) {
+    $("trajetPanel").classList.add("is-collapsed");
+    $("trajetDetails").hidden = true;
+    $("trajetToggle").setAttribute("aria-expanded","false");
+  } else {
+    ouvrirPanneauTrajet();
+  }
+});
+$("clearDepart").addEventListener("click",() => effacerLieuTrajet("depart"));
+$("clearArrivee").addEventListener("click",() => effacerLieuTrajet("arrivee"));
+actualiserPanneauTrajet(false);
+
 /* TRANSFÉRER UN LIEU VERS LE PETIT PANNEAU DÉPART / ARRIVÉE */
 function transfererLieu(place) {
   const depart = $("lieuDepart");
   const arrivee = $("lieuArrivee");
 
-  let cible;
+  // Remplir automatiquement le premier emplacement encore vide.
+  // Si les deux sont déjà remplis, on conserve les choix et on ouvre le panneau
+  // pour que l'utilisateur puisse effacer le champ à remplacer.
+  let cible = !depart.value ? depart : !arrivee.value ? arrivee : null;
 
-  if (!depart.value) {
-    cible = depart;
-  } else if (!arrivee.value) {
-    cible = arrivee;
-  } else {
-    const choix = window.prompt(
-      traduireInterfaceVilles(
-        "Les deux champs sont déjà remplis.\nTape 1 pour remplacer le départ ou 2 pour remplacer l’arrivée :"
-      ),
-      "1"
-    );
-
-    if (choix === null) return;
-    if (choix.trim() === "1") cible = depart;
-    else if (choix.trim() === "2") cible = arrivee;
-    else return;
+  if (!cible) {
+    ouvrirPanneauTrajet();
+    $("trajetHint").textContent =
+      "Les deux lieux sont déjà choisis. Effacez un champ avec × avant d’en sélectionner un autre.";
+    return;
   }
 
   cible.value = place.name + " — " + cityLabel(state.city);
   cible.dataset.placeName = place.name;
   cible.dataset.city = state.city;
+
+  actualiserPanneauTrajet(true);
 }
 
 /* CONSTRUIRE UNE LIGNE DE LIEU AVEC SES TROIS ACTIONS */

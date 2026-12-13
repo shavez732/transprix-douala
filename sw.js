@@ -1,8 +1,9 @@
-const CACHE_NAME = 'transprix-douala-v19';
+const CACHE_NAME = 'transprix-douala-v20';
 
 const ASSETS = [
   './',
   'index.html',
+  'villes.html',
   'douala.js',
   'yaounde.js',
   'bafoussam.js',
@@ -25,100 +26,72 @@ const ASSETS = [
   'images/bamenda.jpg',
   'images/ngaoundere.jpg',
   'images/maroua.jpg'
-
 ];
 
 const APP_SCOPE = new URL('./', self.location.href).pathname;
 const INDEX_URL = new URL('index.html', self.registration.scope).toString();
 
-// Installation : mise en cache des fichiers, même si un fichier optionnel manque.
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    (async () => {
-      const cache = await caches.open(CACHE_NAME);
-
-      await Promise.all(
-        ASSETS.map(async (asset) => {
-          try {
-            await cache.add(new Request(asset, { cache: 'reload' }));
-          } catch (error) {
-            console.warn('Fichier non mis en cache :', asset);
-          }
-        })
-      );
-
-      await self.skipWaiting();
-    })()
-  );
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    await Promise.all(ASSETS.map(async (asset) => {
+      try {
+        const url = new URL(asset, self.registration.scope);
+        const response = await fetch(new Request(url, {cache:'reload'}));
+        if (response && response.ok) await cache.put(url, response);
+      } catch (error) {
+        console.warn('Fichier non mis en cache :', asset);
+      }
+    }));
+    await self.skipWaiting();
+  })());
 });
 
-// Activation : suppression des anciennes versions TransPrix uniquement.
 self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    (async () => {
-      const keys = await caches.keys();
-
-      await Promise.all(
-        keys
-          .filter((key) =>
-            key.startsWith('transprix-douala-') &&
-            key !== CACHE_NAME
-          )
-          .map((key) => caches.delete(key))
-      );
-
-      await self.clients.claim();
-    })()
-  );
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys
+      .filter(key => key.startsWith('transprix-douala-') && key !== CACHE_NAME)
+      .map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
 });
 
-// Gestion hors connexion.
 self.addEventListener('fetch', (event) => {
   const request = event.request;
-
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
-
-  // Ne jamais intercepter les services externes.
   if (url.origin !== self.location.origin) return;
-
-  // Ne traiter que les ressources de TransPrix.
   if (!url.pathname.startsWith(APP_SCOPE)) return;
 
-  // Navigation : Internet d'abord, puis page enregistrée hors connexion.
+  // Pages : cache exact en priorité pour éviter de retélécharger les pages déjà installées.
   if (request.mode === 'navigate') {
-    event.respondWith(
-      (async () => {
-        try {
-          const response = await fetch(request);
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      const cached = await cache.match(request, {ignoreSearch:true});
+      if (cached) return cached;
 
-          if (response && response.ok) {
-            const cache = await caches.open(CACHE_NAME);
+      try {
+        const response = await fetch(request);
+        if (response && response.ok) {
+          await cache.put(request, response.clone());
+          if (url.pathname.endsWith('/')) {
             await cache.put(INDEX_URL, response.clone());
           }
-
-          return response;
-        } catch (error) {
-          const cachedPage = await caches.match(INDEX_URL);
-
-          if (cachedPage) return cachedPage;
-
-          return new Response(
-            'TransPrix : page indisponible hors connexion. Ouvrez le site une première fois avec Internet.',
-            {
-              status: 503,
-              headers: { 'Content-Type': 'text/plain; charset=utf-8' }
-            }
-          );
         }
-      })()
-    );
-
+        return response;
+      } catch (error) {
+        const fallback = await cache.match(INDEX_URL);
+        return fallback || new Response(
+          'TransPrix : page indisponible hors connexion. Ouvrez le site une première fois avec Internet.',
+          {status:503, headers:{'Content-Type':'text/plain; charset=utf-8'}}
+        );
+      }
+    })());
     return;
   }
 
-  // Ressources statiques : réseau d'abord, cache en secours.
   const isStaticFile =
     request.destination === 'script' ||
     request.destination === 'style' ||
@@ -128,26 +101,21 @@ self.addEventListener('fetch', (event) => {
 
   if (!isStaticFile) return;
 
-  event.respondWith(
-    (async () => {
-      try {
-        const response = await fetch(request);
+  // Fichiers statiques : cache-first. Les mises à jour sont prises en compte
+  // lors du changement de version du cache (CACHE_NAME).
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    const cached = await cache.match(request);
+    if (cached) return cached;
 
-        if (response && response.ok && response.type === 'basic') {
-          const cache = await caches.open(CACHE_NAME);
-          await cache.put(request, response.clone());
-        }
-
-        return response;
-      } catch (error) {
-        const cachedFile = await caches.match(request);
-
-        if (cachedFile) return cachedFile;
-
-        return new Response('Ressource indisponible hors connexion.', {
-          status: 503
-        });
+    try {
+      const response = await fetch(request);
+      if (response && response.ok && response.type === 'basic') {
+        await cache.put(request, response.clone());
       }
-    })()
-  );
+      return response;
+    } catch (error) {
+      return new Response('Ressource indisponible hors connexion.', {status:503});
+    }
+  })());
 });
