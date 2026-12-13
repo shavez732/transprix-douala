@@ -101,7 +101,10 @@ header {
 .navigation-villes button:not(:disabled):active,
 .navigation-villes a:active {
   background:#ffffff30;
+  transform:scale(.96);
 }
+button:active { filter:brightness(.96); }
+button { -webkit-tap-highlight-color:transparent; }
 .brand { font-weight:bold; }
 .brand small {
   display:block;
@@ -197,7 +200,7 @@ main {
 .hero p { margin:0; color:#e2edf7; line-height:1.5; font-size:14px; }
 .controls {
   display:grid;
-  grid-template-columns:1fr 1.5fr;
+  grid-template-columns:1fr;
   gap:12px;
   margin:18px 0;
 }
@@ -298,6 +301,80 @@ main {
   .trajet-details { grid-template-columns:1fr; gap:2px; }
   .trajet-hint { grid-column:auto; }
 }
+/* RECHERCHE TOUJOURS ACCESSIBLE PENDANT LE DÉFILEMENT */
+.field-search-sticky {
+  position:sticky;
+  top:64px;
+  z-index:8;
+  align-self:start;
+  width:100%;
+  padding:8px 0 9px;
+  background:var(--bg);
+}
+.field-search-sticky input { box-shadow:0 3px 12px #102d5012; }
+.trajet-details[hidden] { display:none !important; }
+.trajet-toggle-action {
+  flex:none;
+  padding:6px 9px;
+  border-radius:8px;
+  background:#edf3f8;
+  color:var(--blue);
+  font-size:11px;
+  font-weight:bold;
+}
+.trajet-panel.is-floating {
+  position:fixed;
+  z-index:40;
+  left:50%;
+  bottom:12px;
+  width:min(560px,calc(100% - 24px));
+  margin:0;
+  transform:translateX(-50%);
+  box-shadow:0 10px 35px #102d5040;
+  animation:trajet-in .2s ease-out;
+}
+@keyframes trajet-in {
+  from { opacity:0; transform:translate(-50%,10px); }
+  to { opacity:1; transform:translate(-50%,0); }
+}
+.trajet-toast {
+  position:fixed;
+  z-index:50;
+  left:50%;
+  bottom:92px;
+  transform:translateX(-50%);
+  max-width:calc(100% - 32px);
+  padding:10px 15px;
+  border-radius:999px;
+  background:#173f62;
+  color:white;
+  box-shadow:0 5px 18px #102d5033;
+  font-size:13px;
+  font-weight:bold;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .18s ease, transform .18s ease;
+}
+.trajet-toast.is-visible { opacity:1; transform:translate(-50%,-4px); }
+.search-results-list { display:grid; gap:9px; }
+.search-more {
+  display:block;
+  width:100%;
+  min-height:42px;
+  margin:12px 0 4px;
+  border:1px solid #cbd9e7;
+  border-radius:10px;
+  background:#fff;
+  color:var(--blue);
+  font-weight:bold;
+  cursor:pointer;
+}
+.search-results-note { margin:0 0 9px; color:#718196; font-size:12px; }
+@media(max-width:620px) {
+  .field-search-sticky { top:60px; }
+  .trajet-panel.is-floating { bottom:8px; }
+}
+
 .field label {
   display:block;
   margin-bottom:7px;
@@ -563,19 +640,20 @@ footer {
     </select>
   </div>
 
-  <div class="field">
-    <label for="searchInput">RECHERCHER UN LIEU OU UNE CATÉGORIE</label>
-    <input id="searchInput" type="search"
-      placeholder="Ex. : hôpital, école, marché, quartier…">
-  </div>
 </section>
+
+<div class="field field-search-sticky" id="searchSticky">
+  <label for="searchInput">RECHERCHER UN LIEU OU UNE CATÉGORIE</label>
+  <input id="searchInput" type="search"
+    placeholder="Ex. : hôpital, école, marché, quartier…">
+</div>
 
 <section class="trajet-panel is-collapsed" id="trajetPanel" aria-label="Préparation du trajet">
   <button class="trajet-toggle" id="trajetToggle" type="button"
     aria-expanded="false" aria-controls="trajetDetails">
     <span class="trajet-toggle-title">Préparer un trajet</span>
     <span class="trajet-toggle-summary" id="trajetSummary">Départ et arrivée à choisir</span>
-    <span class="trajet-toggle-chevron" aria-hidden="true">⌄</span>
+    <span class="trajet-toggle-action" id="trajetToggleAction">Ouvrir</span><span class="trajet-toggle-chevron" aria-hidden="true">⌄</span>
   </button>
   <div class="trajet-details" id="trajetDetails" hidden>
     <div class="trajet-field">
@@ -595,6 +673,7 @@ footer {
     <p class="trajet-hint" id="trajetHint">Choisissez un lieu dans les catégories pour remplir le départ puis l’arrivée.</p>
   </div>
 </section>
+<div class="trajet-toast" id="trajetToast" role="status" aria-live="polite"></div>
 
 <nav class="breadcrumbs" id="breadcrumbs"></nav>
 
@@ -719,6 +798,18 @@ const TRADUCTIONS_VILLES = {
   "Passer en anglais": "Switch to English",
   "Passer en français": "Switch to French",
    "Préparer un trajet": "Prepare a trip",
+  "Ouvrir": "Open",
+  "Réduire": "Collapse",
+  "Départ sélectionné": "Departure selected",
+  "Arrivée sélectionnée": "Arrival selected",
+  "Trajet prêt. Retournez à l’accueil pour calculer le prix, ou modifiez un lieu avec ×.": "Trip ready. Return home to calculate the fare, or change a place with ×.",
+  "Départ choisi. Continuez à explorer et sélectionnez l’arrivée.": "Departure selected. Keep exploring and choose the arrival.",
+  "Arrivée choisie. Vous pouvez encore choisir le départ.": "Arrival selected. You can still choose the departure.",
+  "Choisissez un lieu dans les catégories pour remplir le départ puis l’arrivée.": "Choose a place in the categories for departure and then arrival.",
+  "Départ et arrivée sont déjà remplis. Vous pouvez retourner à l’accueil (⌂) pour calculer le prix, ou effacer un champ avec × pour changer le trajet.": "Departure and arrival are already filled. Return home (⌂) to calculate the fare, or clear a field with × to change the trip.",
+  "Votre trajet est prêt : retournez à l’accueil pour calculer le prix.": "Your trip is ready: return home to calculate the fare.",
+  "Aperçu des 8 premiers résultats pour garder la navigation dégagée.": "Preview of the first 8 results to keep navigation clear.",
+  "Réduire la liste": "Show fewer results",
   "Départ et arrivée à choisir": "Choose departure and arrival",
   "Départ : ": "Departure: ",
   " · arrivée à choisir": " · choose arrival",
@@ -1509,7 +1600,34 @@ function openSubcategory(name,trackHistory = true) {
   showPlaces(sub.places,name,trackHistory);
 }
 
-/* PANNEAU DE TRAJET DISCRET ET REPLIABLE */
+/* PANNEAU DE TRAJET DYNAMIQUE, REPLIABLE ET ACCESSIBLE */
+let trajetAutoCloseTimer = null;
+let trajetToastTimer = null;
+
+function enregistrerTrajetPourAccueil() {
+  const d = $("lieuDepart");
+  const a = $("lieuArrivee");
+  const trajet = {
+    depart: d.value.trim(),
+    arrivee: a.value.trim(),
+    departNom: d.dataset.placeName || "",
+    departVille: d.dataset.city || "",
+    arriveeNom: a.dataset.placeName || "",
+    arriveeVille: a.dataset.city || "",
+    pret: Boolean(d.value.trim() && a.value.trim()),
+    updatedAt: Date.now()
+  };
+  try { localStorage.setItem("transprix_trajet_villes", JSON.stringify(trajet)); } catch (_) {}
+}
+
+function afficherConfirmationTrajet(message) {
+  const toast = $("trajetToast");
+  toast.textContent = message;
+  toast.classList.add("is-visible");
+  clearTimeout(trajetToastTimer);
+  trajetToastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2000);
+}
+
 function actualiserPanneauTrajet(replierAutomatiquement = false) {
   const depart = $("lieuDepart");
   const arrivee = $("lieuArrivee");
@@ -1517,40 +1635,52 @@ function actualiserPanneauTrajet(replierAutomatiquement = false) {
   const summary = $("trajetSummary");
   const details = $("trajetDetails");
   const toggle = $("trajetToggle");
-
+  const action = $("trajetToggleAction");
   const d = depart.value.trim();
   const a = arrivee.value.trim();
 
   summary.textContent = d && a
     ? d + "  →  " + a
-    : d
-      ? "Départ : " + d + " · arrivée à choisir"
-      : a
-        ? "Arrivée : " + a + " · départ à choisir"
-        : "Départ et arrivée à choisir";
+    : d ? "Départ : " + d + " · arrivée à choisir"
+    : a ? "Arrivée : " + a + " · départ à choisir"
+    : "Départ et arrivée à choisir";
 
   $("clearDepart").disabled = !d;
   $("clearArrivee").disabled = !a;
 
-  if (replierAutomatiquement && (d || a)) {
-    panel.classList.add("is-collapsed");
-    details.hidden = true;
-    toggle.setAttribute("aria-expanded","false");
-  }
-
+  const ouvert = toggle.getAttribute("aria-expanded") === "true";
+  action.textContent = ouvert ? "Réduire" : "Ouvrir";
   $("trajetHint").textContent = d && a
-    ? "Les deux lieux sont sélectionnés. Vous pouvez continuer à explorer."
-    : d
-      ? "Départ choisi. Continuez à explorer et sélectionnez le lieu d’arrivée."
-      : a
-        ? "Arrivée choisie. Vous pouvez encore choisir le lieu de départ."
-        : "Choisissez un lieu dans les catégories pour remplir le départ puis l’arrivée.";
+    ? "Trajet prêt. Retournez à l’accueil pour calculer le prix, ou modifiez un lieu avec ×."
+    : d ? "Départ choisi. Continuez à explorer et sélectionnez l’arrivée."
+    : a ? "Arrivée choisie. Vous pouvez encore choisir le départ."
+    : "Choisissez un lieu dans les catégories pour remplir le départ puis l’arrivée.";
+
+  enregistrerTrajetPourAccueil();
+
+  if (replierAutomatiquement) {
+    clearTimeout(trajetAutoCloseTimer);
+    trajetAutoCloseTimer = setTimeout(() => reduirePanneauTrajet(), 3200);
+  }
+}
+
+function reduirePanneauTrajet() {
+  const panel = $("trajetPanel");
+  const details = $("trajetDetails");
+  const toggle = $("trajetToggle");
+  panel.classList.add("is-collapsed");
+  details.hidden = true;
+  toggle.setAttribute("aria-expanded","false");
+  $("trajetToggleAction").textContent = "Ouvrir";
 }
 
 function ouvrirPanneauTrajet() {
-  $("trajetPanel").classList.remove("is-collapsed");
+  clearTimeout(trajetAutoCloseTimer);
+  const panel = $("trajetPanel");
+  panel.classList.remove("is-collapsed");
   $("trajetDetails").hidden = false;
   $("trajetToggle").setAttribute("aria-expanded","true");
+  $("trajetToggleAction").textContent = "Réduire";
 }
 
 function effacerLieuTrajet(slot) {
@@ -1564,32 +1694,30 @@ function effacerLieuTrajet(slot) {
 
 $("trajetToggle").addEventListener("click",() => {
   const ouvert = $("trajetToggle").getAttribute("aria-expanded") === "true";
-  if (ouvert) {
-    $("trajetPanel").classList.add("is-collapsed");
-    $("trajetDetails").hidden = true;
-    $("trajetToggle").setAttribute("aria-expanded","false");
-  } else {
-    ouvrirPanneauTrajet();
-  }
+  if (ouvert) reduirePanneauTrajet(); else ouvrirPanneauTrajet();
 });
 $("clearDepart").addEventListener("click",() => effacerLieuTrajet("depart"));
 $("clearArrivee").addEventListener("click",() => effacerLieuTrajet("arrivee"));
+window.addEventListener("scroll",() => {
+  if ($("trajetPanel").classList.contains("is-floating") &&
+      $("trajetToggle").getAttribute("aria-expanded") === "true") {
+    reduirePanneauTrajet();
+  }
+}, {passive:true});
 actualiserPanneauTrajet(false);
 
-/* TRANSFÉRER UN LIEU VERS LE PETIT PANNEAU DÉPART / ARRIVÉE */
+/* TRANSFÉRER UN LIEU VERS LE PANNEAU DÉPART / ARRIVÉE */
 function transfererLieu(place) {
   const depart = $("lieuDepart");
   const arrivee = $("lieuArrivee");
-
-  // Remplir automatiquement le premier emplacement encore vide.
-  // Si les deux sont déjà remplis, on conserve les choix et on ouvre le panneau
-  // pour que l'utilisateur puisse effacer le champ à remplacer.
   let cible = !depart.value ? depart : !arrivee.value ? arrivee : null;
 
   if (!cible) {
     ouvrirPanneauTrajet();
+    $("trajetPanel").classList.add("is-floating");
     $("trajetHint").textContent =
-      "Les deux lieux sont déjà choisis. Effacez un champ avec × avant d’en sélectionner un autre.";
+      "Départ et arrivée sont déjà remplis. Vous pouvez retourner à l’accueil (⌂) pour calculer le prix, ou effacer un champ avec × pour changer le trajet.";
+    afficherConfirmationTrajet("Votre trajet est prêt : retournez à l’accueil pour calculer le prix.");
     return;
   }
 
@@ -1597,7 +1725,11 @@ function transfererLieu(place) {
   cible.dataset.placeName = place.name;
   cible.dataset.city = state.city;
 
+  const type = cible === depart ? "Départ sélectionné" : "Arrivée sélectionnée";
+  $("trajetPanel").classList.add("is-floating");
+  ouvrirPanneauTrajet();
   actualiserPanneauTrajet(true);
+  afficherConfirmationTrajet(type);
 }
 
 /* CONSTRUIRE UNE LIGNE DE LIEU AVEC SES TROIS ACTIONS */
@@ -1709,7 +1841,7 @@ function showPlaces(places,title,trackHistory = true) {
 /* RECHERCHE DANS TOUS LES LIEUX DE LA VILLE */
 
 /* RECHERCHE DANS TOUS LES LIEUX DE LA VILLE */
-function searchPlaces(trackHistory = true) {
+function searchPlaces(trackHistory = true, afficherTous = false) {
   const query = normalize($("searchInput").value);
 
   if (!query) {
@@ -1718,7 +1850,6 @@ function searchPlaces(trackHistory = true) {
   }
 
   const etaitRecherche = state.view === "search";
-
   state.view = "search";
   state.listTitle = "Résultats de recherche";
   state.category = null;
@@ -1731,32 +1862,50 @@ function searchPlaces(trackHistory = true) {
   );
 
   $("viewTitle").textContent = "Résultats de recherche";
-
   setBreadcrumb([
     {label:cityLabel(state.city),action:showCategories},
     {label:"Recherche"}
   ]);
 
   const list = document.createElement("div");
-  list.className = matches.length ? "list" : "message";
-
+  list.className = matches.length ? "search-results-list" : "message";
   if (!matches.length) {
     list.textContent = "Aucun résultat. Essaie un autre mot.";
   }
 
-  for (const place of matches.slice(0,300)) {
+  const limite = afficherTous ? 300 : 8;
+  for (const place of matches.slice(0,limite)) {
     list.appendChild(creerLigneLieu(place));
   }
 
-  $("content").replaceChildren(list);
-  $("totalCount").textContent =
-    matches.length.toLocaleString("fr-FR") + " résultat(s)" +
-    (matches.length > 300 ? " — 300 premiers affichés" : "");
+  const content = $("content");
+  content.replaceChildren(list);
 
-  if (trackHistory) {
-    enregistrerNavigation(etaitRecherche);
+  if (matches.length > limite) {
+    const note = document.createElement("p");
+    note.className = "search-results-note";
+    note.textContent = afficherTous
+      ? "Les " + Math.min(matches.length,300) + " premiers résultats sont affichés."
+      : "Aperçu des 8 premiers résultats pour garder la navigation dégagée.";
+    const more = document.createElement("button");
+    more.type = "button";
+    more.className = "search-more";
+    more.textContent = afficherTous
+      ? "Réduire la liste"
+      : "Afficher davantage de résultats (" + matches.length + ")";
+    more.addEventListener("click",() => searchPlaces(false,!afficherTous));
+    content.append(note,more);
+  } else if (matches.length) {
+    const note = document.createElement("p");
+    note.className = "search-results-note";
+    note.textContent = matches.length + " résultat(s) correspondant à votre recherche.";
+    content.append(note);
   }
+
+  $("totalCount").textContent = matches.length.toLocaleString("fr-FR") + " résultat(s)";
+  if (trackHistory) enregistrerNavigation(etaitRecherche);
 }
+
 
 
 
