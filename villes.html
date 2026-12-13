@@ -1380,10 +1380,15 @@ function searchPlaces(trackHistory = true) {
 }
 
 
+
 /* ÉVÉNEMENTS */
+$("btnPrecedent").addEventListener("click",() => history.back());
+$("btnSuivant").addEventListener("click",() => history.forward());
+
 $("citySelect").addEventListener("change",event => {
   loadCity(event.target.value);
 });
+
 
 $("searchInput").addEventListener("input",searchPlaces);
 
