@@ -1178,7 +1178,9 @@ function showCategories(trackHistory = true) {
 }
 
 /* OUVERTURE D'UNE CATÉGORIE */
-function openCategory(name) {
+
+/* OUVERTURE D'UNE CATÉGORIE */
+function openCategory(name,trackHistory = true) {
   const category = state.categories.find(c => c.name === name);
   if (!category) return;
 
@@ -1186,9 +1188,13 @@ function openCategory(name) {
   state.subcategory = null;
 
   if (!category.subs.length) {
-    showPlaces(category.direct,name);
+    showPlaces(category.direct,name,trackHistory);
     return;
   }
+
+  state.view = "category";
+  state.listMode = null;
+  state.listTitle = null;
 
   $("viewTitle").textContent = category.name;
   setBreadcrumb([
@@ -1235,8 +1241,11 @@ function openCategory(name) {
   }
 
   $("content").replaceChildren(grid);
-}
 
+  if (trackHistory) {
+    enregistrerNavigation();
+  }
+}
 /* OUVERTURE D'UNE SOUS-CATÉGORIE */
 function openSubcategory(name) {
   const category = state.categories.find(c => c.name === state.category);
