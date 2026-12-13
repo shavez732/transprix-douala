@@ -201,6 +201,41 @@ main {
   gap:12px;
   margin:18px 0;
 }
+.trajet-panel {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin:-5px 0 18px;
+  padding:13px;
+  border:1px solid #d8e4ef;
+  border-radius:13px;
+  background:#ffffffed;
+  box-shadow:0 3px 12px #102d500a;
+}
+.trajet-panel-title {
+  grid-column:1 / -1;
+  margin:0;
+  color:var(--navy);
+  font-size:13px;
+  font-weight:bold;
+}
+.trajet-field label {
+  display:block;
+  margin-bottom:6px;
+  color:#586c80;
+  font-size:11px;
+  font-weight:bold;
+}
+.trajet-field input {
+  width:100%;
+  min-height:42px;
+  padding:9px 11px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  background:#f8fafc;
+  color:var(--text);
+  font-size:12px;
+}
 .field label {
   display:block;
   margin-bottom:7px;
@@ -304,15 +339,49 @@ main {
 }
 .place {
   display:flex;
-  justify-content:space-between;
-  gap:12px;
+  flex-direction:column;
+  gap:9px;
   padding:13px 15px;
   border-bottom:1px solid #edf1f5;
 }
 .place:last-child { border-bottom:0; }
+.place-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:12px;
+}
 .place-name { font-size:13px; font-weight:bold; overflow-wrap:anywhere; }
 .place-meta { margin-top:4px; color:var(--muted); font-size:11px; }
 .coords { flex:none; color:#8190a0; font-size:10px; text-align:right; }
+.place-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+.place-action {
+  min-height:30px;
+  padding:6px 9px;
+  border:1px solid #d8e3ed;
+  border-radius:8px;
+  background:#f5f8fb;
+  color:#245477;
+  font-size:10px;
+  font-weight:bold;
+  text-decoration:none;
+  cursor:pointer;
+}
+.place-action:hover { background:#eaf2f8; border-color:#a9c2d8; }
+.place-action-transfer {
+  background:#eaf3fa;
+  border-color:#c8dceb;
+  color:#174f79;
+}
+@media(max-width:420px) {
+  .trajet-panel { grid-template-columns:1fr; }
+  .trajet-panel-title { grid-column:auto; }
+  .place-action { flex:1 1 auto; text-align:center; }
+}
 .message {
   padding:24px 16px;
   border:1px dashed #cbd6e1;
@@ -439,6 +508,18 @@ footer {
   </div>
 </section>
 
+<section class="trajet-panel" aria-label="Préparation du trajet">
+  <h2 class="trajet-panel-title">Préparer un trajet</h2>
+  <div class="trajet-field">
+    <label for="lieuDepart">DÉPART</label>
+    <input id="lieuDepart" type="text" placeholder="Choisir un lieu de départ" readonly>
+  </div>
+  <div class="trajet-field">
+    <label for="lieuArrivee">ARRIVÉE</label>
+    <input id="lieuArrivee" type="text" placeholder="Choisir un lieu d’arrivée" readonly>
+  </div>
+</section>
+
 <nav class="breadcrumbs" id="breadcrumbs"></nav>
 
 <div class="heading">
@@ -560,6 +641,16 @@ const TRADUCTIONS_VILLES = {
   "Retour au simulateur": "Back to fare calculator",
   "Passer en anglais": "Switch to English",
   "Passer en français": "Switch to French",
+  "Préparer un trajet": "Prepare a trip",
+  "DÉPART": "DEPARTURE",
+  "ARRIVÉE": "ARRIVAL",
+  "Choisir un lieu de départ": "Choose a departure place",
+  "Choisir un lieu d’arrivée": "Choose an arrival place",
+  "Utiliser pour le trajet": "Use for trip",
+  "Google Maps": "Google Maps",
+  "OpenStreetMap": "OpenStreetMap",
+  "Les deux champs sont déjà remplis.\nTape 1 pour remplacer le départ ou 2 pour remplacer l’arrivée :": "Both fields are already filled.\nEnter 1 to replace departure or 2 to replace arrival:",
+  "Choisir un lieu": "Choose a place",
 
   /* CATÉGORIES GÉNÉRALES */
   "Éducation et formation": "Education and training",
@@ -1257,6 +1348,100 @@ function openSubcategory(name,trackHistory = true) {
   showPlaces(sub.places,name,trackHistory);
 }
 
+/* TRANSFÉRER UN LIEU VERS LE PETIT PANNEAU DÉPART / ARRIVÉE */
+function transfererLieu(place) {
+  const depart = $("lieuDepart");
+  const arrivee = $("lieuArrivee");
+
+  let cible;
+
+  if (!depart.value) {
+    cible = depart;
+  } else if (!arrivee.value) {
+    cible = arrivee;
+  } else {
+    const choix = window.prompt(
+      traduireInterfaceVilles(
+        "Les deux champs sont déjà remplis.\nTape 1 pour remplacer le départ ou 2 pour remplacer l’arrivée :"
+      ),
+      "1"
+    );
+
+    if (choix === null) return;
+    if (choix.trim() === "1") cible = depart;
+    else if (choix.trim() === "2") cible = arrivee;
+    else return;
+  }
+
+  cible.value = place.name + " — " + cityLabel(state.city);
+  cible.dataset.placeName = place.name;
+  cible.dataset.city = state.city;
+}
+
+/* CONSTRUIRE UNE LIGNE DE LIEU AVEC SES TROIS ACTIONS */
+function creerLigneLieu(place) {
+  const row = document.createElement("div");
+  row.className = "place";
+
+  const top = document.createElement("div");
+  top.className = "place-top";
+
+  const details = document.createElement("div");
+  const name = document.createElement("div");
+  name.className = "place-name";
+  name.textContent = place.name;
+
+  const meta = document.createElement("div");
+  meta.className = "place-meta";
+  meta.textContent = place.category +
+    (place.subcategory ? " · " + place.subcategory : "");
+
+  details.append(name,meta);
+
+  const coords = document.createElement("div");
+  coords.className = "coords";
+  coords.append(
+    document.createTextNode(place.lat.toFixed(5)),
+    document.createElement("br"),
+    document.createTextNode(place.lon.toFixed(5))
+  );
+
+  top.append(details,coords);
+
+  const actions = document.createElement("div");
+  actions.className = "place-actions";
+
+  const transfer = document.createElement("button");
+  transfer.type = "button";
+  transfer.className = "place-action place-action-transfer";
+  transfer.textContent = "Utiliser pour le trajet";
+  transfer.addEventListener("click",() => transfererLieu(place));
+
+  const google = document.createElement("a");
+  google.className = "place-action";
+  google.textContent = "Google Maps";
+  google.href = "https://www.google.com/maps/search/?api=1&query=" +
+    encodeURIComponent(String(place.lat) + "," + String(place.lon));
+  google.target = "_blank";
+  google.rel = "noopener noreferrer";
+
+  const osm = document.createElement("a");
+  osm.className = "place-action";
+  osm.textContent = "OpenStreetMap";
+  osm.href = "https://www.openstreetmap.org/?mlat=" +
+    encodeURIComponent(String(place.lat)) +
+    "&mlon=" + encodeURIComponent(String(place.lon)) +
+    "#map=18/" + encodeURIComponent(String(place.lat)) +
+    "/" + encodeURIComponent(String(place.lon));
+  osm.target = "_blank";
+  osm.rel = "noopener noreferrer";
+
+  actions.append(transfer,google,osm);
+  row.append(top,actions);
+
+  return row;
+}
+
 
 /* AFFICHAGE DES LIEUX */
 
@@ -1286,21 +1471,7 @@ function showPlaces(places,title,trackHistory = true) {
   }
 
   for (const place of sorted) {
-    const row = document.createElement("div");
-    row.className = "place";
-
-    row.innerHTML =
-      '<div>' +
-        '<div class="place-name">' + escapeHTML(place.name) + '</div>' +
-        '<div class="place-meta">' + escapeHTML(place.category) +
-        (place.subcategory ? ' · ' + escapeHTML(place.subcategory) : '') +
-        '</div>' +
-      '</div>' +
-      '<div class="coords">' +
-        place.lat.toFixed(5) + '<br>' + place.lon.toFixed(5) +
-      '</div>';
-
-    list.appendChild(row);
+    list.appendChild(creerLigneLieu(place));
   }
 
   $("content").replaceChildren(list);
@@ -1352,21 +1523,7 @@ function searchPlaces(trackHistory = true) {
   }
 
   for (const place of matches.slice(0,300)) {
-    const row = document.createElement("div");
-    row.className = "place";
-
-    row.innerHTML =
-      '<div>' +
-        '<div class="place-name">' + escapeHTML(place.name) + '</div>' +
-        '<div class="place-meta">' + escapeHTML(place.category) +
-        (place.subcategory ? ' · ' + escapeHTML(place.subcategory) : '') +
-        '</div>' +
-      '</div>' +
-      '<div class="coords">' +
-        place.lat.toFixed(5) + '<br>' + place.lon.toFixed(5) +
-      '</div>';
-
-    list.appendChild(row);
+    list.appendChild(creerLigneLieu(place));
   }
 
   $("content").replaceChildren(list);
