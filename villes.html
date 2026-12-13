@@ -1178,8 +1178,6 @@ function showCategories(trackHistory = true) {
 }
 
 /* OUVERTURE D'UNE CATÉGORIE */
-
-/* OUVERTURE D'UNE CATÉGORIE */
 function openCategory(name,trackHistory = true) {
   const category = state.categories.find(c => c.name === name);
   if (!category) return;
@@ -1247,15 +1245,18 @@ function openCategory(name,trackHistory = true) {
   }
 }
 /* OUVERTURE D'UNE SOUS-CATÉGORIE */
-function openSubcategory(name) {
+
+/* OUVERTURE D'UNE SOUS-CATÉGORIE */
+function openSubcategory(name,trackHistory = true) {
   const category = state.categories.find(c => c.name === state.category);
   const sub = category && category.subs.find(s => s.name === name);
 
   if (!sub) return;
 
   state.subcategory = name;
-  showPlaces(sub.places,name);
+  showPlaces(sub.places,name,trackHistory);
 }
+
 
 /* AFFICHAGE DES LIEUX */
 function showPlaces(places,title) {
