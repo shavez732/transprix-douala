@@ -1259,7 +1259,12 @@ function openSubcategory(name,trackHistory = true) {
 
 
 /* AFFICHAGE DES LIEUX */
-function showPlaces(places,title) {
+
+/* AFFICHAGE DES LIEUX */
+function showPlaces(places,title,trackHistory = true) {
+  state.view = "places";
+  state.listTitle = title;
+
   $("viewTitle").textContent = title;
 
   setBreadcrumb([
@@ -1301,7 +1306,12 @@ function showPlaces(places,title) {
   $("content").replaceChildren(list);
   $("totalCount").textContent =
     places.length.toLocaleString("fr-FR") + " lieux affichés";
+
+  if (trackHistory) {
+    enregistrerNavigation();
+  }
 }
+
 
 /* RECHERCHE DANS TOUS LES LIEUX DE LA VILLE */
 function searchPlaces() {
