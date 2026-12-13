@@ -1103,7 +1103,6 @@ async function loadCity(city,enregistrer = true) {
   }
 }
 
-
 /* FIL D'ARIANE */
 function setBreadcrumb(items) {
   const nav = $("breadcrumbs");
@@ -1130,7 +1129,10 @@ function setBreadcrumb(items) {
 }
 
 /* AFFICHAGE DES CATÉGORIES */
-function showCategories() {
+function showCategories(trackHistory = true) {
+  state.view = "categories";
+  state.listMode = null;
+  state.listTitle = null;
   state.category = null;
   state.subcategory = null;
 
@@ -1169,6 +1171,10 @@ function showCategories() {
 
   $("content").className = "";
   $("content").replaceChildren(grid);
+
+  if (trackHistory) {
+    enregistrerNavigation();
+  }
 }
 
 /* OUVERTURE D'UNE CATÉGORIE */
