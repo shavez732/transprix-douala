@@ -2482,6 +2482,75 @@ function allerSlide(n) {
 setInterval(() => {
   allerSlide((slideIndex + 1) % 10);
 }, 4000);
+    
+/* RÉCUPÉRER LE TRAJET PRÉPARÉ DANS villes.html */
+(async function recupererTrajetDepuisVilles() {
+  const CLE = "transprix_trajet_villes";
+  let trajet;
+
+  try {
+    const brut = localStorage.getItem(CLE);
+    if (!brut) return;
+    trajet = JSON.parse(brut);
+  } catch (erreur) {
+    console.error("Trajet TransPrix illisible :", erreur);
+    return;
+  }
+
+  if (!trajet || !trajet.pret) return;
+
+  const ville = trajet.departVille;
+  const depart = trajet.departNom;
+  const arrivee = trajet.arriveeNom;
+
+  if (
+    !ville ||
+    !depart ||
+    !arrivee ||
+    ville !== trajet.arriveeVille
+  ) return;
+
+  const selectVille = document.getElementById("selectVille");
+  const champDepart = document.getElementById("searchDepart");
+  const champArrivee = document.getElementById("searchArrivee");
+
+  if (!selectVille || !champDepart || !champArrivee) return;
+
+  if (![...selectVille.options].some(option => option.value === ville)) {
+    console.error("Ville inconnue dans le trajet :", ville);
+    return;
+  }
+
+  try {
+    selectVille.value = ville;
+
+    // Charger la bonne base de données avant de remplir les champs.
+    await changerVille();
+
+    if (villeActive !== ville) return;
+
+    champDepart.value = depart;
+    champArrivee.value = arrivee;
+
+    // Petit signal visuel : les deux champs ont été récupérés.
+    [champDepart, champArrivee].forEach(champ => {
+      champ.style.outline = "2px solid #27ae60";
+      champ.style.backgroundColor = "#eafaf1";
+
+      setTimeout(() => {
+        champ.style.outline = "";
+        champ.style.backgroundColor = "";
+      }, 2500);
+    });
+
+    // Le trajet n'est supprimé qu'après récupération réussie.
+    localStorage.removeItem(CLE);
+
+  } catch (erreur) {
+    console.error("Impossible de récupérer le trajet :", erreur);
+  }
+})();
+
 </script>
     <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
