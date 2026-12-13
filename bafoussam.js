@@ -1,6 +1,6 @@
 var configBafoussam = {
     nom: "Bafoussam",
-    urlCSV: "",
+    urlCSV: "https://docs.google.com/spreadsheets/d/e/2PACX-1vT-MBVdqgowEtazoF95NsqBYs869SUVEZcGFoFSfBM6Wd-ltNwtlShpMbVcu7A2iCdrMR2G-zNHnbw1/pub?output=csv",
     bareme: function(km) {
         if (km <= 2.5) return { moto: 100, taxi: 100 };
         if (km <= 5.5) return { moto: 200, taxi: 200 };
@@ -14,6 +14,4012 @@ var configBafoussam = {
         if (km <= 40.0) return { moto: 1150, taxi: 1200 };
         if (km <= 45.0) return { moto: 1300, taxi: 1350 };
         return { moto: 1500, taxi: 1500 };
+    },
+    classificationEntreprises: {
+        "chefferie de bamougoum": {
+            "categorie": "Loisirs, sport et espaces verts",
+            "sousCategorie": "Loisirs, tourisme et attractions"
+        },
+        "chefferie baleng": {
+            "categorie": "Loisirs, sport et espaces verts",
+            "sousCategorie": "Loisirs, tourisme et attractions"
+        },
+        "porte (city_gate 5.5105990, 10.4096921)": {
+            "categorie": "Loisirs, sport et espaces verts",
+            "sousCategorie": "Loisirs, tourisme et attractions"
+        },
+        "porte (city_gate 5.5106497, 10.4113001)": {
+            "categorie": "Loisirs, sport et espaces verts",
+            "sousCategorie": "Loisirs, tourisme et attractions"
+        },
+        "porte (city_gate 5.5113305, 10.4109460)": {
+            "categorie": "Loisirs, sport et espaces verts",
+            "sousCategorie": "Loisirs, tourisme et attractions"
+        },
+        "monument du cinquantenaire": {
+            "categorie": "Loisirs, sport et espaces verts",
+            "sousCategorie": "Loisirs, tourisme et attractions"
+        },
+        "monument wanko": {
+            "categorie": "Loisirs, sport et espaces verts",
+            "sousCategorie": "Loisirs, tourisme et attractions"
+        },
+        "stade municipal de bamendzi": {
+            "categorie": "Loisirs, sport et espaces verts",
+            "sousCategorie": "Équipements sportifs et terrains de sport"
+        },
+        "chefferie supérieure de bafoussam": {
+            "categorie": "Loisirs, sport et espaces verts",
+            "sousCategorie": "Loisirs, tourisme et attractions"
+        },
+        "stade chefferie": {
+            "categorie": "Loisirs, sport et espaces verts",
+            "sousCategorie": "Équipements sportifs et terrains de sport"
+        },
+        "stade football": {
+            "categorie": "Loisirs, sport et espaces verts",
+            "sousCategorie": "Équipements sportifs et terrains de sport"
+        },
+        "stade handball": {
+            "categorie": "Loisirs, sport et espaces verts",
+            "sousCategorie": "Équipements sportifs et terrains de sport"
+        },
+        "stade basket": {
+            "categorie": "Loisirs, sport et espaces verts",
+            "sousCategorie": "Équipements sportifs et terrains de sport"
+        },
+        "rond-point biao (grass 5.4775463, 10.4176218)": {
+            "categorie": "Loisirs, sport et espaces verts",
+            "sousCategorie": "Loisirs, tourisme et attractions"
+        },
+        "rond-point du palais de justice (grass 5.4737484, 10.4200741)": {
+            "categorie": "Loisirs, sport et espaces verts",
+            "sousCategorie": "Loisirs, tourisme et attractions"
+        },
+        "rond-point de l'hôtel de ville (grass 5.4714954, 10.4195936)": {
+            "categorie": "Loisirs, sport et espaces verts",
+            "sousCategorie": "Loisirs, tourisme et attractions"
+        },
+        "nouveau stade": {
+            "categorie": "Loisirs, sport et espaces verts",
+            "sousCategorie": "Équipements sportifs et terrains de sport"
+        },
+        "stade de football": {
+            "categorie": "Loisirs, sport et espaces verts",
+            "sousCategorie": "Équipements sportifs et terrains de sport"
+        },
+        "stade de handball": {
+            "categorie": "Loisirs, sport et espaces verts",
+            "sousCategorie": "Équipements sportifs et terrains de sport"
+        },
+        "stade omnisports de toket": {
+            "categorie": "Loisirs, sport et espaces verts",
+            "sousCategorie": "Équipements sportifs et terrains de sport"
+        },
+        "transport to dschang and bamenda": {
+            "categorie": "Transport, voyages et logistique",
+            "sousCategorie": "Transport et services de mobilité"
+        },
+        "bluebird express": {
+            "categorie": "Transport, voyages et logistique",
+            "sousCategorie": "Transport et services de mobilité"
+        },
+        "aéroport de bafoussam": {
+            "categorie": "Transport, voyages et logistique",
+            "sousCategorie": "Transport et services de mobilité"
+        },
+        "avenir du noun": {
+            "categorie": "Transport, voyages et logistique",
+            "sousCategorie": "Transport et services de mobilité"
+        },
+        "avenir du haut-kam": {
+            "categorie": "Transport, voyages et logistique",
+            "sousCategorie": "Transport et services de mobilité"
+        },
+        "bansoa voyage": {
+            "categorie": "Transport, voyages et logistique",
+            "sousCategorie": "Transport et services de mobilité"
+        },
+        "binam voyage": {
+            "categorie": "Transport, voyages et logistique",
+            "sousCategorie": "Transport et services de mobilité"
+        },
+        "confort voyage": {
+            "categorie": "Transport, voyages et logistique",
+            "sousCategorie": "Transport et services de mobilité"
+        },
+        "esperance": {
+            "categorie": "Transport, voyages et logistique",
+            "sousCategorie": "Transport et services de mobilité"
+        },
+        "feric voyage": {
+            "categorie": "Transport, voyages et logistique",
+            "sousCategorie": "Transport et services de mobilité"
+        },
+        "gare routiere de ndiengdam": {
+            "categorie": "Transport, voyages et logistique",
+            "sousCategorie": "Gares routières et transport terrestre"
+        },
+        "géneral voyage": {
+            "categorie": "Transport, voyages et logistique",
+            "sousCategorie": "Transport et services de mobilité"
+        },
+        "noblesse voyage": {
+            "categorie": "Transport, voyages et logistique",
+            "sousCategorie": "Transport et services de mobilité"
+        },
+        "pacifique voyage": {
+            "categorie": "Transport, voyages et logistique",
+            "sousCategorie": "Transport et services de mobilité"
+        },
+        "super grand mifi voyage": {
+            "categorie": "Transport, voyages et logistique",
+            "sousCategorie": "Transport et services de mobilité"
+        },
+        "tresor voyage": {
+            "categorie": "Transport, voyages et logistique",
+            "sousCategorie": "Transport et services de mobilité"
+        },
+        "tresor voyages": {
+            "categorie": "Transport, voyages et logistique",
+            "sousCategorie": "Transport et services de mobilité"
+        },
+        "visite technique": {
+            "categorie": "Transport, voyages et logistique",
+            "sousCategorie": "Transport et services de mobilité"
+        },
+        "super salamoun": {
+            "categorie": "Transport, voyages et logistique",
+            "sousCategorie": "Transport et services de mobilité"
+        },
+        "mayo-bnyo voyages": {
+            "categorie": "Transport, voyages et logistique",
+            "sousCategorie": "Transport et services de mobilité"
+        },
+        "narral voyages": {
+            "categorie": "Transport, voyages et logistique",
+            "sousCategorie": "Transport et services de mobilité"
+        },
+        "marché oignon": {
+            "categorie": "Commerce et distribution",
+            "sousCategorie": "Marchés et halles commerciales"
+        },
+        "boulangerie du peuple": {
+            "categorie": "Commerce et distribution",
+            "sousCategorie": "Commerces, boutiques et centres commerciaux"
+        },
+        "avenir de la menoua (bafoussam - dschang - bamenda)": {
+            "categorie": "Commerce et distribution",
+            "sousCategorie": "Commerces, boutiques et centres commerciaux"
+        },
+        "\"général voyages (bafoussam - dschang, bafoussam - mbouda)\"": {
+            "categorie": "Commerce et distribution",
+            "sousCategorie": "Commerces, boutiques et centres commerciaux"
+        },
+        "la miniature": {
+            "categorie": "Commerce et distribution",
+            "sousCategorie": "Commerces, boutiques et centres commerciaux"
+        },
+        "quotidien +": {
+            "categorie": "Commerce et distribution",
+            "sousCategorie": "Commerces, boutiques et centres commerciaux"
+        },
+        "groupe maga": {
+            "categorie": "Commerce et distribution",
+            "sousCategorie": "Commerces, boutiques et centres commerciaux"
+        },
+        "boulangerie le peuple (bakery 5.4631012, 10.4256853)": {
+            "categorie": "Commerce et distribution",
+            "sousCategorie": "Commerces, boutiques et centres commerciaux"
+        },
+        "supermarché yatch center": {
+            "categorie": "Commerce et distribution",
+            "sousCategorie": "Marchés et halles commerciales"
+        },
+        "boulangerie la paix": {
+            "categorie": "Commerce et distribution",
+            "sousCategorie": "Commerces, boutiques et centres commerciaux"
+        },
+        "ets nziko": {
+            "categorie": "Commerce et distribution",
+            "sousCategorie": "Commerces, boutiques et centres commerciaux"
+        },
+        "marché casablanca": {
+            "categorie": "Commerce et distribution",
+            "sousCategorie": "Marchés et halles commerciales"
+        },
+        "la paix": {
+            "categorie": "Commerce et distribution",
+            "sousCategorie": "Commerces, boutiques et centres commerciaux"
+        },
+        "le point plus": {
+            "categorie": "Commerce et distribution",
+            "sousCategorie": "Commerces, boutiques et centres commerciaux"
+        },
+        "saha et cie": {
+            "categorie": "Commerce et distribution",
+            "sousCategorie": "Commerces, boutiques et centres commerciaux"
+        },
+        "direction régionale orange": {
+            "categorie": "Commerce et distribution",
+            "sousCategorie": "Commerces, boutiques et centres commerciaux"
+        },
+        "le repère": {
+            "categorie": "Commerce et distribution",
+            "sousCategorie": "Commerces, boutiques et centres commerciaux"
+        },
+        "sim delice": {
+            "categorie": "Commerce et distribution",
+            "sousCategorie": "Commerces, boutiques et centres commerciaux"
+        },
+        "marché b": {
+            "categorie": "Commerce et distribution",
+            "sousCategorie": "Marchés et halles commerciales"
+        },
+        "boulangerie hananah": {
+            "categorie": "Commerce et distribution",
+            "sousCategorie": "Commerces, boutiques et centres commerciaux"
+        },
+        "boulangerie le peuple (bakery 5.4631100, 10.4256777)": {
+            "categorie": "Commerce et distribution",
+            "sousCategorie": "Commerces, boutiques et centres commerciaux"
+        },
+        "centre commercial tchuente": {
+            "categorie": "Commerce et distribution",
+            "sousCategorie": "Commerces, boutiques et centres commerciaux"
+        },
+        "boulangerie la conjoncture": {
+            "categorie": "Commerce et distribution",
+            "sousCategorie": "Commerces, boutiques et centres commerciaux"
+        },
+        "marche a": {
+            "categorie": "Commerce et distribution",
+            "sousCategorie": "Marchés et halles commerciales"
+        },
+        "avenir express voyages": {
+            "categorie": "Commerce et distribution",
+            "sousCategorie": "Commerces, boutiques et centres commerciaux"
+        },
+        "la paix-plus": {
+            "categorie": "Commerce et distribution",
+            "sousCategorie": "Commerces, boutiques et centres commerciaux"
+        },
+        "camtel ouest": {
+            "categorie": "Commerce et distribution",
+            "sousCategorie": "Commerces, boutiques et centres commerciaux"
+        },
+        "douffe": {
+            "categorie": "Commerce et distribution",
+            "sousCategorie": "Commerces, boutiques et centres commerciaux"
+        },
+        "dovv": {
+            "categorie": "Commerce et distribution",
+            "sousCategorie": "Commerces, boutiques et centres commerciaux"
+        },
+        "marché socada": {
+            "categorie": "Commerce et distribution",
+            "sousCategorie": "Marchés et halles commerciales"
+        },
+        "marché de ndiembou-kam": {
+            "categorie": "Commerce et distribution",
+            "sousCategorie": "Marchés et halles commerciales"
+        },
+        "petit marché de ndiandam": {
+            "categorie": "Commerce et distribution",
+            "sousCategorie": "Marchés et halles commerciales"
+        },
+        "supermarché fokou": {
+            "categorie": "Commerce et distribution",
+            "sousCategorie": "Marchés et halles commerciales"
+        },
+        "marché des fruits": {
+            "categorie": "Commerce et distribution",
+            "sousCategorie": "Marchés et halles commerciales"
+        },
+        "boulangerie de la mosquée centrale": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Mosquées et lieux de culte musulmans"
+        },
+        "marché de famleng": {
+            "categorie": "Commerce et distribution",
+            "sousCategorie": "Marchés et halles commerciales"
+        },
+        "marché": {
+            "categorie": "Commerce et distribution",
+            "sousCategorie": "Marchés et halles commerciales"
+        },
+        "dépôt guiness": {
+            "categorie": "Commerce et distribution",
+            "sousCategorie": "Commerces, boutiques et centres commerciaux"
+        },
+        "marché c": {
+            "categorie": "Commerce et distribution",
+            "sousCategorie": "Marchés et halles commerciales"
+        },
+        "boulangerie le peuple (bakery 5.4668049, 10.4012302)": {
+            "categorie": "Commerce et distribution",
+            "sousCategorie": "Commerces, boutiques et centres commerciaux"
+        },
+        "marché big mop": {
+            "categorie": "Commerce et distribution",
+            "sousCategorie": "Marchés et halles commerciales"
+        },
+        "cristal coffee": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Cafés, boulangeries et pâtisseries"
+        },
+        "groupe passion sarl": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Restaurants et restauration"
+        },
+        "complexe l'himalaya": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Restaurants et restauration"
+        },
+        "kings food": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Restaurants et restauration"
+        },
+        "la baleine": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Restaurants et restauration"
+        },
+        "tourne dos akwa": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Restaurants et restauration"
+        },
+        "bar": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Bars et établissements de nuit"
+        },
+        "le sénat": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Restaurants et restauration"
+        },
+        "face booke sarl": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Restaurants et restauration"
+        },
+        "les arcades de l'ouest": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Restaurants et restauration"
+        },
+        "le piment sucré": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Restaurants et restauration"
+        },
+        "restaurant le buffet bambou": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Restaurants et restauration"
+        },
+        "malewa-house": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Restaurants et restauration"
+        },
+        "hôtel le président": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Restaurants et restauration"
+        },
+        "aide maman toket": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Restaurants et restauration"
+        },
+        "mere chaud": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Restaurants et restauration"
+        },
+        "njunang métè": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "bamesseng": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "batoukop": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "fombé": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "fou'sap": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "la'tsit": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "mbing": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "mbwo": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "mefe": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "megom": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "ndembou menjo": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "ndiangdam": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "ndjinga": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "nkwabang": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "tchouo": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "balengou": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "tchouwong": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "banengo": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "toket": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "nkièt": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "koung": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "njunang la'tsit": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "bassinté": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "famleng": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "famtchuèt": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "fantja": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "langoueng": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "ndenbou-melam": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "njassa": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "njinga i": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "njinga ii": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "toungang ii": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "la'rsit": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "tobang": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "tsewong": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "la'fié": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "tchibé": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "topou": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "ndem'long": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "nkouoké": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "peng": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "ngwang": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "nkwabang i": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "nkwabang ii": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "balaafi": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "kamkop i": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "keuleu": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "wounong iii": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "bametou": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "latsit-djeutsa (locality 5.5079210, 10.3442429)": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "latsit-djeutsa (locality 5.5152679, 10.3403570)": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "chokè": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "mbouo": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "ndenso": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "to' mlem": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "kong-mékè": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "kong-nkeng": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "tesse": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "famla": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "oukaha": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "kouogouo": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "gouache": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "demsiem": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "notable wembe njih": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "mont doumdi": {
+            "categorie": "Nature et environnement",
+            "sousCategorie": "Montagnes, collines et reliefs naturels"
+        },
+        "tieuche nki": {
+            "categorie": "Nature et environnement",
+            "sousCategorie": "Montagnes, collines et reliefs naturels"
+        },
+        "altitel hôtel": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "tatchom gabriel bameka": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hébergements et résidences touristiques"
+        },
+        "hôtel champion palace": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "hotel_mont_st_pierre": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "hôtel ascot plus": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "teka": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hébergements et résidences touristiques"
+        },
+        "nefar palace hotel": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "centre climatique de bandjoun (hotel 5.4246950, 10.4241719)": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "centre climatique de bandjoun (hotel 5.4240198, 10.4252253)": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "hôtel trésor": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "shy garden": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hébergements et résidences touristiques"
+        },
+        "hôtel fédéral (hostel 5.4794188, 10.4212388)": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "hôtel potala": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "hôtel fédéral (hotel 5.4794108, 10.4206521)": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "hôtel du centre": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "hôtel mare hebergement": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "frendt palace": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hébergements et résidences touristiques"
+        },
+        "hôtel le confident": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "maa k hotel": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "guins palace hôtel": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "hôtel jean et pauline": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "nke hôtel": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "sekem": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hébergements et résidences touristiques"
+        },
+        "ancien hotel jardin de cooperant": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "motel dagne": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "costa de azur": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hébergements et résidences touristiques"
+        },
+        "mbatkam hôtel": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "hôtel la'assi palace": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "hôtel nkoute junior": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "motel romantica": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "hôtel doux séjour": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "hôtel élysée": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "hôtel sekem (hotel 5.4778096, 10.4389441)": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "hôtel golden center": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "hôtel émergence": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "hôtel la retraite new look": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "hôtel nicotel": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "hôtel la belle epoque": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "talotel country": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hébergements et résidences touristiques"
+        },
+        "talotel city": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hébergements et résidences touristiques"
+        },
+        "hôte aurore": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hébergements et résidences touristiques"
+        },
+        "hôtel ino": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "impérial hôtel": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "hôtel st robert": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "hôtel la confiance": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "manoir hotel": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "golden center": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hébergements et résidences touristiques"
+        },
+        "hôtel riviera": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "si-dze-hotel": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "sky garden hotel": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "boulevard hôtel": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "makabou hôtel": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "oasis hôtel": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "coeurtis hôtel": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "hôtel campia": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "hôtel le caféier": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "immeuble rose": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hébergements et résidences touristiques"
+        },
+        "nbeotel hôtel": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "foben hotel": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "hôtel le talvec": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "hôtel de l'unité": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "nacheb hotel": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "hôtel le grand lac": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "hôtel jardin des coopérants": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "linda hotel": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "hôtel mbe so mbe": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "sota hotel": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "magnetoscope hotel": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "hôtel sekem (motel 5.4777111, 10.4387338)": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "motel des tuileries": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "hôtel zingana": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "résidence sare hôtel": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "mrs (fuel 5.4955121, 10.3991268)": {
+            "categorie": "Énergie, eau et environnement",
+            "sousCategorie": "Stations-service et distribution de carburant"
+        },
+        "petrolex": {
+            "categorie": "Énergie, eau et environnement",
+            "sousCategorie": "Stations-service et distribution de carburant"
+        },
+        "bocom mbouo": {
+            "categorie": "Énergie, eau et environnement",
+            "sousCategorie": "Stations-service et distribution de carburant"
+        },
+        "station petrol": {
+            "categorie": "Énergie, eau et environnement",
+            "sousCategorie": "Stations-service et distribution de carburant"
+        },
+        "total route bamenda": {
+            "categorie": "Énergie, eau et environnement",
+            "sousCategorie": "Stations-service et distribution de carburant"
+        },
+        "olaxx": {
+            "categorie": "Énergie, eau et environnement",
+            "sousCategorie": "Stations-service et distribution de carburant"
+        },
+        "mrs (fuel 5.4875190, 10.4080331)": {
+            "categorie": "Énergie, eau et environnement",
+            "sousCategorie": "Stations-service et distribution de carburant"
+        },
+        "ola energy": {
+            "categorie": "Énergie, eau et environnement",
+            "sousCategorie": "Stations-service et distribution de carburant"
+        },
+        "total unité": {
+            "categorie": "Énergie, eau et environnement",
+            "sousCategorie": "Stations-service et distribution de carburant"
+        },
+        "total centre commercial bfa": {
+            "categorie": "Énergie, eau et environnement",
+            "sousCategorie": "Stations-service et distribution de carburant"
+        },
+        "total chefferie bfa": {
+            "categorie": "Énergie, eau et environnement",
+            "sousCategorie": "Stations-service et distribution de carburant"
+        },
+        "total bamendzi": {
+            "categorie": "Énergie, eau et environnement",
+            "sousCategorie": "Stations-service et distribution de carburant"
+        },
+        "total route foumban": {
+            "categorie": "Énergie, eau et environnement",
+            "sousCategorie": "Stations-service et distribution de carburant"
+        },
+        "tradex kamkop": {
+            "categorie": "Énergie, eau et environnement",
+            "sousCategorie": "Stations-service et distribution de carburant"
+        },
+        "m r s": {
+            "categorie": "Énergie, eau et environnement",
+            "sousCategorie": "Stations-service et distribution de carburant"
+        },
+        "oilibya tamdja": {
+            "categorie": "Énergie, eau et environnement",
+            "sousCategorie": "Stations-service et distribution de carburant"
+        },
+        "total tamdja": {
+            "categorie": "Énergie, eau et environnement",
+            "sousCategorie": "Stations-service et distribution de carburant"
+        },
+        "total (fuel 5.4594556, 10.4276902)": {
+            "categorie": "Énergie, eau et environnement",
+            "sousCategorie": "Stations-service et distribution de carburant"
+        },
+        "total (fuel 5.4788831, 10.4155712)": {
+            "categorie": "Énergie, eau et environnement",
+            "sousCategorie": "Stations-service et distribution de carburant"
+        },
+        "mrs (fuel 5.4772299, 10.4174907)": {
+            "categorie": "Énergie, eau et environnement",
+            "sousCategorie": "Stations-service et distribution de carburant"
+        },
+        "total (fuel 5.4770595, 10.4176464)": {
+            "categorie": "Énergie, eau et environnement",
+            "sousCategorie": "Stations-service et distribution de carburant"
+        },
+        "mrs (fuel 5.4793639, 10.4201769)": {
+            "categorie": "Énergie, eau et environnement",
+            "sousCategorie": "Stations-service et distribution de carburant"
+        },
+        "mrs (fuel 5.4791875, 10.4197795)": {
+            "categorie": "Énergie, eau et environnement",
+            "sousCategorie": "Stations-service et distribution de carburant"
+        },
+        "oilibya (fuel 5.4790575, 10.4193727)": {
+            "categorie": "Énergie, eau et environnement",
+            "sousCategorie": "Stations-service et distribution de carburant"
+        },
+        "camoco (fuel 5.4794781, 10.4495513)": {
+            "categorie": "Énergie, eau et environnement",
+            "sousCategorie": "Stations-service et distribution de carburant"
+        },
+        "camoco (fuel 5.4799517, 10.4553807)": {
+            "categorie": "Énergie, eau et environnement",
+            "sousCategorie": "Stations-service et distribution de carburant"
+        },
+        "oilibya (fuel 5.4830861, 10.4316644)": {
+            "categorie": "Énergie, eau et environnement",
+            "sousCategorie": "Stations-service et distribution de carburant"
+        },
+        "total (fuel 5.4846634, 10.4367788)": {
+            "categorie": "Énergie, eau et environnement",
+            "sousCategorie": "Stations-service et distribution de carburant"
+        },
+        "mrs tankou": {
+            "categorie": "Énergie, eau et environnement",
+            "sousCategorie": "Stations-service et distribution de carburant"
+        },
+        "tradex": {
+            "categorie": "Énergie, eau et environnement",
+            "sousCategorie": "Stations-service et distribution de carburant"
+        },
+        "citizen's oil": {
+            "categorie": "Énergie, eau et environnement",
+            "sousCategorie": "Stations-service et distribution de carburant"
+        },
+        "bandjoun station": {
+            "categorie": "Médias, culture et communication",
+            "sousCategorie": "Équipements culturels et communautaires"
+        },
+        "salle de ceremonies fotso victor": {
+            "categorie": "Médias, culture et communication",
+            "sousCategorie": "Équipements culturels et communautaires"
+        },
+        "bibliotheque pilote municipale": {
+            "categorie": "Médias, culture et communication",
+            "sousCategorie": "Bibliothèques et documentation"
+        },
+        "centre linguistique régional": {
+            "categorie": "Médias, culture et communication",
+            "sousCategorie": "Équipements culturels et communautaires"
+        },
+        "foyer communautaire de baham": {
+            "categorie": "Médias, culture et communication",
+            "sousCategorie": "Équipements culturels et communautaires"
+        },
+        "foyer social de bamendjou": {
+            "categorie": "Médias, culture et communication",
+            "sousCategorie": "Équipements culturels et communautaires"
+        },
+        "office régional du tourisme de l'ouest": {
+            "categorie": "Médias, culture et communication",
+            "sousCategorie": "Équipements culturels et communautaires"
+        },
+        "place saint françois": {
+            "categorie": "Médias, culture et communication",
+            "sousCategorie": "Équipements culturels et communautaires"
+        },
+        "radio batcham": {
+            "categorie": "Médias, culture et communication",
+            "sousCategorie": "Équipements culturels et communautaires"
+        },
+        "poala fm": {
+            "categorie": "Médias, culture et communication",
+            "sousCategorie": "Équipements culturels et communautaires"
+        },
+        "dunamis fm": {
+            "categorie": "Médias, culture et communication",
+            "sousCategorie": "Équipements culturels et communautaires"
+        },
+        "antenne télé": {
+            "categorie": "Médias, culture et communication",
+            "sousCategorie": "Équipements culturels et communautaires"
+        },
+        "campost": {
+            "categorie": "Médias, culture et communication",
+            "sousCategorie": "Équipements culturels et communautaires"
+        },
+        "crtv": {
+            "categorie": "Médias, culture et communication",
+            "sousCategorie": "Équipements culturels et communautaires"
+        },
+        "crtv télé": {
+            "categorie": "Médias, culture et communication",
+            "sousCategorie": "Équipements culturels et communautaires"
+        },
+        "nouvelle pharmacie du bénin": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Pharmacies et distribution de médicaments"
+        },
+        "hôpital protestant de mbouo": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
+        },
+        "hôpital catholique de djunang": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
+        },
+        "centre médical binam": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
+        },
+        "pharmacie binam": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Pharmacies et distribution de médicaments"
+        },
+        "hôpital régional de bafoussam": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
+        },
+        "centre de sante de l'horizon": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Centres de santé et soins de proximité"
+        },
+        "pharmacie des martyrs (pharmacy 5.4777978, 10.4167420)": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Pharmacies et distribution de médicaments"
+        },
+        "pharmacie des martyrs (pharmacy 5.4785929, 10.4152140)": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Pharmacies et distribution de médicaments"
+        },
+        "pharmacie la grace": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Pharmacies et distribution de médicaments"
+        },
+        "centre de radiologie et d'imagerie medicale de l'ouest": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
+        },
+        "pharmacie la vision": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Pharmacies et distribution de médicaments"
+        },
+        "pharmacie pierre moyo (pharmacy 5.4781648, 10.4189688)": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Pharmacies et distribution de médicaments"
+        },
+        "pharmacie du benin": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Pharmacies et distribution de médicaments"
+        },
+        "nouvele pharmacie du benin": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Pharmacies et distribution de médicaments"
+        },
+        "centre de santé la prudence": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Centres de santé et soins de proximité"
+        },
+        "centre de santé humanitaire de batoukop": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Centres de santé et soins de proximité"
+        },
+        "cabinet de soins les beatitudes": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
+        },
+        "centre de santé intégré de bamendzi iii": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Centres de santé et soins de proximité"
+        },
+        "centre de santé intégré de batoukop": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Centres de santé et soins de proximité"
+        },
+        "centre de soins palliatifs et de maladies de lafe": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
+        },
+        "centre medico chirurgical maetur": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
+        },
+        "pharmacie salvia": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Pharmacies et distribution de médicaments"
+        },
+        "centre medical de tyo-ville": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
+        },
+        "pharmacie du marché b": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Pharmacies et distribution de médicaments"
+        },
+        "hopital king place": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
+        },
+        "hopital famla": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
+        },
+        "phamarcie du secours": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
+        },
+        "pharmacie des montagnes": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Pharmacies et distribution de médicaments"
+        },
+        "pharmacie noubissi (pharmacy 5.4717794, 10.4212428)": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Pharmacies et distribution de médicaments"
+        },
+        "cabinet de soin l'etoile": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
+        },
+        "pharmacie amienoise": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Pharmacies et distribution de médicaments"
+        },
+        "pharmacie madelon": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Pharmacies et distribution de médicaments"
+        },
+        "centre médical de djeleng(grandes endemies)": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
+        },
+        "acha annex": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
+        },
+        "cabinet de soins agapé": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
+        },
+        "cabinet de soins la prudence": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
+        },
+        "centre de santé intégré de ndiembou-kam": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Centres de santé et soins de proximité"
+        },
+        "centre de santé intégré": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Centres de santé et soins de proximité"
+        },
+        "hôpital de la police": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
+        },
+        "pharmacie sainte monique": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Pharmacies et distribution de médicaments"
+        },
+        "pharmacie noubissi (pharmacy 5.4719666, 10.4215761)": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Pharmacies et distribution de médicaments"
+        },
+        "pharmacie pierre moyo (pharmacy 5.4782911, 10.4189548)": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Pharmacies et distribution de médicaments"
+        },
+        "centre de santé ngom passam": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Centres de santé et soins de proximité"
+        },
+        "hopital protestant petit mbouo": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
+        },
+        "pharmacie la grâce": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Pharmacies et distribution de médicaments"
+        },
+        "polypharma": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
+        },
+        "mbingo baptist hospital": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
+        },
+        "cabinet de soins belle idée": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
+        },
+        "centre de santé islamique": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Centres de santé et soins de proximité"
+        },
+        "espace pour la santé": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
+        },
+        "pharmacie nectar": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Pharmacies et distribution de médicaments"
+        },
+        "polyclinique bienveillence": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
+        },
+        "centre de santé intégré de demgoug": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Centres de santé et soins de proximité"
+        },
+        "sos santé": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
+        },
+        "centre medical d'arrondissement de lafe baleng": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
+        },
+        "centre medical la trinite": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
+        },
+        "centre de sante islamique": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Centres de santé et soins de proximité"
+        },
+        "centre de santé intégré de demsiem": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Centres de santé et soins de proximité"
+        },
+        "lycée bilingue de ngouache": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école maternelle les passereaux": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement préscolaire et primaire"
+        },
+        "english standard school": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "groupe scolaire les supra": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "enseignement secondaire bilingue moyopo": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école publique bilingue de koptchou maetur": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école primaire privée": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement préscolaire et primaire"
+        },
+        "école primaire": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement préscolaire et primaire"
+        },
+        "gsb angra": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "collège evangelique (school 5.4812060, 10.4233155)": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "lycee classique de bafoussam": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "groupe scolaire bilingue la cordialité": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "college de la reunification tankou": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "institut catholique de bafoussam": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "lycée technique de bafoussam": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "institut belle idée": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "institut universitaire de l'estuaire": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement supérieur et universitaire"
+        },
+        "école publique de mvoutsa'a": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "claire fontaine": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "college la noblesse": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "cepca plateau bafoussam": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école publique de ndemsiem": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école saint louis": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "college saint-thomas d'aquin": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école maternelle et primaire franco-arabe": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement préscolaire et primaire"
+        },
+        "college d'enseignement technique mara": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "acha school presbyterian": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école st pierre de badiembou": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école maternelle de lafe ii": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement préscolaire et primaire"
+        },
+        "college socrate": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "college bilingue le sagittaire": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école catholique st charles": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école sainte-thérèse de baleng": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "lycée bilingue de baleng": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école publique de baleng": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école publique de l'évêché": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "centre de promotion de la femme": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "college sacre coeur": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école primaire maternelle de djeleng 5 groupe a1/a2/b1/b2": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement préscolaire et primaire"
+        },
+        "école primaire et maternelle de banengo nbc": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement préscolaire et primaire"
+        },
+        "école publique du centre iii b": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école la colombe": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "les roitelets": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "lycée bilingue de bafoussam": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école publique de famla": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école publique du cenre iii a 1": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "c.b.c nursery and primary school": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement préscolaire et primaire"
+        },
+        "école maternelle de ndiengso ii": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement préscolaire et primaire"
+        },
+        "école maternelle et primaire": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement préscolaire et primaire"
+        },
+        "école primaire de ndiengso ii": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement préscolaire et primaire"
+        },
+        "école publique de kouop-fo": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école publique de ndiembou medjo": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "lycée bilingue de ndiengdam": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "(co.bie.baf)": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "collége de volontaires du progrés": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "collège evangelique (school 5.4558560, 10.4133264)": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "complexe polyvalent bilengue tama copobit": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école maternelle alpha bilingual": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement préscolaire et primaire"
+        },
+        "école publique de banengo": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "cispam": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "collège voltaire": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école maternelle bilingue les princes": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement préscolaire et primaire"
+        },
+        "école maternelle privée laique de banengo": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement préscolaire et primaire"
+        },
+        "école primaire maternelle de banengo ii": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement préscolaire et primaire"
+        },
+        "école publique bilingue la rive": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "institut supérieur de bafoussam": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement supérieur et universitaire"
+        },
+        "collège de l'ethique educative": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "collège de la cité de bafoussam": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école primaire de ndiengdam": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement préscolaire et primaire"
+        },
+        "école publique bilingue le laboureur": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école publique bilingue les bambinos": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école publique de ndiengdam i": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école publique les moineaux du pont": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "saint kisito": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "cobilaco": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école publique de la gendarmerie": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "penap education": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "crèche garderie source vitale": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école maternelle du centre administratif": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement préscolaire et primaire"
+        },
+        "école nationale des eaux et forêts": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école primaire bilingue d'application de bafoussam": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement préscolaire et primaire"
+        },
+        "école publique bilingue la colombe": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école du centre": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "lycee technique de banengo": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "collège martin luther king": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école publique internationale le baobab": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "enieg st marie": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "glory": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "promisse bilingual primary school": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement préscolaire et primaire"
+        },
+        "école publique de bamendzi ii": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école publique de djemoun i": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "enieg les bosons": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école catholique saint-paul (school 5.4772166, 10.4343335)": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école maternelle et primaire le prestige": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement préscolaire et primaire"
+        },
+        "école primaire odilias": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement préscolaire et primaire"
+        },
+        "école publique maternelle": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement préscolaire et primaire"
+        },
+        "école privée laïque les bourgeons": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école maternelle": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement préscolaire et primaire"
+        },
+        "école primaire de demgouo": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement préscolaire et primaire"
+        },
+        "école publique groupe 1": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école publique groupe 2": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "complexe scolaire bilengue charles et julliette": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "eniet privée les fermions": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école maternelle st jean baptiste": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement préscolaire et primaire"
+        },
+        "école maternelle mambou": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement préscolaire et primaire"
+        },
+        "école primaire st jean baptiste": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement préscolaire et primaire"
+        },
+        "groupe scolaire laïc mambou": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "l'arche des photons": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école primaire groupe a1/a2/b": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement préscolaire et primaire"
+        },
+        "école maternelle de bamendzi i": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement préscolaire et primaire"
+        },
+        "école maternelle de batoukop": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement préscolaire et primaire"
+        },
+        "école primaire bilengue de batoukop": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement préscolaire et primaire"
+        },
+        "lycée bilengue de batoukop": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école cebec de tayim": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école maternelle de bamendzi iii": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement préscolaire et primaire"
+        },
+        "école primaire de bamendzi iii": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement préscolaire et primaire"
+        },
+        "lycée technique de tayim": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école primaire de vava": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement préscolaire et primaire"
+        },
+        "école primaire de famtchouet": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement préscolaire et primaire"
+        },
+        "lycée bilengue de famtchouet": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école de la cnps de bafoussam": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école catholique saint trinité de toungang": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école primaire eec de toungang": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement préscolaire et primaire"
+        },
+        "école publique de toungang village iii": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école primaire de fadaq": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement préscolaire et primaire"
+        },
+        "groupe scolaire tyo-village": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école maternelle les alouettes": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement préscolaire et primaire"
+        },
+        "college nelson mandela": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école maternelle de toungang ville": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement préscolaire et primaire"
+        },
+        "école publique de toungang ville": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école des infirmiers diplômes d'état et des aides-soignants": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école (school 5.4883863, 10.4108210)": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école bilingue lumière": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école st pierre damien": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école publique de djeleng": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école les champs élysées": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "complexe bilingue la volonte": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "groupe scolaire petit ange": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "groupe scolaire fokam": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "college technique calasanz": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école maternelle de tocket ii": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement préscolaire et primaire"
+        },
+        "lycee bolingue la citadelle": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école bilingue kemtsa de toket": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école (kindergarten 5.4595493, 10.3942270)": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école publique de kouogouo": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école st cecille de kouogouo": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école martenelle de kouogouo": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "collège la maitrise de kouogouo": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "groupe laic de l'esperance": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "enieg de bafoussam": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "cetic ste famille de baleng": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "lycee bilingue de gouache": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école maternelle tyo-baleng": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement préscolaire et primaire"
+        },
+        "collège privé de l'ouest": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école sainte thérèse de tyo": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école primaire magne wabo": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement préscolaire et primaire"
+        },
+        "école saint pierre damien": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "creche de la goutte d'eau": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école bilingue le petit monde": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école primaire enieg de baleng": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement préscolaire et primaire"
+        },
+        "collège bilingue la reussite maak paulo": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école bilingue les colibris": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "nursery and primary school les oiselets": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement préscolaire et primaire"
+        },
+        "institut moderne tutchouo de ngouache": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école primaire et maternelle la grace": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement préscolaire et primaire"
+        },
+        "ces de toket": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école primaire d'application enieg de toket": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement préscolaire et primaire"
+        },
+        "école publique de toket-village": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école publique de kouogouo-village": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "college mbe so mbe": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école publiqie saint paul batye-lagoueng": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "instiut privee tyo-lagoueng iii": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école publique de toungang i": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "lycee de toungang ii": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école bilingue chedjou kue": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école de formation lafofani foright": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école ecc de tchitchap": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école bilingue la prudence": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école st pierre de kopchou": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école bilingue odilias": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école bilingue cbc": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "école maternelle de ndiengdam": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement préscolaire et primaire"
+        },
+        "institut supérieur de gestion d'économie": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement supérieur et universitaire"
+        },
+        "école maternelle la citadelle": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement préscolaire et primaire"
+        },
+        "centre polyvalent de formation de mbouo": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Formation professionnelle et technique"
+        },
+        "lycée de djunang": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "the genius school": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "collège catholique bilingue": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "lycée technique de tchada": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "inssas": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement supérieur et universitaire"
+        },
+        "issteco": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement supérieur et universitaire"
+        },
+        "institu nanfah": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement supérieur et universitaire"
+        },
+        "institut money keng": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement supérieur et universitaire"
+        },
+        "complexe 3i santé": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement supérieur et universitaire"
+        },
+        "insam": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement supérieur et universitaire"
+        },
+        "enieg saint andre": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement supérieur et universitaire"
+        },
+        "université evangélique du cameroun (uec)": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement supérieur et universitaire"
+        },
+        "carrefour ndiengdam (lieu 5.4592476, 10.4278714)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Carrefours et échangeurs"
+        },
+        "carrefour madelon": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Carrefours et échangeurs"
+        },
+        "carrefour explosif": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Carrefours et échangeurs"
+        },
+        "carrefour pmuc": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Carrefours et échangeurs"
+        },
+        "carrefour le maire (lieu 5.4632226, 10.4261340)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Carrefours et échangeurs"
+        },
+        "3ème carrefour évêché": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Carrefours et échangeurs"
+        },
+        "2ème carrefour évêché": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Carrefours et échangeurs"
+        },
+        "carrefour sekem": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Carrefours et échangeurs"
+        },
+        "carrefour cami toyota": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Carrefours et échangeurs"
+        },
+        "carrefour mairie rurale": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Carrefours et échangeurs"
+        },
+        "carrefour tambah": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Carrefours et échangeurs"
+        },
+        "carrefour feu rouge": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Carrefours et échangeurs"
+        },
+        "1er carrefour évêché": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Carrefours et échangeurs"
+        },
+        "carrefour scierie": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Carrefours et échangeurs"
+        },
+        "carrefour auberge (lieu 5.4806726, 10.4134882)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Carrefours et échangeurs"
+        },
+        "carrefour nkam": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Carrefours et échangeurs"
+        },
+        "carrefour congelcam": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Carrefours et échangeurs"
+        },
+        "carrefour playboy": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Carrefours et échangeurs"
+        },
+        "carrefour marché des fruits": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Carrefours et échangeurs"
+        },
+        "carrefour tpo": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Carrefours et échangeurs"
+        },
+        "carrefour tseusim": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Carrefours et échangeurs"
+        },
+        "carrefour ndiengdam (lieu 5.4592482, 10.4279572)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Carrefours et échangeurs"
+        },
+        "camp sable": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "carrefour marché b": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Carrefours et échangeurs"
+        },
+        "carrefour petit marché du stade": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Carrefours et échangeurs"
+        },
+        "carrefour socada": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Carrefours et échangeurs"
+        },
+        "carrefour omnisports toket": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Carrefours et échangeurs"
+        },
+        "carr bamougoum (axe carr bamougoum-dschang 'provinciale 17')": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "rue motel des tuileries": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "rond-point ds total": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "rond-point biao (trunk 5.4775360, 10.4176150)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "bafoussam-mbouda (trunk 5.4800840, 10.4165138)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "axe ecole publique de ndiendam i (trunk 5.4586280, 10.4278457)": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "avenue du 20 mai (secondary 5.4553762, 10.4045540)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "bafoussam-mbouda (trunk 5.5189053, 10.3544279)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "bafoussam-mbouda (trunk 5.5187365, 10.3548727)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "carrefour marie rurale(entree college binlingue la reussite maak paulo)": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "avenue de l'hôtel élysée (tertiary 5.4844836, 10.4136421)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "tournant derrière le stade (tertiary 5.4752660, 10.4312979)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "boulevard de l'évêché (primary 5.4716021, 10.4333994)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "boulevard du renouveau (trunk 5.4836353, 10.4112691)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "carrefour auberge (trunk 5.4807631, 10.4134113)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Carrefours et échangeurs"
+        },
+        "entree college st thomas": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "rue tennis club de bafoussam (tertiary 5.4736686, 10.4195656)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "route du lycée bilingue de gouache (tertiary 5.4841781, 10.4032653)": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "rue du cimetière catholique (tertiary 5.4875976, 10.4090108)": {
+            "categorie": "Services funéraires et lieux de mémoire",
+            "sousCategorie": "Cimetières et lieux de sépulture"
+        },
+        "rue ecole de tchitchap (tertiary 5.4844183, 10.4325646)": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "bafoussam-foumban (trunk 5.4805396, 10.4234949)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "rue du depot": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "rue de l'espace pour la santé (tertiary 5.4653289, 10.4414448)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "vers le carrefour le maire": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Carrefours et échangeurs"
+        },
+        "entrer ecole primaire": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement préscolaire et primaire"
+        },
+        "rue saint-pierre damien (tertiary 5.5057620, 10.3967243)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "rue saint-charles (tertiary 5.5057217, 10.4614581)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "rue mission du plein évangile": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "entrer famleng": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "boulevard de l'évêché (primary 5.4739674, 10.4360639)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "route du lycée bilingue de gouache (tertiary 5.4887200, 10.3980133)": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "spc (bafoussam-foumban)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "bafoussam-foumban (trunk 5.4799843, 10.4492797)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "avenue du 20 mai (secondary 5.4602779, 10.4074225)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "axe college mifi (bafoussam-foumba)": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "axe famleng(bafoussam-foumba) (trunk 5.4861784, 10.4645472)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "axe sacta (bafoussam-foumban) (trunk 5.4864788, 10.4673690)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "avenue wanko (trunk 5.4748396, 10.4193978)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "avenue du 20 mai (secondary 5.4687036, 10.4136468)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "montée de famla (tertiary 5.4694275, 10.4226465)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "avenue du 20 mai (trunk 5.4725846, 10.4198955)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "avenue du 20 mai (trunk 5.4726256, 10.4197669)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "boulevard pachong adolphe (trunk 5.4698243, 10.4213855)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "rond-point du palais de justice (trunk 5.4737608, 10.4200462)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "entrée du stade": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "rond-point de l'hôtel de ville (trunk 5.4714899, 10.4196039)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "rue complexe multisport de bafoussam": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "axe hotel sekem (nouvelle route eveche)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "route du 1er carrefour évêché (tertiary 5.4758150, 10.4324895)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Carrefours et échangeurs"
+        },
+        "tournant derrière le stade (tertiary 5.4760162, 10.4320221)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "montée de famla (tertiary 5.4703047, 10.4227262)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "montée de famla (tertiary 5.4719555, 10.4227725)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "montée de famla (tertiary 5.4713377, 10.4228016)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "montée de famla (tertiary 5.4741495, 10.4220824)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "tournant derrière le stade (tertiary 5.4744707, 10.4285761)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "rue enieg de bafoussam": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "route du lycée bilingue de gouache (tertiary 5.4897219, 10.4003588)": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "rue du cimetière catholique (tertiary 5.4898169, 10.4071936)": {
+            "categorie": "Services funéraires et lieux de mémoire",
+            "sousCategorie": "Cimetières et lieux de sépulture"
+        },
+        "montée de famla (tertiary 5.4785503, 10.4202516)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "montée de famla (tertiary 5.4769233, 10.4210568)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "route stade omnisport de bafoussam (tertiary 5.4698359, 10.4075444)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "avenue du 20 mai (secondary 5.4667876, 10.4097727)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "avenue du 20 mai (secondary 5.4706222, 10.4180519)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "avenue du 20 mai (secondary 5.4641254, 10.4080886)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "bafoussam-foumban (trunk 5.4806291, 10.4234600)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "boulevard de l'évêché (primary 5.4713946, 10.4333512)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "bafoussam-mbouda (trunk 5.5228607, 10.3417084)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "bafoussam-mbouda (trunk 5.5255025, 10.3399366)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "bafoussam-bamegoum (trunk 5.5172489, 10.3590064)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "bafoussam-mbouda (trunk 5.5202847, 10.3481952)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "axe sacta (bafoussam-foumban) (trunk 5.4841697, 10.4764758)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "entree lycee de batoucop": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "axe encient depot brasserie (bafoussam-foumban) (trunk 5.4825079, 10.4432834)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "carr tpo(bafoussam-foumban) (trunk 5.4820340, 10.4442818)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "bafoussam-foumban (trunk 5.4814906, 10.4454366)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "rue saint-charles (tertiary 5.4882159, 10.4464320)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "rue tougang village": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "sotuocam (bafoussam-foumba)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "laborex (bafoussam-foumban)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "dépot guinesse (bafoussam-foumba)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "axe famleng (bafoussam-foumba)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "axe banefo (bafoussam-foumban)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "axe coptchou (bafoussam-foumban) (trunk 5.4845992, 10.4357625)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "axe bigmop (bafoussam-foumban) (trunk 5.4840698, 10.4333820)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "axe bigmop (bafoussam-foumban) (trunk 5.4837387, 10.4323727)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "rue ecole de tchitchap (tertiary 5.4854602, 10.4325110)": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "rue ecole de formation lafofani": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "rue magnetoscope hotel": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "axe oilibya (trunk 5.4832234, 10.4310913)": {
+            "categorie": "Énergie, eau et environnement",
+            "sousCategorie": "Stations-service et distribution de carburant"
+        },
+        "axe total (bafoussam-foumban) (trunk 5.4821886, 10.4285746)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "entree group 3": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "axe qtier haoussa (bafoussam-foumban) (trunk 5.4838422, 10.4394573)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "boulevard de l'évêché (primary 5.4800765, 10.4453263)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "boulevard de l'évêché (primary 5.4774891, 10.4390844)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "boulevard de l'évêché (primary 5.4787507, 10.4412483)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "boulevard de l'évêché (primary 5.4766597, 10.4386907)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "route du 1er carrefour évêché (tertiary 5.4724078, 10.4334297)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Carrefours et échangeurs"
+        },
+        "boulevard de l'évêché (primary 5.4707908, 10.4324295)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "boulevard de l'évêché (primary 5.4701420, 10.4309915)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "boulevard de l'évêché (primary 5.4665056, 10.4281756)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "carrefour le maire (trunk 5.4632490, 10.4260084)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Carrefours et échangeurs"
+        },
+        "axe gare routiere (trunk 5.4553502, 10.4271899)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "axe (co.bie.baf) (trunk 5.4516333, 10.4261991)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "axe (co.bie.baf) (trunk 5.4491998, 10.4252586)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "axe bansoa voyage (trunk 5.4460705, 10.4224942)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "axe binam voyage (trunk 5.4472256, 10.4240181)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "axe centre climatique de bandjoun": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "axe tradex": {
+            "categorie": "Énergie, eau et environnement",
+            "sousCategorie": "Stations-service et distribution de carburant"
+        },
+        "rue paroisse sacré-coeur ndiengdam": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "rue hôpital de la police": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "rue maison religieuse bethanie": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "rue cabinet de soins agapé": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "rue mairie de bafoussam 1 (tertiary 5.4573399, 10.4368300)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "rue mairie de bafoussam 1 (tertiary 5.4567492, 10.4358497)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "rue ecole primaire de bafoussam 1": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement préscolaire et primaire"
+        },
+        "rue express union ndiengdam": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "nouvelle route eveche": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "route du 1er carrefour évêché (tertiary 5.4745828, 10.4330896)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Carrefours et échangeurs"
+        },
+        "expresse union (nouvelle route eveche)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "école catholique saint-paul (tertiary 5.4776756, 10.4334270)": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "axe bingo baptist hospital (nouvelle route eveche) (tertiary 5.4781532, 10.4348015)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "axe bingo baptist hospital (nouvelle route eveche) (tertiary 5.4783975, 10.4366301)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "route du 1er carrefour évêché (tertiary 5.4732415, 10.4334665)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Carrefours et échangeurs"
+        },
+        "route du 1er carrefour évêché (tertiary 5.4718037, 10.4333270)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Carrefours et échangeurs"
+        },
+        "tournant derrière le stade (tertiary 5.4745488, 10.4305254)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "rue ecole primaire groupe a1/a2/b": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement préscolaire et primaire"
+        },
+        "rue andré wouking": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "boulevard du renouveau (trunk 5.4951953, 10.3952079)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "route du collège bilingue la reussite maak paulo (tertiary 5.4962686, 10.3939841)": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "entree nouvelle brigade de bamendzi": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "rue de l'espace pour la santé (tertiary 5.4718317, 10.4407065)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "rue de l'école publique maternelle": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement préscolaire et primaire"
+        },
+        "rue de la cathédrale": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "avenue wanko (trunk 5.4773251, 10.4177117)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "route bandjoun - kouekong": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "boulevard de l'évêché (primary 5.4713438, 10.4331932)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "boulevard de l'évêché (primary 5.4740221, 10.4359973)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "boulevard de l'évêché (primary 5.4766944, 10.4386214)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "boulevard de l'évêché (primary 5.4776069, 10.4390886)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "boulevard de l'évêché (primary 5.4788899, 10.4412758)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "boulevard de l'évêché (primary 5.4801390, 10.4452741)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "axe total (bafoussam-foumban) (trunk 5.4822645, 10.4285659)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "axe oilibya (trunk 5.4832904, 10.4310643)": {
+            "categorie": "Énergie, eau et environnement",
+            "sousCategorie": "Stations-service et distribution de carburant"
+        },
+        "axe bigmop (bafoussam-foumban) (trunk 5.4838038, 10.4323530)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "axe bigmop (bafoussam-foumban) (trunk 5.4841397, 10.4333707)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "axe coptchou (bafoussam-foumban) (trunk 5.4846714, 10.4357623)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "axe qtier haoussa (bafoussam-foumban) (trunk 5.4839147, 10.4394705)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "axe encient depot brasserie (bafoussam-foumban) (trunk 5.4825743, 10.4433436)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "carr tpo(bafoussam-foumban) (trunk 5.4821076, 10.4443209)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "bafoussam-foumban (trunk 5.4815685, 10.4454601)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "bafoussam-foumban (trunk 5.4803306, 10.4480023)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "montée de famla (tertiary 5.4690012, 10.4225637)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "montée de famla (tertiary 5.4690430, 10.4225315)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "carrefour le maire (trunk 5.4634607, 10.4256082)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Carrefours et échangeurs"
+        },
+        "boulevard pachong adolphe (trunk 5.4697920, 10.4213190)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "route du collège bilingue la reussite maak paulo (tertiary 5.4950735, 10.3928622)": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "rue saint-pierre damien (tertiary 5.5073815, 10.3936565)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "rue du marché b (tertiary 5.4863551, 10.4091110)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "avenue de l'hôtel élysée (tertiary 5.4844307, 10.4136944)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "boulevard du renouveau (trunk 5.4918118, 10.3980695)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "rue tennis club de bafoussam (tertiary 5.4737533, 10.4195559)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "route stade omnisport de bafoussam (tertiary 5.4699122, 10.4075142)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "avenue wanko (trunk 5.4757699, 10.4187317)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "avenue wanko (trunk 5.4757780, 10.4187456)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "avenue wanko (trunk 5.4748216, 10.4193540)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "avenue wanko (trunk 5.4764973, 10.4182333)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "avenue du 20 mai (secondary 5.4713766, 10.4193521)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "avenue du 20 mai (secondary 5.4713232, 10.4193843)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "avenue wanko (trunk 5.4773217, 10.4176520)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "axe bansoa voyage (trunk 5.4444466, 10.4206689)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "axe bansoa voyage (trunk 5.4447918, 10.4209140)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "axe famleng(bafoussam-foumba) (trunk 5.4864467, 10.4658582)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "axe famleng(bafoussam-foumba) (trunk 5.4858509, 10.4637016)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "pont pacdu": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Ponts et ouvrages de franchissement"
+        },
+        "route du lycée bilingue de gouache (tertiary 5.4826596, 10.4097880)": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "route du lycée bilingue de gouache (tertiary 5.4824835, 10.4094785)": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "carrefour bamougoum": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Carrefours et échangeurs"
+        },
+        "axe ecole publique de ndiendam i (trunk 5.4586268, 10.4279350)": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "axe gare routiere (trunk 5.4553371, 10.4272650)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "axe (co.bie.baf) (trunk 5.4516071, 10.4262620)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "axe (co.bie.baf) (trunk 5.4491684, 10.4253281)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "axe binam voyage (trunk 5.4471780, 10.4240732)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "axe bansoa voyage (trunk 5.4460396, 10.4225127)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "axe bansoa voyage (trunk 5.4451933, 10.4213101)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "bafoussam-bamegoum (trunk 5.5160064, 10.3634949)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "raccourci vers les carrefour eveche": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Carrefours et échangeurs"
+        },
+        "route stade omnisport de bafoussam (tertiary 5.4693385, 10.4043169)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "route stade omnisport de bafoussam (tertiary 5.4692637, 10.4043621)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "rue du marché b (tertiary 5.4864840, 10.4092651)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "avenue du 20 mai (secondary 5.4584653, 10.4074066)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "avenue du 20 mai (secondary 5.4617078, 10.4071501)": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "axe centre de visite technique": {
+            "categorie": "Infrastructures et voirie",
+            "sousCategorie": "Routes, rues et axes de circulation"
+        },
+        "mlem (river 5.4434140, 10.4205803)": {
+            "categorie": "Nature et environnement",
+            "sousCategorie": "Rivières, cours d’eau et plans d’eau"
+        },
+        "mifi sud (river 5.4015800, 10.3878009)": {
+            "categorie": "Nature et environnement",
+            "sousCategorie": "Rivières, cours d’eau et plans d’eau"
+        },
+        "mifi sud (river 5.4955022, 10.3608916)": {
+            "categorie": "Nature et environnement",
+            "sousCategorie": "Rivières, cours d’eau et plans d’eau"
+        },
+        "tchomfé (river 5.4591582, 10.4718884)": {
+            "categorie": "Nature et environnement",
+            "sousCategorie": "Rivières, cours d’eau et plans d’eau"
+        },
+        "foumbot": {
+            "categorie": "Nature et environnement",
+            "sousCategorie": "Rivières, cours d’eau et plans d’eau"
+        },
+        "mabé": {
+            "categorie": "Nature et environnement",
+            "sousCategorie": "Rivières, cours d’eau et plans d’eau"
+        },
+        "tchounkièt": {
+            "categorie": "Nature et environnement",
+            "sousCategorie": "Rivières, cours d’eau et plans d’eau"
+        },
+        "meteu": {
+            "categorie": "Nature et environnement",
+            "sousCategorie": "Rivières, cours d’eau et plans d’eau"
+        },
+        "sa' kwop": {
+            "categorie": "Nature et environnement",
+            "sousCategorie": "Rivières, cours d’eau et plans d’eau"
+        },
+        "toungwèn (river 5.4556810, 10.4663651)": {
+            "categorie": "Nature et environnement",
+            "sousCategorie": "Rivières, cours d’eau et plans d’eau"
+        },
+        "che demobinjum": {
+            "categorie": "Nature et environnement",
+            "sousCategorie": "Rivières, cours d’eau et plans d’eau"
+        },
+        "lac de baleng": {
+            "categorie": "Nature et environnement",
+            "sousCategorie": "Rivières, cours d’eau et plans d’eau"
+        },
+        "toungwèn (river 5.4526029, 10.4806884)": {
+            "categorie": "Nature et environnement",
+            "sousCategorie": "Rivières, cours d’eau et plans d’eau"
+        },
+        "toungwèn (river 5.4511701, 10.4786074)": {
+            "categorie": "Nature et environnement",
+            "sousCategorie": "Rivières, cours d’eau et plans d’eau"
+        },
+        "tchomfé (river 5.4540882, 10.4823333)": {
+            "categorie": "Nature et environnement",
+            "sousCategorie": "Rivières, cours d’eau et plans d’eau"
+        },
+        "tchomfé (river 5.4541919, 10.4821168)": {
+            "categorie": "Nature et environnement",
+            "sousCategorie": "Rivières, cours d’eau et plans d’eau"
+        },
+        "toungwèn (river 5.4511673, 10.4787804)": {
+            "categorie": "Nature et environnement",
+            "sousCategorie": "Rivières, cours d’eau et plans d’eau"
+        },
+        "mlem (river 5.4162983, 10.4353834)": {
+            "categorie": "Nature et environnement",
+            "sousCategorie": "Rivières, cours d’eau et plans d’eau"
+        },
+        "mlem (river 5.4514459, 10.3950764)": {
+            "categorie": "Nature et environnement",
+            "sousCategorie": "Rivières, cours d’eau et plans d’eau"
+        },
+        "mifi sud (river 5.4272725, 10.3806035)": {
+            "categorie": "Nature et environnement",
+            "sousCategorie": "Rivières, cours d’eau et plans d’eau"
+        },
+        "mifi sud (river 5.4257670, 10.3949745)": {
+            "categorie": "Nature et environnement",
+            "sousCategorie": "Rivières, cours d’eau et plans d’eau"
+        },
+        "mifi sud (river 5.4407484, 10.3954477)": {
+            "categorie": "Nature et environnement",
+            "sousCategorie": "Rivières, cours d’eau et plans d’eau"
+        },
+        "nouvelle brigade de bamendzi": {
+            "categorie": "Sécurité et services de secours",
+            "sousCategorie": "Sécurité et protection civile"
+        },
+        "brigade de djeleng 5": {
+            "categorie": "Sécurité et services de secours",
+            "sousCategorie": "Sécurité et protection civile"
+        },
+        "brigarde de ndiengdam": {
+            "categorie": "Sécurité et services de secours",
+            "sousCategorie": "Sécurité et protection civile"
+        },
+        "camp militaire": {
+            "categorie": "Sécurité et services de secours",
+            "sousCategorie": "Sécurité et protection civile"
+        },
+        "comisariat central aux renseignements généraux de la mifi": {
+            "categorie": "Sécurité et services de secours",
+            "sousCategorie": "Sécurité et protection civile"
+        },
+        "commissariat de l'emi-immigration": {
+            "categorie": "Sécurité et services de secours",
+            "sousCategorie": "Sécurité et protection civile"
+        },
+        "commissariat du 1er arrondissement": {
+            "categorie": "Sécurité et services de secours",
+            "sousCategorie": "Sécurité et protection civile"
+        },
+        "direction générale de la sureté nationale de l'ouest": {
+            "categorie": "Sécurité et services de secours",
+            "sousCategorie": "Sécurité et protection civile"
+        },
+        "gendarmerie nationale brigade terre": {
+            "categorie": "Sécurité et services de secours",
+            "sousCategorie": "Police et gendarmerie"
+        },
+        "gendarmerie nationale brigade de recherche": {
+            "categorie": "Sécurité et services de secours",
+            "sousCategorie": "Police et gendarmerie"
+        },
+        "gendarmerie nationale légion de l'ouest": {
+            "categorie": "Sécurité et services de secours",
+            "sousCategorie": "Police et gendarmerie"
+        },
+        "police judiciaire": {
+            "categorie": "Sécurité et services de secours",
+            "sousCategorie": "Police et gendarmerie"
+        },
+        "commisariat du 2éme": {
+            "categorie": "Sécurité et services de secours",
+            "sousCategorie": "Sécurité et protection civile"
+        },
+        "gmi police": {
+            "categorie": "Sécurité et services de secours",
+            "sousCategorie": "Police et gendarmerie"
+        },
+        "prison centrale de bafoussam": {
+            "categorie": "Sécurité et services de secours",
+            "sousCategorie": "Sécurité et protection civile"
+        },
+        "camp de gendamerie": {
+            "categorie": "Sécurité et services de secours",
+            "sousCategorie": "Sécurité et protection civile"
+        },
+        "commissariat du 3e arrondissement": {
+            "categorie": "Sécurité et services de secours",
+            "sousCategorie": "Sécurité et protection civile"
+        },
+        "brigade de lafe": {
+            "categorie": "Sécurité et services de secours",
+            "sousCategorie": "Sécurité et protection civile"
+        },
+        "dortoir et garage militaire": {
+            "categorie": "Sécurité et services de secours",
+            "sousCategorie": "Sécurité et protection civile"
+        },
+        "commissariat de 2e arrondissement": {
+            "categorie": "Sécurité et services de secours",
+            "sousCategorie": "Sécurité et protection civile"
+        },
+        "groupement de sapeurs-pompiers": {
+            "categorie": "Sécurité et services de secours",
+            "sousCategorie": "Pompiers et services de secours"
+        },
+        "socam": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "seca secrétariat à l'éducation catholique": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "services évêché": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "aes sonel": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "caisse nationale de prévoyance sociale": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "direction régonale minee": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "camerounaise des eaux": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "centre départemental des impôts": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "recette municipale de bafoussam 1er": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "dd mindaf": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "sous-préfecture de bafoussam ii": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations territoriales et collectivités"
+        },
+        "mairie de bafoussam ii": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations territoriales et collectivités"
+        },
+        "dr minsante": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "mairie de bafoussam iii": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations territoriales et collectivités"
+        },
+        "armp": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "agence departementale d'elecam": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "agence régionale fond national de l'emploi": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "direction régionale minefop": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "direction régionale mintss": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "direction departementale d'elecam": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "direction régionale de l'ouest et du nord-ouest eneo": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "direction regionale du minefop (piassi)": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "direction regionale du minhdu": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "direction régionale du minproff": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "direction régionale du mintour": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "direction régonale minfof": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "driection régionale de la chambre de commerce d'industrie des mines et de l'artisanat": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "délégation régionale de l'enseignement secondaire": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "délégation régionale de l'ouest": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "feicom": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "communauté urbaine de bafoussam": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "minacult": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "minader": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "minepia": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "minjustice": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "minmesa": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "minmidt": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "minsep": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "ministère des finances dgt": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations territoriales et collectivités"
+        },
+        "palais de justice (courthouse 5.4738718, 10.4206120)": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "services du gouverneur": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "dr elecam": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "bureau de poste de djemoun": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "direction départementale minepdep": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "direction départementale mintransport": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "direction régionale minepdep": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "chefferie de badiembou-medjo": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "mairie de de bafoussam 1": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations territoriales et collectivités"
+        },
+        "direction générale de la douane secteur ouest": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "direction régionale du ministère de la recherche scientifique et de l'inovation": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations territoriales et collectivités"
+        },
+        "direction régionale du pndp": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "direction régionale du minfop": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "palais de justice (courthouse 5.4738423, 10.4206098)": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "tribunal administratif": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "dd minader": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "dr mintp": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "bur transport": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "hôtel des finances": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "conseil régional de l'ouest": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "express union (bank 5.4663837, 10.4232968)": {
+            "categorie": "Banque, finance et assurance",
+            "sousCategorie": "Banques et services financiers"
+        },
+        "express union (bank 5.4769828, 10.4338933)": {
+            "categorie": "Banque, finance et assurance",
+            "sousCategorie": "Banques et services financiers"
+        },
+        "scb cameroun": {
+            "categorie": "Banque, finance et assurance",
+            "sousCategorie": "Banques et services financiers"
+        },
+        "sgbc": {
+            "categorie": "Banque, finance et assurance",
+            "sousCategorie": "Banques et services financiers"
+        },
+        "muffa cameroun": {
+            "categorie": "Banque, finance et assurance",
+            "sousCategorie": "Banques et services financiers"
+        },
+        "banque ecobank": {
+            "categorie": "Banque, finance et assurance",
+            "sousCategorie": "Banques et services financiers"
+        },
+        "first trust": {
+            "categorie": "Banque, finance et assurance",
+            "sousCategorie": "Banques et services financiers"
+        },
+        "cofeci": {
+            "categorie": "Banque, finance et assurance",
+            "sousCategorie": "Banques et services financiers"
+        },
+        "express union ndienddam 1": {
+            "categorie": "Banque, finance et assurance",
+            "sousCategorie": "Banques et services financiers"
+        },
+        "cbc banque": {
+            "categorie": "Banque, finance et assurance",
+            "sousCategorie": "Banques et services financiers"
+        },
+        "final house": {
+            "categorie": "Banque, finance et assurance",
+            "sousCategorie": "Banques et services financiers"
+        },
+        "direction régionale fodec": {
+            "categorie": "Banque, finance et assurance",
+            "sousCategorie": "Banques et services financiers"
+        },
+        "direction régoionale acep": {
+            "categorie": "Banque, finance et assurance",
+            "sousCategorie": "Banques et services financiers"
+        },
+        "scecoc": {
+            "categorie": "Banque, finance et assurance",
+            "sousCategorie": "Banques et services financiers"
+        },
+        "rural invest credit": {
+            "categorie": "Banque, finance et assurance",
+            "sousCategorie": "Microfinance et établissements de crédit"
+        },
+        "ccpc finance": {
+            "categorie": "Banque, finance et assurance",
+            "sousCategorie": "Banques et services financiers"
+        },
+        "afriland first bank": {
+            "categorie": "Banque, finance et assurance",
+            "sousCategorie": "Banques et services financiers"
+        },
+        "express union haoussa": {
+            "categorie": "Banque, finance et assurance",
+            "sousCategorie": "Banques et services financiers"
+        },
+        "express exchange (bank 5.4587505, 10.4282621)": {
+            "categorie": "Banque, finance et assurance",
+            "sousCategorie": "Banques et services financiers"
+        },
+        "uba": {
+            "categorie": "Banque, finance et assurance",
+            "sousCategorie": "Banques et services financiers"
+        },
+        "express union (bank 5.4789729, 10.4148924)": {
+            "categorie": "Banque, finance et assurance",
+            "sousCategorie": "Banques et services financiers"
+        },
+        "ubc océanic": {
+            "categorie": "Banque, finance et assurance",
+            "sousCategorie": "Banques et services financiers"
+        },
+        "bicec": {
+            "categorie": "Banque, finance et assurance",
+            "sousCategorie": "Banques et services financiers"
+        },
+        "community credit company": {
+            "categorie": "Banque, finance et assurance",
+            "sousCategorie": "Microfinance et établissements de crédit"
+        },
+        "banque atlantique": {
+            "categorie": "Banque, finance et assurance",
+            "sousCategorie": "Banques et services financiers"
+        },
+        "express union (bank 5.4699069, 10.4212299)": {
+            "categorie": "Banque, finance et assurance",
+            "sousCategorie": "Banques et services financiers"
+        },
+        "express exchange (bank 5.4749222, 10.4195327)": {
+            "categorie": "Banque, finance et assurance",
+            "sousCategorie": "Banques et services financiers"
+        },
+        "cca": {
+            "categorie": "Banque, finance et assurance",
+            "sousCategorie": "Banques et services financiers"
+        },
+        "express union ndiengso": {
+            "categorie": "Banque, finance et assurance",
+            "sousCategorie": "Banques et services financiers"
+        },
+        "express union socada": {
+            "categorie": "Banque, finance et assurance",
+            "sousCategorie": "Banques et services financiers"
+        },
+        "m c²": {
+            "categorie": "Banque, finance et assurance",
+            "sousCategorie": "Banques et services financiers"
+        },
+        "express union (bank 5.4757037, 10.4189794)": {
+            "categorie": "Banque, finance et assurance",
+            "sousCategorie": "Banques et services financiers"
+        },
+        "beneficial life": {
+            "categorie": "Banque, finance et assurance",
+            "sousCategorie": "Banques et services financiers"
+        },
+        "comeci": {
+            "categorie": "Banque, finance et assurance",
+            "sousCategorie": "Banques et services financiers"
+        },
+        "express union (bank 5.4810606, 10.4257407)": {
+            "categorie": "Banque, finance et assurance",
+            "sousCategorie": "Banques et services financiers"
+        },
+        "expresse union eveché": {
+            "categorie": "Banque, finance et assurance",
+            "sousCategorie": "Banques et services financiers"
+        },
+        "beac agence régional de l'ouest": {
+            "categorie": "Banque, finance et assurance",
+            "sousCategorie": "Banques et services financiers"
+        },
+        "proleg sa": {
+            "categorie": "Industrie, BTP et artisanat",
+            "sousCategorie": "Sites industriels, ateliers et production"
+        },
+        "bafoussam dépot pétrolier": {
+            "categorie": "Industrie, BTP et artisanat",
+            "sousCategorie": "Sites industriels, ateliers et production"
+        },
+        "société anonyme des brasseries du cameroun": {
+            "categorie": "Industrie, BTP et artisanat",
+            "sousCategorie": "Industrie agroalimentaire et transformation"
+        },
+        "caplami": {
+            "categorie": "Industrie, BTP et artisanat",
+            "sousCategorie": "Sites industriels, ateliers et production"
+        },
+        "abattoir municipal": {
+            "categorie": "Industrie, BTP et artisanat",
+            "sousCategorie": "Sites industriels, ateliers et production"
+        },
+        "brasseries du cameroun": {
+            "categorie": "Industrie, BTP et artisanat",
+            "sousCategorie": "Industrie agroalimentaire et transformation"
+        },
+        "belgocam": {
+            "categorie": "Industrie, BTP et artisanat",
+            "sousCategorie": "Sites industriels, ateliers et production"
+        },
+        "camlait": {
+            "categorie": "Industrie, BTP et artisanat",
+            "sousCategorie": "Industrie agroalimentaire et transformation"
+        },
+        "camwater (lieu 5.4684455, 10.4220528)": {
+            "categorie": "Industrie, BTP et artisanat",
+            "sousCategorie": "Sites industriels, ateliers et production"
+        },
+        "complexe avicole mvog-betsi": {
+            "categorie": "Industrie, BTP et artisanat",
+            "sousCategorie": "Sites industriels, ateliers et production"
+        },
+        "soticam": {
+            "categorie": "Industrie, BTP et artisanat",
+            "sousCategorie": "Sites industriels, ateliers et production"
+        },
+        "sotuocam": {
+            "categorie": "Industrie, BTP et artisanat",
+            "sousCategorie": "Sites industriels, ateliers et production"
+        },
+        "sté des provenderies du cameroun": {
+            "categorie": "Industrie, BTP et artisanat",
+            "sousCategorie": "Sites industriels, ateliers et production"
+        },
+        "uccao": {
+            "categorie": "Industrie, BTP et artisanat",
+            "sousCategorie": "Sites industriels, ateliers et production"
+        },
+        "mélangeur (lieu 5.4872369, 10.4670905)": {
+            "categorie": "Industrie, BTP et artisanat",
+            "sousCategorie": "Sites industriels, ateliers et production"
+        },
+        "mélangeur (lieu 5.4860769, 10.4668824)": {
+            "categorie": "Industrie, BTP et artisanat",
+            "sousCategorie": "Sites industriels, ateliers et production"
+        },
+        "savonerie giraphe": {
+            "categorie": "Industrie, BTP et artisanat",
+            "sousCategorie": "Industrie agroalimentaire et transformation"
+        },
+        "mélangeur (lieu 5.4845022, 10.4743412)": {
+            "categorie": "Industrie, BTP et artisanat",
+            "sousCategorie": "Sites industriels, ateliers et production"
+        },
+        "mélangeur (lieu 5.4838970, 10.4725818)": {
+            "categorie": "Industrie, BTP et artisanat",
+            "sousCategorie": "Sites industriels, ateliers et production"
+        },
+        "mélangeur (lieu 5.4834976, 10.4752841)": {
+            "categorie": "Industrie, BTP et artisanat",
+            "sousCategorie": "Sites industriels, ateliers et production"
+        },
+        "sacta": {
+            "categorie": "Industrie, BTP et artisanat",
+            "sousCategorie": "Sites industriels, ateliers et production"
+        },
+        "soc": {
+            "categorie": "Industrie, BTP et artisanat",
+            "sousCategorie": "Sites industriels, ateliers et production"
+        },
+        "union centrale des coopératives agricoles de l’ouest": {
+            "categorie": "Industrie, BTP et artisanat",
+            "sousCategorie": "Sites industriels, ateliers et production"
+        },
+        "matgenie": {
+            "categorie": "Industrie, BTP et artisanat",
+            "sousCategorie": "Sites industriels, ateliers et production"
+        },
+        "garage mintp": {
+            "categorie": "Industrie, BTP et artisanat",
+            "sousCategorie": "Sites industriels, ateliers et production"
+        },
+        "savonnerie scs": {
+            "categorie": "Industrie, BTP et artisanat",
+            "sousCategorie": "Industrie agroalimentaire et transformation"
+        },
+        "ancienne savonnerie": {
+            "categorie": "Industrie, BTP et artisanat",
+            "sousCategorie": "Industrie agroalimentaire et transformation"
+        },
+        "usine eneo": {
+            "categorie": "Industrie, BTP et artisanat",
+            "sousCategorie": "Sites industriels, ateliers et production"
+        },
+        "ancienne dépôt brasserie": {
+            "categorie": "Industrie, BTP et artisanat",
+            "sousCategorie": "Industrie agroalimentaire et transformation"
+        },
+        "décharge de banefo": {
+            "categorie": "Industrie, BTP et artisanat",
+            "sousCategorie": "Sites industriels, ateliers et production"
+        },
+        "laborex-cameroun": {
+            "categorie": "Industrie, BTP et artisanat",
+            "sousCategorie": "Sites industriels, ateliers et production"
+        },
+        "camwater (industrial 5.4529273, 10.4029030)": {
+            "categorie": "Industrie, BTP et artisanat",
+            "sousCategorie": "Sites industriels, ateliers et production"
+        },
+        "centrale thermique de bafoussam": {
+            "categorie": "Industrie, BTP et artisanat",
+            "sousCategorie": "Sites industriels, ateliers et production"
+        },
+        "cimetière catholique de bafoussam": {
+            "categorie": "Services funéraires et lieux de mémoire",
+            "sousCategorie": "Cimetières et lieux de sépulture"
+        },
+        "hitech multiservices": {
+            "categorie": "Services professionnels et conseil",
+            "sousCategorie": "Entreprises, bureaux et prestations de services"
+        },
+        "eec ndiengdam": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Autres lieux de culte"
+        },
+        "petite mosquée (place_of_worship 5.4838287, 10.4395383)": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Mosquées et lieux de culte musulmans"
+        },
+        "église presbytérienne": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Églises et lieux de culte chrétiens"
+        },
+        "procure des missions": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Autres lieux de culte"
+        },
+        "paroisse saint fidèle de tyo": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Églises et lieux de culte chrétiens"
+        },
+        "paroisse saint albert le grand de tamdja": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Églises et lieux de culte chrétiens"
+        },
+        "paroisse st damien de lafe": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Églises et lieux de culte chrétiens"
+        },
+        "presbytère gouache": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Autres lieux de culte"
+        },
+        "mission catholique st charles de tougang": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Autres lieux de culte"
+        },
+        "compagnie de jésus (jésuites)": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Autres lieux de culte"
+        },
+        "chantier cathédrale de bafoussam": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Églises et lieux de culte chrétiens"
+        },
+        "paroisse christ-roi de mbouo (place_of_worship 5.4242592, 10.4311002)": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Églises et lieux de culte chrétiens"
+        },
+        "paroisse marie reine des apôtres kamkop": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Églises et lieux de culte chrétiens"
+        },
+        "église evangélique du cameroun (place_of_worship 5.4669087, 10.4186256)": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Églises et lieux de culte chrétiens"
+        },
+        "cathedrale st joseph de baleng": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Églises et lieux de culte chrétiens"
+        },
+        "église évangélique du plateau": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Églises et lieux de culte chrétiens"
+        },
+        "paroisse st bonifasse de kynengo": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Églises et lieux de culte chrétiens"
+        },
+        "paroisse saint barnabe": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Églises et lieux de culte chrétiens"
+        },
+        "église adventiste du 7ème jour": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Églises et lieux de culte chrétiens"
+        },
+        "église évangelique du cameroun (place_of_worship 5.4745393, 10.4312887)": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Églises et lieux de culte chrétiens"
+        },
+        "royaume des témoins de jehova": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Autres lieux de culte"
+        },
+        "la vraie eglise de dieu du cameroun": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Églises et lieux de culte chrétiens"
+        },
+        "maison du curé": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Autres lieux de culte"
+        },
+        "paroisse eec de toungang": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Églises et lieux de culte chrétiens"
+        },
+        "paroisse saint patrick maetur": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Églises et lieux de culte chrétiens"
+        },
+        "eec paroise de kamkop centre": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Autres lieux de culte"
+        },
+        "paroisse christ-roi de mbouo (place_of_worship 5.4243137, 10.4311402)": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Églises et lieux de culte chrétiens"
+        },
+        "paroisse saint philippe de bameka": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Églises et lieux de culte chrétiens"
+        },
+        "maison religieuse bethanie": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Autres lieux de culte"
+        },
+        "diosece de bafoussam": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Autres lieux de culte"
+        },
+        "procure saint trinite de toungang": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Autres lieux de culte"
+        },
+        "paroisse saint trinite de toungang": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Églises et lieux de culte chrétiens"
+        },
+        "presbyterian church": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Églises et lieux de culte chrétiens"
+        },
+        "mosquee de banengo": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Mosquées et lieux de culte musulmans"
+        },
+        "église evangélique du cameroun (place_of_worship 5.4557716, 10.4133635)": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Églises et lieux de culte chrétiens"
+        },
+        "église ecc de bamengo": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Églises et lieux de culte chrétiens"
+        },
+        "église evangelique de toket": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Églises et lieux de culte chrétiens"
+        },
+        "église evangelique du cameroun": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Églises et lieux de culte chrétiens"
+        },
+        "église évangelique du cameroun (place_of_worship 5.4384471, 10.4508897)": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Églises et lieux de culte chrétiens"
+        },
+        "foyer eec": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Autres lieux de culte"
+        },
+        "paroisse st pierre de badiembou": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Églises et lieux de culte chrétiens"
+        },
+        "paroisse ecc de tchitchap": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Églises et lieux de culte chrétiens"
+        },
+        "paroisse jean paul ii des brasseries": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Églises et lieux de culte chrétiens"
+        },
+        "paroisse mont carmel": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Églises et lieux de culte chrétiens"
+        },
+        "convention baptiste de cameroun": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Églises et lieux de culte chrétiens"
+        },
+        "église apostholique du cameroun": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Églises et lieux de culte chrétiens"
+        },
+        "église de célébration allegresse matinale": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Églises et lieux de culte chrétiens"
+        },
+        "mission du plein evangile (place_of_worship 5.4713838, 10.4396108)": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Autres lieux de culte"
+        },
+        "mission du plein evangile (place_of_worship 5.4701490, 10.4314910)": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Autres lieux de culte"
+        },
+        "mosquée du stade": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Mosquées et lieux de culte musulmans"
+        },
+        "paroisse saint-paul": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Églises et lieux de culte chrétiens"
+        },
+        "royaume des temoins de jehovah": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Autres lieux de culte"
+        },
+        "église apostolique du cameroun": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Églises et lieux de culte chrétiens"
+        },
+        "église évangelique du cameroun (place_of_worship 5.4835500, 10.4459821)": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Églises et lieux de culte chrétiens"
+        },
+        "minner's chapel": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Autres lieux de culte"
+        },
+        "mosquée centrale de bafoussam": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Mosquées et lieux de culte musulmans"
+        },
+        "paroisse st jean bosco de l'aumonerie": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Églises et lieux de culte chrétiens"
+        },
+        "petite mosquée (place_of_worship 5.4850284, 10.4369800)": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Mosquées et lieux de culte musulmans"
+        },
+        "tabernacle de la voix du 7éme ange": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Autres lieux de culte"
+        },
+        "worldwide mission of cameroon": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Autres lieux de culte"
+        },
+        "saint françois xavier de koptchou": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Autres lieux de culte"
+        },
+        "église catholique st jean baptiste": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Églises et lieux de culte chrétiens"
+        },
+        "église évangelique du cameroun (place_of_worship 5.4740001, 10.4651019)": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Églises et lieux de culte chrétiens"
+        },
+        "église presbytérienne du cameroun": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Églises et lieux de culte chrétiens"
+        },
+        "la vrai eglise de dieu du cameroun": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Églises et lieux de culte chrétiens"
+        },
+        "mission catholique de djingah": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Autres lieux de culte"
+        },
+        "mission du plein evangile (place_of_worship 5.4838354, 10.4747898)": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Autres lieux de culte"
+        },
+        "petite mosquée (place_of_worship 5.4814663, 10.4531928)": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Mosquées et lieux de culte musulmans"
+        },
+        "union des eglises baptistes du cameroun": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Églises et lieux de culte chrétiens"
+        },
+        "église sacré-cœur de ndiandam": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Églises et lieux de culte chrétiens"
+        }
     },
     lieux: {
         // --- LOISIRS, SPORTS, JARDINS ET LIEUX TOURISTIQUES (20 lieux) ---

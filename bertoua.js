@@ -1,6 +1,6 @@
 var configBertoua = {
     nom: "Bertoua",
-    urlCSV: "",
+    urlCSV: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSt5Y7cu493wdj40rU2Y6kiF_jweh6928CqlWRXdymim7NbE9jYAaaQ-zFNUWce1JzbosX6sCPhUwTd/pub?output=csv",
     bareme: function(km) {
         if (km <= 2.5) return { moto: 100, taxi: 100 };
         if (km <= 5.5) return { moto: 200, taxi: 200 };
@@ -14,6 +14,612 @@ var configBertoua = {
         if (km <= 40.0) return { moto: 1150, taxi: 1200 };
         if (km <= 45.0) return { moto: 1300, taxi: 1350 };
         return { moto: 1500, taxi: 1500 };
+    },
+    classificationEntreprises: {
+        "stade (4.57678, 13.69758)": {
+            "categorie": "Loisirs, sport et espaces verts",
+            "sousCategorie": "Équipements sportifs et terrains de sport"
+        },
+        "complexe sportif de tigaza": {
+            "categorie": "Loisirs, sport et espaces verts",
+            "sousCategorie": "Équipements sportifs et terrains de sport"
+        },
+        "basket": {
+            "categorie": "Loisirs, sport et espaces verts",
+            "sousCategorie": "Équipements sportifs et terrains de sport"
+        },
+        "salle de gymnastique": {
+            "categorie": "Loisirs, sport et espaces verts",
+            "sousCategorie": "Équipements sportifs et terrains de sport"
+        },
+        "stade de handball (4.57768, 13.69816)": {
+            "categorie": "Loisirs, sport et espaces verts",
+            "sousCategorie": "Équipements sportifs et terrains de sport"
+        },
+        "stade (4.57686, 13.70104)": {
+            "categorie": "Loisirs, sport et espaces verts",
+            "sousCategorie": "Équipements sportifs et terrains de sport"
+        },
+        "stade de handball (4.57706, 13.70040)": {
+            "categorie": "Loisirs, sport et espaces verts",
+            "sousCategorie": "Équipements sportifs et terrains de sport"
+        },
+        "stade (4.58056, 13.70185)": {
+            "categorie": "Loisirs, sport et espaces verts",
+            "sousCategorie": "Équipements sportifs et terrains de sport"
+        },
+        "stade (4.58069, 13.70111)": {
+            "categorie": "Loisirs, sport et espaces verts",
+            "sousCategorie": "Équipements sportifs et terrains de sport"
+        },
+        "stade (4.58047, 13.70103)": {
+            "categorie": "Loisirs, sport et espaces verts",
+            "sousCategorie": "Équipements sportifs et terrains de sport"
+        },
+        "stade (4.58027, 13.70099)": {
+            "categorie": "Loisirs, sport et espaces verts",
+            "sousCategorie": "Équipements sportifs et terrains de sport"
+        },
+        "petit stade": {
+            "categorie": "Loisirs, sport et espaces verts",
+            "sousCategorie": "Équipements sportifs et terrains de sport"
+        },
+        "stade du 20 mai": {
+            "categorie": "Loisirs, sport et espaces verts",
+            "sousCategorie": "Équipements sportifs et terrains de sport"
+        },
+        "parc sembe lecco": {
+            "categorie": "Loisirs, sport et espaces verts",
+            "sousCategorie": "Parcs, jardins et sites naturels de loisirs"
+        },
+        "centre national de la jeunesse et des sports": {
+            "categorie": "Loisirs, sport et espaces verts",
+            "sousCategorie": "Équipements sportifs et terrains de sport"
+        },
+        "naral voyage": {
+            "categorie": "Transport, voyages et logistique",
+            "sousCategorie": "Transport et services de mobilité"
+        },
+        "voyages plus": {
+            "categorie": "Transport, voyages et logistique",
+            "sousCategorie": "Transport et services de mobilité"
+        },
+        "national voyages": {
+            "categorie": "Transport, voyages et logistique",
+            "sousCategorie": "Transport et services de mobilité"
+        },
+        "manglam": {
+            "categorie": "Transport, voyages et logistique",
+            "sousCategorie": "Transport et services de mobilité"
+        },
+        "over line voyages": {
+            "categorie": "Transport, voyages et logistique",
+            "sousCategorie": "Transport et services de mobilité"
+        },
+        "carrefour bonis": {
+            "categorie": "Transport, voyages et logistique",
+            "sousCategorie": "Gares routières et transport terrestre"
+        },
+        "danay express": {
+            "categorie": "Transport, voyages et logistique",
+            "sousCategorie": "Transport et services de mobilité"
+        },
+        "touristique express": {
+            "categorie": "Transport, voyages et logistique",
+            "sousCategorie": "Agences de voyage et tourisme"
+        },
+        "aéroport de bertoua": {
+            "categorie": "Transport, voyages et logistique",
+            "sousCategorie": "Transport et services de mobilité"
+        },
+        "pont sur le dja": {
+            "categorie": "Transport, voyages et logistique",
+            "sousCategorie": "Transport et services de mobilité"
+        },
+        "gare ndoumbi": {
+            "categorie": "Transport, voyages et logistique",
+            "sousCategorie": "Gares routières et transport terrestre"
+        },
+        "la mie dorée": {
+            "categorie": "Commerce et distribution",
+            "sousCategorie": "Commerces, boutiques et centres commerciaux"
+        },
+        "alimentation la référence": {
+            "categorie": "Commerce et distribution",
+            "sousCategorie": "Commerces, boutiques et centres commerciaux"
+        },
+        "alimentation du ministère du soya": {
+            "categorie": "Commerce et distribution",
+            "sousCategorie": "Commerces, boutiques et centres commerciaux"
+        },
+        "diva est": {
+            "categorie": "Commerce et distribution",
+            "sousCategorie": "Commerces, boutiques et centres commerciaux"
+        },
+        "socopral": {
+            "categorie": "Commerce et distribution",
+            "sousCategorie": "Commerces, boutiques et centres commerciaux"
+        },
+        "pain d'or": {
+            "categorie": "Commerce et distribution",
+            "sousCategorie": "Commerces, boutiques et centres commerciaux"
+        },
+        "bonjour (4.58370, 13.72179)": {
+            "categorie": "Commerce et distribution",
+            "sousCategorie": "Commerces, boutiques et centres commerciaux"
+        },
+        "marché ndoumbi": {
+            "categorie": "Commerce et distribution",
+            "sousCategorie": "Marchés et halles commerciales"
+        },
+        "petit marché": {
+            "categorie": "Commerce et distribution",
+            "sousCategorie": "Marchés et halles commerciales"
+        },
+        "bonjour (4.57548, 13.67949)": {
+            "categorie": "Commerce et distribution",
+            "sousCategorie": "Commerces, boutiques et centres commerciaux"
+        },
+        "marché moderne de nkolbikon": {
+            "categorie": "Commerce et distribution",
+            "sousCategorie": "Marchés et halles commerciales"
+        },
+        "chez barack obama": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Bars et établissements de nuit"
+        },
+        "cabaret le krystal": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Bars et établissements de nuit"
+        },
+        "le selfie": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Restaurants et restauration"
+        },
+        "belle étoile": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Restaurants et restauration"
+        },
+        "grand palace": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Restaurants et restauration"
+        },
+        "massayo bar": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Bars et établissements de nuit"
+        },
+        "soleil d'epices": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Restaurants et restauration"
+        },
+        "plume d'or": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Restaurants et restauration"
+        },
+        "pieds dans l'eau": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Restaurants et restauration"
+        },
+        "bonis ii": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "nganke": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "bonis": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "kano": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "koumé": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "bodomo": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "tindamba": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "kpokolota": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "nkolbikon": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "enia i": {
+            "categorie": "Quartiers et secteurs",
+            "sousCategorie": "Quartiers, secteurs et zones habitées"
+        },
+        "communauté urbaine de bertoua": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "campost": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "services du gouverneur de la région est": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "maison du parti rdpc": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "delegation du travail et de la securite social": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "mairie de bertoua 2ème": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations territoriales et collectivités"
+        },
+        "délégation de la communication": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "hôtel de ville de bertoua 1er": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "ecole des infirmiers": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "ces bertoua2": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "ecole publique bertoua 2": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "ecole catholique de bertoua 2": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "lycée technique de nkolbikon": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "lycée technique bilingue": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "lycée bilingue de bertoua": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "lycée scientifique de bertoua": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "ecole publique d'enia": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "institut le levant": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "lycée de mokolo 4": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "lycée technique de bertoua-kpokolota": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "collège adventiste": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "ecole des sage-femmes": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "government bilingual high school": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "centre linguistique": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement secondaire"
+        },
+        "université catholique bertoua": {
+            "categorie": "Éducation, recherche et formation",
+            "sousCategorie": "Enseignement supérieur et universitaire"
+        },
+        "pharmacie la générale (4.57464, 13.68187)": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Pharmacies et distribution de médicaments"
+        },
+        "pharmacie mokolo": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Pharmacies et distribution de médicaments"
+        },
+        "pharamacie de bertoua": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
+        },
+        "pharmacie galien": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Pharmacies et distribution de médicaments"
+        },
+        "pharmacie la générale (4.57520, 13.68094)": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Pharmacies et distribution de médicaments"
+        },
+        "sainte thérèse": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
+        },
+        "hôpital régional de bertoua": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
+        },
+        "kk": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
+        },
+        "centre hospitalier régional de bertoua": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
+        },
+        "centre de santé intégrée de mokolo 1": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Centres de santé et soins de proximité"
+        },
+        "centre de vaccination international": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
+        },
+        "délégation de la santé publique": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
+        },
+        "fonds pour la promotion de la santé": {
+            "categorie": "Santé et action sanitaire",
+            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
+        },
+        "eec paroisse d'enia": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Églises et lieux de culte chrétiens"
+        },
+        "lieu de prière de grand évènement": {
+            "categorie": "Religion et lieux de culte",
+            "sousCategorie": "Autres lieux de culte"
+        },
+        "le matinal": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hébergements et résidences touristiques"
+        },
+        "hotel sun city": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "hôtel la résidence": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "cible": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hébergements et résidences touristiques"
+        },
+        "hôtel le confluent": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "dr atangana dorine": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hébergements et résidences touristiques"
+        },
+        "atras sahague": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hébergements et résidences touristiques"
+        },
+        "hotel mansa": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "hôtel": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "hôtel universel": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "hôtel de paris": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "christianna hotel": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "hôtel neslanne": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "hotel martino": {
+            "categorie": "Tourisme, hôtellerie et restauration",
+            "sousCategorie": "Hôtels et établissements hôteliers"
+        },
+        "société générale": {
+            "categorie": "Banque, finance et assurance",
+            "sousCategorie": "Banques et services financiers"
+        },
+        "scb cameroun": {
+            "categorie": "Banque, finance et assurance",
+            "sousCategorie": "Banques et services financiers"
+        },
+        "banque atlantique": {
+            "categorie": "Banque, finance et assurance",
+            "sousCategorie": "Banques et services financiers"
+        },
+        "afriland first bank": {
+            "categorie": "Banque, finance et assurance",
+            "sousCategorie": "Banques et services financiers"
+        },
+        "express union": {
+            "categorie": "Banque, finance et assurance",
+            "sousCategorie": "Banques et services financiers"
+        },
+        "banques et etablissements fincanciers": {
+            "categorie": "Banque, finance et assurance",
+            "sousCategorie": "Banques et services financiers"
+        },
+        "bicec": {
+            "categorie": "Banque, finance et assurance",
+            "sousCategorie": "Banques et services financiers"
+        },
+        "crédit communautaire d'afrique": {
+            "categorie": "Banque, finance et assurance",
+            "sousCategorie": "Microfinance et établissements de crédit"
+        },
+        "mtn cameroon": {
+            "categorie": "Télécommunications et numérique",
+            "sousCategorie": "Opérateurs télécoms, téléphonie et accès internet"
+        },
+        "tradex": {
+            "categorie": "Énergie, eau et environnement",
+            "sousCategorie": "Stations-service et distribution de carburant"
+        },
+        "green oil": {
+            "categorie": "Énergie, eau et environnement",
+            "sousCategorie": "Stations-service et distribution de carburant"
+        },
+        "oilibya (4.56605, 13.64995)": {
+            "categorie": "Énergie, eau et environnement",
+            "sousCategorie": "Stations-service et distribution de carburant"
+        },
+        "total bonis": {
+            "categorie": "Énergie, eau et environnement",
+            "sousCategorie": "Stations-service et distribution de carburant"
+        },
+        "africa petroleum": {
+            "categorie": "Énergie, eau et environnement",
+            "sousCategorie": "Stations-service et distribution de carburant"
+        },
+        "mrs (4.57514, 13.68135)": {
+            "categorie": "Énergie, eau et environnement",
+            "sousCategorie": "Stations-service et distribution de carburant"
+        },
+        "oilibya (4.57566, 13.68218)": {
+            "categorie": "Énergie, eau et environnement",
+            "sousCategorie": "Stations-service et distribution de carburant"
+        },
+        "total (4.57578, 13.68291)": {
+            "categorie": "Énergie, eau et environnement",
+            "sousCategorie": "Stations-service et distribution de carburant"
+        },
+        "total (4.57485, 13.67988)": {
+            "categorie": "Énergie, eau et environnement",
+            "sousCategorie": "Stations-service et distribution de carburant"
+        },
+        "total (4.57537, 13.67948)": {
+            "categorie": "Énergie, eau et environnement",
+            "sousCategorie": "Stations-service et distribution de carburant"
+        },
+        "mrs (4.57483, 13.66908)": {
+            "categorie": "Énergie, eau et environnement",
+            "sousCategorie": "Stations-service et distribution de carburant"
+        },
+        "bocom": {
+            "categorie": "Énergie, eau et environnement",
+            "sousCategorie": "Stations-service et distribution de carburant"
+        },
+        "blessing nkolbikon": {
+            "categorie": "Énergie, eau et environnement",
+            "sousCategorie": "Stations-service et distribution de carburant"
+        },
+        "blessing (4.57835, 13.69554)": {
+            "categorie": "Énergie, eau et environnement",
+            "sousCategorie": "Stations-service et distribution de carburant"
+        },
+        "total mandjou": {
+            "categorie": "Énergie, eau et environnement",
+            "sousCategorie": "Stations-service et distribution de carburant"
+        },
+        "blessing (4.58535, 13.72663)": {
+            "categorie": "Énergie, eau et environnement",
+            "sousCategorie": "Stations-service et distribution de carburant"
+        },
+        "radar de la gendarmerie poste de contrôle": {
+            "categorie": "Sécurité et services de secours",
+            "sousCategorie": "Police et gendarmerie"
+        },
+        "gendarmerie nationale (4.57880, 13.69844)": {
+            "categorie": "Sécurité et services de secours",
+            "sousCategorie": "Police et gendarmerie"
+        },
+        "gendarmerie nationale (4.57864, 13.68807)": {
+            "categorie": "Sécurité et services de secours",
+            "sousCategorie": "Police et gendarmerie"
+        },
+        "caserne de pompiers": {
+            "categorie": "Sécurité et services de secours",
+            "sousCategorie": "Pompiers et services de secours"
+        },
+        "commissariat": {
+            "categorie": "Sécurité et services de secours",
+            "sousCategorie": "Sécurité et protection civile"
+        },
+        "tribunal militaire": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "prison centrale de bertoua": {
+            "categorie": "Administration, institutions et organismes publics",
+            "sousCategorie": "Administrations et services publics"
+        },
+        "dabadji bertoua ets douanla et freres": {
+            "categorie": "Industrie, BTP et artisanat",
+            "sousCategorie": "Sites industriels, ateliers et production"
+        },
+        "industrie forestiere (4.56044, 13.64483)": {
+            "categorie": "Industrie, BTP et artisanat",
+            "sousCategorie": "Sites industriels, ateliers et production"
+        },
+        "industrie forestiere (4.56286, 13.64414)": {
+            "categorie": "Industrie, BTP et artisanat",
+            "sousCategorie": "Sites industriels, ateliers et production"
+        },
+        "industrie forestiere (4.56156, 13.64565)": {
+            "categorie": "Industrie, BTP et artisanat",
+            "sousCategorie": "Sites industriels, ateliers et production"
+        },
+        "transport, entreposage et communication (4.56390, 13.64298)": {
+            "categorie": "Industrie, BTP et artisanat",
+            "sousCategorie": "Sites industriels, ateliers et production"
+        },
+        "transport, entreposage et communication (4.56135, 13.64666)": {
+            "categorie": "Industrie, BTP et artisanat",
+            "sousCategorie": "Sites industriels, ateliers et production"
+        },
+        "industrie forestiere (4.56440, 13.64796)": {
+            "categorie": "Industrie, BTP et artisanat",
+            "sousCategorie": "Sites industriels, ateliers et production"
+        },
+        "brasseries du cameroun": {
+            "categorie": "Industrie, BTP et artisanat",
+            "sousCategorie": "Industrie agroalimentaire et transformation"
+        },
+        "centrale thermique de mokolo 4": {
+            "categorie": "Industrie, BTP et artisanat",
+            "sousCategorie": "Sites industriels, ateliers et production"
+        }
     },
     lieux: {
         // --- LOISIRS, SPORTS, JARDINS ET LIEUX TOURISTIQUES (15 lieux) ---
