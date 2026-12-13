@@ -1314,13 +1314,22 @@ function showPlaces(places,title,trackHistory = true) {
 
 
 /* RECHERCHE DANS TOUS LES LIEUX DE LA VILLE */
-function searchPlaces() {
+
+/* RECHERCHE DANS TOUS LES LIEUX DE LA VILLE */
+function searchPlaces(trackHistory = true) {
   const query = normalize($("searchInput").value);
 
   if (!query) {
     showCategories();
     return;
   }
+
+  const etaitRecherche = state.view === "search";
+
+  state.view = "search";
+  state.listTitle = "Résultats de recherche";
+  state.category = null;
+  state.subcategory = null;
 
   const matches = state.allPlaces.filter(place =>
     normalize(place.name).includes(query) ||
@@ -1364,7 +1373,12 @@ function searchPlaces() {
   $("totalCount").textContent =
     matches.length.toLocaleString("fr-FR") + " résultat(s)" +
     (matches.length > 300 ? " — 300 premiers affichés" : "");
+
+  if (trackHistory) {
+    enregistrerNavigation(etaitRecherche);
+  }
 }
+
 
 /* ÉVÉNEMENTS */
 $("citySelect").addEventListener("change",event => {
