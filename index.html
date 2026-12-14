@@ -488,29 +488,63 @@
 <p id="resumeTrajetTarif"
     style="font-size:13px; color:#555;"></p>
 
-            <form id="formPropositionTarif">
-                <input type="hidden" name="type_proposition" id="typePropositionTarif">
-                <input type="hidden" name="ville" id="villePropositionTarif">
-                <input type="hidden" name="depart" id="departPropositionTarif">
-                <input type="hidden" name="arrivee" id="arriveePropositionTarif">
+            
+<form id="formPropositionTarif">
+    <input type="hidden" name="type_proposition" id="typePropositionTarif">
+    <input type="hidden" name="ville" id="villePropositionTarif">
+    <input type="hidden" name="depart" id="departPropositionTarif">
+    <input type="hidden" name="arrivee" id="arriveePropositionTarif">
+    <input type="hidden" name="submission_id" id="submissionIdTarif">
 
-                <label for="propositionMoto">🏍️ Tarif Moto (FCFA) :</label>
-                <input type="number" id="propositionMoto" name="tarif_moto"
-                    min="0" step="50" placeholder="Ex : 500">
+    <label for="typeTrajetProposition">Type de trajet :</label>
+    <select id="typeTrajetProposition" name="type_trajet" required
+        style="width:100%; padding:10px; margin-bottom:10px;">
+        <option value="AllerSimple">Aller simple</option>
+        <option value="AllerRetour">Aller-retour</option>
+    </select>
 
-                <label for="propositionTaxi">🚖 Tarif Taxi (FCFA) :</label>
-                <input type="number" id="propositionTaxi" name="tarif_taxi"
-                    min="0" step="50" placeholder="Ex : 700" required>
+    <div id="champsAllerSimple">
+        <strong>Tarifs pour l'aller simple</strong>
 
-                <button type="submit" id="btnEnvoyerTarif"
-                    style="background:#2874a6; margin-top:10px;">
-                    Envoyer ma proposition
-                </button>
+        <label for="motoAller">🏍️ Moto — Aller (FCFA) :</label>
+        <input type="number" id="motoAller" name="moto_aller"
+            min="0" step="50" placeholder="Ex : 500">
 
-                <div id="statutPropositionTarif"
-                    style="display:none; font-size:13px; font-weight:bold; margin-top:8px; text-align:center;">
-                </div>
-            </form>
+        <label for="taxiAller">🚖 Taxi — Aller (FCFA) :</label>
+        <input type="number" id="taxiAller" name="taxi_aller"
+            min="0" step="50" placeholder="Ex : 700">
+
+        <label for="motoRetour">🏍️ Moto — Retour (FCFA) :</label>
+        <input type="number" id="motoRetour" name="moto_retour"
+            min="0" step="50" placeholder="Facultatif">
+
+        <label for="taxiRetour">🚖 Taxi — Retour (FCFA) :</label>
+        <input type="number" id="taxiRetour" name="taxi_retour"
+            min="0" step="50" placeholder="Facultatif">
+    </div>
+
+    <div id="champsAllerRetour" style="display:none; margin-top:12px;">
+        <strong>Tarifs pour l'aller-retour complet</strong>
+
+        <label for="motoAR">🏍️ Moto — Aller-retour (FCFA) :</label>
+        <input type="number" id="motoAR" name="moto_ar"
+            min="0" step="50" placeholder="Ex : 1 000">
+
+        <label for="taxiAR">🚖 Taxi — Aller-retour (FCFA) :</label>
+        <input type="number" id="taxiAR" name="taxi_ar"
+            min="0" step="50" placeholder="Ex : 1 400">
+    </div>
+
+    <button type="submit" id="btnEnvoyerTarif"
+        style="background:#2874a6; margin-top:10px;">
+        Envoyer ma proposition
+    </button>
+
+    <div id="statutPropositionTarif"
+        style="display:none; font-size:13px; font-weight:bold; margin-top:8px; text-align:center;">
+    </div>
+</form>
+            
         </div>
 
 <div id="blocEstime" class="card-tarif card-estime" style="display: none;">
@@ -2089,6 +2123,18 @@ function ouvrirFormulaireTarif() {
 function fermerFormulaireTarif() {
     document.getElementById("formulaireTarifOfficiel").style.display = "none";
 }
+
+// Afficher les champs correspondant au type de trajet.
+document.getElementById("typeTrajetProposition").addEventListener("change", function() {
+    const allerSimple = document.getElementById("champsAllerSimple");
+    const allerRetour = document.getElementById("champsAllerRetour");
+
+    allerSimple.style.display =
+        this.value === "AllerSimple" ? "block" : "none";
+
+    allerRetour.style.display =
+        this.value === "AllerRetour" ? "block" : "none";
+});
 
 document.getElementById("formPropositionTarif").addEventListener("submit", async function(e) {
     e.preventDefault();
