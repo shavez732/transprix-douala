@@ -2147,31 +2147,65 @@ document.getElementById("formPropositionTarif").addEventListener("submit", async
     bouton.innerText = "⏳ Envoi en cours...";
     statut.style.display = "none";
 
+    // Identifiant unique pour éviter les doublons dans Google Sheets.
+    const champId = document.getElementById("submissionIdTarif");
+
+    if (!champId.value) {
+        champId.value = (crypto.randomUUID)
+            ? crypto.randomUUID()
+            : Date.now() + "-" + Math.random().toString(36).slice(2);
+    }
+
+    const donnees = new FormData(formulaire);
+    let emailOK = false;
+    let receptionTransmise = false;
+
+    // 1. Envoi à Formspree : les notifications e-mail sont conservées.
     try {
         const reponse = await fetch("https://formspree.io/f/xgawglkj", {
             method: "POST",
-            body: new FormData(formulaire),
+            body: donnees,
             headers: { "Accept": "application/json" }
         });
 
-        statut.style.display = "block";
-
-        if (reponse.ok) {
-            statut.style.color = "#27ae60";
-            statut.innerText =
-                "✅ Merci ! Votre proposition a été envoyée pour vérification.";
-
-            formulaire.reset();
-        } else {
-            statut.style.color = "#e74c3c";
-            statut.innerText = "❌ Erreur lors de l'envoi. Réessayez.";
-        }
-
+        emailOK = reponse.ok;
     } catch (erreur) {
-        statut.style.display = "block";
+        console.error("Erreur Formspree :", erreur);
+    }
+
+    // 2. Envoi à Google Apps Script pour enregistrer dans Google Sheets.
+    try {
+        const parametres = new URLSearchParams(donnees);
+
+        await fetch("https://script.google.com/macros/s/AKfycbyJMKRRZv5jyWiOCRZa-kekYy1BVplmHY7x7MPbpGsXxY65zojP64yf3OJQ0aHRYfhM/exec", {
+            method: "POST",
+            mode: "no-cors",
+            body: parametres
+        });
+
+        receptionTransmise = true;
+    } catch (erreur) {
+        console.error("Erreur Réception Google :", erreur);
+    }
+
+    statut.style.display = "block";
+
+    if (emailOK && receptionTransmise) {
+        statut.style.color = "#27ae60";
+        statut.innerText =
+            "✅ Proposition transmise. Merci ! Elle sera vérifiée avant validation.";
+
+        formulaire.reset();
+
+    } else if (emailOK && !receptionTransmise) {
+        statut.style.color = "#e67e22";
+        statut.innerText =
+            "⚠️ E-mail envoyé, mais transmission à la base centrale non confirmée. Réessayez.";
+
+    } else {
         statut.style.color = "#e74c3c";
         statut.innerText =
-            "❌ Connexion impossible. Vérifiez votre Internet.";
+            "❌ Envoi non confirmé. Vérifiez votre connexion et réessayez.";
     }
 
     bouton.disabled = false;
