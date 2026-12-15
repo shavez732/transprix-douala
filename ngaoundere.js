@@ -37,7 +37,7 @@ var configNgaoundere = {
         "camrail partenaire": { lat: 7.3384201, lon: 13.5897033 },
         "golbal voyage": { lat: 7.3381718, lon: 13.5875585 },
         "national voyage": { lat: 7.3382691, lon: 13.5871344 },
-        // --- MARCHÉS, COMMERCES, SUPERMARCHÉS ET ESPACES COMMERCIAUX (38 lieux) ---
+        // --- MARCHÉS, COMMERCES, SUPERMARCHÉS ET ESPACES COMMERCIAUX (37 lieux) ---
         "marhaba (convenience 7.3199018, 13.5752462)": { lat: 7.3199018, lon: 13.5752462 },
         "madam eli": { lat: 7.3223028, lon: 13.5780093 },
         "marché de bamyanga": { lat: 7.2932891, lon: 13.5764599 },
@@ -67,7 +67,6 @@ var configNgaoundere = {
         "oumarou faycal": { lat: 7.2967915, lon: 13.5695658 },
         "saidou": { lat: 7.2968454, lon: 13.5695214 },
         "boulangerie (bakery 7.3183389, 13.5939218)": { lat: 7.3183389, lon: 13.5939218 },
-        "patisserie": { lat: 7.3182909, lon: 13.5946342 },
         "djoudjou thomas": { lat: 7.3224934, lon: 13.5791741 },
         "super marche sodial": { lat: 7.3226983, lon: 13.5792658 },
         "ets a. nziko. sarl": { lat: 7.3196663, lon: 13.5768581 },
@@ -76,7 +75,7 @@ var configNgaoundere = {
         "oumarou (supermarket 7.3239983, 13.5918562)": { lat: 7.3239983, lon: 13.5918562 },
         "souleymanou": { lat: 7.3239282, lon: 13.5923943 },
         "boulangerie le progrès": { lat: 7.3305210, lon: 13.5875526 },
-        // --- RESTAURANTS, BARS, CAFÉS ET RESTAURATION (249 lieux) ---
+        // --- RESTAURANTS, BARS, CAFÉS ET RESTAURATION (248 lieux) ---
         "le pentagone": { lat: 7.3208010, lon: 13.5754430 },
         "marhaba (nightclub 7.3199803, 13.5749864)": { lat: 7.3199803, lon: 13.5749864 },
         "adamaoua loisirs": { lat: 7.3194695, lon: 13.5754853 },
@@ -206,7 +205,6 @@ var configNgaoundere = {
         "figaro bar": { lat: 7.3054955, lon: 13.5990652 },
         "langa elise": { lat: 7.2944854, lon: 13.5894473 },
         "buvette": { lat: 7.3208953, lon: 13.5954198 },
-        "bar": { lat: 7.3184588, lon: 13.5952952 },
         "fadimatou (restaurant 7.3156080, 13.5898900)": { lat: 7.3156080, lon: 13.5898900 },
         "saidou bappa": { lat: 7.3040142, lon: 13.5909600 },
         "cafe resto": { lat: 7.3088407, lon: 13.5906225 },
@@ -342,7 +340,7 @@ var configNgaoundere = {
         "ndelbe (quarter 7.3160556, 13.5595712)": { lat: 7.3160556, lon: 13.5595712 },
         // --- MONTAGNES, SOMMETS ET RELIEFS NATURELS (1 lieux) ---
         "mont ngaoundéré": { lat: 7.3126408, lon: 13.5663472 },
-        // --- ADMINISTRATIONS PUBLIQUES ET INSTITUTIONS (73 lieux) ---
+        // --- ADMINISTRATIONS PUBLIQUES ET INSTITUTIONS (72 lieux) ---
         "customs": { lat: 7.3448520, lon: 13.5796889 },
         "centrale de gestion des attributions de badges moto taxi": { lat: 7.3196331, lon: 13.5800318 },
         "cômité régional olympique et sportif de l'adamaoua": { lat: 7.3188944, lon: 13.5779946 },
@@ -363,7 +361,6 @@ var configNgaoundere = {
         "chefferie traditionnelle 3eme degré": { lat: 7.3155357, lon: 13.5988180 },
         "chefferie de beka": { lat: 7.3100441, lon: 13.5465826 },
         "chefferie de 3è degré de burkina": { lat: 7.3013319, lon: 13.6022069 },
-        "chefferie": { lat: 7.3135615, lon: 13.5964563 },
         "chefferie de rep-yanga": { lat: 7.3306691, lon: 13.6253670 },
         "chefferie 3eme bamyanga 3": { lat: 7.2955392, lon: 13.5760127 },
         "chefferie bamyanga hamadjangui (government 7.2812510, 13.5606647)": { lat: 7.2812510, lon: 13.5606647 },
@@ -554,7 +551,7 @@ var configNgaoundere = {
         // --- MONUMENTS, PATRIMOINE ET SITES HISTORIQUES (2 lieux) ---
         "monument dédié aux soldats morts pour la patrie": { lat: 7.3217317, lon: 13.5742618 },
         "monument du cinquantenaire": { lat: 7.3322218, lon: 13.5648639 },
-        // --- ENTREPRISES, BUREAUX ET TÉLÉCOMMUNICATIONS (17 lieux) ---
+        // --- ENTREPRISES, BUREAUX ET TÉLÉCOMMUNICATIONS (16 lieux) ---
         "mtn": { lat: 7.3213159, lon: 13.5775267 },
         "orange": { lat: 7.3210652, lon: 13.5767215 },
         "direction sotram": { lat: 7.3263599, lon: 13.5871038 },
@@ -571,7 +568,6 @@ var configNgaoundere = {
         "camtel service technique et magasins": { lat: 7.3149909, lon: 13.5754122 },
         "bh compagnie": { lat: 7.3194957, lon: 13.5870593 },
         "station radio crtv - adamaoua": { lat: 7.3144931, lon: 13.5833487 },
-        "eneo": { lat: 7.3287715, lon: 13.5861864 },
         // --- LIEUX DE CULTE ET ÉTABLISSEMENTS RELIGIEUX (210 lieux) ---
         "maison dao": { lat: 7.3667909, lon: 13.5746927 },
         "eflc": { lat: 7.3311971, lon: 13.5769753 },
@@ -907,7 +903,7 @@ var configNgaoundere = {
         "lycée classique de ngaoundéré": { lat: 7.3159320, lon: 13.5744935 },
         "ces bamyanga hamadjangui": { lat: 7.2794981, lon: 13.5642723 },
         "lycée de mardock": { lat: 7.3477565, lon: 13.5672201 },
-        // --- ROUTES, RUES, AVENUES, BOULEVARDS ET PONTS (105 lieux) ---
+        // --- ROUTES, RUES, AVENUES, BOULEVARDS ET PONTS (104 lieux) ---
         "carrefour de la gare": { lat: 7.3375783, lon: 13.5886783 },
         "carrefour tissu": { lat: 7.3257997, lon: 13.5815392 },
         "carrefour 12 poteaux": { lat: 7.3265437, lon: 13.5920458 },
@@ -919,7 +915,6 @@ var configNgaoundere = {
         "carrefour troua mala": { lat: 7.3265712, lon: 13.5851206 },
         "carrefour marché bantaï": { lat: 7.3185585, lon: 13.5942319 },
         "carrefour mecuda": { lat: 7.3200957, lon: 13.5652149 },
-        "carrefour 140": { lat: 7.3216938, lon: 13.5791016 },
         "carrefour jean congo": { lat: 7.3276608, lon: 13.5818240 },
         "carrefour (square 7.3195208, 13.5737008)": { lat: 7.3195208, lon: 13.5737008 },
         "carrefour texaco": { lat: 7.3212837, lon: 13.5838024 },
@@ -1035,7 +1030,7 @@ var configNgaoundere = {
         "mardock (river 7.3218068, 13.5550972)": { lat: 7.3218068, lon: 13.5550972 },
         "mbidjoro (river 7.3418096, 13.5449179)": { lat: 7.3418096, lon: 13.5449179 },
         "mbidjoro (river 7.3461552, 13.5491142)": { lat: 7.3461552, lon: 13.5491142 },
-        // --- SÉCURITÉ, POLICE, SECOURS ET DÉFENSE CIVILE (24 lieux) ---
+        // --- SÉCURITÉ, POLICE, SECOURS ET DÉFENSE CIVILE (23 lieux) ---
         "groupement mobile d'intervention n°9": { lat: 7.3182781, lon: 13.5774802 },
         "commissariat central de ngaoundéré": { lat: 7.3202728, lon: 13.5747410 },
         "gendarmerie nationale ngaoundéré": { lat: 7.3154332, lon: 13.5769149 },
@@ -1046,7 +1041,6 @@ var configNgaoundere = {
         "corps national des sapeurs pompiers": { lat: 7.3094175, lon: 13.5728548 },
         "brigarde de recherche": { lat: 7.3190662, lon: 13.5803110 },
         "poste police de la plate-forme": { lat: 7.3462779, lon: 13.5779777 },
-        "commissariat": { lat: 7.3198265, lon: 13.5750026 },
         "légion gendarmerie adamaoua": { lat: 7.3373308, lon: 13.5680465 },
         "division regionale de la police judiciaire": { lat: 7.3404353, lon: 13.5799015 },
         "gendarmerie nationale 3e region-brigade de mabanga": { lat: 7.3557437, lon: 13.5796653 },
@@ -1121,7 +1115,6 @@ var configNgaoundere = {
         "oumarou faycal": { categorie: "Commerce et distribution", sousCategorie: "Commerce général, marchés et distribution" },
         "saidou": { categorie: "Commerce et distribution", sousCategorie: "Commerce général, marchés et distribution" },
         "boulangerie (bakery 7.3183389, 13.5939218)": { categorie: "Commerce et distribution", sousCategorie: "Commerce général, marchés et distribution" },
-        "patisserie": { categorie: "Commerce et distribution", sousCategorie: "Commerce général, marchés et distribution" },
         "djoudjou thomas": { categorie: "Commerce et distribution", sousCategorie: "Commerce général, marchés et distribution" },
         "super marche sodial": { categorie: "Commerce et distribution", sousCategorie: "Commerce général, marchés et distribution" },
         "ets a. nziko. sarl": { categorie: "Commerce et distribution", sousCategorie: "Commerce général, marchés et distribution" },
@@ -1259,7 +1252,6 @@ var configNgaoundere = {
         "figaro bar": { categorie: "Tourisme, hôtellerie et restauration", sousCategorie: "Restaurants, bars et restauration" },
         "langa elise": { categorie: "Tourisme, hôtellerie et restauration", sousCategorie: "Restaurants, bars et restauration" },
         "buvette": { categorie: "Tourisme, hôtellerie et restauration", sousCategorie: "Restaurants, bars et restauration" },
-        "bar": { categorie: "Tourisme, hôtellerie et restauration", sousCategorie: "Restaurants, bars et restauration" },
         "fadimatou (restaurant 7.3156080, 13.5898900)": { categorie: "Tourisme, hôtellerie et restauration", sousCategorie: "Restaurants, bars et restauration" },
         "saidou bappa": { categorie: "Tourisme, hôtellerie et restauration", sousCategorie: "Restaurants, bars et restauration" },
         "cafe resto": { categorie: "Tourisme, hôtellerie et restauration", sousCategorie: "Restaurants, bars et restauration" },
@@ -1413,7 +1405,6 @@ var configNgaoundere = {
         "chefferie traditionnelle 3eme degré": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Services administratifs, agences et établissements publics" },
         "chefferie de beka": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Services administratifs, agences et établissements publics" },
         "chefferie de 3è degré de burkina": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Services administratifs, agences et établissements publics" },
-        "chefferie": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Services administratifs, agences et établissements publics" },
         "chefferie de rep-yanga": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Services administratifs, agences et établissements publics" },
         "chefferie 3eme bamyanga 3": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Services administratifs, agences et établissements publics" },
         "chefferie bamyanga hamadjangui (government 7.2812510, 13.5606647)": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Services administratifs, agences et établissements publics" },
@@ -1617,7 +1608,6 @@ var configNgaoundere = {
         "camtel service technique et magasins": { categorie: "Commerce et distribution", sousCategorie: "Commerce général, marchés et distribution" },
         "bh compagnie": { categorie: "Services professionnels et conseil", sousCategorie: "Conseil, expertise et services aux entreprises" },
         "station radio crtv - adamaoua": { categorie: "Médias, culture et communication", sousCategorie: "Médias, bibliothèques et équipements culturels" },
-        "eneo": { categorie: "Énergie, eau et environnement", sousCategorie: "Énergie, eau, assainissement et gestion des déchets" },
         "maison dao": { categorie: "Religion et lieux de culte", sousCategorie: "Églises, mosquées et communautés religieuses" },
         "eflc": { categorie: "Religion et lieux de culte", sousCategorie: "Églises, mosquées et communautés religieuses" },
         "eglise catholique de burkina": { categorie: "Religion et lieux de culte", sousCategorie: "Églises, mosquées et communautés religieuses" },
@@ -1957,7 +1947,6 @@ var configNgaoundere = {
         "carrefour troua mala": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes et infrastructures de transport" },
         "carrefour marché bantaï": { categorie: "Commerce et distribution", sousCategorie: "Commerce général, marchés et distribution" },
         "carrefour mecuda": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes et infrastructures de transport" },
-        "carrefour 140": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes et infrastructures de transport" },
         "carrefour jean congo": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes et infrastructures de transport" },
         "carrefour (square 7.3195208, 13.5737008)": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes et infrastructures de transport" },
         "carrefour texaco": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes et infrastructures de transport" },
@@ -2082,7 +2071,6 @@ var configNgaoundere = {
         "corps national des sapeurs pompiers": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Sécurité, police et justice" },
         "brigarde de recherche": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Sécurité, police et justice" },
         "poste police de la plate-forme": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Sécurité, police et justice" },
-        "commissariat": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Sécurité, police et justice" },
         "légion gendarmerie adamaoua": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Sécurité, police et justice" },
         "division regionale de la police judiciaire": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Sécurité, police et justice" },
         "gendarmerie nationale 3e region-brigade de mabanga": { categorie: "Énergie, eau et environnement", sousCategorie: "Cours d’eau et plans d’eau" },

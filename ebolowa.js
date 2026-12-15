@@ -99,9 +99,8 @@ var configEbolowa = {
         "bicec": { lat: 2.9206723, lon: 11.1507103 },
         "express exchange": { lat: 2.9112081, lon: 11.1492284 },
         "express union (2.9108424, 11.1486070)": { lat: 2.9108424, lon: 11.1486070 },
-        // --- BIBLIOTHÈQUES ET LIEUX CULTURELS (3 lieux) ---
+        // --- BIBLIOTHÈQUES ET LIEUX CULTURELS (2 lieux) ---
         "centre biblique": { lat: 2.9058259, lon: 11.1500793 },
-        "bibliothèque": { lat: 2.9177733, lon: 11.1656481 },
         "alliance biblique du cameroun": { lat: 2.9173687, lon: 11.1447141 },
         // --- CENTRES COMMUNAUTAIRES ET ÉQUIPEMENTS COLLECTIFS (2 lieux) ---
         "salle de fêtes du cra": { lat: 2.9277663, lon: 11.1548497 },
@@ -211,11 +210,10 @@ var configEbolowa = {
         "gymnase du lycee classique et moderne d'ebolowa": { lat: 2.9183306, lon: 11.1663801 },
         "piscine du lycee classique et moderne d'ebolowa": { lat: 2.9185870, lon: 11.1664579 },
         "stade de football du seminaire": { lat: 2.9379451, lon: 11.1330610 },
-        // --- MARCHÉS, COMMERCES ET ESPACES COMMERCIAUX (8 lieux) ---
+        // --- MARCHÉS, COMMERCES ET ESPACES COMMERCIAUX (7 lieux) ---
         "sans rival tchoffo sarl": { lat: 2.9144315, lon: 11.1663566 },
         "provenderie centrale": { lat: 2.9128578, lon: 11.1688125 },
         "osm enstp": { lat: 2.9135519, lon: 11.1685507 },
-        "marché": { lat: 2.9206461, lon: 11.1525020 },
         "boulangerie deli": { lat: 2.9071700, lon: 11.1494688 },
         "marché mvila": { lat: 2.9006941, lon: 11.1510546 },
         "marché oyenga": { lat: 2.9247074, lon: 11.1510896 },
@@ -316,13 +314,10 @@ var configEbolowa = {
         "pharmacie samba": { lat: 2.9102870, lon: 11.1488866 },
         // --- SERVICES DIPLOMATIQUES (1 lieux) ---
         "consulat de guinée equatorial": { lat: 2.9174424, lon: 11.1448670 },
-        // --- STATIONS-SERVICE ET DISTRIBUTION DE CARBURANT (6 lieux) ---
-        "tradex": { lat: 2.9068720, lon: 11.1492200 },
+        // --- STATIONS-SERVICE ET DISTRIBUTION DE CARBURANT (3 lieux) ---
         "mrs nko'ovos": { lat: 2.9182473, lon: 11.1525881 },
-        "oilibya": { lat: 2.9189961, lon: 11.1518863 },
         "tradex ebolowa": { lat: 2.9198071, lon: 11.1522621 },
         "mrs": { lat: 2.9201760, lon: 11.1515213 },
-        "total": { lat: 2.9197649, lon: 11.1517889 },
         // --- SÉCURITÉ, POLICE, GENDARMERIE ET DÉFENSE (14 lieux) ---
         "centre de secours d’ebolowa": { lat: 2.9226539, lon: 11.1708684 },
         "sécurité militaire du sud": { lat: 2.9245943, lon: 11.1712695 },
@@ -466,7 +461,6 @@ var configEbolowa = {
         "express exchange": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, crédit et services de paiement" },
         "express union (2.9108424, 11.1486070)": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, crédit et services de paiement" },
         "centre biblique": { categorie: "Médias, culture et communication", sousCategorie: "Médias, bibliothèques et équipements culturels" },
-        "bibliothèque": { categorie: "Médias, culture et communication", sousCategorie: "Médias, bibliothèques et équipements culturels" },
         "alliance biblique du cameroun": { categorie: "Médias, culture et communication", sousCategorie: "Médias, bibliothèques et équipements culturels" },
         "salle de fêtes du cra": { categorie: "Tourisme, hôtellerie et restauration", sousCategorie: "Espaces événementiels et salles de réception" },
         "atipad": { categorie: "ONG, coopération et développement", sousCategorie: "ONG, associations et organisations de développement" },
@@ -573,7 +567,6 @@ var configEbolowa = {
         "sans rival tchoffo sarl": { categorie: "Commerce et distribution", sousCategorie: "Commerce général, marchés et distribution" },
         "provenderie centrale": { categorie: "Commerce et distribution", sousCategorie: "Commerce général, marchés et distribution" },
         "osm enstp": { categorie: "Commerce et distribution", sousCategorie: "Commerce général, marchés et distribution" },
-        "marché": { categorie: "Commerce et distribution", sousCategorie: "Commerce général, marchés et distribution" },
         "boulangerie deli": { categorie: "Commerce et distribution", sousCategorie: "Commerce général, marchés et distribution" },
         "marché mvila": { categorie: "Commerce et distribution", sousCategorie: "Commerce général, marchés et distribution" },
         "marché oyenga": { categorie: "Commerce et distribution", sousCategorie: "Commerce général, marchés et distribution" },
@@ -669,12 +662,9 @@ var configEbolowa = {
         "centre hospitalier régional d'ebolowa": { categorie: "Santé et action sanitaire", sousCategorie: "Soins, services médicaux et santé spécialisée" },
         "pharmacie samba": { categorie: "Santé et action sanitaire", sousCategorie: "Soins, services médicaux et santé spécialisée" },
         "consulat de guinée equatorial": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Services administratifs, agences et établissements publics" },
-        "tradex": { categorie: "Énergie, eau et environnement", sousCategorie: "Distribution de carburants et produits pétroliers" },
         "mrs nko'ovos": { categorie: "Énergie, eau et environnement", sousCategorie: "Distribution de carburants et produits pétroliers" },
-        "oilibya": { categorie: "Énergie, eau et environnement", sousCategorie: "Distribution de carburants et produits pétroliers" },
         "tradex ebolowa": { categorie: "Énergie, eau et environnement", sousCategorie: "Distribution de carburants et produits pétroliers" },
         "mrs": { categorie: "Énergie, eau et environnement", sousCategorie: "Distribution de carburants et produits pétroliers" },
-        "total": { categorie: "Énergie, eau et environnement", sousCategorie: "Distribution de carburants et produits pétroliers" },
         "centre de secours d’ebolowa": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Sécurité, police et justice" },
         "sécurité militaire du sud": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Sécurité, police et justice" },
         "tribunals militaire": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Justice et institutions judiciaires" },

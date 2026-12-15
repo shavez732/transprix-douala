@@ -16,10 +16,9 @@ var configMaroua = {
         return { moto: 1500, taxi: 1500 };
     },
     lieux: {
-        // --- LOISIRS, SPORTS, JARDINS ET LIEUX TOURISTIQUES (19 lieux) ---
+        // --- LOISIRS, SPORTS, JARDINS ET LIEUX TOURISTIQUES (18 lieux) ---
         "centre artisanal": { lat: 10.6035134, lon: 14.3302253 },
         "carrefour djarma": { lat: 10.5935674, lon: 14.3146697 },
-        "car": { lat: 10.5723290, lon: 14.2790231 },
         "stade lamido yaya dairou": { lat: 10.5901115, lon: 14.3272234 },
         "jardin publique": { lat: 10.5889588, lon: 14.3068966 },
         "stade de foot du lycée de domayo": { lat: 10.5839183, lon: 14.3056995 },
@@ -408,7 +407,7 @@ var configMaroua = {
         "feicom": { lat: 10.5868780, lon: 14.2932361 },
         "salle polyvalente de maroua": { lat: 10.5964459, lon: 14.3182612 },
         "centre de promotion de la femme et de la famille de maroua": { lat: 10.6089049, lon: 14.3428235 },
-        // --- ÉCOLES, ENSEIGNEMENT PRIMAIRE ET FORMATION (101 lieux) ---
+        // --- ÉCOLES, ENSEIGNEMENT PRIMAIRE ET FORMATION (100 lieux) ---
         "abou dawoud": { lat: 10.6043218, lon: 14.3413972 },
         "iss": { lat: 10.5862661, lon: 14.3023475 },
         "ip": { lat: 10.5878366, lon: 14.2948413 },
@@ -443,7 +442,6 @@ var configMaroua = {
         "enieg (school 10.60889, 14.34134)": { lat: 10.6088922, lon: 14.3413385 },
         "enieg (school 10.60832, 14.35542)": { lat: 10.6083223, lon: 14.3554160 },
         "ecole coranique (school 10.61154, 14.34770)": { lat: 10.6115424, lon: 14.3477005 },
-        "ecole franco arabe": { lat: 10.6044118, lon: 14.3544954 },
         "ecole maternelle d'application (school 10.60062, 14.33632)": { lat: 10.6006238, lon: 14.3363173 },
         "ecole maternelle et primaire billenguue": { lat: 10.6042903, lon: 14.3380453 },
         "ecole maternelle notre dame de l'assomption": { lat: 10.6011112, lon: 14.3383856 },
@@ -683,14 +681,12 @@ var configMaroua = {
         "hotel nossono": { lat: 10.5965035, lon: 14.3393623 },
         "hotel maroua palace": { lat: 10.6107206, lon: 14.3328616 },
         "hôtel dream lane city": { lat: 10.6052325, lon: 14.3630503 },
-        // --- STATIONS-SERVICE ET CARBURANT (7 lieux) ---
+        // --- STATIONS-SERVICE ET CARBURANT (5 lieux) ---
         "station shel": { lat: 10.6021112, lon: 14.3444284 },
         "total maroua 1": { lat: 10.5875678, lon: 14.3064850 },
         "tradex (fuel 10.58901, 14.31379)": { lat: 10.5890104, lon: 14.3137857 },
         "tradex (fuel 10.59762, 14.33752)": { lat: 10.5976233, lon: 14.3375180 },
         "comoco": { lat: 10.6054349, lon: 14.3341820 },
-        "oilibya": { lat: 10.6017886, lon: 14.3361670 },
-        "total 2": { lat: 10.6054461, lon: 14.3329035 },
         // --- BIBLIOTHÈQUES, CULTURE ET ÉQUIPEMENTS COMMUNAUTAIRES (2 lieux) ---
         "djabbama": { lat: 10.5926128, lon: 14.3147005 },
         "alliance biblique du cameroun": { lat: 10.5940565, lon: 14.3172817 },
@@ -856,7 +852,7 @@ var configMaroua = {
         "mayo tsanaga (river 10.60604, 14.43217)": { lat: 10.6060363, lon: 14.4321662 },
         "mayo tsanaga (river 10.56061, 14.22053)": { lat: 10.5606141, lon: 14.2205258 },
         "mayo tchanaga ou férèngo": { lat: 10.6336903, lon: 14.3278564 },
-        // --- SÉCURITÉ, POLICE, SECOURS ET DÉFENSE CIVILE (25 lieux) ---
+        // --- SÉCURITÉ, POLICE, SECOURS ET DÉFENSE CIVILE (24 lieux) ---
         "commisariat du 3 éme": { lat: 10.6099933, lon: 14.3587379 },
         "etat major": { lat: 10.5949948, lon: 14.3042646 },
         "commissariat centrale": { lat: 10.5933384, lon: 14.3135141 },
@@ -880,7 +876,6 @@ var configMaroua = {
         "brigade terre de douggoï": { lat: 10.6136055, lon: 14.3568726 },
         "brigarde de recherche": { lat: 10.6033072, lon: 14.3393727 },
         "commissariat de sécurité du 2éme": { lat: 10.6097281, lon: 14.3265248 },
-        "gendarmerie": { lat: 10.6035856, lon: 14.3374405 },
         "centre de secours de maroua-dougoï": { lat: 10.6038666, lon: 14.3404780 },
         // --- UNIVERSITÉS ET ENSEIGNEMENT SUPÉRIEUR (3 lieux) ---
         "université de maroua - campus de kongola": { lat: 10.6405673, lon: 14.4145376 },
@@ -890,7 +885,7 @@ var configMaroua = {
         "tribunal militaire de maroua": { lat: 10.5901958, lon: 14.3043376 },
         "etude maitre ngainssom denis huissier de justice": { lat: 10.5949952, lon: 14.3265957 },
         "palais de justice": { lat: 10.5990722, lon: 14.3171095 },
-        // --- ZONES INDUSTRIELLES, ENTREPRISES ET SITES DE PRODUCTION (14 lieux) ---
+        // --- ZONES INDUSTRIELLES, ENTREPRISES ET SITES DE PRODUCTION (13 lieux) ---
         "egrénage": { lat: 10.5874900, lon: 14.3152935 },
         "giz": { lat: 10.5901136, lon: 14.3149821 },
         "interprofession national des cuirs et fléeaux du cameroun": { lat: 10.5847510, lon: 14.3092265 },
@@ -898,17 +893,15 @@ var configMaroua = {
         "société industrielle de transformation de fruits": { lat: 10.5858598, lon: 14.3091348 },
         "sté industrielle de production des matériaux de construction et d'articles divers": { lat: 10.5866120, lon: 14.3093394 },
         "camerounaise des eaux": { lat: 10.5877792, lon: 14.3043235 },
-        "eneo": { lat: 10.6010579, lon: 14.3133806 },
         "gtr": { lat: 10.6028954, lon: 14.3130936 },
         "société technique et commerciale du cameroun": { lat: 10.5959461, lon: 14.2981399 },
         "ets sanavaya": { lat: 10.5946235, lon: 14.3265655 },
         "sahel water sanitation and environment": { lat: 10.5925024, lon: 14.3314978 },
         "forteq": { lat: 10.6113342, lon: 14.3507424 },
         "hysacam": { lat: 10.5847627, lon: 14.2928730 },
-        // --- CIMETIÈRES ET LIEUX FUNÉRAIRES (3 lieux) ---
+        // --- CIMETIÈRES ET LIEUX FUNÉRAIRES (2 lieux) ---
         "cimetière de wouro tchédé": { lat: 10.5846235, lon: 14.2754392 },
         "cimetière de maroua": { lat: 10.5881439, lon: 14.3238057 },
-        "cimetiére": { lat: 10.6033831, lon: 14.3427889 },
         // --- INFRASTRUCTURES TECHNIQUES ET ÉNERGÉTIQUES (2 lieux) ---
         "centrale thermique de maroua": { lat: 10.6265201, lon: 14.3374277 },
         "centrale solaire de maroua": { lat: 10.6447271, lon: 14.3465405 },
@@ -916,7 +909,6 @@ var configMaroua = {
     classificationEntreprises: {
         "centre artisanal": { categorie: "Loisirs, sport et espaces verts", sousCategorie: "Équipements sportifs, parcs et lieux de loisirs" },
         "carrefour djarma": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes et infrastructures de transport" },
-        "car": { categorie: "Loisirs, sport et espaces verts", sousCategorie: "Parcs, équipements sportifs et patrimoine" },
         "stade lamido yaya dairou": { categorie: "Loisirs, sport et espaces verts", sousCategorie: "Équipements sportifs, parcs et lieux de loisirs" },
         "jardin publique": { categorie: "Loisirs, sport et espaces verts", sousCategorie: "Équipements sportifs, parcs et lieux de loisirs" },
         "stade de foot du lycée de domayo": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement secondaire et technique" },
@@ -1333,7 +1325,6 @@ var configMaroua = {
         "enieg (school 10.60889, 14.34134)": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement préscolaire et primaire" },
         "enieg (school 10.60832, 14.35542)": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement préscolaire et primaire" },
         "ecole coranique (school 10.61154, 14.34770)": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement préscolaire et primaire" },
-        "ecole franco arabe": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement préscolaire et primaire" },
         "ecole maternelle d'application (school 10.60062, 14.33632)": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement préscolaire et primaire" },
         "ecole maternelle et primaire billenguue": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement préscolaire et primaire" },
         "ecole maternelle notre dame de l'assomption": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement préscolaire et primaire" },
@@ -1573,8 +1564,6 @@ var configMaroua = {
         "tradex (fuel 10.58901, 14.31379)": { categorie: "Énergie, eau et environnement", sousCategorie: "Distribution de carburants et produits pétroliers" },
         "tradex (fuel 10.59762, 14.33752)": { categorie: "Énergie, eau et environnement", sousCategorie: "Distribution de carburants et produits pétroliers" },
         "comoco": { categorie: "Énergie, eau et environnement", sousCategorie: "Distribution de carburants et produits pétroliers" },
-        "oilibya": { categorie: "Énergie, eau et environnement", sousCategorie: "Distribution de carburants et produits pétroliers" },
-        "total 2": { categorie: "Énergie, eau et environnement", sousCategorie: "Distribution de carburants et produits pétroliers" },
         "djabbama": { categorie: "Médias, culture et communication", sousCategorie: "Médias, bibliothèques et équipements culturels" },
         "alliance biblique du cameroun": { categorie: "Médias, culture et communication", sousCategorie: "Médias, bibliothèques et équipements culturels" },
         "unhouse": { categorie: "Médias, culture et communication", sousCategorie: "Médias, bibliothèques et équipements culturels" },
@@ -1756,7 +1745,6 @@ var configMaroua = {
         "brigade terre de douggoï": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Sécurité, police et justice" },
         "brigarde de recherche": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Sécurité, police et justice" },
         "commissariat de sécurité du 2éme": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Sécurité, police et justice" },
-        "gendarmerie": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Sécurité, police et justice" },
         "centre de secours de maroua-dougoï": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Sécurité, police et justice" },
         "université de maroua - campus de kongola": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement supérieur, formation et recherche" },
         "université de maroua cours de nkalbassou": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement supérieur, formation et recherche" },
@@ -1771,7 +1759,6 @@ var configMaroua = {
         "société industrielle de transformation de fruits": { categorie: "Industrie, BTP et artisanat", sousCategorie: "Industrie, production et transformation" },
         "sté industrielle de production des matériaux de construction et d'articles divers": { categorie: "Industrie, BTP et artisanat", sousCategorie: "Industrie, production et transformation" },
         "camerounaise des eaux": { categorie: "Énergie, eau et environnement", sousCategorie: "Énergie, eau, assainissement et gestion des déchets" },
-        "eneo": { categorie: "Énergie, eau et environnement", sousCategorie: "Énergie, eau, assainissement et gestion des déchets" },
         "gtr": { categorie: "Industrie, BTP et artisanat", sousCategorie: "Industrie, production et transformation" },
         "société technique et commerciale du cameroun": { categorie: "Services professionnels et conseil", sousCategorie: "Conseil, expertise et services aux entreprises" },
         "ets sanavaya": { categorie: "Services professionnels et conseil", sousCategorie: "Conseil, expertise et services aux entreprises" },
@@ -1780,7 +1767,6 @@ var configMaroua = {
         "hysacam": { categorie: "Industrie, BTP et artisanat", sousCategorie: "Industrie, production et transformation" },
         "cimetière de wouro tchédé": { categorie: "Services funéraires et lieux de mémoire", sousCategorie: "Services funéraires et cimetières" },
         "cimetière de maroua": { categorie: "Services funéraires et lieux de mémoire", sousCategorie: "Services funéraires et cimetières" },
-        "cimetiére": { categorie: "Services funéraires et lieux de mémoire", sousCategorie: "Services funéraires et cimetières" },
         "centrale thermique de maroua": { categorie: "Énergie, eau et environnement", sousCategorie: "Énergie, eau, assainissement et gestion des déchets" },
         "centrale solaire de maroua": { categorie: "Énergie, eau et environnement", sousCategorie: "Énergie, eau, assainissement et gestion des déchets" },
     }
