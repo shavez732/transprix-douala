@@ -2170,33 +2170,35 @@ document.getElementById("formPropositionTarif").addEventListener("submit", async
     let emailOK = false;
     let receptionTransmise = false;
 
-    // 1. Envoi à Formspree : les notifications e-mail sont conservées.
-    try {
-        const reponse = await fetch("https://formspree.io/f/xgawglkj", {
-            method: "POST",
-            body: donnees,
-            headers: { "Accept": "application/json" }
-        });
+    
+    // Envoi simultané à Formspree et à Google Apps Script.
+    const parametres = new URLSearchParams(donnees);
 
+    const envoiEmail = fetch("https://formspree.io/f/xgawglkj", {
+        method: "POST",
+        body: donnees,
+        headers: { "Accept": "application/json" }
+    }).then(reponse => {
         emailOK = reponse.ok;
-    } catch (erreur) {
+    }).catch(erreur => {
         console.error("Erreur Formspree :", erreur);
-    }
+    });
 
-    // 2. Envoi à Google Apps Script pour enregistrer dans Google Sheets.
-    try {
-        const parametres = new URLSearchParams(donnees);
-
-        await fetch("https://script.google.com/macros/s/AKfycbw8VrH3aprNVksQwnTWCP79_wykLx4-1pSM9LOiLjckcAooqSWBzP3Tisfk6cBHgvpV/exec", {
+    const envoiReception = fetch(
+        "https://script.google.com/macros/s/AKfycbw8VrH3aprNVksQwnTWCP79_wykLx4-1pSM9LOiLjckcAooqSWBzP3Tisfk6cBHgvpV/exec",
+        {
             method: "POST",
             mode: "no-cors",
             body: parametres
-        });
-
+        }
+    ).then(() => {
         receptionTransmise = true;
-    } catch (erreur) {
+    }).catch(erreur => {
         console.error("Erreur Réception Google :", erreur);
-    }
+    });
+
+    await Promise.all([envoiEmail, envoiReception]);
+
 
     statut.style.display = "block";
 
