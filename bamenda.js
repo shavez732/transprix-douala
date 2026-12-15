@@ -17,1571 +17,400 @@ var configBamenda = {
         return { moto: 1500, taxi: 1500 };
     },
     classificationEntreprises: {
-        "municipal stadium": {
-            "categorie": "Loisirs, sport et espaces verts",
-            "sousCategorie": "Équipements sportifs et terrains de sport"
-        },
-        "centre de sport": {
-            "categorie": "Loisirs, sport et espaces verts",
-            "sousCategorie": "Équipements sportifs et terrains de sport"
-        },
-        "cs bayelle soccer field": {
-            "categorie": "Loisirs, sport et espaces verts",
-            "sousCategorie": "Équipements sportifs et terrains de sport"
-        },
-        "ntumazah hill": {
-            "categorie": "Loisirs, sport et espaces verts",
-            "sousCategorie": "Parcs, jardins et sites naturels de loisirs"
-        },
-        "bois ville": {
-            "categorie": "Loisirs, sport et espaces verts",
-            "sousCategorie": "Parcs, jardins et sites naturels de loisirs"
-        },
-        "Atugolah Synthetic Turf Stadium Bamenda I Cameroon": {
-            "categorie": "Loisirs, sport et espaces verts",
-            "sousCategorie": "Équipements sportifs et terrains de sport"
-        },
-        "Yong Sports Academy Complex Mile 5 Nkwen Bamenda Cameroon": {
-            "categorie": "Loisirs, sport et espaces verts",
-            "sousCategorie": "Équipements sportifs et terrains de sport"
-        },
-        "Abongphen Cave Kedjom Keku Cameroon": {
-            "categorie": "Loisirs, sport et espaces verts",
-            "sousCategorie": "Parcs, jardins et sites naturels de loisirs"
-        },
-        "Mankon Sacred Forest Bamenda Cameroon": {
-            "categorie": "Loisirs, sport et espaces verts",
-            "sousCategorie": "Parcs, jardins et sites naturels de loisirs"
-        },
-        "Bafut Ngemba Forest Reserve Santa Cameroon": {
-            "categorie": "Loisirs, sport et espaces verts",
-            "sousCategorie": "Parcs, jardins et sites naturels de loisirs"
-        },
-        "Sabga Escarpment Viewpoint Cameroon": {
-            "categorie": "Loisirs, sport et espaces verts",
-            "sousCategorie": "Loisirs, tourisme et attractions"
-        },
-        "Sananga Scenic Spot Bamenda Cameroon": {
-            "categorie": "Loisirs, sport et espaces verts",
-            "sousCategorie": "Loisirs, tourisme et attractions"
-        },
-        "vatican express": {
-            "categorie": "Transport, voyages et logistique",
-            "sousCategorie": "Transport et services de mobilité"
-        },
-        "amour mezam company ltd": {
-            "categorie": "Transport, voyages et logistique",
-            "sousCategorie": "Transport et services de mobilité"
-        },
-        "nkwen park": {
-            "categorie": "Transport, voyages et logistique",
-            "sousCategorie": "Transport et services de mobilité"
-        },
-        "psalms 23": {
-            "categorie": "Transport, voyages et logistique",
-            "sousCategorie": "Transport et services de mobilité"
-        },
-        "agence mondial express - motel": {
-            "categorie": "Transport, voyages et logistique",
-            "sousCategorie": "Transport et services de mobilité"
-        },
-        "Guaranti Express Bus Station Food Market Road Bamenda Cameroon": {
-            "categorie": "Transport, voyages et logistique",
-            "sousCategorie": "Gares routières et transport terrestre"
-        },
-        "Nso Boyz Express Mile 4 Nkwen Bamenda Cameroon": {
-            "categorie": "Transport, voyages et logistique",
-            "sousCategorie": "Transport et services de mobilité"
-        },
-        "bamenda city main market": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Marchés et halles commerciales"
-        },
-        "bamenda food market": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Marchés et halles commerciales"
-        },
-        "market (santa)": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Marchés et halles commerciales"
-        },
-        "mile 4 market": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Marchés et halles commerciales"
-        },
-        "nkwen market": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Marchés et halles commerciales"
-        },
-        "mr baker (boulangerie)": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Commerces, boutiques et centres commerciaux"
-        },
-        "njeiforbi (boulangerie)": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Commerces, boutiques et centres commerciaux"
-        },
-        "bonjour (supérette)": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Commerces, boutiques et centres commerciaux"
-        },
-        "Mbachongwa Food Market Bamenda Cameroon": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Marchés et halles commerciales"
-        },
-        "marche de mile 8 (muwatsu park)": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Marchés et halles commerciales"
-        },
-        "samba market": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Marchés et halles commerciales"
-        },
-        "njeiforbi supermarket bakery": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Marchés et halles commerciales"
-        },
-        "keth shopping complex": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Commerces, boutiques et centres commerciaux"
-        },
-        "E-Square Plaza Bamenda Cameroon": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Commerces, boutiques et centres commerciaux"
-        },
-        "Khobey Business Center Bamenda Cameroon": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Commerces, boutiques et centres commerciaux"
-        },
-        "COPIMAN Express Longrich Stockist Shopping Centre Bamenda Cameroon": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Commerces, boutiques et centres commerciaux"
-        },
-        "Agroshopping Enterprise Bamenda Cameroon": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Commerces, boutiques et centres commerciaux"
-        },
-        "Akumawah Shopping Center Bamenda Cameroon": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Commerces, boutiques et centres commerciaux"
-        },
-        "marche de ntarinkon (site food market)": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Marchés et halles commerciales"
-        },
-        "Mankon Livestock Market Bamenda Cameroon": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Marchés et halles commerciales"
-        },
-        "oscar shop bamenda": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Commerces, boutiques et centres commerciaux"
-        },
-        "menda shopping complex": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Commerces, boutiques et centres commerciaux"
-        },
-        "kobi plaza building": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Commerces, boutiques et centres commerciaux"
-        },
-        "tassa business center": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Commerces, boutiques et centres commerciaux"
-        },
-        "new simplicity building": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Commerces, boutiques et centres commerciaux"
-        },
-        "kenwood business center": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Commerces, boutiques et centres commerciaux"
-        },
-        "911 mini supermarket": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Marchés et halles commerciales"
-        },
-        "Amsterdam Shopping Center Bamenda Cameroon": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Commerces, boutiques et centres commerciaux"
-        },
-        "Friendship Business Centre FBC Bamenda Cameroon": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Commerces, boutiques et centres commerciaux"
-        },
-        "Roger GPS Shop Bamenda Cameroon": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Commerces, boutiques et centres commerciaux"
-        },
-        "Mish Fashion Boutique Bamenda Cameroon": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Commerces, boutiques et centres commerciaux"
-        },
-        "Mile 4 Subsidiary Market Bamenda Cameroon": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Marchés et halles commerciales"
-        },
-        "Muwatsu Market Mile 8 Mankon Bamenda": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Marchés et halles commerciales"
-        },
-        "Commercial Avenue Bamenda Cameroon": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Commerces, boutiques et centres commerciaux"
-        },
-        "tarikum market strit": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Marchés et halles commerciales"
-        },
-        "marche interne de vatican express": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Marchés et halles commerciales"
-        },
-        "marche interne de guaranti express": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Marchés et halles commerciales"
-        },
-        "marche interne de moghamo express": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Marchés et halles commerciales"
-        },
-        "marche interne de mondial express": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Marchés et halles commerciales"
-        },
-        "marche interne de nso boyz express": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Marchés et halles commerciales"
-        },
-        "marche interne de symbol of unity express": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Marchés et halles commerciales"
-        },
-        "Amour Mezam Express Market Bamenda Cameroon": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Marchés et halles commerciales"
-        },
-        "Bamenda Regional Handicraft Village Mile 4 Nkwen": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Commerces, boutiques et centres commerciaux"
-        },
-        "Bafut Central Market": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Marchés et halles commerciales"
-        },
-        "prescafé": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Cafés, boulangeries et pâtisseries"
-        },
-        "bamenda handicraft cooperative restaurant": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Restaurants et restauration"
-        },
-        "black & white snack bar": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Bars et établissements de nuit"
-        },
-        "new century": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Restaurants et restauration"
-        },
-        "metropole restaurant": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Restaurants et restauration"
-        },
-        "mother care cafe restaurant": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Cafés, boulangeries et pâtisseries"
-        },
-        "the place lounge": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Bars et établissements de nuit"
-        },
-        "skyline rooftop": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Restaurants et restauration"
-        },
-        "la baleine snack bar": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Bars et établissements de nuit"
-        },
-        "ntarinkon": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "musang": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "mulang": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "bamendankwe": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "ntamulung": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "nitop": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "up station": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "akossia": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "akum": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "alatening": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "baba": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "bafreng": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "bafunge": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "balewa": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "balewa (2)": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "bambui": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "chomba": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "foya": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "mankon": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "mboutou": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "mbu": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "nkwen": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "nsongwa": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "bayele": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "ntasen": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "shum laka": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "Alatakoh, Bamenda": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "Upstation": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "mont lefo": {
-            "categorie": "Nature et environnement",
-            "sousCategorie": "Montagnes, collines et reliefs naturels"
-        },
-        "neshele mount": {
-            "categorie": "Nature et environnement",
-            "sousCategorie": "Montagnes, collines et reliefs naturels"
-        },
-        "north-west region governor's office": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "délégation minepat": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "bamenda iii townhall": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "bamenda urban council": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations territoriales et collectivités"
-        },
-        "Governor's Office Bamenda Cameroon": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "Mezam Senior Divisional Officer Office Bamenda Cameroon": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "Regional Delegation of Public Works MINTP Bamenda Cameroon": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "Regional Delegation of Urban Development and Housing MINHDU Bamenda Cameroon": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "Regional Delegation of Transport MINTRANSPORT Bamenda Cameroon": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "North West Regional Assembly Bamenda Cameroon": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "Taxation Building DGI Bamenda Cameroon": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "North West Regional Delegation National Security Bamenda": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "MINJEC Regional Delegation North West Bamenda Cameroon": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "Regional Delegation of Forestry and Wildlife MINFOF Bamenda Cameroon": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "Regional Delegation of Tourism and Leisure MINTOUL Bamenda Cameroon": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "Regional Delegation of Social Affairs MINAS Bamenda Cameroon": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "Regional Delegation of Womens Empowerment and the Family MINPROFF Bamenda Cameroon": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "Regional Delegation of Scientific Research and Innovation MINRESI Bamenda Cameroon": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "APME North West Branch Office Bamenda Cameroon": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "ELECAM North West Regional Delegation New Road GRA Bamenda Cameroon": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "ELECAM Mezam Divisional Agency Sonac Street Bamenda Cameroon": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "North West Customs Sector Sonac Street Bamenda Cameroon": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "MINADER Cooperatives Common Initiative Groups Registry Bamenda Cameroon": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "CDENO North West Development Fund Veterinary Junction Bamenda": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "islamic nursery and primary school": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "nursery primary school (musang)": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "cbc school musang": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "école primaire privée st agnes": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "gratitude bilingual nursery and primary school": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "Government Primary School Ngomgham Bamenda": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "Alfred Saker Primary School Sonac Street Bamenda": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "government bilingual primary school bamenda": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "st michael's academy of science and arts (s.m.a.s.a) nkwen": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "government nursery school bamenda station": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "catholic school njimafor": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "cbc primary school mile 3 nkwen": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "government bilingual primary school old town": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "presbyterian school ntamulung": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "pledge bilingual nursery and primary school": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "st joseph primary school big mankon": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "providence kindergarten nursery and primary school": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "islamic nursery and primary school old town": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "government bilingual nursery and primary school mulang": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "educare bilingual nursery and primary school nkwen": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "all saints catholic bilingual nursery and primary school bayelle": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "star multipurpose nursery and primary school": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "saint agnes nursery and primary school": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "angels of bethany bilingual nursery and primary school abangoh": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "standard bilingual nursery and primary school": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "Full Gospel Bible Institute Full Gospel Hill Bamenda": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "express union (près de mile 2 junction)": {
-            "categorie": "Banque, finance et assurance",
-            "sousCategorie": "Banques et services financiers"
-        },
-        "express union (près de t-junction)": {
-            "categorie": "Banque, finance et assurance",
-            "sousCategorie": "Banques et services financiers"
-        },
-        "afriland first bank": {
-            "categorie": "Banque, finance et assurance",
-            "sousCategorie": "Banques et services financiers"
-        },
-        "scb cameroun": {
-            "categorie": "Banque, finance et assurance",
-            "sousCategorie": "Banques et services financiers"
-        },
-        "ubc": {
-            "categorie": "Banque, finance et assurance",
-            "sousCategorie": "Banques et services financiers"
-        },
-        "ecobank": {
-            "categorie": "Banque, finance et assurance",
-            "sousCategorie": "Banques et services financiers"
-        },
-        "nfc bank": {
-            "categorie": "Banque, finance et assurance",
-            "sousCategorie": "Banques et services financiers"
-        },
-        "bicec": {
-            "categorie": "Banque, finance et assurance",
-            "sousCategorie": "Banques et services financiers"
-        },
-        "UBA-Commerce Bamenda Cameroon": {
-            "categorie": "Banque, finance et assurance",
-            "sousCategorie": "Banques et services financiers"
-        },
-        "UBA Bank Bamenda Cameroon": {
-            "categorie": "Banque, finance et assurance",
-            "sousCategorie": "Banques et services financiers"
-        },
-        "General Bank of Cameroon Bamenda Commercial Avenue": {
-            "categorie": "Banque, finance et assurance",
-            "sousCategorie": "Banques et services financiers"
-        },
-        "Union Bank of Cameroon Commercial Avenue Bamenda": {
-            "categorie": "Banque, finance et assurance",
-            "sousCategorie": "Banques et services financiers"
-        },
-        "Banque Atlantique Bamenda Commercial Avenue": {
-            "categorie": "Banque, finance et assurance",
-            "sousCategorie": "Banques et services financiers"
-        },
-        "monument aux morts": {
-            "categorie": "Médias, culture et communication",
-            "sousCategorie": "Patrimoine, monuments et sites historiques"
-        },
-        "museum (mankon)": {
-            "categorie": "Médias, culture et communication",
-            "sousCategorie": "Patrimoine, monuments et sites historiques"
-        },
-        "boa": {
-            "categorie": "Médias, culture et communication",
-            "sousCategorie": "Patrimoine, monuments et sites historiques"
-        },
-        "mankon palace": {
-            "categorie": "Médias, culture et communication",
-            "sousCategorie": "Patrimoine, monuments et sites historiques"
-        },
-        "nkwen fon's palace": {
-            "categorie": "Médias, culture et communication",
-            "sousCategorie": "Patrimoine, monuments et sites historiques"
-        },
-        "Mankon Museum Mankon Palace Bamenda Cameroon": {
-            "categorie": "Médias, culture et communication",
-            "sousCategorie": "Patrimoine, monuments et sites historiques"
-        },
-        "Alliance Francaise de Bamenda Cameroon": {
-            "categorie": "Médias, culture et communication",
-            "sousCategorie": "Patrimoine, monuments et sites historiques"
-        },
-        "Fons Palace Bamendankwe Bamenda Cameroon": {
-            "categorie": "Médias, culture et communication",
-            "sousCategorie": "Patrimoine, monuments et sites historiques"
-        },
-        "Shum Laka Archaeological Site Mbu Baforchu Santa Cameroon": {
-            "categorie": "Médias, culture et communication",
-            "sousCategorie": "Patrimoine, monuments et sites historiques"
-        },
-        "Bamenda Regional Handicraft Village": {
-            "categorie": "Médias, culture et communication",
-            "sousCategorie": "Patrimoine, monuments et sites historiques"
-        },
-        "crtv": {
-            "categorie": "Services professionnels et conseil",
-            "sousCategorie": "Entreprises, bureaux et prestations de services"
-        },
-        "nwt head office": {
-            "categorie": "Services professionnels et conseil",
-            "sousCategorie": "Entreprises, bureaux et prestations de services"
-        },
-        "CBC Radio Bamenda FM 97.2 Nkwen Cameroon": {
-            "categorie": "Services professionnels et conseil",
-            "sousCategorie": "Entreprises, bureaux et prestations de services"
-        },
-        "CBS Radio Bamenda Cameroon": {
-            "categorie": "Services professionnels et conseil",
-            "sousCategorie": "Entreprises, bureaux et prestations de services"
-        },
-        "City FM Radio 88.9 Bamenda Cameroon": {
-            "categorie": "Services professionnels et conseil",
-            "sousCategorie": "Entreprises, bureaux et prestations de services"
-        },
-        "Radio Hot Cocoa 94.0 Bamenda Cameroon": {
-            "categorie": "Services professionnels et conseil",
-            "sousCategorie": "Entreprises, bureaux et prestations de services"
-        },
-        "STAR TV Bamenda Meta Quarter Cameroon": {
-            "categorie": "Services professionnels et conseil",
-            "sousCategorie": "Entreprises, bureaux et prestations de services"
-        },
-        "masjidun nou": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Autres lieux de culte"
-        },
-        "presbyterian church musang": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Églises et lieux de culte chrétiens"
-        },
-        "fullgospel mission": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Autres lieux de culte"
-        },
-        "paroisse catholique st pierre": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Églises et lieux de culte chrétiens"
-        },
-        "missio community baptist church": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Églises et lieux de culte chrétiens"
-        },
-        "pcc ntamulung": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Autres lieux de culte"
-        },
-        "central mosque": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Mosquées et lieux de culte musulmans"
-        },
-        "musang baptist church": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Églises et lieux de culte chrétiens"
-        },
-        "our lady queen of peace": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Autres lieux de culte"
-        },
-        "st michael's parish": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Autres lieux de culte"
-        },
-        "pcc azire": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Autres lieux de culte"
-        },
-        "pc ngomgham": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Autres lieux de culte"
-        },
-        "jubilee gospel centre": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Autres lieux de culte"
-        },
-        "saint joseph's cathedral": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Autres lieux de culte"
-        },
-        "all saints parish bayelle": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Autres lieux de culte"
-        },
-        "full gospel mission": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Autres lieux de culte"
-        },
-        "Saint Joseph Metropolitan Cathedral Mankon Bamenda": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Autres lieux de culte"
-        },
-        "St John the Baptist Church Foncha Street Bamenda": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Églises et lieux de culte chrétiens"
-        },
-        "Azire New Church PC Azire Bamenda Cameroon": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Églises et lieux de culte chrétiens"
-        },
-        "Presbyterian Church Ngomgham Bamenda Cameroon": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Églises et lieux de culte chrétiens"
-        },
-        "Hope Baptist Church Ndamukong Bamenda Cameroon": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Églises et lieux de culte chrétiens"
-        },
-        "Presbyterian Church Ntaghem Ntambese Bamenda Cameroon": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Églises et lieux de culte chrétiens"
-        },
-        "Full Gospel Mission Cow Street Bamenda": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Autres lieux de culte"
-        },
-        "Sisters Servants of Mary Ministers to the Sick Alakuma Mankon Bamenda": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Autres lieux de culte"
-        },
-        "Catholic Church Bambili": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Églises et lieux de culte chrétiens"
-        },
-        "mawa hotel": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Hôtels et établissements hôteliers"
-        },
-        "admiralty serviced apartments": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Hébergements et résidences touristiques"
-        },
-        "ambit hotel": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Hôtels et établissements hôteliers"
-        },
-        "saddle hill ranch": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Hébergements et résidences touristiques"
-        },
-        "awafy hotel": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Hôtels et établissements hôteliers"
-        },
-        "hotel blue pearl": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Hôtels et établissements hôteliers"
-        },
-        "mondial hotel": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Hôtels et établissements hôteliers"
-        },
-        "top star hôtel": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Hôtels et établissements hôteliers"
-        },
-        "mansfield plaza hôtel": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Hôtels et établissements hôteliers"
-        },
-        "hôtel ayaba": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Hôtels et établissements hôteliers"
-        },
-        "jua hotel": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Hôtels et établissements hôteliers"
-        },
-        "skyline (hôtel)": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Hôtels et établissements hôteliers"
-        },
-        "Abi Fall Resort": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Hébergements et résidences touristiques"
-        },
-        "Azam Hotel Ghana Street Bamenda Cameroon": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Hôtels et établissements hôteliers"
-        },
-        "International Hotel Commercial Avenue Bamenda Cameroon": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Hôtels et établissements hôteliers"
-        },
-        "station total (près de hospital roundabout)": {
-            "categorie": "Énergie, eau et environnement",
-            "sousCategorie": "Stations-service et distribution de carburant"
-        },
-        "station mrs (près de hospital roundabout)": {
-            "categorie": "Énergie, eau et environnement",
-            "sousCategorie": "Stations-service et distribution de carburant"
-        },
-        "petrol station santa": {
-            "categorie": "Énergie, eau et environnement",
-            "sousCategorie": "Stations-service et distribution de carburant"
-        },
-        "station oilibya (près de finance junction)": {
-            "categorie": "Énergie, eau et environnement",
-            "sousCategorie": "Stations-service et distribution de carburant"
-        },
-        "station total (près de mile 2 junction)": {
-            "categorie": "Énergie, eau et environnement",
-            "sousCategorie": "Stations-service et distribution de carburant"
-        },
-        "station mrs (près de veterinary junction bamenda cameroon)": {
-            "categorie": "Énergie, eau et environnement",
-            "sousCategorie": "Stations-service et distribution de carburant"
-        },
-        "station oilibya (près de city chemist roundabout)": {
-            "categorie": "Énergie, eau et environnement",
-            "sousCategorie": "Stations-service et distribution de carburant"
-        },
-        "station total (près de city chemist roundabout)": {
-            "categorie": "Énergie, eau et environnement",
-            "sousCategorie": "Stations-service et distribution de carburant"
-        },
-        "station mrs (près de city chemist roundabout)": {
-            "categorie": "Énergie, eau et environnement",
-            "sousCategorie": "Stations-service et distribution de carburant"
-        },
-        "station mrs (près de city chemist roundabout) (2)": {
-            "categorie": "Énergie, eau et environnement",
-            "sousCategorie": "Stations-service et distribution de carburant"
-        },
-        "station oilibya (près de city chemist roundabout) (2)": {
-            "categorie": "Énergie, eau et environnement",
-            "sousCategorie": "Stations-service et distribution de carburant"
-        },
-        "station camoco": {
-            "categorie": "Énergie, eau et environnement",
-            "sousCategorie": "Stations-service et distribution de carburant"
-        },
-        "Bamenda Domestic Gas Filling Plant Bangshie Bamendankwe Cameroon": {
-            "categorie": "Énergie, eau et environnement",
-            "sousCategorie": "Stations-service et distribution de carburant"
-        },
-        "Bamenda LPG Filling Centre CSPH Bangshie Bamendankwe Cameroon": {
-            "categorie": "Énergie, eau et environnement",
-            "sousCategorie": "Stations-service et distribution de carburant"
-        },
-        "Bamenda Congress Hall Bamenda Cameroon": {
-            "categorie": "Médias, culture et communication",
-            "sousCategorie": "Équipements culturels et communautaires"
-        },
-        "bamenda nkwen post office": {
-            "categorie": "Médias, culture et communication",
-            "sousCategorie": "Équipements culturels et communautaires"
-        },
-        "CAMPOST Post Office Up Station Bamenda Cameroon": {
-            "categorie": "Médias, culture et communication",
-            "sousCategorie": "Équipements culturels et communautaires"
-        },
-        "Orange Cameroon Bamenda Shopping Avenue": {
-            "categorie": "Médias, culture et communication",
-            "sousCategorie": "Équipements culturels et communautaires"
-        },
-        "mezam clinic": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "st louis clinic": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "doctor azang": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "bamenda regional hospital": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "bamenda polyclinic": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "pmi district hospital bamenda (nkwen)": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "st francis of assisi hospital ntasen": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "the matins hospital": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "the people's health clinic bamenda": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "st blaise catholic hospital": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "saint mary soledad catholic hospital": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "mendankwe district hospital": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "broad green clinic": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "get well medical centre ntambessi": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "medicity health clinic": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "providence polyclinic": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "abii specialist and referral foundation": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "nkwen baptist health centre": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "ntambag integrated health centre": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "azire integrated health centre": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "family foundation clinic and maternity": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "first choice medical clinic": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "mount zion clinic": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "bamenda station polyclinic (adeso clinic)": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "holistic community health centre nkwen": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "immaculate conception catholic medical center": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "senovia clinic": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "st pedro's healthcare clinic bangshie": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "doctor azang clinic": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "excellence health centre": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "global green health complex": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "shalom clinic mile 1 upstation": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "st patrick health centre (food market road)": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "Mankon District Hospital Bamenda Cameroon": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "New Vision Medical Laboratory N11 Mankon Bamenda": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "Covenant Medical Center Ndamukong Bamenda Cameroon": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "Abdiel Specialist Medical Centre Bamenda Cameroon": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "Akumlam Integrated Health Centre Bamenda Cameroon": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "Atuakom Integrated Health Centre Bamenda Cameroon": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "Life Eye Optical Centre Azire New Church Bamenda Cameroon": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "Quality Eye Care Mbengwi Road Bamenda Cameroon": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "Tunnel Vision Optical Centre Meta Quarter Bamenda Cameroon": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "Oxy Dental Clinic Council Market Bamenda Cameroon": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "Broadgreen Maternity Azire Bamenda Cameroon": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "CNPS Clinic Ntamba Bamenda Cameroon": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "good news college": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "longla comprehensive college": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "gbhs bamenda": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "sacred heart college mankon": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "presbyterian secondary school": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "nacho bilingual comprehensive high school": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "government bilingual high school santa": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "government technical high school santa": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "presbyterian secondary school nkwen": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "Baptist Comprehensive High School Nkwen Bamenda": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "St Pauls College Nkwen Bamenda": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "National Cooperative College EFSC Bamenda": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "government technical high school bamenda (gths nkwen)": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "government bilingual high school bayelle nkwen": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "government bilingual high school nitob": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "cetic government technical college nkeung": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "starlight college nkwen": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "government bilingual high school bamendankwe": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "saint frederick's comprehensive high school bamenda": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "progressive comprehensive high school mankon": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "our lady of lourdes college mankon": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "city college of commerce mankon": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "government bilingual high school mankon": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "government bilingual teachers training college (gbttc) bamenda": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "government teachers training college (gttc) bamenda": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "bamenda airport": {
-            "categorie": "Transport, voyages et logistique",
-            "sousCategorie": "Transport et services de mobilité"
-        },
-        "mile 2 junction": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Carrefours et échangeurs"
-        },
-        "nangah junction": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Carrefours et échangeurs"
-        },
-        "mile 8 junction": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Carrefours et échangeurs"
-        },
-        "t-junction": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Carrefours et échangeurs"
-        },
-        "veterinary junction": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Carrefours et échangeurs"
-        },
-        "alakuma junction": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Carrefours et échangeurs"
-        },
-        "nchoubu junction": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Carrefours et échangeurs"
-        },
-        "mile 4 junction": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Carrefours et échangeurs"
-        },
-        "city chemist roundabout": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Carrefours et échangeurs"
-        },
-        "hospital roundabout": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Carrefours et échangeurs"
-        },
-        "ngeng junction": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Carrefours et échangeurs"
-        },
-        "finance junction": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Carrefours et échangeurs"
-        },
-        "nkwen street": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "sonac street": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "commercial avenue": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "food market road": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "ndamukong street": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "foncha street": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "bamenda-mamfe": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "longla street": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "wum road": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "route de wum": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "mbengwi road": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "mbouda-bamenda": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "new access road": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "airport road": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "mulang (route)": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "new lay road": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "bafoussam road": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "up station road": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "muna street": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "che street": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "airport street": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "ngomgham street": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "meta quarter (rue)": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "ayaba street": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "treasury street": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "mobile nkwen street": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "Foncha Junction Market Bamenda Cameroon": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Carrefours et échangeurs"
-        },
-        "CCA Bank Savannah Junction Bamenda": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Carrefours et échangeurs"
-        },
-        "Veterinary Junction Bamenda Cameroon": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Carrefours et échangeurs"
-        },
-        "Government school Junction": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "lake bambuluwe": {
-            "categorie": "Nature et environnement",
-            "sousCategorie": "Rivières, cours d’eau et plans d’eau"
-        },
-        "lac bambili": {
-            "categorie": "Nature et environnement",
-            "sousCategorie": "Rivières, cours d’eau et plans d’eau"
-        },
-        "rivière mezam": {
-            "categorie": "Nature et environnement",
-            "sousCategorie": "Rivières, cours d’eau et plans d’eau"
-        },
-        "3rd district police station": {
-            "categorie": "Sécurité et services de secours",
-            "sousCategorie": "Police et gendarmerie"
-        },
-        "12e bataillon de comandement et de soutien (près de up station)": {
-            "categorie": "Sécurité et services de secours",
-            "sousCategorie": "Sécurité et protection civile"
-        },
-        "bataillon d'intervention rapide (1)": {
-            "categorie": "Sécurité et services de secours",
-            "sousCategorie": "Sécurité et protection civile"
-        },
-        "Commissariat Central Central Police Station Bamenda": {
-            "categorie": "Sécurité et services de secours",
-            "sousCategorie": "Police et gendarmerie"
-        },
-        "Bamenda Central Prison Cameroon": {
-            "categorie": "Sécurité et services de secours",
-            "sousCategorie": "Sécurité et protection civile"
-        },
-        "Comisaría de Policia": {
-            "categorie": "Sécurité et services de secours",
-            "sousCategorie": "Sécurité et protection civile"
-        },
-        "12e bataillon de comandement et de soutien (près de up station) (2)": {
-            "categorie": "Sécurité et services de secours",
-            "sousCategorie": "Sécurité et protection civile"
-        },
-        "Bataillon d'Intervention Rapide (2)": {
-            "categorie": "Sécurité et services de secours",
-            "sousCategorie": "Sécurité et protection civile"
-        },
-        "Bamenda Rescue Center": {
-            "categorie": "Sécurité et services de secours",
-            "sousCategorie": "Pompiers et services de secours"
-        },
-        "national polytechnic bamenda": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "taniform university bamenda": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "st louis university institute of health and biomedical sciences": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "saint thomas aquinas major seminary": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "catholic university of cameroon (catuc) big mankon": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "capitol higher institute of health sciences and beauty therapy": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "solidarity higher institute of business science and technology (shibust)": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "pauls computer higher institute of technology": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "fonab polytechnic nkwen": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "experiential higher institute of science and technology (exhist) bamenda": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "st jude's higher institute of nursing and biomedical studies": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "laureate higher institute of business and administration (lahiba)": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "ifamtech higher institute of professional studies": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "court of appeal": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "Bamenda Courthouse Palais de Justice Cameroon": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "Court of First Instance Bamenda Cameroon": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "Procureur General Chambers Bamenda Cameroon": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "earlybird group international (ebg)": {
-            "categorie": "Industrie, BTP et artisanat",
-            "sousCategorie": "Sites industriels, ateliers et production"
-        },
-        "Charity Company Ltd Bamenda Cameroon": {
-            "categorie": "Industrie, BTP et artisanat",
-            "sousCategorie": "Sites industriels, ateliers et production"
-        },
-        "ENEO Bamenda Headquarters Ntarinkon Cameroon": {
-            "categorie": "Industrie, BTP et artisanat",
-            "sousCategorie": "Sites industriels, ateliers et production"
-        },
-        "ENEO Up Station Office Bafoussam Road Bamenda Cameroon": {
-            "categorie": "Industrie, BTP et artisanat",
-            "sousCategorie": "Sites industriels, ateliers et production"
-        },
-        "The Empire Group Corporation TEGCO Bamenda Cameroon": {
-            "categorie": "Industrie, BTP et artisanat",
-            "sousCategorie": "Sites industriels, ateliers et production"
-        },
-        "Bamenda Thermal Power Plant Cameroon": {
-            "categorie": "Industrie, BTP et artisanat",
-            "sousCategorie": "Sites industriels, ateliers et production"
-        },
-        "Les Brasseries du Cameroun Distribution Centre Bamenda": {
-            "categorie": "Industrie, BTP et artisanat",
-            "sousCategorie": "Industrie agroalimentaire et transformation"
-        },
-        "MAGZI Industrial Zone Bamenda Starlight Junction Nkwen Cameroon": {
-            "categorie": "Industrie, BTP et artisanat",
-            "sousCategorie": "Sites industriels, ateliers et production"
-        },
-        "German Graves Bamenda Cameroon": {
-            "categorie": "Services funéraires et lieux de mémoire",
-            "sousCategorie": "Cimetières et lieux de sépulture"
-        }
+        "municipal stadium": { categorie: "Loisirs, sports et tourisme", sousCategorie: "Équipements sportifs, parcs et attractions touristiques" },
+        "centre de sport": { categorie: "Loisirs, sports et tourisme", sousCategorie: "Équipements sportifs, parcs et attractions touristiques" },
+        "cs bayelle soccer field": { categorie: "Loisirs, sports et tourisme", sousCategorie: "Équipements sportifs, parcs et attractions touristiques" },
+        "ntumazah hill": { categorie: "Loisirs, sports et tourisme", sousCategorie: "Équipements sportifs, parcs et attractions touristiques" },
+        "bois ville": { categorie: "Loisirs, sports et tourisme", sousCategorie: "Équipements sportifs, parcs et attractions touristiques" },
+        "Atugolah Synthetic Turf Stadium Bamenda I Cameroon": { categorie: "Loisirs, sports et tourisme", sousCategorie: "Équipements sportifs, parcs et attractions touristiques" },
+        "Yong Sports Academy Complex Mile 5 Nkwen Bamenda Cameroon": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Abongphen Cave Kedjom Keku Cameroon": { categorie: "Loisirs, sports et tourisme", sousCategorie: "Équipements sportifs, parcs et attractions touristiques" },
+        "Mankon Sacred Forest Bamenda Cameroon": { categorie: "Loisirs, sports et tourisme", sousCategorie: "Équipements sportifs, parcs et attractions touristiques" },
+        "Bafut Ngemba Forest Reserve Santa Cameroon": { categorie: "Loisirs, sports et tourisme", sousCategorie: "Équipements sportifs, parcs et attractions touristiques" },
+        "Sabga Escarpment Viewpoint Cameroon": { categorie: "Loisirs, sports et tourisme", sousCategorie: "Équipements sportifs, parcs et attractions touristiques" },
+        "Sananga Scenic Spot Bamenda Cameroon": { categorie: "Loisirs, sports et tourisme", sousCategorie: "Équipements sportifs, parcs et attractions touristiques" },
+        "vatican express": { categorie: "Transport, voyages et logistique", sousCategorie: "Agences de voyage, transport et infrastructures" },
+        "amour mezam company ltd": { categorie: "Transport, voyages et logistique", sousCategorie: "Agences de voyage, transport et infrastructures" },
+        "nkwen park": { categorie: "Loisirs, sports et tourisme", sousCategorie: "Équipements sportifs, parcs et attractions touristiques" },
+        "psalms 23": { categorie: "Transport, voyages et logistique", sousCategorie: "Agences de voyage, transport et infrastructures" },
+        "agence mondial express - motel": { categorie: "Hôtellerie et hébergement", sousCategorie: "Hôtels, auberges et hébergements" },
+        "Guaranti Express Bus Station Food Market Road Bamenda Cameroon": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "Nso Boyz Express Mile 4 Nkwen Bamenda Cameroon": { categorie: "Transport, voyages et logistique", sousCategorie: "Agences de voyage, transport et infrastructures" },
+        "bamenda city main market": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "bamenda food market": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "market (santa)": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "mile 4 market": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "nkwen market": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "mr baker (boulangerie)": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "njeiforbi (boulangerie)": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "bonjour (supérette)": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "Mbachongwa Food Market Bamenda Cameroon": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "marche de mile 8 (muwatsu park)": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "samba market": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "njeiforbi supermarket bakery": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "keth shopping complex": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "E-Square Plaza Bamenda Cameroon": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "Khobey Business Center Bamenda Cameroon": { categorie: "Industrie, BTP et artisanat", sousCategorie: "Industries, production, BTP et artisanat" },
+        "COPIMAN Express Longrich Stockist Shopping Centre Bamenda Cameroon": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "Agroshopping Enterprise Bamenda Cameroon": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "Akumawah Shopping Center Bamenda Cameroon": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "marche de ntarinkon (site food market)": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "Mankon Livestock Market Bamenda Cameroon": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "oscar shop bamenda": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "menda shopping complex": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "kobi plaza building": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "tassa business center": { categorie: "Industrie, BTP et artisanat", sousCategorie: "Industries, production, BTP et artisanat" },
+        "new simplicity building": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "kenwood business center": { categorie: "Industrie, BTP et artisanat", sousCategorie: "Industries, production, BTP et artisanat" },
+        "911 mini supermarket": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "Amsterdam Shopping Center Bamenda Cameroon": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "Friendship Business Centre FBC Bamenda Cameroon": { categorie: "Industrie, BTP et artisanat", sousCategorie: "Industries, production, BTP et artisanat" },
+        "Roger GPS Shop Bamenda Cameroon": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "Mish Fashion Boutique Bamenda Cameroon": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "Mile 4 Subsidiary Market Bamenda Cameroon": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "Muwatsu Market Mile 8 Mankon Bamenda": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "Commercial Avenue Bamenda Cameroon": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "tarikum market strit": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "marche interne de vatican express": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "marche interne de guaranti express": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "marche interne de moghamo express": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "marche interne de mondial express": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "marche interne de nso boyz express": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "marche interne de symbol of unity express": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "Amour Mezam Express Market Bamenda Cameroon": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "Bamenda Regional Handicraft Village Mile 4 Nkwen": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "Bafut Central Market": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "prescafé": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "bamenda handicraft cooperative restaurant": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "black & white snack bar": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "new century": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "metropole restaurant": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "mother care cafe restaurant": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "the place lounge": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "skyline rooftop": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "la baleine snack bar": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "ntarinkon": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "musang": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "mulang": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "bamendankwe": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "ntamulung": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "nitop": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "up station": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "akossia": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "akum": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "alatening": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "baba": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "bafreng": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "bafunge": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "balewa": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "balewa (2)": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "bambui": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "chomba": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "foya": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "mankon": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "mboutou": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "mbu": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "nkwen": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "nsongwa": { categorie: "ONG, coopération et développement", sousCategorie: "ONG, associations et organisations de développement" },
+        "bayele": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "ntasen": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "shum laka": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "Alatakoh, Bamenda": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "Upstation": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "mont lefo": { categorie: "Nature et environnement", sousCategorie: "Montagnes, sommets et reliefs naturels" },
+        "neshele mount": { categorie: "Nature et environnement", sousCategorie: "Montagnes, sommets et reliefs naturels" },
+        "north-west region governor's office": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations, délégations et institutions publiques" },
+        "délégation minepat": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations, délégations et institutions publiques" },
+        "bamenda iii townhall": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations et services publics" },
+        "bamenda urban council": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations, délégations et institutions publiques" },
+        "Governor's Office Bamenda Cameroon": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations, délégations et institutions publiques" },
+        "Mezam Senior Divisional Officer Office Bamenda Cameroon": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations et services publics" },
+        "Regional Delegation of Public Works MINTP Bamenda Cameroon": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations, délégations et institutions publiques" },
+        "Regional Delegation of Urban Development and Housing MINHDU Bamenda Cameroon": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations, délégations et institutions publiques" },
+        "Regional Delegation of Transport MINTRANSPORT Bamenda Cameroon": { categorie: "Loisirs, sports et tourisme", sousCategorie: "Équipements sportifs, parcs et attractions touristiques" },
+        "North West Regional Assembly Bamenda Cameroon": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations et services publics" },
+        "Taxation Building DGI Bamenda Cameroon": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations et services publics" },
+        "North West Regional Delegation National Security Bamenda": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations, délégations et institutions publiques" },
+        "MINJEC Regional Delegation North West Bamenda Cameroon": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations, délégations et institutions publiques" },
+        "Regional Delegation of Forestry and Wildlife MINFOF Bamenda Cameroon": { categorie: "Loisirs, sports et tourisme", sousCategorie: "Équipements sportifs, parcs et attractions touristiques" },
+        "Regional Delegation of Tourism and Leisure MINTOUL Bamenda Cameroon": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations, délégations et institutions publiques" },
+        "Regional Delegation of Social Affairs MINAS Bamenda Cameroon": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations, délégations et institutions publiques" },
+        "Regional Delegation of Womens Empowerment and the Family MINPROFF Bamenda Cameroon": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations, délégations et institutions publiques" },
+        "Regional Delegation of Scientific Research and Innovation MINRESI Bamenda Cameroon": { categorie: "Hôtellerie et hébergement", sousCategorie: "Hôtels, auberges et hébergements" },
+        "APME North West Branch Office Bamenda Cameroon": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations et services publics" },
+        "ELECAM North West Regional Delegation New Road GRA Bamenda Cameroon": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "ELECAM Mezam Divisional Agency Sonac Street Bamenda Cameroon": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "North West Customs Sector Sonac Street Bamenda Cameroon": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "MINADER Cooperatives Common Initiative Groups Registry Bamenda Cameroon": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations et services publics" },
+        "CDENO North West Development Fund Veterinary Junction Bamenda": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "islamic nursery and primary school": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "nursery primary school (musang)": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "cbc school musang": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "école primaire privée st agnes": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "gratitude bilingual nursery and primary school": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Government Primary School Ngomgham Bamenda": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Alfred Saker Primary School Sonac Street Bamenda": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "government bilingual primary school bamenda": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "st michael's academy of science and arts (s.m.a.s.a) nkwen": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "government nursery school bamenda station": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "catholic school njimafor": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "cbc primary school mile 3 nkwen": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "government bilingual primary school old town": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "presbyterian school ntamulung": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "pledge bilingual nursery and primary school": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "st joseph primary school big mankon": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "providence kindergarten nursery and primary school": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "islamic nursery and primary school old town": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "government bilingual nursery and primary school mulang": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "educare bilingual nursery and primary school nkwen": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "all saints catholic bilingual nursery and primary school bayelle": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "star multipurpose nursery and primary school": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "saint agnes nursery and primary school": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "angels of bethany bilingual nursery and primary school abangoh": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "standard bilingual nursery and primary school": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Full Gospel Bible Institute Full Gospel Hill Bamenda": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "express union (près de mile 2 junction)": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, microfinance et transferts d’argent" },
+        "express union (près de t-junction)": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, microfinance et transferts d’argent" },
+        "afriland first bank": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, microfinance et transferts d’argent" },
+        "scb cameroun": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, microfinance et transferts d’argent" },
+        "ubc": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, microfinance et transferts d’argent" },
+        "ecobank": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, microfinance et transferts d’argent" },
+        "nfc bank": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, microfinance et transferts d’argent" },
+        "bicec": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, microfinance et transferts d’argent" },
+        "UBA-Commerce Bamenda Cameroon": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, microfinance et transferts d’argent" },
+        "UBA Bank Bamenda Cameroon": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, microfinance et transferts d’argent" },
+        "General Bank of Cameroon Bamenda Commercial Avenue": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, microfinance et transferts d’argent" },
+        "Union Bank of Cameroon Commercial Avenue Bamenda": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, microfinance et transferts d’argent" },
+        "Banque Atlantique Bamenda Commercial Avenue": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, microfinance et transferts d’argent" },
+        "monument aux morts": { categorie: "Culture, patrimoine et tourisme", sousCategorie: "Monuments, patrimoine et sites historiques" },
+        "museum (mankon)": { categorie: "Culture, patrimoine et tourisme", sousCategorie: "Monuments, patrimoine et sites historiques" },
+        "boa": { categorie: "Culture, patrimoine et tourisme", sousCategorie: "Monuments, patrimoine et sites historiques" },
+        "mankon palace": { categorie: "Culture, patrimoine et tourisme", sousCategorie: "Monuments, patrimoine et sites historiques" },
+        "nkwen fon's palace": { categorie: "Culture, patrimoine et tourisme", sousCategorie: "Monuments, patrimoine et sites historiques" },
+        "Mankon Museum Mankon Palace Bamenda Cameroon": { categorie: "Culture, patrimoine et tourisme", sousCategorie: "Monuments, patrimoine et sites historiques" },
+        "Alliance Francaise de Bamenda Cameroon": { categorie: "Culture, patrimoine et tourisme", sousCategorie: "Monuments, patrimoine et sites historiques" },
+        "Fons Palace Bamendankwe Bamenda Cameroon": { categorie: "Culture, patrimoine et tourisme", sousCategorie: "Monuments, patrimoine et sites historiques" },
+        "Shum Laka Archaeological Site Mbu Baforchu Santa Cameroon": { categorie: "Culture, patrimoine et tourisme", sousCategorie: "Monuments, patrimoine et sites historiques" },
+        "Bamenda Regional Handicraft Village": { categorie: "Culture, patrimoine et tourisme", sousCategorie: "Monuments, patrimoine et sites historiques" },
+        "crtv": { categorie: "Télécommunications et numérique", sousCategorie: "Télécommunications, services postaux et numériques" },
+        "nwt head office": { categorie: "Télécommunications et numérique", sousCategorie: "Télécommunications, services postaux et numériques" },
+        "CBC Radio Bamenda FM 97.2 Nkwen Cameroon": { categorie: "Télécommunications et numérique", sousCategorie: "Télécommunications, services postaux et numériques" },
+        "CBS Radio Bamenda Cameroon": { categorie: "Télécommunications et numérique", sousCategorie: "Télécommunications, services postaux et numériques" },
+        "City FM Radio 88.9 Bamenda Cameroon": { categorie: "Télécommunications et numérique", sousCategorie: "Télécommunications, services postaux et numériques" },
+        "Radio Hot Cocoa 94.0 Bamenda Cameroon": { categorie: "Télécommunications et numérique", sousCategorie: "Télécommunications, services postaux et numériques" },
+        "STAR TV Bamenda Meta Quarter Cameroon": { categorie: "Télécommunications et numérique", sousCategorie: "Télécommunications, services postaux et numériques" },
+        "masjidun nou": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "presbyterian church musang": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "fullgospel mission": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "paroisse catholique st pierre": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "missio community baptist church": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "pcc ntamulung": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "central mosque": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "musang baptist church": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "our lady queen of peace": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "st michael's parish": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "pcc azire": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "pc ngomgham": { categorie: "ONG, coopération et développement", sousCategorie: "ONG, associations et organisations de développement" },
+        "jubilee gospel centre": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "saint joseph's cathedral": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "all saints parish bayelle": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "full gospel mission": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "Saint Joseph Metropolitan Cathedral Mankon Bamenda": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "St John the Baptist Church Foncha Street Bamenda": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "Azire New Church PC Azire Bamenda Cameroon": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "Presbyterian Church Ngomgham Bamenda Cameroon": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "Hope Baptist Church Ndamukong Bamenda Cameroon": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "Presbyterian Church Ntaghem Ntambese Bamenda Cameroon": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "Full Gospel Mission Cow Street Bamenda": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "Sisters Servants of Mary Ministers to the Sick Alakuma Mankon Bamenda": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations, délégations et institutions publiques" },
+        "Catholic Church Bambili": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "mawa hotel": { categorie: "Hôtellerie et hébergement", sousCategorie: "Hôtels, auberges et hébergements" },
+        "admiralty serviced apartments": { categorie: "Hôtellerie et hébergement", sousCategorie: "Hôtels, auberges et hébergements" },
+        "ambit hotel": { categorie: "Hôtellerie et hébergement", sousCategorie: "Hôtels, auberges et hébergements" },
+        "saddle hill ranch": { categorie: "Hôtellerie et hébergement", sousCategorie: "Hôtels, auberges et hébergements" },
+        "awafy hotel": { categorie: "Hôtellerie et hébergement", sousCategorie: "Hôtels, auberges et hébergements" },
+        "hotel blue pearl": { categorie: "Hôtellerie et hébergement", sousCategorie: "Hôtels, auberges et hébergements" },
+        "mondial hotel": { categorie: "Hôtellerie et hébergement", sousCategorie: "Hôtels, auberges et hébergements" },
+        "top star hôtel": { categorie: "Hôtellerie et hébergement", sousCategorie: "Hôtels, auberges et hébergements" },
+        "mansfield plaza hôtel": { categorie: "Hôtellerie et hébergement", sousCategorie: "Hôtels, auberges et hébergements" },
+        "hôtel ayaba": { categorie: "Hôtellerie et hébergement", sousCategorie: "Hôtels, auberges et hébergements" },
+        "jua hotel": { categorie: "Hôtellerie et hébergement", sousCategorie: "Hôtels, auberges et hébergements" },
+        "skyline (hôtel)": { categorie: "Hôtellerie et hébergement", sousCategorie: "Hôtels, auberges et hébergements" },
+        "Abi Fall Resort": { categorie: "Hôtellerie et hébergement", sousCategorie: "Hôtels, auberges et hébergements" },
+        "Azam Hotel Ghana Street Bamenda Cameroon": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "International Hotel Commercial Avenue Bamenda Cameroon": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "station total (près de hospital roundabout)": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "station mrs (près de hospital roundabout)": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "petrol station santa": { categorie: "Énergie, eau et environnement", sousCategorie: "Stations-service et distribution de carburant" },
+        "station oilibya (près de finance junction)": { categorie: "Énergie, eau et environnement", sousCategorie: "Stations-service et distribution de carburant" },
+        "station total (près de mile 2 junction)": { categorie: "Énergie, eau et environnement", sousCategorie: "Stations-service et distribution de carburant" },
+        "station mrs (près de veterinary junction bamenda cameroon)": { categorie: "Énergie, eau et environnement", sousCategorie: "Stations-service et distribution de carburant" },
+        "station oilibya (près de city chemist roundabout)": { categorie: "Énergie, eau et environnement", sousCategorie: "Stations-service et distribution de carburant" },
+        "station total (près de city chemist roundabout)": { categorie: "Énergie, eau et environnement", sousCategorie: "Stations-service et distribution de carburant" },
+        "station mrs (près de city chemist roundabout)": { categorie: "Énergie, eau et environnement", sousCategorie: "Stations-service et distribution de carburant" },
+        "station mrs (près de city chemist roundabout) (2)": { categorie: "Énergie, eau et environnement", sousCategorie: "Stations-service et distribution de carburant" },
+        "station oilibya (près de city chemist roundabout) (2)": { categorie: "Énergie, eau et environnement", sousCategorie: "Stations-service et distribution de carburant" },
+        "station camoco": { categorie: "Énergie, eau et environnement", sousCategorie: "Stations-service et distribution de carburant" },
+        "Bamenda Domestic Gas Filling Plant Bangshie Bamendankwe Cameroon": { categorie: "Énergie, eau et environnement", sousCategorie: "Stations-service et distribution de carburant" },
+        "Bamenda LPG Filling Centre CSPH Bangshie Bamendankwe Cameroon": { categorie: "Énergie, eau et environnement", sousCategorie: "Stations-service et distribution de carburant" },
+        "Bamenda Congress Hall Bamenda Cameroon": { categorie: "ONG, coopération et développement", sousCategorie: "ONG, associations et organisations de développement" },
+        "bamenda nkwen post office": { categorie: "Télécommunications et numérique", sousCategorie: "Télécommunications, services postaux et numériques" },
+        "CAMPOST Post Office Up Station Bamenda Cameroon": { categorie: "Télécommunications et numérique", sousCategorie: "Télécommunications, services postaux et numériques" },
+        "Orange Cameroon Bamenda Shopping Avenue": { categorie: "Télécommunications et numérique", sousCategorie: "Télécommunications, services postaux et numériques" },
+        "mezam clinic": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "st louis clinic": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "doctor azang": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "bamenda regional hospital": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "bamenda polyclinic": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "pmi district hospital bamenda (nkwen)": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "st francis of assisi hospital ntasen": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "the matins hospital": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "the people's health clinic bamenda": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "st blaise catholic hospital": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "saint mary soledad catholic hospital": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "mendankwe district hospital": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "broad green clinic": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "get well medical centre ntambessi": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "medicity health clinic": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "providence polyclinic": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "abii specialist and referral foundation": { categorie: "ONG, coopération et développement", sousCategorie: "ONG, associations et organisations de développement" },
+        "nkwen baptist health centre": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "ntambag integrated health centre": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "azire integrated health centre": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "family foundation clinic and maternity": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "first choice medical clinic": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "mount zion clinic": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "bamenda station polyclinic (adeso clinic)": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "holistic community health centre nkwen": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "immaculate conception catholic medical center": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "senovia clinic": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "st pedro's healthcare clinic bangshie": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "doctor azang clinic": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "excellence health centre": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "global green health complex": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "shalom clinic mile 1 upstation": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "st patrick health centre (food market road)": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "Mankon District Hospital Bamenda Cameroon": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "New Vision Medical Laboratory N11 Mankon Bamenda": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "Covenant Medical Center Ndamukong Bamenda Cameroon": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "Abdiel Specialist Medical Centre Bamenda Cameroon": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "Akumlam Integrated Health Centre Bamenda Cameroon": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "Atuakom Integrated Health Centre Bamenda Cameroon": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "Life Eye Optical Centre Azire New Church Bamenda Cameroon": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "Quality Eye Care Mbengwi Road Bamenda Cameroon": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "Tunnel Vision Optical Centre Meta Quarter Bamenda Cameroon": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "Oxy Dental Clinic Council Market Bamenda Cameroon": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "Broadgreen Maternity Azire Bamenda Cameroon": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "CNPS Clinic Ntamba Bamenda Cameroon": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "good news college": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "longla comprehensive college": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "gbhs bamenda": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "sacred heart college mankon": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "presbyterian secondary school": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "nacho bilingual comprehensive high school": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "government bilingual high school santa": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "government technical high school santa": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "presbyterian secondary school nkwen": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Baptist Comprehensive High School Nkwen Bamenda": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "St Pauls College Nkwen Bamenda": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "National Cooperative College EFSC Bamenda": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "government technical high school bamenda (gths nkwen)": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "government bilingual high school bayelle nkwen": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "government bilingual high school nitob": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "cetic government technical college nkeung": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "starlight college nkwen": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "government bilingual high school bamendankwe": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "saint frederick's comprehensive high school bamenda": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "progressive comprehensive high school mankon": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "our lady of lourdes college mankon": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "city college of commerce mankon": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "government bilingual high school mankon": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "government bilingual teachers training college (gbttc) bamenda": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "government teachers training college (gttc) bamenda": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "bamenda airport": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "mile 2 junction": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "nangah junction": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "mile 8 junction": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "t-junction": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "veterinary junction": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "alakuma junction": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "nchoubu junction": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "mile 4 junction": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "city chemist roundabout": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "hospital roundabout": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "ngeng junction": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "finance junction": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "nkwen street": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "sonac street": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "commercial avenue": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "food market road": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "ndamukong street": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "foncha street": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "bamenda-mamfe": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "longla street": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "wum road": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "route de wum": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "mbengwi road": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "mbouda-bamenda": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "new access road": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "airport road": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "mulang (route)": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "new lay road": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "bafoussam road": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "up station road": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "muna street": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "che street": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "airport street": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "ngomgham street": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "meta quarter (rue)": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "ayaba street": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "treasury street": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "mobile nkwen street": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "Foncha Junction Market Bamenda Cameroon": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "CCA Bank Savannah Junction Bamenda": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, microfinance et transferts d’argent" },
+        "Veterinary Junction Bamenda Cameroon": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "Government school Junction": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "lake bambuluwe": { categorie: "Nature et environnement", sousCategorie: "Cours d’eau, lacs et ressources hydriques" },
+        "lac bambili": { categorie: "Nature et environnement", sousCategorie: "Cours d’eau, lacs et ressources hydriques" },
+        "rivière mezam": { categorie: "Nature et environnement", sousCategorie: "Cours d’eau, lacs et ressources hydriques" },
+        "3rd district police station": { categorie: "Sécurité et justice", sousCategorie: "Police, gendarmerie, secours, tribunaux et défense" },
+        "12e bataillon de comandement et de soutien (près de up station)": { categorie: "Sécurité et justice", sousCategorie: "Police, gendarmerie, secours et défense" },
+        "bataillon d'intervention rapide (1)": { categorie: "Sécurité et justice", sousCategorie: "Police, gendarmerie, secours et défense" },
+        "Commissariat Central Central Police Station Bamenda": { categorie: "Sécurité et justice", sousCategorie: "Police, gendarmerie, secours, tribunaux et défense" },
+        "Bamenda Central Prison Cameroon": { categorie: "Sécurité et justice", sousCategorie: "Police, gendarmerie, secours, tribunaux et défense" },
+        "Comisaría de Policia": { categorie: "Sécurité et justice", sousCategorie: "Police, gendarmerie, secours et défense" },
+        "12e bataillon de comandement et de soutien (près de up station) (2)": { categorie: "Sécurité et justice", sousCategorie: "Police, gendarmerie, secours et défense" },
+        "Bataillon d'Intervention Rapide (2)": { categorie: "Sécurité et justice", sousCategorie: "Police, gendarmerie, secours et défense" },
+        "Bamenda Rescue Center": { categorie: "Sécurité et justice", sousCategorie: "Police, gendarmerie, secours et défense" },
+        "national polytechnic bamenda": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "taniform university bamenda": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "st louis university institute of health and biomedical sciences": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "saint thomas aquinas major seminary": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "catholic university of cameroon (catuc) big mankon": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "capitol higher institute of health sciences and beauty therapy": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "solidarity higher institute of business science and technology (shibust)": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "pauls computer higher institute of technology": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "fonab polytechnic nkwen": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "experiential higher institute of science and technology (exhist) bamenda": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "st jude's higher institute of nursing and biomedical studies": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "laureate higher institute of business and administration (lahiba)": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "ifamtech higher institute of professional studies": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "court of appeal": { categorie: "Sécurité et justice", sousCategorie: "Police, gendarmerie, secours, tribunaux et défense" },
+        "Bamenda Courthouse Palais de Justice Cameroon": { categorie: "Sécurité et justice", sousCategorie: "Police, gendarmerie, secours, tribunaux et défense" },
+        "Court of First Instance Bamenda Cameroon": { categorie: "Sécurité et justice", sousCategorie: "Police, gendarmerie, secours, tribunaux et défense" },
+        "Procureur General Chambers Bamenda Cameroon": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations et services publics" },
+        "earlybird group international (ebg)": { categorie: "Industrie, BTP et artisanat", sousCategorie: "Entreprises, industries et sites de production" },
+        "Charity Company Ltd Bamenda Cameroon": { categorie: "Industrie, BTP et artisanat", sousCategorie: "Entreprises, industries et sites de production" },
+        "ENEO Bamenda Headquarters Ntarinkon Cameroon": { categorie: "Énergie, eau et environnement", sousCategorie: "Stations-service et distribution de carburant" },
+        "ENEO Up Station Office Bafoussam Road Bamenda Cameroon": { categorie: "Énergie, eau et environnement", sousCategorie: "Stations-service et distribution de carburant" },
+        "The Empire Group Corporation TEGCO Bamenda Cameroon": { categorie: "Industrie, BTP et artisanat", sousCategorie: "Entreprises, industries et sites de production" },
+        "Bamenda Thermal Power Plant Cameroon": { categorie: "Industrie, BTP et artisanat", sousCategorie: "Entreprises, industries et sites de production" },
+        "Les Brasseries du Cameroun Distribution Centre Bamenda": { categorie: "Industrie, BTP et artisanat", sousCategorie: "Industries, production, BTP et artisanat" },
+        "MAGZI Industrial Zone Bamenda Starlight Junction Nkwen Cameroon": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "German Graves Bamenda Cameroon": { categorie: "Cimetières et lieux funéraires", sousCategorie: "Cimetières et espaces funéraires" },
     },
+
+
     lieux: {
         // --- LOISIRS, SPORTS, JARDINS ET LIEUX TOURISTIQUES (12 lieux) ---
         "municipal stadium": { lat: 5.9563613, lon: 10.1498158 },

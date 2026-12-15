@@ -16,2495 +16,629 @@ var configBuea = {
         return { moto: 1500, taxi: 1500 };
     },
     classificationEntreprises: {
-        "Entrée du parc national": {
-            "categorie": "Loisirs, sport et espaces verts",
-            "sousCategorie": "Parcs, jardins et sites naturels de loisirs"
-        },
-        "Monument des Cinquantenaires": {
-            "categorie": "Loisirs, sport et espaces verts",
-            "sousCategorie": "Loisirs, tourisme et attractions"
-        },
-        "CHRDA": {
-            "categorie": "Loisirs, sport et espaces verts",
-            "sousCategorie": "Loisirs, tourisme et attractions"
-        },
-        "Chrd": {
-            "categorie": "Loisirs, sport et espaces verts",
-            "sousCategorie": "Loisirs, tourisme et attractions"
-        },
-        "Reach out": {
-            "categorie": "Loisirs, sport et espaces verts",
-            "sousCategorie": "Loisirs, tourisme et attractions"
-        },
-        "SPARKLANS": {
-            "categorie": "Loisirs, sport et espaces verts",
-            "sousCategorie": "Loisirs, tourisme et attractions"
-        },
-        "Monuments Qqs": {
-            "categorie": "Loisirs, sport et espaces verts",
-            "sousCategorie": "Loisirs, tourisme et attractions"
-        },
-        "Ancienne tribune a la place du defile": {
-            "categorie": "Loisirs, sport et espaces verts",
-            "sousCategorie": "Loisirs, tourisme et attractions"
-        },
-        "Findo&Edna Land": {
-            "categorie": "Loisirs, sport et espaces verts",
-            "sousCategorie": "Loisirs, tourisme et attractions"
-        },
-        "HIMS BUEA": {
-            "categorie": "Loisirs, sport et espaces verts",
-            "sousCategorie": "Loisirs, tourisme et attractions"
-        },
-        "Landmark Estate": {
-            "categorie": "Loisirs, sport et espaces verts",
-            "sousCategorie": "Loisirs, tourisme et attractions"
-        },
-        "Old Presidential Palace": {
-            "categorie": "Loisirs, sport et espaces verts",
-            "sousCategorie": "Loisirs, tourisme et attractions"
-        },
-        "Tennis Court": {
-            "categorie": "Loisirs, sport et espaces verts",
-            "sousCategorie": "Équipements sportifs et terrains de sport"
-        },
-        "Toefl and ielts": {
-            "categorie": "Loisirs, sport et espaces verts",
-            "sousCategorie": "Loisirs, tourisme et attractions"
-        },
-        "Alliance franco_ camerounaise": {
-            "categorie": "Loisirs, sport et espaces verts",
-            "sousCategorie": "Loisirs, tourisme et attractions"
-        },
-        "Molyko Stadium": {
-            "categorie": "Loisirs, sport et espaces verts",
-            "sousCategorie": "Équipements sportifs et terrains de sport"
-        },
-        "Buea Town Stadium": {
-            "categorie": "Loisirs, sport et espaces verts",
-            "sousCategorie": "Équipements sportifs et terrains de sport"
-        },
-        "Parc National du Mont Cameroun": {
-            "categorie": "Loisirs, sport et espaces verts",
-            "sousCategorie": "Parcs, jardins et sites naturels de loisirs"
-        },
-        "Mile 17": {
-            "categorie": "Transport, voyages et logistique",
-            "sousCategorie": "Transport et services de mobilité"
-        },
-        "AGENCE DE VOYAGE AMOUR MEZAM": {
-            "categorie": "Transport, voyages et logistique",
-            "sousCategorie": "Agences de voyage et tourisme"
-        },
-        "Musango": {
-            "categorie": "Transport, voyages et logistique",
-            "sousCategorie": "Transport et services de mobilité"
-        },
-        "Bright rock limited": {
-            "categorie": "Transport, voyages et logistique",
-            "sousCategorie": "Transport et services de mobilité"
-        },
-        "Automatic travel tourism": {
-            "categorie": "Transport, voyages et logistique",
-            "sousCategorie": "Agences de voyage et tourisme"
-        },
-        "Grand Jeannot": {
-            "categorie": "Transport, voyages et logistique",
-            "sousCategorie": "Transport et services de mobilité"
-        },
-        "Modial voyage": {
-            "categorie": "Transport, voyages et logistique",
-            "sousCategorie": "Transport et services de mobilité"
-        },
-        "Ndiffsco travels": {
-            "categorie": "Transport, voyages et logistique",
-            "sousCategorie": "Agences de voyage et tourisme"
-        },
-        "Sunny travel": {
-            "categorie": "Transport, voyages et logistique",
-            "sousCategorie": "Agences de voyage et tourisme"
-        },
-        "GARE ROUTIÈRE MILE 17": {
-            "categorie": "Transport, voyages et logistique",
-            "sousCategorie": "Gares routières et transport terrestre"
-        },
-        "Exteps travel & events": {
-            "categorie": "Transport, voyages et logistique",
-            "sousCategorie": "Agences de voyage et tourisme"
-        },
-        "Bishop Rogan Collage": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Commerces, boutiques et centres commerciaux"
-        },
-        "Njeiforbi Bakery": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Commerces, boutiques et centres commerciaux"
-        },
-        "Bilingual Commercial and Business Centre": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Commerces, boutiques et centres commerciaux"
-        },
-        "Bishop Jules Peter High School": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "Universal Business Commercial Centre": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Commerces, boutiques et centres commerciaux"
-        },
-        "Alpha provision gold store": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Commerces, boutiques et centres commerciaux"
-        },
-        "Boulangerie (4.15869, 9.27198)": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Commerces, boutiques et centres commerciaux"
-        },
-        "Chez André": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Commerces, boutiques et centres commerciaux"
-        },
-        "Provision (4.15181, 9.24212)": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Commerces, boutiques et centres commerciaux"
-        },
-        "Provision (4.15209, 9.24203)": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Commerces, boutiques et centres commerciaux"
-        },
-        "SHOP CENTER": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Commerces, boutiques et centres commerciaux"
-        },
-        "Nice cream njeiforbi": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Commerces, boutiques et centres commerciaux"
-        },
-        "Boulangerie (4.15855, 9.28223)": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Commerces, boutiques et centres commerciaux"
-        },
-        "BOULANGERIE NJEIFORBI CAMPER STREET": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Commerces, boutiques et centres commerciaux"
-        },
-        "Njeiforbi bakery": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Commerces, boutiques et centres commerciaux"
-        },
-        "NJEIFORBI": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Commerces, boutiques et centres commerciaux"
-        },
-        "Beignetariat": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Commerces, boutiques et centres commerciaux"
-        },
-        "Merci shop": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Commerces, boutiques et centres commerciaux"
-        },
-        "Destiny Centre": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Commerces, boutiques et centres commerciaux"
-        },
-        "Favour Shopping Centre": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Commerces, boutiques et centres commerciaux"
-        },
-        "Canada shop": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Commerces, boutiques et centres commerciaux"
-        },
-        "Oliver stwist supermarket": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Marchés et halles commerciales"
-        },
-        "Njeiforbi": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Commerces, boutiques et centres commerciaux"
-        },
-        "SUPERMARCHÉ ET BOULANGERIE NJEIFORBI": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Marchés et halles commerciales"
-        },
-        "Fish master provision": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Commerces, boutiques et centres commerciaux"
-        },
-        "Rock n roll wine shop": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Commerces, boutiques et centres commerciaux"
-        },
-        "Fred modern fourniture": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Commerces, boutiques et centres commerciaux"
-        },
-        "Qwin Henriette’s Hub": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Commerces, boutiques et centres commerciaux"
-        },
-        "Market Road": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Marchés et halles commerciales"
-        },
-        "Marché de buéa": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Marchés et halles commerciales"
-        },
-        "Small market": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Marchés et halles commerciales"
-        },
-        "Marché de Muea": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Marchés et halles commerciales"
-        },
-        "UB Market (4.14839, 9.28517)": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Marchés et halles commerciales"
-        },
-        "UB Market (4.14868, 9.28539)": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Marchés et halles commerciales"
-        },
-        "UB Market (4.14869, 9.28545)": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Marchés et halles commerciales"
-        },
-        "UB Market (4.14851, 9.28542)": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Marchés et halles commerciales"
-        },
-        "UB Market (4.14837, 9.28549)": {
-            "categorie": "Commerce et distribution",
-            "sousCategorie": "Marchés et halles commerciales"
-        },
-        "Snack": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Restaurants et restauration"
-        },
-        "Tasty Fried Chicken": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Restaurants et restauration"
-        },
-        "IYA": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Restaurants et restauration"
-        },
-        "CURELF": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Restaurants et restauration"
-        },
-        "Chicken place": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Restaurants et restauration"
-        },
-        "\"Rhema Restaurant, Buea.\"": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Restaurants et restauration"
-        },
-        "FRANKIE'S FOOD": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Restaurants et restauration"
-        },
-        "Psalm23": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Restaurants et restauration"
-        },
-        "Enjoy quality": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Restaurants et restauration"
-        },
-        "SNACK BAR DREAM LOUNGE MOLYKOE": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Bars et établissements de nuit"
-        },
-        "Dream lounge(cabaret)": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Bars et établissements de nuit"
-        },
-        "Foot print": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Restaurants et restauration"
-        },
-        "The lounge": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Bars et établissements de nuit"
-        },
-        "33 export bar": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Bars et établissements de nuit"
-        },
-        "Dolly complex": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Restaurants et restauration"
-        },
-        "Suprême ebony": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Restaurants et restauration"
-        },
-        "Burj khalifa": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Restaurants et restauration"
-        },
-        "Las vegas": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Restaurants et restauration"
-        },
-        "Afo-Akom bar": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Bars et établissements de nuit"
-        },
-        "Vip snack bar": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Bars et établissements de nuit"
-        },
-        "Bijoux snack": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Restaurants et restauration"
-        },
-        "Network bar lamama": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Bars et établissements de nuit"
-        },
-        "Buel": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Restaurants et restauration"
-        },
-        "Roben iceland": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Restaurants et restauration"
-        },
-        "Boisson": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Restaurants et restauration"
-        },
-        "White House": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Restaurants et restauration"
-        },
-        "Sa majeste bar": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Bars et établissements de nuit"
-        },
-        "Ton pieds mon pieds": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Restaurants et restauration"
-        },
-        "Galaxy": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Restaurants et restauration"
-        },
-        "WhatsApp": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Restaurants et restauration"
-        },
-        "Soft hill": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Restaurants et restauration"
-        },
-        "Feedwell garden": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Restaurants et restauration"
-        },
-        "Chill": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Restaurants et restauration"
-        },
-        "Wizzy restau": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Restaurants et restauration"
-        },
-        "Food is ready": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Restaurants et restauration"
-        },
-        "Ulis restaurant": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Restaurants et restauration"
-        },
-        "Rotisserie": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Restaurants et restauration"
-        },
-        "New approach restaurant": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Restaurants et restauration"
-        },
-        "Brokwe's chill": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Restaurants et restauration"
-        },
-        "Break fast lunch": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Restaurants et restauration"
-        },
-        "Soft hill restaurant": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Restaurants et restauration"
-        },
-        "Obama restaurant": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Restaurants et restauration"
-        },
-        "Restaurant la reference": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Restaurants et restauration"
-        },
-        "Prime cateres restaurant": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Restaurants et restauration"
-        },
-        "Talking Stage": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Restaurants et restauration"
-        },
-        "BIT Restau (4.16020, 9.29139)": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Restaurants et restauration"
-        },
-        "ebude restorant": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Restaurants et restauration"
-        },
-        "Propz Bistro Buea": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Restaurants et restauration"
-        },
-        "ali khalil": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Restaurants et restauration"
-        },
-        "Taste of Life": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Restaurants et restauration"
-        },
-        "Restaurant IYA": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Restaurants et restauration"
-        },
-        "Staff Canteen": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Restaurants et restauration"
-        },
-        "Ten11 Seafood House By Chef Rash": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Restaurants et restauration"
-        },
-        "BIT Restau (4.16017, 9.29141)": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Restaurants et restauration"
-        },
-        "UB Junction (4.15415, 9.29110)": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "Malingo Junction (4.15607, 9.28806)": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "Small-Soppo": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "Blessing Station": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "Chefferie de Lower Muea": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Villages et chefferies traditionnelles"
-        },
-        "Lower Muea": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "Musaka": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "Station BOCOM Muea": {
-            "categorie": "Énergie, eau et environnement",
-            "sousCategorie": "Stations-service et distribution de carburant"
-        },
-        "Wona Ma Vio": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "Bokoko": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "Bokwai": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "Bolifamba (4.13622, 9.31136)": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "Bonakanda": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "Boniamavio": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "Bova": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "Bowanda": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "Bwassa": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "Ewonda": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "Likombe": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "Lissoka": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "Mamu": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "Muea": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "Sasse": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "Small Sopo": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "Tole": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "Bokwango": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "Bolifamba (4.14800, 9.30250)": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "Molyko": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "Village Academique": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Villages et chefferies traditionnelles"
-        },
-        "Bokova": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "Bitingui": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "Mile 16": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "Biaka Junction": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "Bulu": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "Malingo Junction (4.15611, 9.28812)": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "UB Junction (4.15424, 9.29112)": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "Plusieurs tombes...": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "CARREFOUR MARCHÉ CENTRAL BUEA": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "PONT": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "Bokwango junction": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "CARREFOUR BOKOAI": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "Carrefour malingo": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "ROND POINT MILE 17": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "Carrefour biaka": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "CARREFOUR STREET 7": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "Carrefour Police": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Carrefours et échangeurs"
-        },
-        "Carrefour bakweri": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "CARREFOUR STREET 2": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "Carrefour long street": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "Carrefour Mermoz": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "Carrefour camp sic": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "Carrefour greatsoppo": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "Salma Square": {
-            "categorie": "Quartiers et secteurs",
-            "sousCategorie": "Quartiers, secteurs et zones habitées"
-        },
-        "Government Secondary School BOLIFAMBA": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "Government Nursery School": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "Government Primary School": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "Government Secondary School": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "The Life Transformers Ministries Int'l": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "Regional delegation of public health": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "Consulate of Nigeria": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "\"Lycée technique (government technical high school, GTHS)\"": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "Government school likoko buea": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "Rédemption Rock ministries": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "Minader": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "Centre de coordination du plan dassistance humanitaire d' urgence": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "Buea council service technique": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations territoriales et collectivités"
-        },
-        "Affaire sociale": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Service du gouverneur sud ouest": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "Chambre dagriculture des peches de lelevage et des forets du cameroun": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "Agence Nationale de Radioprotection": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "Ministère de la justice délégation régionale": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations territoriales et collectivités"
-        },
-        "ELECAM délégation regionale": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "Ministère des forêts et de la faune": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations territoriales et collectivités"
-        },
-        "SOWEDA Buea": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "Environment et protection de la nature": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "Service regional du cadastre sud ouest": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "Ministère des arts et de la culture delegation regionale": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations territoriales et collectivités"
-        },
-        "Camtel buea": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "Delegation regional minfof": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "Armp": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "Delegation regionale de l'habitat et du developement urbain": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "MINEPAT delegation regionale": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "Mindcaf": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "MINMAP delegation regionale": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "Minhdu": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "Delegation regionale de l administration penitentiere": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "Cefam buea": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "Delegation regional minjec": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "Delegation regional du travail et de la securite sociale": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "Chefferie": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "Delegation regionale de l'emploi et de la formation profesionelle": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "Ministère de la decentralisation et du developement local": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations territoriales et collectivités"
-        },
-        "Ministère de communication buea": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations territoriales et collectivités"
-        },
-        "Delegation regionale du transport buea": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "Ministère de l'elevage des peches et des industries animales Buea": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations territoriales et collectivités"
-        },
-        "Ministère de l'agriculture et du developement rural delegation regionale": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations territoriales et collectivités"
-        },
-        "CEFAM Buea": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "Ministère de l'education de base delegation regionale": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations territoriales et collectivités"
-        },
-        "Hotel des finances buea": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "Ministère de la fonction publique et de la reforme administrative delegation regionale": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations territoriales et collectivités"
-        },
-        "Ministère des enseignement secondaires delegation regionale": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations territoriales et collectivités"
-        },
-        "Ministère de sports et d'education physique delegation regionale": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations territoriales et collectivités"
-        },
-        "Inspection generale des enseignement s": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "Ministry of finance Regional Taxes Centre": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations territoriales et collectivités"
-        },
-        "DÉLÉGATION MINTP": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "MINSEP (4.15440, 9.23913)": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "Délégation MINTP": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "MINSEP (4.15198, 9.24176)": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "Bokoko traditional council": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations territoriales et collectivités"
-        },
-        "GCE BOARD buea": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "CNPS": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "Prison central de buea": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "sous préfecture": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations territoriales et collectivités"
-        },
-        "Government High School Buea Town": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "Buea State Council": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations territoriales et collectivités"
-        },
-        "Social Affairs": {
-            "categorie": "Administration, institutions et organismes publics",
-            "sousCategorie": "Administrations et services publics"
-        },
-        "PAIDWA Panafrican institute of developement": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Bonadive Academic": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Ecole Publique Bilingue de Muea": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "Future Hope International Bilingual Nursery": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "St. Francis International Bilingual College": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "ACHAS University": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Achas University 1": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Achas University": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Advanced Regional Institute of Social Security (IRESSS)": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Anchas Institut Of Higher Education": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Application Nursery School": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "BEBS International Bilingual School": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "Baptist Church and Baptist School": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "Blessing Bilingual International Nursery and Primary School": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "Bo Centre": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Bonandive Academic Center": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Parents Mountain School": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "CEC School": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "CEFAM (4.15131, 9.23521)": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "CEFAM (4.15254, 9.23587)": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "CETIC": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Cambridge Institut": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Catholic Primary School": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "Centre d'Appui a l'Action Pedagogique": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Champions Comprehensive College": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "Charity Comprehensive Academic High School": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "City Bilingual Nursery and Primary School": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "Comfort Educational Center": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Cradel Bilingual Nursery and Primary School": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "ENAP": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Environemental Gorvenance Institut": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Faith Bilingual Academy": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Flexible Driving School": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "Fomic Polytechnic": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Formal Deft School": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "Francois Foundation": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Govenement Bilingual Nursery Primary School MUEA": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "Governement High School Bolifamba": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "Governement High School": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "Governement Pratice and Nursery School": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "Governement Primary School Bolifamba": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "Governement Primary school Molyko": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "Governement Secondary School LIONGO": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "High School Of Sisters therese": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "High School": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "Higher Institut of Buisiness Management and Technology": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Higher Institut of Management Studies": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Higher Institut of Professionnal Studies - Cameroon": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Higher Institut of Professionnal Studies": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Holy Child Bilingual and Comprehensive College": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "IBiNS Institut of Biodiversity": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Institut Of Language": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Institut of Language for Interational Intergration (ILANI)": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Integrety Nursery and Primary School": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "Integrity School": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "Intercomphensise High School": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "International Complex Primary School": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "JFS Polytechnic": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Jamadianle Bilingual Nursery": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "Kaplan International": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Leading Edge Trainning Centre": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Learning Leader Nursery And Primary School": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "Linguistic Center": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "MEBINUPS Nursery Bilingual and Primary School": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "MINFOPRA": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Macbidol High School": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "Mount Carmel Ladies School": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "Mountain Kids": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "NCAQ Foundation": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Nursery School (4.12181, 9.24474)": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "Nursery School (4.14069, 9.24190)": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "Nursery School (4.14462, 9.24241)": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "Nursery and Primary School (4.16789, 9.27860)": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "Nursery and Primary School (4.17781, 9.28256)": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "Nursery school": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "Offer Senator Nursery School": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "Oxford Nursery and Primary School": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "Panafrican School": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "GPSS Small Soppo": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Primary School (4.15024, 9.23586)": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "Primary School (4.15209, 9.24685)": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "Primary School (4.15430, 9.27912)": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "Princess Diana Nursery and Primary School": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "Princeway International Bilingual School": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "Qidnaps Nursery And Primary School": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "Redeemer's Bilingual International Nursery And Primary School": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "Saint Jude Catholic School": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "ST. Mary catholic school": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "Saint Monica University": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Salvation Bilingual High School": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "Saint Francis International School": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "\"St, John Bosco Teacher Training School\"": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "Saint Jude Foundation": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Saint Sylvester Bilingual Nursery Primary School": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "\"St, Theresa Bilingual College\"": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "Saint Theresa International School": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "\"St, Veronique Bilingual Nursery and Primary school\"": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "Summerset Bilingual College": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "Sunday School Day Care Complex": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "Teenage Mothers Institut": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "ZINDATAL Primary School": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "Zennith Evening High School (G.S.S.)": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "GPSS Soppo": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Gps School": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "Auto - école": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "Auto ecole midiki": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "Auto école djessa": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "City of god bilingual nursery and primary school": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "Community education center": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Rhema skill acquisition center": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Presbyterian comprehensive secondary school": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "Daint joan of arc": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "École d'infirmière biaka": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "Hibmat (4.15792, 9.27757)": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "École maternelle d'application": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "Nabesk": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Princess diana nursery school": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "Kingston memorial bilingual school": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "Gratia plena bilingual nursery primary School": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "Lady Bird": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "École maternelle de clerks quater": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "Cammeroun Baptiste convention": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Garden of wisdom": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "BAMBINO NURSERY SCHOOL": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "Hotribis Nursery and Primary School": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement préscolaire et primaire"
-        },
-        "Sarifonpis (4.15087, 9.25855)": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Sarifonpis (4.15400, 9.26065)": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Christ centred": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Gs bokoko bonduma": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Rhema Skill Acquisition Centre": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "C.O.IC": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Buea Institute of Technology": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "St. Joseph's College": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "École Nationale Supérieure des Travaux Publics": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "University Of Buea": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Youth Aglow / Betthel Atlanta School": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "Saint Cornelius School": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "Lycee de molyko": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "Governement Teacher's Trainning Center": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Bokova High School": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement secondaire"
-        },
-        "Hibmat (4.15871, 9.28065)": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "C.U.I.B": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Andankeng university (4.15527, 9.28923)": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Andankeng university (4.15420, 9.28990)": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Trust tech": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Faculty of Health and Medical Science": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "RHIBMS": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "CHITECHMA": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Catholic University Institute of Buea": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Biaka University Institute Buea (BUIB)": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "SUP'PTIC Buea": {
-            "categorie": "Éducation, recherche et formation",
-            "sousCategorie": "Enseignement supérieur et universitaire"
-        },
-        "Express Union": {
-            "categorie": "Banque, finance et assurance",
-            "sousCategorie": "Banques et services financiers"
-        },
-        "Unics PLC": {
-            "categorie": "Banque, finance et assurance",
-            "sousCategorie": "Banques et services financiers"
-        },
-        "BICEC": {
-            "categorie": "Banque, finance et assurance",
-            "sousCategorie": "Banques et services financiers"
-        },
-        "SGC": {
-            "categorie": "Banque, finance et assurance",
-            "sousCategorie": "Banques et services financiers"
-        },
-        "Banque Atlantique": {
-            "categorie": "Banque, finance et assurance",
-            "sousCategorie": "Banques et services financiers"
-        },
-        "Nfc bank": {
-            "categorie": "Banque, finance et assurance",
-            "sousCategorie": "Banques et services financiers"
-        },
-        "Eco bank": {
-            "categorie": "Banque, finance et assurance",
-            "sousCategorie": "Banques et services financiers"
-        },
-        "Bicec buea": {
-            "categorie": "Banque, finance et assurance",
-            "sousCategorie": "Banques et services financiers"
-        },
-        "CCA bank": {
-            "categorie": "Banque, finance et assurance",
-            "sousCategorie": "Banques et services financiers"
-        },
-        "Mtn vente de crédit": {
-            "categorie": "Banque, finance et assurance",
-            "sousCategorie": "Microfinance et établissements de crédit"
-        },
-        "Express Union Great soppo": {
-            "categorie": "Banque, finance et assurance",
-            "sousCategorie": "Banques et services financiers"
-        },
-        "Express exchange (4.16375, 9.23856)": {
-            "categorie": "Banque, finance et assurance",
-            "sousCategorie": "Banques et services financiers"
-        },
-        "Express Exchange": {
-            "categorie": "Banque, finance et assurance",
-            "sousCategorie": "Banques et services financiers"
-        },
-        "Buea P &T co-operative credit union ltd (4.16309, 9.23377)": {
-            "categorie": "Banque, finance et assurance",
-            "sousCategorie": "Microfinance et établissements de crédit"
-        },
-        "Express exchange (4.16960, 9.24028)": {
-            "categorie": "Banque, finance et assurance",
-            "sousCategorie": "Banques et services financiers"
-        },
-        "Micro finance (4.15790, 9.24330)": {
-            "categorie": "Banque, finance et assurance",
-            "sousCategorie": "Banques et services financiers"
-        },
-        "Microfinance (4.16959, 9.24030)": {
-            "categorie": "Banque, finance et assurance",
-            "sousCategorie": "Microfinance et établissements de crédit"
-        },
-        "1st trust (4.15707, 9.23903)": {
-            "categorie": "Banque, finance et assurance",
-            "sousCategorie": "Banques et services financiers"
-        },
-        "Mitaccul (4.15284, 9.29268)": {
-            "categorie": "Banque, finance et assurance",
-            "sousCategorie": "Banques et services financiers"
-        },
-        "BUEA P&T COOPERATIVE CREDIT UNUON": {
-            "categorie": "Banque, finance et assurance",
-            "sousCategorie": "Microfinance et établissements de crédit"
-        },
-        "Coopérative credit union": {
-            "categorie": "Banque, finance et assurance",
-            "sousCategorie": "Microfinance et établissements de crédit"
-        },
-        "Express union (4.15310, 9.29324)": {
-            "categorie": "Banque, finance et assurance",
-            "sousCategorie": "Banques et services financiers"
-        },
-        "Mitaccul (4.15384, 9.29119)": {
-            "categorie": "Banque, finance et assurance",
-            "sousCategorie": "Banques et services financiers"
-        },
-        "Renaprov": {
-            "categorie": "Banque, finance et assurance",
-            "sousCategorie": "Banques et services financiers"
-        },
-        "Christian development group": {
-            "categorie": "Banque, finance et assurance",
-            "sousCategorie": "Banques et services financiers"
-        },
-        "Express union (4.15864, 9.28063)": {
-            "categorie": "Banque, finance et assurance",
-            "sousCategorie": "Banques et services financiers"
-        },
-        "Credit union ltd": {
-            "categorie": "Banque, finance et assurance",
-            "sousCategorie": "Microfinance et établissements de crédit"
-        },
-        "Microfinance (4.15359, 9.25538)": {
-            "categorie": "Banque, finance et assurance",
-            "sousCategorie": "Microfinance et établissements de crédit"
-        },
-        "EXPRESS EXCHANGE (4.15262, 9.24164)": {
-            "categorie": "Banque, finance et assurance",
-            "sousCategorie": "Banques et services financiers"
-        },
-        "1st trust (4.15415, 9.25828)": {
-            "categorie": "Banque, finance et assurance",
-            "sousCategorie": "Banques et services financiers"
-        },
-        "Buea P &T co-operative credit union ltd (4.15724, 9.23205)": {
-            "categorie": "Banque, finance et assurance",
-            "sousCategorie": "Microfinance et établissements de crédit"
-        },
-        "Micro finance (4.15205, 9.24158)": {
-            "categorie": "Banque, finance et assurance",
-            "sousCategorie": "Banques et services financiers"
-        },
-        "Microfinance (4.16374, 9.23858)": {
-            "categorie": "Banque, finance et assurance",
-            "sousCategorie": "Microfinance et établissements de crédit"
-        },
-        "ntarinkon cooperative crédit union": {
-            "categorie": "Banque, finance et assurance",
-            "sousCategorie": "Microfinance et établissements de crédit"
-        },
-        "Express union (4.14969, 9.30069)": {
-            "categorie": "Banque, finance et assurance",
-            "sousCategorie": "Banques et services financiers"
-        },
-        "Muffa cameroun": {
-            "categorie": "Banque, finance et assurance",
-            "sousCategorie": "Banques et services financiers"
-        },
-        "EXPRESS EXCHANGE (4.14989, 9.30076)": {
-            "categorie": "Banque, finance et assurance",
-            "sousCategorie": "Banques et services financiers"
-        },
-        "Bomakak cooperative": {
-            "categorie": "Banque, finance et assurance",
-            "sousCategorie": "Banques et services financiers"
-        },
-        "BEBETA MEMORIAL COMMUNITY CLINIC BOKOAI": {
-            "categorie": "Médias, culture et communication",
-            "sousCategorie": "Patrimoine, monuments et sites historiques"
-        },
-        "PANUS Software Company": {
-            "categorie": "Services professionnels et conseil",
-            "sousCategorie": "Entreprises, bureaux et prestations de services"
-        },
-        "7Tech": {
-            "categorie": "Services professionnels et conseil",
-            "sousCategorie": "Entreprises, bureaux et prestations de services"
-        },
-        "Camtel (4.15402, 9.25830)": {
-            "categorie": "Télécommunications et numérique",
-            "sousCategorie": "Opérateurs télécoms, téléphonie et accès internet"
-        },
-        "Express exchange Buea iv branch": {
-            "categorie": "Services professionnels et conseil",
-            "sousCategorie": "Entreprises, bureaux et prestations de services"
-        },
-        "Eneo": {
-            "categorie": "Services professionnels et conseil",
-            "sousCategorie": "Entreprises, bureaux et prestations de services"
-        },
-        "Hysacam": {
-            "categorie": "Services professionnels et conseil",
-            "sousCategorie": "Entreprises, bureaux et prestations de services"
-        },
-        "Camwater": {
-            "categorie": "Services professionnels et conseil",
-            "sousCategorie": "Entreprises, bureaux et prestations de services"
-        },
-        "Pmuc": {
-            "categorie": "Services professionnels et conseil",
-            "sousCategorie": "Entreprises, bureaux et prestations de services"
-        },
-        "Zanu assurrances": {
-            "categorie": "Services professionnels et conseil",
-            "sousCategorie": "Entreprises, bureaux et prestations de services"
-        },
-        "Kenmarts graphic design & printing services": {
-            "categorie": "Services professionnels et conseil",
-            "sousCategorie": "Entreprises, bureaux et prestations de services"
-        },
-        "DHL express": {
-            "categorie": "Services professionnels et conseil",
-            "sousCategorie": "Entreprises, bureaux et prestations de services"
-        },
-        "Emmanuel entreprise": {
-            "categorie": "Services professionnels et conseil",
-            "sousCategorie": "Entreprises, bureaux et prestations de services"
-        },
-        "ORANGE": {
-            "categorie": "Télécommunications et numérique",
-            "sousCategorie": "Opérateurs télécoms, téléphonie et accès internet"
-        },
-        "MTN": {
-            "categorie": "Télécommunications et numérique",
-            "sousCategorie": "Opérateurs télécoms, téléphonie et accès internet"
-        },
-        "Multiline uk-cameroon": {
-            "categorie": "Services professionnels et conseil",
-            "sousCategorie": "Entreprises, bureaux et prestations de services"
-        },
-        "BTP": {
-            "categorie": "Services professionnels et conseil",
-            "sousCategorie": "Entreprises, bureaux et prestations de services"
-        },
-        "Camtel (4.15701, 9.28664)": {
-            "categorie": "Télécommunications et numérique",
-            "sousCategorie": "Opérateurs télécoms, téléphonie et accès internet"
-        },
-        "Cameroon Native Baptist Church": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Églises et lieux de culte chrétiens"
-        },
-        "Full Gospel Church": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Églises et lieux de culte chrétiens"
-        },
-        "Full Gospel Mission": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Autres lieux de culte"
-        },
-        "Perfect Light Church": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Églises et lieux de culte chrétiens"
-        },
-        "Presbyterian Church Health Service Dispensary": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Églises et lieux de culte chrétiens"
-        },
-        "Adventist": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Autres lieux de culte"
-        },
-        "AGCOM": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Autres lieux de culte"
-        },
-        "Buea town mosque": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Mosquées et lieux de culte musulmans"
-        },
-        "Kingdom hall of jehovah": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Autres lieux de culte"
-        },
-        "Presbyterian Church": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Églises et lieux de culte chrétiens"
-        },
-        "World wide mission (4.15867, 9.28166)": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Autres lieux de culte"
-        },
-        "Église baptiste (ndongo buea)": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Églises et lieux de culte chrétiens"
-        },
-        "Full gospel bokoaï": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Autres lieux de culte"
-        },
-        "CHRIST GOSPEL MISSION": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Autres lieux de culte"
-        },
-        "City of God's delight assembly": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Autres lieux de culte"
-        },
-        "Gethsemane baptist church": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Églises et lieux de culte chrétiens"
-        },
-        "Christian missionary fellowship": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Autres lieux de culte"
-        },
-        "Pcc": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Autres lieux de culte"
-        },
-        "The apostolic church cameroon": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Églises et lieux de culte chrétiens"
-        },
-        "\"REVIVAL CHAPEL INT\"\"L\"": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Autres lieux de culte"
-        },
-        "Pcc _ cbc": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Autres lieux de culte"
-        },
-        "Presbyterian church Great soppo": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Églises et lieux de culte chrétiens"
-        },
-        "EEC paroisse de buea": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Églises et lieux de culte chrétiens"
-        },
-        "PRESBYTERIAN CHURCH IN CAMEROON": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Églises et lieux de culte chrétiens"
-        },
-        "Eglise adventiste": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Églises et lieux de culte chrétiens"
-        },
-        "Témoin de jehovah": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Autres lieux de culte"
-        },
-        "Kingdom hall of Jéhovah's Witness": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Autres lieux de culte"
-        },
-        "PCC": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Autres lieux de culte"
-        },
-        "Full gospel mission": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Autres lieux de culte"
-        },
-        "The appostolique church": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Églises et lieux de culte chrétiens"
-        },
-        "World wide mission (4.14045, 9.24196)": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Autres lieux de culte"
-        },
-        "The chosen generation chapel": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Autres lieux de culte"
-        },
-        "The redeemed christian church of god": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Églises et lieux de culte chrétiens"
-        },
-        "Bokwaongo parish buea": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Autres lieux de culte"
-        },
-        "Apostolic church bokwango": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Églises et lieux de culte chrétiens"
-        },
-        "Bender baptist Church bokwaongo": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Églises et lieux de culte chrétiens"
-        },
-        "Presbyterian church in cameroon": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Églises et lieux de culte chrétiens"
-        },
-        "Kingdom Hall of Jehovah's Witnesses": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Autres lieux de culte"
-        },
-        "Baptist Church": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Églises et lieux de culte chrétiens"
-        },
-        "St. Charles Lwanga Parish": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Autres lieux de culte"
-        },
-        "Presbyterian Church Bomaka": {
-            "categorie": "Religion et lieux de culte",
-            "sousCategorie": "Églises et lieux de culte chrétiens"
-        },
-        "Hotel Mermoz": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Hôtels et établissements hôteliers"
-        },
-        "Lady L Hotel": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Hôtels et établissements hôteliers"
-        },
-        "Executive Hotel": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Hôtels et établissements hôteliers"
-        },
-        "Synode Office": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Hébergements et résidences touristiques"
-        },
-        "Mariton Hotel": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Hôtels et établissements hôteliers"
-        },
-        "Paramount": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Hébergements et résidences touristiques"
-        },
-        "Mbahs": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Hébergements et résidences touristiques"
-        },
-        "Nchos": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Hébergements et résidences touristiques"
-        },
-        "Nhà công vụ SWT": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Hébergements et résidences touristiques"
-        },
-        "Capitol Hotel Residence": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Hôtels et établissements hôteliers"
-        },
-        "White House Cité": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Hébergements et résidences touristiques"
-        },
-        "Willy motel": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Hôtels et établissements hôteliers"
-        },
-        "Hotel BA7": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Hôtels et établissements hôteliers"
-        },
-        "Silicon hotel": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Hôtels et établissements hôteliers"
-        },
-        "ETA palace": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Hébergements et résidences touristiques"
-        },
-        "El palacio": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Hébergements et résidences touristiques"
-        },
-        "The pavilion": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Hébergements et résidences touristiques"
-        },
-        "Hôtel venmark": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Hôtels et établissements hôteliers"
-        },
-        "Hotel Mermoz hall": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Hôtels et établissements hôteliers"
-        },
-        "Mandy guest house": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Auberges, lodges et maisons d’hôtes"
-        },
-        "Parlementeria flat hotel buea": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Hôtels et établissements hôteliers"
-        },
-        "Toilcam": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Hébergements et résidences touristiques"
-        },
-        "\"Panus Software Ltd, Head Office\"": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Hébergements et résidences touristiques"
-        },
-        "ebude hostel": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Hébergements et résidences touristiques"
-        },
-        "Presbyterian Mission Guest House": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Auberges, lodges et maisons d’hôtes"
-        },
-        "Blue Empire Hotel": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Hôtels et établissements hôteliers"
-        },
-        "Deluxe Mansion": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Hébergements et résidences touristiques"
-        },
-        "MelCaLes GUEST HOUSE": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Auberges, lodges et maisons d’hôtes"
-        },
-        "Fakoship Plaza": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Hébergements et résidences touristiques"
-        },
-        "A1 Complex": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Hébergements et résidences touristiques"
-        },
-        "Mountain hotel": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Hôtels et établissements hôteliers"
-        },
-        "Chariot Hotel": {
-            "categorie": "Tourisme, hôtellerie et restauration",
-            "sousCategorie": "Hôtels et établissements hôteliers"
-        },
-        "Campost": {
-            "categorie": "Médias, culture et communication",
-            "sousCategorie": "Équipements culturels et communautaires"
-        },
-        "Campost Buea": {
-            "categorie": "Médias, culture et communication",
-            "sousCategorie": "Équipements culturels et communautaires"
-        },
-        "Maternity": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "Amazing Pharmacy": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Pharmacies et distribution de médicaments"
-        },
-        "Manyemen Hospital": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "Doctor Danbaba": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "Good Sheperd Clinic": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "Grosmelf Lab": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "Health Centre": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "Health District": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "Kahwa Sumbele Medical Center": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "Pharmacy Enamen": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Pharmacies et distribution de médicaments"
-        },
-        "Restoration Health Centre": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "Royal Pharmacy": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Pharmacies et distribution de médicaments"
-        },
-        "Salvation Pharmacy": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Pharmacies et distribution de médicaments"
-        },
-        "Seven Day Health Center": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Centres de santé et soins de proximité"
-        },
-        "Winner's Pharmacy": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Pharmacies et distribution de médicaments"
-        },
-        "Revival power foundation clinic": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "Morgue de buea": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "Centre de dialyse": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "7th Days Adventist": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "Garnison millitaire": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "Enamen pharmacie": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Pharmacies et distribution de médicaments"
-        },
-        "Dr Chuwaga clinique": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "St albert": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "Health for all foundation": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "Mere thetesa": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "Hope outreach": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "Mount mary hospital": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "Integrated Health Centre": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "Fako heart center": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "Buea health district and cross health center": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Centres de santé et soins de proximité"
-        },
-        "Buea Regional Hospital": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "Health center": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Centres de santé et soins de proximité"
-        },
-        "Mountain Pharmacy": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Pharmacies et distribution de médicaments"
-        },
-        "Police Medical Center": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "Medicare": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "Medicare health Center": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Centres de santé et soins de proximité"
-        },
-        "Integrated health Center": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Centres de santé et soins de proximité"
-        },
-        "Military Hospital": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "Saint Lukes Medical Centre": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "Sainte Veronica Medical Centre": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "Integrated Health Center": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Centres de santé et soins de proximité"
-        },
-        "Heart Land": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "Saint John Heal Centre": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "Compationate Health Center": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Centres de santé et soins de proximité"
-        },
-        "Dr FRU health Center": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Centres de santé et soins de proximité"
-        },
-        "Integrated Health Centre Molyko": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "KEBAH Health Center": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Centres de santé et soins de proximité"
-        },
-        "Molyko Hospital (INCOREHCC)": {
-            "categorie": "Santé et action sanitaire",
-            "sousCategorie": "Hôpitaux, cliniques et établissements de soins"
-        },
-        "Carrefour Check Point": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Carrefours et échangeurs"
-        },
-        "Paramount (4.15761, 9.28503)": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "Paramount (4.15767, 9.28506)": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "Kumba-Buea (4.21463, 9.34508)": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "Malingo Street (4.15892, 9.29309)": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "Mayor Ekema Street (4.15942, 9.28194)": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "Bokova Road (4.17315, 9.28010)": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "Malingo Street (4.15436, 9.28616)": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "Tea Road (4.09449, 9.22737)": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "Borstal Street": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "Mayor Ekema Street (4.16084, 9.28864)": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "Bokwango Road": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "Bulu Blind Street": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "Molyko Avenue (D61) (4.15451, 9.29034)": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "Babuti Street": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "Tea Road (Long Street)": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "Tole Malingo Road (4.13536, 9.25755)": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "Bokova Road (4.19699, 9.27601)": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "National Rd. D-61 (4.15574, 9.25314)": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "Bukwai Road": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "Kumba-Buea (4.15736, 9.29897)": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "GCE Board Avenue": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "Tea Road(Long Street)": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "Tea Road (4.14101, 9.24293)": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "Great Soppo-Bukwae Road": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "Molyko Avenue (D61) (4.15463, 9.29034)": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "GCE Board Avenue [D61]": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "National Rd. D-61 (4.15583, 9.25318)": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "Kumba-Buea (4.15055, 9.29990)": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "Kumba-Buea (4.15055, 9.29999)": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "Tole Malingo Road (4.14264, 9.27490)": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "Tole Malingo Road (4.14236, 9.27433)": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "Tole Malingo Road (4.14098, 9.27175)": {
-            "categorie": "Infrastructures et voirie",
-            "sousCategorie": "Routes, rues et axes de circulation"
-        },
-        "CDE": {
-            "categorie": "Transport, voyages et logistique",
-            "sousCategorie": "Transport et services de mobilité"
-        },
-        "Stream": {
-            "categorie": "Transport, voyages et logistique",
-            "sousCategorie": "Transport et services de mobilité"
-        },
-        "Mile 18 Stream (4.16633, 9.29466)": {
-            "categorie": "Transport, voyages et logistique",
-            "sousCategorie": "Transport et services de mobilité"
-        },
-        "NDONGO STREAM": {
-            "categorie": "Transport, voyages et logistique",
-            "sousCategorie": "Transport et services de mobilité"
-        },
-        "Mile 18 Stream (4.15991, 9.30648)": {
-            "categorie": "Transport, voyages et logistique",
-            "sousCategorie": "Transport et services de mobilité"
-        },
-        "Mile 18 Stream (4.16400, 9.29893)": {
-            "categorie": "Transport, voyages et logistique",
-            "sousCategorie": "Transport et services de mobilité"
-        },
-        "police station": {
-            "categorie": "Sécurité et services de secours",
-            "sousCategorie": "Police et gendarmerie"
-        },
-        "Police": {
-            "categorie": "Sécurité et services de secours",
-            "sousCategorie": "Police et gendarmerie"
-        },
-        "Commissariat central buea": {
-            "categorie": "Sécurité et services de secours",
-            "sousCategorie": "Sécurité et protection civile"
-        },
-        "Commissariat du 1er arrondissemnt buea town": {
-            "categorie": "Sécurité et services de secours",
-            "sousCategorie": "Sécurité et protection civile"
-        },
-        "Compagnie de gendarmerie": {
-            "categorie": "Sécurité et services de secours",
-            "sousCategorie": "Police et gendarmerie"
-        },
-        "Legion de gendarmerie": {
-            "categorie": "Sécurité et services de secours",
-            "sousCategorie": "Police et gendarmerie"
-        },
-        "Brigade de buea": {
-            "categorie": "Sécurité et services de secours",
-            "sousCategorie": "Sécurité et protection civile"
-        },
-        "Police Camp": {
-            "categorie": "Sécurité et services de secours",
-            "sousCategorie": "Police et gendarmerie"
-        },
-        "Gandarmerie": {
-            "categorie": "Sécurité et services de secours",
-            "sousCategorie": "Sécurité et protection civile"
-        },
-        "TOTAL Buéa": {
-            "categorie": "Services professionnels et conseil",
-            "sousCategorie": "Services de proximité — activité à confirmer"
-        },
-        "Bocom": {
-            "categorie": "Énergie, eau et environnement",
-            "sousCategorie": "Stations-service et distribution de carburant"
-        },
-        "MRS": {
-            "categorie": "Services professionnels et conseil",
-            "sousCategorie": "Services de proximité — activité à confirmer"
-        },
-        "Oilshen": {
-            "categorie": "Services professionnels et conseil",
-            "sousCategorie": "Services de proximité — activité à confirmer"
-        },
-        "Tradex": {
-            "categorie": "Énergie, eau et environnement",
-            "sousCategorie": "Stations-service et distribution de carburant"
-        },
-        "Blessing": {
-            "categorie": "Services professionnels et conseil",
-            "sousCategorie": "Services de proximité — activité à confirmer"
-        },
-        "Capogco Plc": {
-            "categorie": "Services professionnels et conseil",
-            "sousCategorie": "Services de proximité — activité à confirmer"
-        },
-        "CRTV": {
-            "categorie": "Services professionnels et conseil",
-            "sousCategorie": "Services de proximité — activité à confirmer"
-        }
+        "Entrée du parc national": { categorie: "Loisirs, sports et tourisme", sousCategorie: "Équipements sportifs, parcs et attractions touristiques" },
+        "Monument des Cinquantenaires": { categorie: "Loisirs, sports et tourisme", sousCategorie: "Équipements sportifs, parcs et attractions touristiques" },
+        "CHRDA": { categorie: "ONG, coopération et développement", sousCategorie: "ONG, associations et organisations de développement" },
+        "Chrd": { categorie: "ONG, coopération et développement", sousCategorie: "ONG, associations et organisations de développement" },
+        "Reach out": { categorie: "ONG, coopération et développement", sousCategorie: "ONG, associations et organisations de développement" },
+        "SPARKLANS": { categorie: "Loisirs, sports et tourisme", sousCategorie: "Équipements sportifs, parcs et attractions touristiques" },
+        "Monuments Qqs": { categorie: "Loisirs, sports et tourisme", sousCategorie: "Équipements sportifs, parcs et attractions touristiques" },
+        "Ancienne tribune a la place du defile": { categorie: "Loisirs, sports et tourisme", sousCategorie: "Équipements sportifs, parcs et attractions touristiques" },
+        "Findo&Edna Land": { categorie: "Loisirs, sports et tourisme", sousCategorie: "Équipements sportifs, parcs et attractions touristiques" },
+        "HIMS BUEA": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Landmark Estate": { categorie: "Immobilier et foncier", sousCategorie: "Promotion immobilière, gestion et transactions immobilières" },
+        "Old Presidential Palace": { categorie: "Loisirs, sports et tourisme", sousCategorie: "Équipements sportifs, parcs et attractions touristiques" },
+        "Tennis Court": { categorie: "Loisirs, sports et tourisme", sousCategorie: "Équipements sportifs, parcs et attractions touristiques" },
+        "Toefl and ielts": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Alliance franco_ camerounaise": { categorie: "Loisirs, sports et tourisme", sousCategorie: "Équipements sportifs, parcs et attractions touristiques" },
+        "Molyko Stadium": { categorie: "Loisirs, sports et tourisme", sousCategorie: "Équipements sportifs, parcs et attractions touristiques" },
+        "Buea Town Stadium": { categorie: "Loisirs, sports et tourisme", sousCategorie: "Équipements sportifs, parcs et attractions touristiques" },
+        "Parc National du Mont Cameroun": { categorie: "Loisirs, sports et tourisme", sousCategorie: "Équipements sportifs, parcs et attractions touristiques" },
+        "Mile 17": { categorie: "Transport, voyages et logistique", sousCategorie: "Agences de voyage, transport et infrastructures" },
+        "AGENCE DE VOYAGE AMOUR MEZAM": { categorie: "Transport, voyages et logistique", sousCategorie: "Agences de voyage, transport et infrastructures" },
+        "Musango": { categorie: "ONG, coopération et développement", sousCategorie: "ONG, associations et organisations de développement" },
+        "Bright rock limited": { categorie: "Transport, voyages et logistique", sousCategorie: "Agences de voyage, transport et infrastructures" },
+        "Automatic travel tourism": { categorie: "Transport, voyages et logistique", sousCategorie: "Agences de voyage, transport et infrastructures" },
+        "Grand Jeannot": { categorie: "Transport, voyages et logistique", sousCategorie: "Agences de voyage, transport et infrastructures" },
+        "Modial voyage": { categorie: "Transport, voyages et logistique", sousCategorie: "Agences de voyage, transport et infrastructures" },
+        "Ndiffsco travels": { categorie: "Transport, voyages et logistique", sousCategorie: "Agences de voyage, transport et infrastructures" },
+        "Sunny travel": { categorie: "Transport, voyages et logistique", sousCategorie: "Agences de voyage, transport et infrastructures" },
+        "GARE ROUTIÈRE MILE 17": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "Exteps travel & events": { categorie: "Transport, voyages et logistique", sousCategorie: "Agences de voyage, transport et infrastructures" },
+        "Bishop Rogan Collage": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "Njeiforbi Bakery": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "Bilingual Commercial and Business Centre": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "Bishop Jules Peter High School": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Universal Business Commercial Centre": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "Alpha provision gold store": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "Boulangerie (4.15869, 9.27198)": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "Chez André": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "Provision (4.15181, 9.24212)": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "Provision (4.15209, 9.24203)": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "SHOP CENTER": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "Nice cream njeiforbi": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "Boulangerie (4.15855, 9.28223)": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "BOULANGERIE NJEIFORBI CAMPER STREET": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "Njeiforbi bakery": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "NJEIFORBI": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "Beignetariat": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "Merci shop": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "Destiny Centre": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "Favour Shopping Centre": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "Canada shop": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "Oliver stwist supermarket": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "Njeiforbi": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "SUPERMARCHÉ ET BOULANGERIE NJEIFORBI": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "Fish master provision": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "Rock n roll wine shop": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "Fred modern fourniture": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "Qwin Henriette’s Hub": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "Market Road": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "Marché de buéa": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "Small market": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "Marché de Muea": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "UB Market (4.14839, 9.28517)": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "UB Market (4.14868, 9.28539)": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "UB Market (4.14869, 9.28545)": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "UB Market (4.14851, 9.28542)": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "UB Market (4.14837, 9.28549)": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "Snack": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "Tasty Fried Chicken": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "IYA": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "CURELF": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "Chicken place": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "\"Rhema Restaurant, Buea.\"": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "FRANKIE'S FOOD": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "Psalm23": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "Enjoy quality": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "SNACK BAR DREAM LOUNGE MOLYKOE": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "Dream lounge(cabaret)": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "Foot print": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "The lounge": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "33 export bar": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "Dolly complex": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "Suprême ebony": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "Burj khalifa": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "Las vegas": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "Afo-Akom bar": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "Vip snack bar": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "Bijoux snack": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "Network bar lamama": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "Buel": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "Roben iceland": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "Boisson": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "White House": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "Sa majeste bar": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "Ton pieds mon pieds": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "Galaxy": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "WhatsApp": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "Soft hill": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "Feedwell garden": { categorie: "Loisirs, sports et tourisme", sousCategorie: "Équipements sportifs, parcs et attractions touristiques" },
+        "Chill": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "Wizzy restau": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "Food is ready": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "Ulis restaurant": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "Rotisserie": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "New approach restaurant": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "Brokwe's chill": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "Break fast lunch": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "Soft hill restaurant": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "Obama restaurant": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "Restaurant la reference": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "Prime cateres restaurant": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "Talking Stage": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "BIT Restau (4.16020, 9.29139)": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "ebude restorant": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "Propz Bistro Buea": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "ali khalil": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "Taste of Life": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "Restaurant IYA": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "Staff Canteen": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "Ten11 Seafood House By Chef Rash": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "BIT Restau (4.16017, 9.29141)": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "UB Junction (4.15415, 9.29110)": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "Malingo Junction (4.15607, 9.28806)": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "Small-Soppo": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "Blessing Station": { categorie: "Énergie, eau et environnement", sousCategorie: "Stations-service et distribution de carburant" },
+        "Chefferie de Lower Muea": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations, délégations et institutions publiques" },
+        "Lower Muea": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "Musaka": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "Station BOCOM Muea": { categorie: "Énergie, eau et environnement", sousCategorie: "Stations-service et distribution de carburant" },
+        "Wona Ma Vio": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "Bokoko": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "Bokwai": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "Bolifamba (4.13622, 9.31136)": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "Bonakanda": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "Boniamavio": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "Bova": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "Bowanda": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "Bwassa": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "Ewonda": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "Likombe": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "Lissoka": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "Mamu": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "Muea": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "Sasse": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "Small Sopo": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "Tole": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "Bokwango": { categorie: "ONG, coopération et développement", sousCategorie: "ONG, associations et organisations de développement" },
+        "Bolifamba (4.14800, 9.30250)": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "Molyko": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "Village Academique": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "Bokova": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "Bitingui": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "Mile 16": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "Biaka Junction": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "Bulu": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "Malingo Junction (4.15611, 9.28812)": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "UB Junction (4.15424, 9.29112)": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "Plusieurs tombes...": { categorie: "Cimetières et lieux funéraires", sousCategorie: "Cimetières et espaces funéraires" },
+        "CARREFOUR MARCHÉ CENTRAL BUEA": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "PONT": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "Bokwango junction": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "CARREFOUR BOKOAI": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "Carrefour malingo": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "ROND POINT MILE 17": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "Carrefour biaka": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "CARREFOUR STREET 7": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "Carrefour Police": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "Carrefour bakweri": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "CARREFOUR STREET 2": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "Carrefour long street": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "Carrefour Mermoz": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "Carrefour camp sic": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "Carrefour greatsoppo": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "Salma Square": { categorie: "Quartiers et secteurs", sousCategorie: "Quartiers, villages et localités" },
+        "Government Secondary School BOLIFAMBA": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Government Nursery School": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Government Primary School": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Government Secondary School": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "The Life Transformers Ministries Int'l": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations, délégations et institutions publiques" },
+        "Regional delegation of public health": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations, délégations et institutions publiques" },
+        "Consulate of Nigeria": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations et services publics" },
+        "\"Lycée technique (government technical high school, GTHS)\"": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Government school likoko buea": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Rédemption Rock ministries": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations, délégations et institutions publiques" },
+        "Minader": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations et services publics" },
+        "Centre de coordination du plan dassistance humanitaire d' urgence": { categorie: "ONG, coopération et développement", sousCategorie: "ONG, associations et organisations de développement" },
+        "Buea council service technique": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations, délégations et institutions publiques" },
+        "Affaire sociale": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Service du gouverneur sud ouest": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations, délégations et institutions publiques" },
+        "Chambre dagriculture des peches de lelevage et des forets du cameroun": { categorie: "Loisirs, sports et tourisme", sousCategorie: "Équipements sportifs, parcs et attractions touristiques" },
+        "Agence Nationale de Radioprotection": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations et services publics" },
+        "Ministère de la justice délégation régionale": { categorie: "Sécurité et justice", sousCategorie: "Police, gendarmerie, secours, tribunaux et défense" },
+        "ELECAM délégation regionale": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations, délégations et institutions publiques" },
+        "Ministère des forêts et de la faune": { categorie: "Loisirs, sports et tourisme", sousCategorie: "Équipements sportifs, parcs et attractions touristiques" },
+        "SOWEDA Buea": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations et services publics" },
+        "Environment et protection de la nature": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations et services publics" },
+        "Service regional du cadastre sud ouest": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations, délégations et institutions publiques" },
+        "Ministère des arts et de la culture delegation regionale": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations, délégations et institutions publiques" },
+        "Camtel buea": { categorie: "Télécommunications et numérique", sousCategorie: "Télécommunications, services postaux et numériques" },
+        "Delegation regional minfof": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations, délégations et institutions publiques" },
+        "Armp": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations, délégations et institutions publiques" },
+        "Delegation regionale de l'habitat et du developement urbain": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations, délégations et institutions publiques" },
+        "MINEPAT delegation regionale": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations, délégations et institutions publiques" },
+        "Mindcaf": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations, délégations et institutions publiques" },
+        "MINMAP delegation regionale": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations, délégations et institutions publiques" },
+        "Minhdu": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations et services publics" },
+        "Delegation regionale de l administration penitentiere": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations, délégations et institutions publiques" },
+        "Cefam buea": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Delegation regional minjec": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations, délégations et institutions publiques" },
+        "Delegation regional du travail et de la securite sociale": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations, délégations et institutions publiques" },
+        "Chefferie": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations, délégations et institutions publiques" },
+        "Delegation regionale de l'emploi et de la formation profesionelle": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations, délégations et institutions publiques" },
+        "Ministère de la decentralisation et du developement local": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations, délégations et institutions publiques" },
+        "Ministère de communication buea": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations, délégations et institutions publiques" },
+        "Delegation regionale du transport buea": { categorie: "Loisirs, sports et tourisme", sousCategorie: "Équipements sportifs, parcs et attractions touristiques" },
+        "Ministère de l'elevage des peches et des industries animales Buea": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations, délégations et institutions publiques" },
+        "Ministère de l'agriculture et du developement rural delegation regionale": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations, délégations et institutions publiques" },
+        "CEFAM Buea": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Ministère de l'education de base delegation regionale": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations, délégations et institutions publiques" },
+        "Hotel des finances buea": { categorie: "Hôtellerie et hébergement", sousCategorie: "Hôtels, auberges et hébergements" },
+        "Ministère de la fonction publique et de la reforme administrative delegation regionale": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations, délégations et institutions publiques" },
+        "Ministère des enseignement secondaires delegation regionale": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations, délégations et institutions publiques" },
+        "Ministère de sports et d'education physique delegation regionale": { categorie: "Loisirs, sports et tourisme", sousCategorie: "Équipements sportifs, parcs et attractions touristiques" },
+        "Inspection generale des enseignement s": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations et services publics" },
+        "Ministry of finance Regional Taxes Centre": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations, délégations et institutions publiques" },
+        "DÉLÉGATION MINTP": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations, délégations et institutions publiques" },
+        "MINSEP (4.15440, 9.23913)": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations et services publics" },
+        "Délégation MINTP": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations, délégations et institutions publiques" },
+        "MINSEP (4.15198, 9.24176)": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations et services publics" },
+        "Bokoko traditional council": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations, délégations et institutions publiques" },
+        "GCE BOARD buea": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations et services publics" },
+        "CNPS": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations et services publics" },
+        "Prison central de buea": { categorie: "Sécurité et justice", sousCategorie: "Police, gendarmerie, secours, tribunaux et défense" },
+        "sous préfecture": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations, délégations et institutions publiques" },
+        "Government High School Buea Town": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Buea State Council": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations, délégations et institutions publiques" },
+        "Social Affairs": { categorie: "Administration, institutions et organismes publics", sousCategorie: "Administrations et services publics" },
+        "PAIDWA Panafrican institute of developement": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Bonadive Academic": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Ecole Publique Bilingue de Muea": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Future Hope International Bilingual Nursery": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "St. Francis International Bilingual College": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "ACHAS University": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Achas University 1": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Achas University": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Advanced Regional Institute of Social Security (IRESSS)": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Anchas Institut Of Higher Education": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Application Nursery School": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "BEBS International Bilingual School": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Baptist Church and Baptist School": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Blessing Bilingual International Nursery and Primary School": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Bo Centre": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Bonandive Academic Center": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Parents Mountain School": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "CEC School": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "CEFAM (4.15131, 9.23521)": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "CEFAM (4.15254, 9.23587)": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "CETIC": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Cambridge Institut": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Catholic Primary School": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Centre d'Appui a l'Action Pedagogique": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Champions Comprehensive College": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Charity Comprehensive Academic High School": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "City Bilingual Nursery and Primary School": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Comfort Educational Center": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Cradel Bilingual Nursery and Primary School": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "ENAP": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Environemental Gorvenance Institut": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Faith Bilingual Academy": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Flexible Driving School": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Fomic Polytechnic": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Formal Deft School": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Francois Foundation": { categorie: "ONG, coopération et développement", sousCategorie: "ONG, associations et organisations de développement" },
+        "Govenement Bilingual Nursery Primary School MUEA": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Governement High School Bolifamba": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Governement High School": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Governement Pratice and Nursery School": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Governement Primary School Bolifamba": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Governement Primary school Molyko": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Governement Secondary School LIONGO": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "High School Of Sisters therese": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "High School": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Higher Institut of Buisiness Management and Technology": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Higher Institut of Management Studies": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Higher Institut of Professionnal Studies - Cameroon": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Higher Institut of Professionnal Studies": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Holy Child Bilingual and Comprehensive College": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "IBiNS Institut of Biodiversity": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Institut Of Language": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Institut of Language for Interational Intergration (ILANI)": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Integrety Nursery and Primary School": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Integrity School": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Intercomphensise High School": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "International Complex Primary School": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "JFS Polytechnic": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Jamadianle Bilingual Nursery": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Kaplan International": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Leading Edge Trainning Centre": { categorie: "Hôtellerie et hébergement", sousCategorie: "Hôtels, auberges et hébergements" },
+        "Learning Leader Nursery And Primary School": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Linguistic Center": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "MEBINUPS Nursery Bilingual and Primary School": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "MINFOPRA": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Macbidol High School": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Mount Carmel Ladies School": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Mountain Kids": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "NCAQ Foundation": { categorie: "ONG, coopération et développement", sousCategorie: "ONG, associations et organisations de développement" },
+        "Nursery School (4.12181, 9.24474)": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Nursery School (4.14069, 9.24190)": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Nursery School (4.14462, 9.24241)": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Nursery and Primary School (4.16789, 9.27860)": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Nursery and Primary School (4.17781, 9.28256)": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Nursery school": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Offer Senator Nursery School": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Oxford Nursery and Primary School": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Panafrican School": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "GPSS Small Soppo": { categorie: "Commerce et marchés", sousCategorie: "Marchés, commerces et espaces commerciaux" },
+        "Primary School (4.15024, 9.23586)": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Primary School (4.15209, 9.24685)": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Primary School (4.15430, 9.27912)": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Princess Diana Nursery and Primary School": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Princeway International Bilingual School": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Qidnaps Nursery And Primary School": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Redeemer's Bilingual International Nursery And Primary School": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Saint Jude Catholic School": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "ST. Mary catholic school": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Saint Monica University": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Salvation Bilingual High School": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Saint Francis International School": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "\"St, John Bosco Teacher Training School\"": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Saint Jude Foundation": { categorie: "ONG, coopération et développement", sousCategorie: "ONG, associations et organisations de développement" },
+        "Saint Sylvester Bilingual Nursery Primary School": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "\"St, Theresa Bilingual College\"": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Saint Theresa International School": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "\"St, Veronique Bilingual Nursery and Primary school\"": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Summerset Bilingual College": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Sunday School Day Care Complex": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Teenage Mothers Institut": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "ZINDATAL Primary School": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Zennith Evening High School (G.S.S.)": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "GPSS Soppo": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Gps School": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Auto ecole midiki": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Auto école djessa": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "City of god bilingual nursery and primary school": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Community education center": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Rhema skill acquisition center": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Presbyterian comprehensive secondary school": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Daint joan of arc": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "École d'infirmière biaka": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Hibmat (4.15792, 9.27757)": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "École maternelle d'application": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Nabesk": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Princess diana nursery school": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Kingston memorial bilingual school": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Gratia plena bilingual nursery primary School": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Lady Bird": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "École maternelle de clerks quater": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Cammeroun Baptiste convention": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "Garden of wisdom": { categorie: "Loisirs, sports et tourisme", sousCategorie: "Équipements sportifs, parcs et attractions touristiques" },
+        "BAMBINO NURSERY SCHOOL": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Hotribis Nursery and Primary School": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Sarifonpis (4.15087, 9.25855)": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Sarifonpis (4.15400, 9.26065)": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Christ centred": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Gs bokoko bonduma": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Rhema Skill Acquisition Centre": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "C.O.IC": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Buea Institute of Technology": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "St. Joseph's College": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "École Nationale Supérieure des Travaux Publics": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "University Of Buea": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Youth Aglow / Betthel Atlanta School": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Saint Cornelius School": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Lycee de molyko": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Governement Teacher's Trainning Center": { categorie: "Hôtellerie et hébergement", sousCategorie: "Hôtels, auberges et hébergements" },
+        "Bokova High School": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Hibmat (4.15871, 9.28065)": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "C.U.I.B": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Andankeng university (4.15527, 9.28923)": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Andankeng university (4.15420, 9.28990)": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Trust tech": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Faculty of Health and Medical Science": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "RHIBMS": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "CHITECHMA": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Catholic University Institute of Buea": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Biaka University Institute Buea (BUIB)": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "SUP'PTIC Buea": { categorie: "Éducation, recherche et formation", sousCategorie: "Enseignement, formation et établissements scolaires" },
+        "Express Union": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, microfinance et transferts d’argent" },
+        "Unics PLC": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, microfinance et transferts d’argent" },
+        "BICEC": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, microfinance et transferts d’argent" },
+        "SGC": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, microfinance et transferts d’argent" },
+        "Banque Atlantique": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, microfinance et transferts d’argent" },
+        "Nfc bank": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, microfinance et transferts d’argent" },
+        "Eco bank": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, microfinance et transferts d’argent" },
+        "Bicec buea": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, microfinance et transferts d’argent" },
+        "CCA bank": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, microfinance et transferts d’argent" },
+        "Mtn vente de crédit": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, microfinance et transferts d’argent" },
+        "Express Union Great soppo": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, microfinance et transferts d’argent" },
+        "Express exchange (4.16375, 9.23856)": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, microfinance et transferts d’argent" },
+        "Express Exchange": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, microfinance et transferts d’argent" },
+        "Buea P &T co-operative credit union ltd (4.16309, 9.23377)": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, microfinance et transferts d’argent" },
+        "Express exchange (4.16960, 9.24028)": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, microfinance et transferts d’argent" },
+        "Micro finance (4.15790, 9.24330)": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, microfinance et transferts d’argent" },
+        "Microfinance (4.16959, 9.24030)": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, microfinance et transferts d’argent" },
+        "1st trust (4.15707, 9.23903)": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, microfinance et transferts d’argent" },
+        "Mitaccul (4.15284, 9.29268)": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, microfinance et transferts d’argent" },
+        "BUEA P&T COOPERATIVE CREDIT UNUON": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, microfinance et transferts d’argent" },
+        "Coopérative credit union": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, microfinance et transferts d’argent" },
+        "Express union (4.15310, 9.29324)": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, microfinance et transferts d’argent" },
+        "Mitaccul (4.15384, 9.29119)": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, microfinance et transferts d’argent" },
+        "Renaprov": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, microfinance et transferts d’argent" },
+        "Christian development group": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, microfinance et transferts d’argent" },
+        "Express union (4.15864, 9.28063)": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, microfinance et transferts d’argent" },
+        "Credit union ltd": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, microfinance et transferts d’argent" },
+        "Microfinance (4.15359, 9.25538)": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, microfinance et transferts d’argent" },
+        "EXPRESS EXCHANGE (4.15262, 9.24164)": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, microfinance et transferts d’argent" },
+        "1st trust (4.15415, 9.25828)": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, microfinance et transferts d’argent" },
+        "Buea P &T co-operative credit union ltd (4.15724, 9.23205)": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, microfinance et transferts d’argent" },
+        "Micro finance (4.15205, 9.24158)": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, microfinance et transferts d’argent" },
+        "Microfinance (4.16374, 9.23858)": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, microfinance et transferts d’argent" },
+        "ntarinkon cooperative crédit union": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, microfinance et transferts d’argent" },
+        "Express union (4.14969, 9.30069)": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, microfinance et transferts d’argent" },
+        "Muffa cameroun": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, microfinance et transferts d’argent" },
+        "EXPRESS EXCHANGE (4.14989, 9.30076)": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, microfinance et transferts d’argent" },
+        "Bomakak cooperative": { categorie: "Banque, finance et assurance", sousCategorie: "Banques, microfinance et transferts d’argent" },
+        "BEBETA MEMORIAL COMMUNITY CLINIC BOKOAI": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "PANUS Software Company": { categorie: "Télécommunications et numérique", sousCategorie: "Télécommunications, services postaux et numériques" },
+        "7Tech": { categorie: "Télécommunications et numérique", sousCategorie: "Télécommunications, services postaux et numériques" },
+        "Camtel (4.15402, 9.25830)": { categorie: "Télécommunications et numérique", sousCategorie: "Télécommunications, services postaux et numériques" },
+        "Express exchange Buea iv branch": { categorie: "Télécommunications et numérique", sousCategorie: "Télécommunications, services postaux et numériques" },
+        "Eneo": { categorie: "Énergie, eau et environnement", sousCategorie: "Stations-service et distribution de carburant" },
+        "Hysacam": { categorie: "Télécommunications et numérique", sousCategorie: "Télécommunications, services postaux et numériques" },
+        "Camwater": { categorie: "Industrie, BTP et artisanat", sousCategorie: "Industries, production, BTP et artisanat" },
+        "Pmuc": { categorie: "Télécommunications et numérique", sousCategorie: "Télécommunications, services postaux et numériques" },
+        "Zanu assurrances": { categorie: "Télécommunications et numérique", sousCategorie: "Télécommunications, services postaux et numériques" },
+        "Kenmarts graphic design & printing services": { categorie: "Télécommunications et numérique", sousCategorie: "Télécommunications, services postaux et numériques" },
+        "DHL express": { categorie: "Télécommunications et numérique", sousCategorie: "Télécommunications, services postaux et numériques" },
+        "Emmanuel entreprise": { categorie: "Télécommunications et numérique", sousCategorie: "Télécommunications, services postaux et numériques" },
+        "ORANGE": { categorie: "Télécommunications et numérique", sousCategorie: "Télécommunications, services postaux et numériques" },
+        "MTN": { categorie: "Télécommunications et numérique", sousCategorie: "Télécommunications, services postaux et numériques" },
+        "Multiline uk-cameroon": { categorie: "Télécommunications et numérique", sousCategorie: "Télécommunications, services postaux et numériques" },
+        "BTP": { categorie: "Télécommunications et numérique", sousCategorie: "Télécommunications, services postaux et numériques" },
+        "Camtel (4.15701, 9.28664)": { categorie: "Télécommunications et numérique", sousCategorie: "Télécommunications, services postaux et numériques" },
+        "Cameroon Native Baptist Church": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "Full Gospel Church": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "Full Gospel Mission": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "Perfect Light Church": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "Presbyterian Church Health Service Dispensary": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "Adventist": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "AGCOM": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "Buea town mosque": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "Kingdom hall of jehovah": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "Presbyterian Church": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "World wide mission (4.15867, 9.28166)": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "Église baptiste (ndongo buea)": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "Full gospel bokoaï": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "CHRIST GOSPEL MISSION": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "City of God's delight assembly": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "Gethsemane baptist church": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "Christian missionary fellowship": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "Pcc": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "The apostolic church cameroon": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "\"REVIVAL CHAPEL INT\"\"L\"": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "Pcc _ cbc": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "Presbyterian church Great soppo": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "EEC paroisse de buea": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "PRESBYTERIAN CHURCH IN CAMEROON": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "Eglise adventiste": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "Témoin de jehovah": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "Kingdom hall of Jéhovah's Witness": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "PCC": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "Full gospel mission": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "The appostolique church": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "World wide mission (4.14045, 9.24196)": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "The chosen generation chapel": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "The redeemed christian church of god": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "Bokwaongo parish buea": { categorie: "ONG, coopération et développement", sousCategorie: "ONG, associations et organisations de développement" },
+        "Apostolic church bokwango": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "Bender baptist Church bokwaongo": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "Presbyterian church in cameroon": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "Kingdom Hall of Jehovah's Witnesses": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "Baptist Church": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "St. Charles Lwanga Parish": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "Presbyterian Church Bomaka": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "Hotel Mermoz": { categorie: "Hôtellerie et hébergement", sousCategorie: "Hôtels, auberges et hébergements" },
+        "Lady L Hotel": { categorie: "Hôtellerie et hébergement", sousCategorie: "Hôtels, auberges et hébergements" },
+        "Executive Hotel": { categorie: "Hôtellerie et hébergement", sousCategorie: "Hôtels, auberges et hébergements" },
+        "Synode Office": { categorie: "Hôtellerie et hébergement", sousCategorie: "Hôtels, auberges et hébergements" },
+        "Mariton Hotel": { categorie: "Hôtellerie et hébergement", sousCategorie: "Hôtels, auberges et hébergements" },
+        "Paramount": { categorie: "Hôtellerie et hébergement", sousCategorie: "Hôtels, auberges et hébergements" },
+        "Mbahs": { categorie: "Hôtellerie et hébergement", sousCategorie: "Hôtels, auberges et hébergements" },
+        "Nchos": { categorie: "Hôtellerie et hébergement", sousCategorie: "Hôtels, auberges et hébergements" },
+        "Nhà công vụ SWT": { categorie: "ONG, coopération et développement", sousCategorie: "ONG, associations et organisations de développement" },
+        "Capitol Hotel Residence": { categorie: "Hôtellerie et hébergement", sousCategorie: "Hôtels, auberges et hébergements" },
+        "White House Cité": { categorie: "Hôtellerie et hébergement", sousCategorie: "Hôtels, auberges et hébergements" },
+        "Willy motel": { categorie: "Hôtellerie et hébergement", sousCategorie: "Hôtels, auberges et hébergements" },
+        "Hotel BA7": { categorie: "Hôtellerie et hébergement", sousCategorie: "Hôtels, auberges et hébergements" },
+        "Silicon hotel": { categorie: "Hôtellerie et hébergement", sousCategorie: "Hôtels, auberges et hébergements" },
+        "ETA palace": { categorie: "Hôtellerie et hébergement", sousCategorie: "Hôtels, auberges et hébergements" },
+        "El palacio": { categorie: "Hôtellerie et hébergement", sousCategorie: "Hôtels, auberges et hébergements" },
+        "The pavilion": { categorie: "Hôtellerie et hébergement", sousCategorie: "Hôtels, auberges et hébergements" },
+        "Hôtel venmark": { categorie: "Hôtellerie et hébergement", sousCategorie: "Hôtels, auberges et hébergements" },
+        "Hotel Mermoz hall": { categorie: "Hôtellerie et hébergement", sousCategorie: "Hôtels, auberges et hébergements" },
+        "Mandy guest house": { categorie: "Hôtellerie et hébergement", sousCategorie: "Hôtels, auberges et hébergements" },
+        "Parlementeria flat hotel buea": { categorie: "Hôtellerie et hébergement", sousCategorie: "Hôtels, auberges et hébergements" },
+        "Toilcam": { categorie: "Énergie, eau et environnement", sousCategorie: "Stations-service et distribution de carburant" },
+        "\"Panus Software Ltd, Head Office\"": { categorie: "Hôtellerie et hébergement", sousCategorie: "Hôtels, auberges et hébergements" },
+        "ebude hostel": { categorie: "Hôtellerie et hébergement", sousCategorie: "Hôtels, auberges et hébergements" },
+        "Presbyterian Mission Guest House": { categorie: "Lieux de culte", sousCategorie: "Églises, mosquées et établissements religieux" },
+        "Blue Empire Hotel": { categorie: "Hôtellerie et hébergement", sousCategorie: "Hôtels, auberges et hébergements" },
+        "Deluxe Mansion": { categorie: "Hôtellerie et hébergement", sousCategorie: "Hôtels, auberges et hébergements" },
+        "MelCaLes GUEST HOUSE": { categorie: "Hôtellerie et hébergement", sousCategorie: "Hôtels, auberges et hébergements" },
+        "Fakoship Plaza": { categorie: "Hôtellerie et hébergement", sousCategorie: "Hôtels, auberges et hébergements" },
+        "A1 Complex": { categorie: "Hôtellerie et hébergement", sousCategorie: "Hôtels, auberges et hébergements" },
+        "Mountain hotel": { categorie: "Hôtellerie et hébergement", sousCategorie: "Hôtels, auberges et hébergements" },
+        "Chariot Hotel": { categorie: "Hôtellerie et hébergement", sousCategorie: "Hôtels, auberges et hébergements" },
+        "Campost": { categorie: "Télécommunications et numérique", sousCategorie: "Télécommunications, services postaux et numériques" },
+        "Campost Buea": { categorie: "Télécommunications et numérique", sousCategorie: "Télécommunications, services postaux et numériques" },
+        "Maternity": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "Amazing Pharmacy": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "Manyemen Hospital": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "Doctor Danbaba": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "Good Sheperd Clinic": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "Grosmelf Lab": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "Health Centre": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "Health District": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "Kahwa Sumbele Medical Center": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "Pharmacy Enamen": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "Restoration Health Centre": { categorie: "Restauration et vie nocturne", sousCategorie: "Restaurants, bars, cafés et débits de boissons" },
+        "Royal Pharmacy": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "Salvation Pharmacy": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "Seven Day Health Center": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "Winner's Pharmacy": { categorie: "Hôtellerie et hébergement", sousCategorie: "Hôtels, auberges et hébergements" },
+        "Revival power foundation clinic": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "Morgue de buea": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "Centre de dialyse": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "7th Days Adventist": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "Garnison millitaire": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "Enamen pharmacie": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "Dr Chuwaga clinique": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "St albert": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "Health for all foundation": { categorie: "ONG, coopération et développement", sousCategorie: "ONG, associations et organisations de développement" },
+        "Mere thetesa": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "Hope outreach": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "Mount mary hospital": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "Integrated Health Centre": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "Fako heart center": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "Buea health district and cross health center": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "Buea Regional Hospital": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "Health center": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "Mountain Pharmacy": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "Police Medical Center": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "Medicare": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "Medicare health Center": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "Integrated health Center": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "Military Hospital": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "Saint Lukes Medical Centre": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "Sainte Veronica Medical Centre": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "Integrated Health Center": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "Heart Land": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "Saint John Heal Centre": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "Compationate Health Center": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "Dr FRU health Center": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "Integrated Health Centre Molyko": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "KEBAH Health Center": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "Molyko Hospital (INCOREHCC)": { categorie: "Santé et action sanitaire", sousCategorie: "Hôpitaux, cliniques, centres de santé et pharmacies" },
+        "Carrefour Check Point": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "Paramount (4.15761, 9.28503)": { categorie: "Transport, voyages et logistique", sousCategorie: "Agences de voyage, transport et infrastructures" },
+        "Paramount (4.15767, 9.28506)": { categorie: "Transport, voyages et logistique", sousCategorie: "Agences de voyage, transport et infrastructures" },
+        "Kumba-Buea (4.21463, 9.34508)": { categorie: "Transport, voyages et logistique", sousCategorie: "Agences de voyage, transport et infrastructures" },
+        "Malingo Street (4.15892, 9.29309)": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "Mayor Ekema Street (4.15942, 9.28194)": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "Bokova Road (4.17315, 9.28010)": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "Malingo Street (4.15436, 9.28616)": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "Tea Road (4.09449, 9.22737)": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "Borstal Street": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "Mayor Ekema Street (4.16084, 9.28864)": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "Bokwango Road": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "Bulu Blind Street": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "Molyko Avenue (D61) (4.15451, 9.29034)": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "Babuti Street": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "Tea Road (Long Street)": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "Tole Malingo Road (4.13536, 9.25755)": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "Bokova Road (4.19699, 9.27601)": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "National Rd. D-61 (4.15574, 9.25314)": { categorie: "Transport, voyages et logistique", sousCategorie: "Agences de voyage, transport et infrastructures" },
+        "Bukwai Road": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "Kumba-Buea (4.15736, 9.29897)": { categorie: "Transport, voyages et logistique", sousCategorie: "Agences de voyage, transport et infrastructures" },
+        "GCE Board Avenue": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "Tea Road(Long Street)": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "Tea Road (4.14101, 9.24293)": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "Great Soppo-Bukwae Road": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "Molyko Avenue (D61) (4.15463, 9.29034)": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "GCE Board Avenue [D61]": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "National Rd. D-61 (4.15583, 9.25318)": { categorie: "Transport, voyages et logistique", sousCategorie: "Agences de voyage, transport et infrastructures" },
+        "Kumba-Buea (4.15055, 9.29990)": { categorie: "Transport, voyages et logistique", sousCategorie: "Agences de voyage, transport et infrastructures" },
+        "Kumba-Buea (4.15055, 9.29999)": { categorie: "Transport, voyages et logistique", sousCategorie: "Agences de voyage, transport et infrastructures" },
+        "Tole Malingo Road (4.14264, 9.27490)": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "Tole Malingo Road (4.14236, 9.27433)": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "Tole Malingo Road (4.14098, 9.27175)": { categorie: "Transport, voyages et logistique", sousCategorie: "Routes, rues, carrefours et ouvrages routiers" },
+        "CDE": { categorie: "Transport, voyages et logistique", sousCategorie: "Agences de voyage, transport et infrastructures" },
+        "Stream": { categorie: "Transport, voyages et logistique", sousCategorie: "Agences de voyage, transport et infrastructures" },
+        "Mile 18 Stream (4.16633, 9.29466)": { categorie: "Transport, voyages et logistique", sousCategorie: "Agences de voyage, transport et infrastructures" },
+        "NDONGO STREAM": { categorie: "ONG, coopération et développement", sousCategorie: "ONG, associations et organisations de développement" },
+        "Mile 18 Stream (4.15991, 9.30648)": { categorie: "Transport, voyages et logistique", sousCategorie: "Agences de voyage, transport et infrastructures" },
+        "Mile 18 Stream (4.16400, 9.29893)": { categorie: "Transport, voyages et logistique", sousCategorie: "Agences de voyage, transport et infrastructures" },
+        "police station": { categorie: "Sécurité et justice", sousCategorie: "Police, gendarmerie, secours, tribunaux et défense" },
+        "Police": { categorie: "Sécurité et justice", sousCategorie: "Police, gendarmerie, secours, tribunaux et défense" },
+        "Commissariat central buea": { categorie: "Sécurité et justice", sousCategorie: "Police, gendarmerie, secours, tribunaux et défense" },
+        "Commissariat du 1er arrondissemnt buea town": { categorie: "Sécurité et justice", sousCategorie: "Police, gendarmerie, secours, tribunaux et défense" },
+        "Compagnie de gendarmerie": { categorie: "Sécurité et justice", sousCategorie: "Police, gendarmerie, secours, tribunaux et défense" },
+        "Legion de gendarmerie": { categorie: "Sécurité et justice", sousCategorie: "Police, gendarmerie, secours, tribunaux et défense" },
+        "Brigade de buea": { categorie: "Sécurité et justice", sousCategorie: "Police, gendarmerie, secours, tribunaux et défense" },
+        "Police Camp": { categorie: "Sécurité et justice", sousCategorie: "Police, gendarmerie, secours, tribunaux et défense" },
+        "Gandarmerie": { categorie: "Sécurité et justice", sousCategorie: "Police, gendarmerie, secours et défense" },
+        "TOTAL Buéa": { categorie: "Énergie, eau et environnement", sousCategorie: "Stations-service et distribution de carburant" },
+        "Bocom": { categorie: "Énergie, eau et environnement", sousCategorie: "Stations-service et distribution de carburant" },
+        "MRS Buéa": { categorie: "Énergie, eau et environnement", sousCategorie: "Stations-service et distribution de carburant" },
+        "Oilshen": { categorie: "Énergie, eau et environnement", sousCategorie: "Stations-service et distribution de carburant" },
+        "Tradex": { categorie: "Énergie, eau et environnement", sousCategorie: "Stations-service et distribution de carburant" },
+        "Blessing": { categorie: "Services de proximité", sousCategorie: "Services et équipements de proximité" },
+        "Capogco Plc": { categorie: "À vérifier", sousCategorie: "Identité ou activité exacte non établie par une source fiable" },
+        "CRTV": { categorie: "Télécommunications et numérique", sousCategorie: "Télécommunications, services postaux et numériques" },
     },
+
     lieux: {
         // --- LOISIRS, SPORTS, JARDINS ET LIEUX TOURISTIQUES (18 lieux) ---
         "Entrée du parc national": { lat: 4.1735876, lon: 9.2107130 },
@@ -2853,7 +987,6 @@ var configBuea = {
         "Zennith Evening High School (G.S.S.)": { lat: 4.1510631, lon: 9.3015833 },
         "GPSS Soppo": { lat: 4.1520764, lon: 9.2507256 },
         "Gps School": { lat: 4.1293920, lon: 9.2196476 },
-        "Auto - école": { lat: 4.1578491, lon: 9.2840611 },
         "Auto ecole midiki": { lat: 4.1585052, lon: 9.2820809 },
         "Auto école djessa": { lat: 4.1516600, lon: 9.2552567 },
         "City of god bilingual nursery and primary school": { lat: 4.1557558, lon: 9.2610312 },
@@ -3142,7 +1275,7 @@ var configBuea = {
         // --- AUTRES SERVICES ET ÉQUIPEMENTS DE PROXIMITÉ (8 lieux) ---
         "TOTAL Buéa": { lat: 4.1521084, lon: 9.2942288 },
         "Bocom": { lat: 4.1458258, lon: 9.3033220 },
-        "MRS": { lat: 4.1531671, lon: 9.2420744 },
+        "MRS Buéa": { lat: 4.1531671, lon: 9.2420744 },
         "Oilshen": { lat: 4.1559009, lon: 9.2635160 },
         "Tradex": { lat: 4.1590125, lon: 9.2758219 },
         "Blessing": { lat: 4.1577916, lon: 9.2986925 },
