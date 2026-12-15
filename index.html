@@ -2121,6 +2121,19 @@ function ouvrirFormulaireTarif() {
 }
 
 function fermerFormulaireTarif() {
+    const formulaire = document.getElementById("formPropositionTarif");
+
+    formulaire.reset();
+
+    document.getElementById("submissionIdTarif").value = "";
+    document.getElementById("statutPropositionTarif").style.display = "none";
+
+    const bouton = document.getElementById("btnEnvoyerTarif");
+    bouton.disabled = false;
+    bouton.innerText = "Envoyer ma proposition";
+
+    actualiserChampsTypeTrajet();
+
     document.getElementById("formulaireTarifOfficiel").style.display = "none";
 }
 
