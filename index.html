@@ -2157,7 +2157,6 @@ document.getElementById("typeTrajetProposition").addEventListener(
 // État initial correct à l'ouverture de la page.
 actualiserChampsTypeTrajet();
 
-
 document.getElementById("formPropositionTarif").addEventListener("submit", async function(e) {
     e.preventDefault();
 
@@ -2165,6 +2164,8 @@ document.getElementById("formPropositionTarif").addEventListener("submit", async
     const bouton = document.getElementById("btnEnvoyerTarif");
     const statut = document.getElementById("statutPropositionTarif");
     const champId = document.getElementById("submissionIdTarif");
+
+    let transmissionTerminee = false;
 
     bouton.disabled = true;
     bouton.innerText = "⏳ Transmission en cours...";
@@ -2190,9 +2191,20 @@ document.getElementById("formPropositionTarif").addEventListener("submit", async
             }
         );
 
-        statut.style.color = "#e67e22";
+        transmissionTerminee = true;
+
+        statut.style.color = "#198754";
         statut.innerText =
-            "⚠️ Requête transmise. L'enregistrement dans la base n'est pas encore confirmé. Vérifiez le Journal_Reception avant de considérer la proposition comme enregistrée.";
+            "Merci ! Votre proposition a bien été transmise. Merci de contribuer à TransPrix Cameroun.";
+
+        setTimeout(() => {
+            if (
+                statut.style.display === "block" &&
+                statut.innerText.startsWith("Merci !")
+            ) {
+                fermerFormulaireTarif();
+            }
+        }, 3000);
 
     } catch (erreur) {
         console.error("Erreur Réception Google :", erreur);
@@ -2202,11 +2214,12 @@ document.getElementById("formPropositionTarif").addEventListener("submit", async
             "❌ Transmission impossible. Vérifiez votre connexion avant de réessayer.";
 
     } finally {
-        bouton.disabled = false;
-        bouton.innerText = "Envoyer ma proposition";
+        if (!transmissionTerminee) {
+            bouton.disabled = false;
+            bouton.innerText = "Envoyer ma proposition";
+        }
     }
 });
-
 
 document.getElementById("formContactIndependant").addEventListener("submit", async function(e) {
     e.preventDefault();
