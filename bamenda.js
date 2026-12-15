@@ -1,6 +1,6 @@
 var configBamenda = {
     nom: "Bamenda",
-    urlCSV: "",
+    urlCSV: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRorustOzm9RZCwXsNbMdswtE_nmX5MUBwCkHVvHLt1G097OughTfa4mb7O_ibGEoQM9AJaH4BNurNO/pub?output=csv",
 
     bareme: function(km) {
         if (km <= 2.5) return { moto: 100, taxi: 100 };
