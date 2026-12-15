@@ -2125,17 +2125,26 @@ function fermerFormulaireTarif() {
     document.getElementById("formulaireTarifOfficiel").style.display = "none";
 }
 
-// Afficher les champs correspondant au type de trajet.
-document.getElementById("typeTrajetProposition").addEventListener("change", function() {
-    const allerSimple = document.getElementById("champsAllerSimple");
-    const allerRetour = document.getElementById("champsAllerRetour");
 
-    allerSimple.style.display =
-        this.value === "AllerSimple" ? "block" : "none";
+// Afficher et actualiser les champs correspondant au type de trajet.
+function actualiserChampsTypeTrajet() {
+    const type = document.getElementById("typeTrajetProposition").value;
 
-    allerRetour.style.display =
-        this.value === "AllerRetour" ? "block" : "none";
-});
+    document.getElementById("champsAllerSimple").style.display =
+        type === "AllerSimple" ? "block" : "none";
+
+    document.getElementById("champsAllerRetour").style.display =
+        type === "AllerRetour" ? "block" : "none";
+}
+
+document.getElementById("typeTrajetProposition").addEventListener(
+    "change",
+    actualiserChampsTypeTrajet
+);
+
+// État initial correct à l'ouverture de la page.
+actualiserChampsTypeTrajet();
+
 
 document.getElementById("formPropositionTarif").addEventListener("submit", async function(e) {
     e.preventDefault();
@@ -2197,6 +2206,7 @@ document.getElementById("formPropositionTarif").addEventListener("submit", async
             "✅ Proposition transmise. Merci ! Elle sera vérifiée avant validation.";
 
         formulaire.reset();
+actualiserChampsTypeTrajet();
 
     } else if (emailOK && !receptionTransmise) {
         statut.style.color = "#e67e22";
