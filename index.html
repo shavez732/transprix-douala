@@ -2164,13 +2164,13 @@ document.getElementById("formPropositionTarif").addEventListener("submit", async
     const formulaire = this;
     const bouton = document.getElementById("btnEnvoyerTarif");
     const statut = document.getElementById("statutPropositionTarif");
+    const champId = document.getElementById("submissionIdTarif");
 
     bouton.disabled = true;
-    bouton.innerText = "⏳ Envoi en cours...";
-    statut.style.display = "none";
-
-    // Identifiant unique pour éviter les doublons dans Google Sheets.
-    const champId = document.getElementById("submissionIdTarif");
+    bouton.innerText = "⏳ Transmission en cours...";
+    statut.style.display = "block";
+    statut.style.color = "#e67e22";
+    statut.innerText = "Transmission en cours vers la base centrale...";
 
     if (!champId.value) {
         champId.value = (crypto.randomUUID)
@@ -2178,64 +2178,35 @@ document.getElementById("formPropositionTarif").addEventListener("submit", async
             : Date.now() + "-" + Math.random().toString(36).slice(2);
     }
 
-    const donnees = new FormData(formulaire);
-    let emailOK = false;
-    let receptionTransmise = false;
+    const donnees = new URLSearchParams(new FormData(formulaire));
 
-    
-    // Envoi simultané à Formspree et à Google Apps Script.
-    const parametres = new URLSearchParams(donnees);
+    try {
+        await fetch(
+            "https://script.google.com/macros/s/AKfycbw8VrH3aprNVksQwnTWCP79_wykLx4-1pSM9LOiLjckcAooqSWBzP3Tisfk6cBHgvpV/exec",
+            {
+                method: "POST",
+                mode: "no-cors",
+                body: donnees
+            }
+        );
 
-    const envoiEmail = fetch("https://formspree.io/f/xgawglkj", {
-        method: "POST",
-        body: donnees,
-        headers: { "Accept": "application/json" }
-    }).then(reponse => {
-        emailOK = reponse.ok;
-    }).catch(erreur => {
-        console.error("Erreur Formspree :", erreur);
-    });
-
-    const envoiReception = fetch(
-        "https://script.google.com/macros/s/AKfycbw8VrH3aprNVksQwnTWCP79_wykLx4-1pSM9LOiLjckcAooqSWBzP3Tisfk6cBHgvpV/exec",
-        {
-            method: "POST",
-            mode: "no-cors",
-            body: parametres
-        }
-    ).then(() => {
-        receptionTransmise = true;
-    }).catch(erreur => {
-        console.error("Erreur Réception Google :", erreur);
-    });
-
-    await Promise.all([envoiEmail, envoiReception]);
-
-
-    statut.style.display = "block";
-
-    if (emailOK && receptionTransmise) {
-        statut.style.color = "#27ae60";
-        statut.innerText =
-            "✅ Proposition transmise. Merci ! Elle sera vérifiée avant validation.";
-
-        formulaire.reset();
-actualiserChampsTypeTrajet();
-
-    } else if (emailOK && !receptionTransmise) {
         statut.style.color = "#e67e22";
         statut.innerText =
-            "⚠️ E-mail envoyé, mais transmission à la base centrale non confirmée. Réessayez.";
+            "⚠️ Requête transmise. L'enregistrement dans la base n'est pas encore confirmé. Vérifiez le Journal_Reception avant de considérer la proposition comme enregistrée.";
 
-    } else {
+    } catch (erreur) {
+        console.error("Erreur Réception Google :", erreur);
+
         statut.style.color = "#e74c3c";
         statut.innerText =
-            "❌ Envoi non confirmé. Vérifiez votre connexion et réessayez.";
-    }
+            "❌ Transmission impossible. Vérifiez votre connexion avant de réessayer.";
 
-    bouton.disabled = false;
-    bouton.innerText = "Envoyer ma proposition";
+    } finally {
+        bouton.disabled = false;
+        bouton.innerText = "Envoyer ma proposition";
+    }
 });
+
 
 document.getElementById("formContactIndependant").addEventListener("submit", async function(e) {
     e.preventDefault();
