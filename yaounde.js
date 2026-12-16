@@ -2006,6 +2006,12 @@ var configYaounde = {
         "Ministère des Finances": { lat: 3.8624453, lon: 11.5150141 },
         "Ministère de la Justice": { lat: 3.861775333333334, lon: 11.515352291666666 },
         "Ministère du Travail et de la Sécurité Sociale": { lat: 3.8630065100000004, lon: 11.514545649999999 },
+        "Ministère de l'Administration Territoriale et de la Décentralisation": { lat: 3.8786047538461537, lon: 11.526490915384615 },
+"Ministère de l’Agriculture et du Développement Rural": { lat: 3.8611847875, lon: 11.5145224125 },
+"Ministère de la Promotion de la Femme et de la Famille": { lat: 3.8601753299999997, lon: 11.51522143 },
+"Ministère de l’Environnement, de la Protection de la Nature et du Développement Durable": { lat: 3.8672748, lon: 11.5141413 },
+"Délégation Générale à la Sûreté Nationale": { lat: 3.881069582191781, lon: 11.517592789041094 },
+"Conseil Economique et Social": { lat: 3.904322645454545, lon: 11.517447518181818 },
         "ministère des postes et télécommunications délégation regionale": { lat: 3.8750326, lon: 11.5175913 }, // OSM node/6308170740
         "ministère des sports et de l'éducation physique": { lat: 3.8582047, lon: 11.5188187 }, // OSM way/192839056
         "ministère des transports": { lat: 3.8589169, lon: 11.5193849 }, // OSM relation/2910956
