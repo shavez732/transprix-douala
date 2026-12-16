@@ -3006,14 +3006,6 @@ var configDouala = {
         "Route Camp Yabassi": { lat: 4.0399595, lon: 9.7113068 }, // OSM way/856834869
         "Route de Japoma": { lat: 4.0352064, lon: 9.8132383 }, // OSM way/855832344
         "Route Logbaba-cité des Palmiers": { lat: 4.0459453, lon: 9.7603157 }, // OSM way/611242323
-        "Rue 1.790": { lat: 4.0634750, lon: 9.7124955 }, // OSM way/615275600
-        "Rue 4.014": { lat: 4.0900226, lon: 9.6609758 }, // OSM way/587509967
-        "Rue 4.135": { lat: 4.0754322, lon: 9.6585327 }, // OSM way/611153651
-        "Rue 4.201": { lat: 4.0745192, lon: 9.6569624 }, // OSM way/611153649
-        "Rue 4.546": { lat: 4.1028779, lon: 9.6483474 }, // OSM way/1485160358
-        "Rue 4.649": { lat: 4.0795681, lon: 9.6426615 }, // OSM way/1161640146
-        "Rue 4.656": { lat: 4.0828806, lon: 9.6450456 }, // OSM way/610271932
-        "Rue 4.676": { lat: 4.0836484, lon: 9.6484778 }, // OSM way/610530931
         "Rue de Deido Bassa(N°1.878)": { lat: 4.0578677, lon: 9.7285245 }, // OSM way/229554709
         "Sénégal Airlines": { lat: 4.0432513, lon: 9.6883781 },
         "Street into scolaire bilingue Celine New Town aeroport": { lat: 4.0099569, lon: 9.7362826 }, // OSM node/4413468050
@@ -3049,6 +3041,35 @@ var configDouala = {
         "Chefferie de Biendende": { lat: 4.1559345, lon: 9.6406793 }, // OSM way/363166906
         "Chefferie de Bomono-ba-Jedou": { lat: 4.1570677, lon: 9.6146801 }, // OSM way/368950070
         "Chefferie de Bonadinde": { lat: 4.1475769, lon: 9.6267697 }, // OSM way/363172785
+        "Délégation régionale ELECAM Littoral": { lat: 4.0617921, lon: 9.7086144 },
+"Délégation régionale du ministère des Travaux publics": { lat: 4.0444907, lon: 9.7411005 },
+"Chefferie du Bloc D Boko-Carrière": { lat: 3.9929563, lon: 9.7652008 },
+"Chefferie Bloc C Boko-Carrière": { lat: 3.9939478, lon: 9.7627601 },
+"Chefferie Nzong": { lat: 4.0697116, lon: 9.7252023 },
+"Chefferie traditionnelle de Kotto-Bassa": { lat: 4.0950361, lon: 9.7567710 },
+        "Chefferie Canton Bele-Bele Sodiko": { lat: 4.0981875, lon: 9.6508362 },
+"Chefferie de Njobwele": { lat: 4.1987736, lon: 9.6511925 },
+        "Palais de Justice": { lat: 4.0436836, lon: 9.6865280 },
+"Sureté Nationale": { lat: 4.0346016, lon: 9.6874668 },
+"Deuxième Région de Gendarmerie": { lat: 4.0353581, lon: 9.6880227 },
+"Poste de Police": { lat: 4.0498131, lon: 9.6908954 },
+"Poste de Police - deuxième site": { lat: 4.0432246, lon: 9.7031118 },
+"Salle d'Audience de Justice": { lat: 4.1777365, lon: 9.6562921 },
+"Commissariat de Securité publique": { lat: 4.1775517, lon: 9.6565621 },
+"Commissariat Special": { lat: 4.1779991, lon: 9.6561932 },
+"Brigade de Gendarmerie de Bwelelo": { lat: 4.1780946, lon: 9.6568827 },
+"Ancien commissariat de police de Douala": { lat: 4.0422801, lon: 9.6855481 },
+"Chefferie Yabona": { lat: 4.1934900, lon: 9.6980121 },
+"Chefferie de NKENDE": { lat: 4.1995529, lon: 9.6048246 },
+"Chefferie de Yamidjang": { lat: 4.1828464, lon: 9.7052971 },
+"Chefferie de BONAMATEKE": { lat: 4.1780793, lon: 9.6705669 },
+"Chefferie de Mbangue I": { lat: 4.1667161, lon: 9.7024250 },
+"Chefferie de Mbangue II": { lat: 4.1645162, lon: 9.7024344 },
+"Chefferie de Ngodi": { lat: 4.1668777, lon: 9.6522179 },
+"Ancienne Chefferie de Bwassalo": { lat: 4.1617711, lon: 9.6185213 },
+"Chefferie de Bomono Gare": { lat: 4.1644371, lon: 9.6036210 },
+"Chefferie de Bwanjumba": { lat: 4.1745331, lon: 9.6458663 },
+"Chefferie de Bossedi 2": { lat: 4.1975311, lon: 9.6785249 },
         "Chefferie de Japoma": { lat: 4.0376962, lon: 9.8225886 },
         "Chefferie de Njouki": { lat: 4.1455629, lon: 9.6199302 }, // OSM way/368949820
         "Chefferie Dikolo": { lat: 4.1385115, lon: 9.5934730 }, // OSM way/363306338
@@ -4029,6 +4050,15 @@ var configDouala = {
         "Tribunal de Première Instance Ndokoti": { lat: 4.0458862, lon: 9.7441978 }, // OSM node/4510856630
         "Tribunal Militaire": { lat: 4.0343100, lon: 9.6869899 }, // OSM way/299540491
 // --- ENTREPRISES, SIÈGES ET ORGANISMES (60 lieux) ---
+       "Allianz Direction Générale": { lat: 4.0376085, lon: 9.6879923 },
+"Douanes": { lat: 4.0497104, lon: 9.6896516 },
+"Office national des zones franche industrielles": { lat: 4.0304469, lon: 9.6888166 },
+"FNE": { lat: 4.0320322, lon: 9.6869341 },
+"CAMTEL - secteur Kotto/Makepe": { lat: 4.0827811, lon: 9.7463869 },
+"CAMTEL - secteur Bonabéri/Bonendale": { lat: 4.0965874, lon: 9.6539069 },
+"CNPS - secteur Bonabéri/Bonendale": { lat: 4.0894911, lon: 9.6630502 },
+"CNPS - secteur nord-est de Douala": { lat: 4.0899626, lon: 9.7356535 },
+"Ex -Direction Générale SOCAPALM": { lat: 4.1604997, lon: 9.5806036 },
         "A.C.M.S Company": { lat: 4.0480072, lon: 9.7221447 },
         "AIESEC Kamerun": { lat: 4.0567248, lon: 9.7117159 },
         "AKIVAS": { lat: 4.0833464, lon: 9.756309 },
