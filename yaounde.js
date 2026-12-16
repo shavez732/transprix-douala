@@ -2001,6 +2001,11 @@ var configYaounde = {
         "ministère des domaines du cadastre et des affaires foncières": { lat: 3.8671776, lon: 11.5142848 }, // OSM node/5580951235
         "ministère des marchés publics": { lat: 3.8704725, lon: 11.5165727 }, // OSM node/6308151485
         "ministère des marchés publics bâtiment b": { lat: 3.8710686, lon: 11.5159634 }, // OSM node/8460981217
+        "Palais de l'Unité": { lat: 3.911518825, lon: 11.514538100000001 },
+        "Palais des Congrès de Yaoundé": { lat: 3.8912790750000004, lon: 11.500688375 },
+        "Ministère des Finances": { lat: 3.8624453, lon: 11.5150141 },
+        "Ministère de la Justice": { lat: 3.861775333333334, lon: 11.515352291666666 },
+        "Ministère du Travail et de la Sécurité Sociale": { lat: 3.8630065100000004, lon: 11.514545649999999 },
         "ministère des postes et télécommunications délégation regionale": { lat: 3.8750326, lon: 11.5175913 }, // OSM node/6308170740
         "ministère des sports et de l'éducation physique": { lat: 3.8582047, lon: 11.5188187 }, // OSM way/192839056
         "ministère des transports": { lat: 3.8589169, lon: 11.5193849 }, // OSM relation/2910956
