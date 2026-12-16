@@ -3668,6 +3668,13 @@ var configDouala = {
         "Akwa": { lat: 4.0525440, lon: 9.6963304 }, // OSM node/401736801
         "Akwa Palace": { lat: 4.0499868, lon: 9.6955191 }, // OSM way/456011466
         "Ancien Dalip": { lat: 4.0460192, lon: 9.6986773 }, // OSM node/4524645706
+      "Bépanda Omnisports": { lat: 4.0541289, lon: 9.7240899 },
+"Carrefour PK8": { lat: 4.0460787, lon: 9.7536358 },
+"Carrefour Logbessou": { lat: 4.0804309, lon: 9.7818621 },
+"Rond point Bonamoussadi": { lat: 4.0923989, lon: 9.7370004 },
+"Bonamoussadi (Carrefour Market)": { lat: 4.0963278, lon: 9.7362972 },
+"Carrefour Kotto Immeuble": { lat: 4.0924539, lon: 9.7520645 },
+"New-Bell (Carrefour Anatole)": { lat: 4.0360562, lon: 9.7038825 },
         "Ange Raphael": { lat: 4.0225624, lon: 9.7017512 }, // OSM node/5120947747
         "Ba Djérou": { lat: 4.1562312, lon: 9.6226058 },
         "Ba Mbengué 1": { lat: 4.1345599, lon: 9.5927088 },
