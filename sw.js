@@ -18,6 +18,8 @@ const ASSETS = [
   'icon.svg',
   'icon-192.png',
   'icon-512.png',
+  'icon-512-maskable.png',
+  'apple-touch-icon.png',
   'images/logo-transprix.png',
   'guide-transprix.pdf',
   'images/douala.jpg',
