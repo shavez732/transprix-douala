@@ -366,8 +366,8 @@
 
 /* ===== Refonte ergonomique TransPrix ===== */
 .top-navbar{max-width:1100px;min-height:62px;padding:9px 16px;border-radius:14px;gap:12px}
-.nav-brand{display:flex;align-items:center;gap:10px;margin-right:auto;color:#173f62;letter-spacing:.1px}
-.nav-brand img{width:43px;height:43px;object-fit:contain;border-radius:10px}
+.nav-brand{display:flex;align-items:center;gap:12px;margin-right:auto;color:#173f62;letter-spacing:.1px}
+.nav-brand img{width:60px;height:66px;object-fit:contain;border-radius:10px}
 .nav-actions{display:flex;align-items:center;gap:10px}
 .nav-divider{height:28px;width:1px;background:#dce4eb}
 .nav-heart{width:40px;height:40px;margin:0;padding:0;display:grid;place-items:center;background:#f6f8fa;color:#64748b;border:1px solid #e3e9ef;border-radius:50%;font-size:22px;line-height:1}
@@ -379,8 +379,9 @@
 .side-drawer{left:0;transform:translateX(-105%);width:min(440px,52vw);height:100dvh;max-height:100dvh;padding:20px 18px 28px;transition:transform .28s ease;overscroll-behavior:contain}
 .side-drawer.open{left:0;transform:translateX(0)}
 .drawer-header{padding:3px 2px 16px;margin-bottom:16px;color:#173f62;font-size:18px}
-.drawer-brand{display:flex;align-items:center;gap:10px}
-.drawer-brand img{width:38px;height:38px;object-fit:contain}
+.drawer-brand{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;text-align:center}
+.drawer-brand img{width:min(100%,210px);height:auto;max-height:230px;object-fit:contain}
+.drawer-brand span{font-size:19px;font-weight:800}
 .drawer-section-title{margin:18px 8px 8px;color:#8795a4;font-size:10px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase}
 .side-drawer a.drawer-link{display:flex;align-items:center;gap:12px;min-height:47px;margin:5px 0;padding:9px 11px;border:1px solid #edf1f5;border-radius:11px;background:#fff;color:#263d52;font-size:13px;font-weight:650;text-decoration:none;transition:background .15s,border-color .15s,transform .15s}
 .side-drawer a.drawer-link:hover{background:#f2f7fb;border-color:#d4e1eb;transform:translateX(2px)}
@@ -431,7 +432,7 @@
  body{padding:8px}
  .top-navbar{padding:8px 10px;gap:8px}
  .nav-brand{font-size:14px;gap:7px}
- .nav-brand img{width:37px;height:37px}
+ .nav-brand img{width:48px;height:53px}
  .nav-actions{gap:5px}
  .nav-account{padding:7px 5px;font-size:11px}
  .nav-account .account-label{max-width:76px;overflow:hidden;text-overflow:ellipsis}
