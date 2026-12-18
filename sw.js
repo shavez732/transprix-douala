@@ -1,4 +1,4 @@
-const CACHE_NAME = 'transprix-douala-v20';
+const CACHE_NAME = 'transprix-douala-v21';
 
 const ASSETS = [
   './',
@@ -16,6 +16,10 @@ const ASSETS = [
   'maroua.js',
   'manifest.json',
   'icon.svg',
+  'icon-192.png',
+  'icon-512.png',
+  'images/logo-transprix.png',
+  'guide-transprix.pdf',
   'images/douala.jpg',
   'images/yaounde.jpg',
   'images/bafoussam.jpg',
