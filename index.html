@@ -577,15 +577,74 @@ button:focus:not(:focus-visible){outline:none}
   .nav-actions-secondary{margin-bottom:12px;}
 }
 
-    </style> 
+    
+/* ===== En-tête final corrigé : logo inchangé, titre très lisible, aucun clic parasite ===== */
+.top-navbar{
+  width:100%;max-width:1100px;box-sizing:border-box;
+  display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center;
+  column-gap:10px;margin:0 auto 7px;padding:10px 12px;
+  background:#fff;border-radius:18px;box-shadow:0 3px 14px rgba(23,63,98,.085);
+}
+.top-navbar>.hamburger-btn{grid-column:1;grid-row:1;justify-self:center;align-self:center;}
+.nav-brand{
+  grid-column:2;grid-row:1;display:flex;align-items:center;justify-content:flex-start;
+  gap:10px;min-width:0;margin:0;padding:0;border:0;background:transparent;
+  color:#173f62;text-align:left;white-space:normal;cursor:default;
+}
+.nav-brand img{
+  display:block;width:clamp(92px,29vw,108px);height:clamp(92px,29vw,108px);
+  flex:0 0 auto;object-fit:contain;object-position:center;border-radius:15px;
+  background:transparent;box-shadow:none;
+}
+.nav-brand>.brand-name{
+  display:flex;flex:1 1 auto;min-width:0;max-width:none;flex-direction:column;
+  justify-content:center;overflow:visible;white-space:normal;
+  color:#173f62;font-size:clamp(34px,9.7vw,44px);font-weight:600;
+  line-height:.99;letter-spacing:-1.15px;
+}
+.nav-brand>.brand-name strong{display:block;font-weight:850;white-space:nowrap;}
+.nav-brand>.brand-name .brand-secondary{display:block;font-weight:550;white-space:nowrap;}
+.nav-actions-secondary{
+  width:100%;max-width:1100px;box-sizing:border-box;position:relative;
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
+  gap:clamp(16px,4vw,28px);margin:0 auto 9px;padding:2px 8px;
+  border:0;background:transparent;box-shadow:none;
+}
+.nav-actions-secondary .lang-toggle,.nav-actions-secondary .nav-account,.nav-actions-secondary .nav-heart{
+  width:auto;min-width:0;min-height:34px;margin:0;padding:4px 2px;
+  border:0;border-radius:0;background:transparent;box-shadow:none;
+  color:#1d4f75;font-size:13px;font-weight:700;line-height:1.2;
+}
+.nav-actions-secondary .lang-toggle{color:#d35400;}
+.nav-actions-secondary .nav-account{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;}
+.nav-actions-secondary .nav-account .account-label{display:inline;width:auto;max-width:none;white-space:nowrap;overflow:visible;text-overflow:clip;}
+.nav-actions-secondary .nav-heart{display:inline-grid;place-items:center;font-size:25px;line-height:1;color:#64748b;}
+.nav-actions-secondary .nav-heart.is-liked{color:#e3264d;background:transparent;border:0;}
+.nav-search{margin-top:0;}
+@media(max-width:390px){
+  .top-navbar{grid-template-columns:30px minmax(0,1fr);column-gap:8px;padding:9px 9px;}
+  .nav-brand{gap:8px;}
+  .nav-brand img{width:clamp(88px,27vw,100px);height:clamp(88px,27vw,100px);}
+  .nav-brand>.brand-name{font-size:clamp(31px,9.2vw,36px);letter-spacing:-.95px;}
+  .nav-actions-secondary{gap:16px;margin-bottom:8px;}
+  .nav-actions-secondary .lang-toggle,.nav-actions-secondary .nav-account{font-size:12px;}
+}
+@media(min-width:760px){
+  .top-navbar{padding:12px 20px;}
+  .nav-brand img{width:108px;height:108px;}
+  .nav-brand>.brand-name{font-size:44px;}
+  .nav-actions-secondary{margin-bottom:12px;}
+}
+
+</style> 
 </head>
 <body>
 <!-- BARRE SUPÉRIEURE -->
 <div class="top-navbar" role="banner">
   <button class="hamburger-btn" type="button" onclick="ouvrirMenu()" aria-label="Ouvrir le menu">☰</button>
-  <div class="nav-brand" role="button" tabindex="0" onclick="ouvrirMenu()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();ouvrirMenu();}" aria-label="Ouvrir le menu TransPrix Cameroun">
-    <img src="icon-512.png" alt="Emblème TransPrix Cameroun" width="512" height="512" fetchpriority="high">
-    <span class="brand-name"><strong>TransPrix</strong> <span class="brand-secondary">Cameroun</span></span>
+  <div class="nav-brand" aria-label="TransPrix Cameroun">
+    <img src="images/logo-transprix.png" alt="Logo TransPrix Cameroun" fetchpriority="high">
+    <span class="brand-name"><strong>TransPrix</strong><span class="brand-secondary">Cameroun</span></span>
   </div>
 </div>
 <div class="nav-actions-secondary" aria-label="Commandes du site">
