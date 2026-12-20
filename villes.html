@@ -69,6 +69,9 @@ header {
   font-weight:bold;
   cursor:pointer;
   flex:none;
+  transition:background-color .12s ease,border-color .12s ease;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
 } 
 .navigation-villes {
   display:flex;
@@ -103,7 +106,10 @@ header {
   background:#ffffff30;
   transform:scale(.96);
 }
-button:active { filter:brightness(.96); }
+button:active { filter:none; }
+.lang-toggle-villes:active{filter:none;transform:none;opacity:1}
+button:focus:not(:focus-visible){outline:none}
+button{touch-action:manipulation}
 button { -webkit-tap-highlight-color:transparent; }
 .brand { font-weight:bold; }
 .brand small {
@@ -574,6 +580,9 @@ footer {
 .place-detail-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .place-detail-actions button{min-height:40px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:#f5f8fb;color:var(--navy);font-weight:700;cursor:pointer}
 .place-detail-actions .primary{background:var(--navy);color:white;border-color:var(--navy)}
+.place-update-location{display:block;width:100%;min-height:32px;margin:8px 0 0;padding:6px 10px;border:1px solid #dce6ee;border-radius:8px;background:#f7f9fb;color:#557087;font-size:11px;font-weight:650;cursor:pointer;transition:background-color .12s ease,border-color .12s ease;touch-action:manipulation}
+.place-update-location:hover{background:#edf4f8;border-color:#c8d8e4}
+.developer-credit{display:inline-block;margin-top:6px;color:#b8c9d8;font-size:10px}
 
 </style>
 </head>
@@ -703,7 +712,7 @@ footer {
 
 </main>
 
-<footer>© TransPrix Cameroun — Tous droits réservés</footer>
+<footer>© TransPrix Cameroun — Tous droits réservés<br><span class="developer-credit">Conçu et développé par <strong>SHL_Tech</strong></span></footer>
 
 <script>
 (() => {
@@ -960,7 +969,46 @@ const TRADUCTIONS_VILLES = {
   "BANQUES ET SERVICES FINANCIERS": "BANKS AND FINANCIAL SERVICES",
   "STATIONS-SERVICE ET DISTRIBUTION DE CARBURANT": "FUEL STATIONS AND FUEL DISTRIBUTION",
   "RESTAURANTS, BARS, CAFÉS ET ÉTABLISSEMENTS DE RESTAURATION": "RESTAURANTS, BARS, CAFÉS AND FOOD ESTABLISHMENTS",
-  "ADMINISTRATIONS, SERVICES PUBLICS ET INSTITUTIONS": "ADMINISTRATION, PUBLIC SERVICES AND INSTITUTIONS"
+  "ADMINISTRATIONS, SERVICES PUBLICS ET INSTITUTIONS": "ADMINISTRATION, PUBLIC SERVICES AND INSTITUTIONS",
+  "Explorer les villes et les lieux": "Explore cities and places",
+  "Retour au simulateur": "Back to fare calculator",
+  "Accueil TransPrix": "TransPrix home",
+  "Page précédente": "Previous page",
+  "Page suivante": "Next page",
+  "Fiche du lieu": "Place details",
+  "Mettre à jour sa localisation": "Update location",
+  "Mettre à jour la localisation": "Update location",
+  "Préparer un trajet": "Prepare a trip",
+  "Utiliser pour le trajet": "Use for trip",
+  "Latitude :": "Latitude:",
+  "Longitude :": "Longitude:",
+  "Départ sélectionné": "Departure selected",
+  "Arrivée sélectionnée": "Arrival selected",
+  "Conçu et développé par": "Designed and developed by",
+  "SHL_Tech": "SHL_Tech",
+  "Aucun résultat. Essaie un autre mot.": "No results. Try another word.",
+  "Impossible d’ouvrir l’explorateur : ": "Unable to open the city explorer: ",
+  "DÉCOUVRIR LE CAMEROUN": "DISCOVER CAMEROON",
+  "Explorer les lieux": "Explore places",
+  "Parcourez les villes, leurs catégories et leurs sous-catégories": "Browse cities, their categories and subcategories",
+  "pour retrouver facilement les lieux enregistrés.": "to easily find saved places.",
+  "Le Cameroun, à portée de route.": "Cameroon, within reach by road.",
+  "VILLE": "CITY",
+  "RECHERCHER UN LIEU OU UNE CATÉGORIE": "SEARCH FOR A PLACE OR CATEGORY",
+  "Préparer un trajet": "Prepare a trip",
+  "Départ et arrivée à choisir": "Choose departure and arrival",
+  "DÉPART": "DEPARTURE",
+  "ARRIVÉE": "ARRIVAL",
+  "Choisir un lieu de départ": "Choose a departure place",
+  "Choisir un lieu d’arrivée": "Choose an arrival place",
+  "Choisissez un lieu dans les catégories pour remplir le départ puis l’arrivée.": "Choose a place in the categories to set departure and arrival.",
+  "Certaines catégories possèdent plusieurs sous-catégories.": "Some categories contain several subcategories.",
+  "Elles sont signalées et peuvent être ouvertes séparément.": "They are marked and can be opened separately.",
+  "Les lieux sans sous-catégorie restent accessibles directement": "Places without a subcategory remain directly accessible",
+  "depuis leur catégorie générale.": "from their main category.",
+  "Effacer le départ": "Clear departure",
+  "Effacer l’arrivée": "Clear arrival",
+  "Tous droits réservés": "All rights reserved"
 };
 
 /* Revenir d'abord au français avant chaque traduction */
@@ -1075,6 +1123,9 @@ const escapeHTML = value =>
     "&":"&amp;","<":"&lt;",">":"&gt;",
     '"':"&quot;","'":"&#39;"
   }[c]));
+
+const rawCityTextCache = Object.create(null);
+const rawCityTextPromises = Object.create(null);
 
 const state = {
   city:"yaounde",
@@ -1428,6 +1479,26 @@ function cityLabel(city) {
 
 /* CHARGEMENT COMPLET D'UNE VILLE */
 /* CHARGEMENT COMPLET D'UNE VILLE */
+async function obtenirTexteVille(city) {
+  if (rawCityTextCache[city]) return rawCityTextCache[city];
+  if (rawCityTextPromises[city]) return rawCityTextPromises[city];
+  rawCityTextPromises[city] = fetch(CITY_FILES[city], {cache:"force-cache"})
+    .then(response => {
+      if (!response.ok) throw new Error("Le fichier " + CITY_FILES[city] + " n'a pas pu être lu.");
+      return response.text();
+    })
+    .then(text => {
+      rawCityTextCache[city] = text;
+      delete rawCityTextPromises[city];
+      return text;
+    })
+    .catch(error => {
+      delete rawCityTextPromises[city];
+      throw error;
+    });
+  return rawCityTextPromises[city];
+}
+
 async function loadCity(city,enregistrer = true) {
   state.city = city;
   state.category = null;
@@ -1439,17 +1510,10 @@ async function loadCity(city,enregistrer = true) {
   $("content").textContent = "Chargement de " + cityLabel(city) + "…";
 
   try {
-    const [config,response] = await Promise.all([
+    const [config,rawText] = await Promise.all([
       loadCityScript(city),
-      fetch(CITY_FILES[city])
+      obtenirTexteVille(city)
     ]);
-
-    if (!response.ok) {
-      throw new Error("Le fichier " + CITY_FILES[city] +
-        " n'a pas pu être lu.");
-    }
-
-    const rawText = await response.text();
     const places = parseCityFile(rawText,config);
 
     state.categories = buildCategories(places);
@@ -1487,11 +1551,13 @@ function setBreadcrumb(items) {
 
     if (item.action) {
       const button = document.createElement("button");
+      if (item.label === state.detailPlaceName) button.className = "place-name";
       button.textContent = item.label;
       button.addEventListener("click",item.action);
       nav.appendChild(button);
     } else {
       const strong = document.createElement("strong");
+      if (item.label === state.detailPlaceName) strong.className = "place-name";
       strong.textContent = item.label;
       nav.appendChild(strong);
     }
@@ -1886,6 +1952,7 @@ function showPlaceDetail(place,trackHistory = true) {
   const card = document.createElement("section");
   card.className = "place-detail-card";
   const title = document.createElement("h3");
+  title.className = "place-name";
   title.textContent = place.name;
   const meta = document.createElement("p");
   meta.className = "place-detail-meta";
@@ -1920,17 +1987,20 @@ function showPlaceDetail(place,trackHistory = true) {
 
   const update = document.createElement("button");
   update.type = "button";
-  update.textContent = "Mettre à jour sa localisation";
+  update.className = "place-update-location";
+  update.textContent = "⌖  Mettre à jour sa localisation";
   update.addEventListener("click",() => {
     const params = new URLSearchParams({
       mode:"update", ville:state.city, lieu:place.name,
-      lat:String(place.lat), lon:String(place.lon)
+      lat:String(place.lat), lon:String(place.lon),
+      id:state.city + ":" + place.name + ":" + place.lat + ":" + place.lon
     });
+    // Navigation directe vers le formulaire ; index ouvre celui-ci sans attendre le chargement réseau.
     window.location.href = "index.html?" + params.toString() + "#blocPropositionLieu";
   });
 
-  actions.append(transfer,google,osm,update);
-  card.append(title,meta,coords,actions);
+  actions.append(transfer,google,osm);
+  card.append(title,meta,coords,actions,update);
   $("content").className = "";
   $("content").replaceChildren(card);
   $("totalCount").textContent = "Fiche du lieu";
