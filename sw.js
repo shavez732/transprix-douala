@@ -23,6 +23,7 @@ const ASSETS = [
   'apple-touch-icon.png',
   'images/logo-transprix.png',
   'guide-transprix.pdf',
+  'guide-transprix-en.pdf',
   'images/douala.jpg',
   'images/yaounde.jpg',
   'images/bafoussam.jpg',
