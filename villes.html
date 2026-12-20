@@ -101,13 +101,25 @@ header {
   cursor:not-allowed;
 }
 
+/* Aucun effet d'enfoncement persistant au toucher. */
 .navigation-villes button:not(:disabled):active,
-.navigation-villes a:active {
-  background:#ffffff30;
-  transform:scale(.96);
+.navigation-villes a:active,
+button:active, button:focus, a:active, a:focus {
+  filter:none !important;
+  transform:none !important;
+  opacity:1 !important;
+  -webkit-tap-highlight-color:transparent;
 }
-button:active { filter:none; }
-.lang-toggle-villes:active{filter:none;transform:none;opacity:1}
+@media (hover: hover) and (pointer: fine) {
+  .navigation-villes button:not(:disabled):hover,
+  .navigation-villes a:hover { background:#ffffff30; }
+}
+@media (hover: none), (pointer: coarse) {
+  .navigation-villes button:not(:disabled):hover,
+  .navigation-villes a:hover,
+  .lang-toggle-villes:hover,
+  .place-update-location:hover { filter:none; transform:none; }
+}
 button:focus:not(:focus-visible){outline:none}
 button{touch-action:manipulation}
 button { -webkit-tap-highlight-color:transparent; }
@@ -580,8 +592,8 @@ footer {
 .place-detail-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .place-detail-actions button{min-height:40px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:#f5f8fb;color:var(--navy);font-weight:700;cursor:pointer}
 .place-detail-actions .primary{background:var(--navy);color:white;border-color:var(--navy)}
-.place-update-location{display:block;width:100%;min-height:32px;margin:8px 0 0;padding:6px 10px;border:1px solid #dce6ee;border-radius:8px;background:#f7f9fb;color:#557087;font-size:11px;font-weight:650;cursor:pointer;transition:background-color .12s ease,border-color .12s ease;touch-action:manipulation}
-.place-update-location:hover{background:#edf4f8;border-color:#c8d8e4}
+.place-update-location{display:block !important;width:100%;min-height:36px;margin:10px 0 0;padding:8px 12px;border:1px solid #dce6ee;border-radius:8px;background:#f7f9fb;color:#557087;font-size:12px;font-weight:650;cursor:pointer;transition:none;touch-action:manipulation;visibility:visible;opacity:1}
+@media (hover: hover) and (pointer: fine) {.place-update-location:hover{background:#edf4f8;border-color:#c8d8e4}}
 .developer-credit{display:inline-block;margin-top:6px;color:#b8c9d8;font-size:10px}
 
 </style>

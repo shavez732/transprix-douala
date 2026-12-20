@@ -21,7 +21,7 @@
         input, button { width: 100%; padding: 12px; margin-top: 5px; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; font-size: 15px; }
         input:focus { border-color: #e67e22; outline: none; }
         button { background: #e67e22; color: white; font-weight: bold; border: none; cursor: pointer; margin-top: 15px; transition: 0.2s; }
-        button:hover { background: #d35400; }
+        @media (hover: hover) and (pointer: fine) { button:hover { background: #d35400; } }
         .btn-swap { background: #ecf0f1; color: #2c3e50; padding: 6px; margin-top: 8px; font-size: 13px; border: 1px solid #bdc3c7; }
         .btn-swap:hover { background: #dfe6e9; }
         .options-list { position: absolute; width: 100%; max-height: 210px; overflow-y: auto; background: white; border: 1px solid #ddd; border-radius: 0 0 8px 8px; z-index: 1000; display: none; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
@@ -77,8 +77,8 @@
     display: none;
 }
 
-.lieu-proposition summary:hover {
-    background: #d35400;
+@media (hover: hover) and (pointer: fine) {
+  .lieu-proposition summary:hover { background: #d35400; }
 }
 
 .lieu-proposition[open] summary {
@@ -377,7 +377,25 @@
 .nav-account{display:flex;align-items:center;gap:5px;width:auto;min-width:0;margin:0;padding:7px 5px;background:transparent;color:#1d4f75;border:0;font-size:12px;font-weight:750;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;flex-shrink:1}
 .nav-account .account-icon{font-size:19px;text-decoration:none}
 .nav-account:hover{background:#f1f6fa;color:#0d3859}
+/* Neutraliser les états tactiles persistants sur mobile. */
+button:active, button:focus, a:active, a:focus,
+summary:active, summary:focus {
+  filter:none !important;
+  transform:none !important;
+  opacity:1 !important;
+  -webkit-tap-highlight-color:transparent;
+}
 #btnLikeTransPrix:active,#btnLangue:active{filter:none;transform:none;opacity:1}
+@media (hover: none), (pointer: coarse) {
+  button:hover { filter:none !important; transform:none !important; }
+  .lieu-proposition summary:hover { background:linear-gradient(135deg,#f39c12,#e67e22); }
+  .btn-swap:hover { background:#ecf0f1; }
+  .nav-account:hover { background:#fff; color:#2c3e50; }
+  .close-btn:hover { background:transparent; }
+  .side-drawer a.drawer-link:hover { background:transparent; transform:none; }
+  .guide-float:hover { transform:none; }
+  .footer-legal-links button:hover { background:transparent; color:#fff; }
+}
 #btnLangue{transition:background-color .12s ease,color .12s ease,border-color .12s ease;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .hamburger-btn{flex:none}
 .side-drawer{left:0;transform:translateX(-105%);width:min(360px,82vw);height:100dvh;max-height:100dvh;padding:20px 18px 28px;transition:transform .22s ease;overscroll-behavior:contain;will-change:transform}
@@ -1189,7 +1207,14 @@ function chargerScriptVille(ville) {
 
     return chargementsVilles[ville];
 }
-let villeActive = "douala";
+const CLE_VILLE_ACTIVE_TP = "transprix_ville_active_v1";
+function lireVilleActiveTP() {
+    try {
+        const memorisee = sessionStorage.getItem(CLE_VILLE_ACTIVE_TP) || localStorage.getItem(CLE_VILLE_ACTIVE_TP);
+        return memorisee && /^[a-z]+$/.test(memorisee) && villeFichiers[memorisee] ? memorisee : "douala";
+    } catch (e) { return "douala"; }
+}
+let villeActive = lireVilleActiveTP();
 const memoireVilles = {};
 let listeQuartiers = [], tarifs = {}, grapheReseau = {}, mapNomsPropres = new Map(), textePartageGlobal = "";
 const normaliser = (t) => t.toString().trim().toLowerCase();
@@ -1396,6 +1421,10 @@ async function changerVille() {
         document.getElementById("selectVille").value;
 
     villeActive = nouvelleVille;
+    try {
+        sessionStorage.setItem(CLE_VILLE_ACTIVE_TP, nouvelleVille);
+        localStorage.setItem(CLE_VILLE_ACTIVE_TP, nouvelleVille);
+    } catch (e) {}
 
     document.getElementById("titreApp").innerText =
         "🇨🇲 TransPrix " +
@@ -3332,6 +3361,10 @@ if (modeMiseAJourTransPrix) {
     const selectVille = document.getElementById("selectVille");
     const bloc = document.getElementById("blocPropositionLieu");
     if (selectVille && [...selectVille.options].some(option => option.value === ville)) {
+        villeActive = ville;
+        selectVille.value = ville;
+        try { sessionStorage.setItem(CLE_VILLE_ACTIVE_TP, ville); localStorage.setItem(CLE_VILLE_ACTIVE_TP, ville); } catch (e) {}
+        document.getElementById("titreApp").innerText = "🇨🇲 TransPrix " + (selectVille.selectedOptions[0]?.textContent || ville);
         bloc.open = true;
         document.getElementById("modePropositionLieu").value = "mise_a_jour";
         document.getElementById("nomNouveauLieu").value = nom;
@@ -3352,11 +3385,22 @@ if (modeMiseAJourTransPrix) {
         appliquerVilleForm();
         bloc.scrollIntoView({behavior:"auto",block:"start"});
         // Charger seulement la configuration nécessaire, sans réinitialiser le simulateur.
-        chargerScriptVille(ville).then(appliquerVilleForm).catch(erreur => console.warn("Chargement différé de la ville pour mise à jour :",erreur));
+        chargerScriptVille(ville)
+          .then(() => { appliquerVilleForm(); return chargerDonneesVille(ville); })
+          .catch(erreur => console.warn("Chargement différé de la ville pour mise à jour :",erreur));
     }
 } else if (!trajetEnAttente) {
-    chargerScriptVille("douala")
-        .then(() => chargerDonneesVille("douala"))
+    const selectVilleInitiale = document.getElementById("selectVille");
+    if (selectVilleInitiale && [...selectVilleInitiale.options].some(o => o.value === villeActive)) {
+        selectVilleInitiale.value = villeActive;
+    } else {
+        villeActive = "douala";
+    }
+    const statutInitial = document.getElementById("statutChargement");
+    statutInitial.innerText = "⏳ Chargement de " + (selectVilleInitiale?.selectedOptions[0]?.textContent || villeActive) + "...";
+    document.getElementById("titreApp").innerText = "🇨🇲 TransPrix " + (selectVilleInitiale?.selectedOptions[0]?.textContent || "Douala");
+    chargerScriptVille(villeActive)
+        .then(() => chargerDonneesVille(villeActive))
         .catch(erreur => {
             const statut = document.getElementById("statutChargement");
             statut.innerText = "❌ " + erreur.message;
@@ -3512,6 +3556,27 @@ function soumettreCompte(event,mode) {
   event.currentTarget.appendChild(note);
 }
 actualiserEtatCompte();
+
+
+window.addEventListener("pageshow", () => {
+    const select = document.getElementById("selectVille");
+    if (!select) return;
+    const memorisee = lireVilleActiveTP();
+    if ([...select.options].some(o => o.value === memorisee)) {
+        villeActive = memorisee;
+        select.value = memorisee;
+        document.getElementById("titreApp").innerText = "🇨🇲 TransPrix " + select.selectedOptions[0].textContent;
+        if (memoireVilles[memorisee]) {
+            appliquerVilleDepuisMemoire(memorisee);
+            const cfg = villesConfig[memorisee];
+            const statut = document.getElementById("statutChargement");
+            if (cfg && statut && (!statut.textContent || statut.textContent.includes("Initialisation"))) {
+                statut.textContent = "🟢 " + cfg.nom + " : " + listeQuartiers.length + " lieux prêts";
+                statut.style.color = "#2ecc71";
+            }
+        }
+    }
+});
 
 // Un seul cœur par navigateur : l'état visuel est conservé localement en attendant l'API globale des likes.
 const boutonLikeTP = document.getElementById("btnLikeTransPrix");
