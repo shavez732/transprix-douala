@@ -206,6 +206,9 @@
     gap: 10px;
     margin-top: 8px;
 }
+.donation-actions{max-width:320px;margin:8px auto 0}
+.btn-donation{padding:10px 6px;font-size:13px}
+#boxNumeros{max-width:340px;margin-left:auto;margin-right:auto}
 
 .btn-donation {
     flex: 1;
@@ -335,7 +338,6 @@
 @keyframes tpSelectGlow { 0%,100% { box-shadow:0 0 0 0 rgba(230,126,34,0); border-color:#ccc; } 50% { box-shadow:0 0 0 4px rgba(230,126,34,.18); border-color:#e67e22; } }
 #infoSymetrieTarif { display:none; margin:9px 0; padding:8px 10px; border-left:3px solid #2874a6; background:#f2f7fb; border-radius:6px; color:#34536b; font-size:12px; line-height:1.45; }
 .donation-proof { margin:10px 0 0; padding:10px 11px; border-left:3px solid #27ae60; background:#f5fbf7; border-radius:6px; text-align:left; font-size:12px; line-height:1.5; }
-.donation-proof a { color:#16834a; font-weight:700; }
 .footer-legal-links { display:flex; flex-wrap:wrap; gap:10px 16px; margin-top:12px; }
 .footer-legal-links a { color:#dce6ef; font-size:11px; }
 @media (min-width: 760px) {
@@ -379,6 +381,9 @@
 .side-drawer{left:0;transform:translateX(-105%);width:min(440px,52vw);height:100dvh;max-height:100dvh;padding:20px 18px 28px;transition:transform .28s ease;overscroll-behavior:contain}
 .side-drawer.open{left:0;transform:translateX(0)}
 .drawer-header{padding:3px 2px 16px;margin-bottom:16px;color:#173f62;font-size:18px}
+.drawer-header{position:relative;display:block;padding:38px 2px 16px}
+.close-btn{position:absolute;top:0;right:0;display:grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid #e4ebf1;border-radius:10px;background:#f4f7fa;color:#43576a;font-size:21px;line-height:1;transition:transform .18s ease,background .18s ease}
+.close-btn:hover{background:#eaf1f7;transform:translateY(-1px)}
 .drawer-brand{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;text-align:center}
 .drawer-brand img{width:min(100%,210px);height:auto;max-height:230px;object-fit:contain}
 .drawer-brand span{font-size:19px;font-weight:800}
@@ -447,6 +452,9 @@
  .modal-body{padding:18px 17px 28px}
  .guide-float{right:10px;width:48px;height:48px;border-radius:15px;font-size:24px}
 }
+#boxNumeros{max-width:340px;margin-left:auto;margin-right:auto}
+.donation-actions{max-width:320px;margin:8px auto 0}
+.btn-donation{padding:10px 6px;font-size:13px}
 @media(prefers-reduced-motion:reduce){.announcement strong{animation:none}.modal-window{animation:none}}
 
     </style> 
@@ -462,8 +470,8 @@
   <div class="nav-actions">
     <button id="btnLikeTransPrix" class="nav-heart" type="button" aria-label="J’aime TransPrix" aria-pressed="false" title="J’aime TransPrix">♥</button>
     <span class="nav-divider" aria-hidden="true"></span>
-    <button id="btnCompteEntete" class="nav-account" type="button" onclick="ouvrirModalCompte('login')"><span class="account-icon">♙</span><span class="account-label" id="accountHeaderLabel">Se connecter</span></button>
     <button id="btnLangue" class="lang-toggle" type="button" onclick="basculerLangue()" aria-label="Passer en anglais">EN</button>
+    <button id="btnCompteEntete" class="nav-account" type="button" onclick="ouvrirModalCompte('login')"><span class="account-icon">♙</span><span class="account-label" id="accountHeaderLabel">Se connecter</span></button>
   </div>
 </div>
 <div class="announcement" role="status" aria-live="polite">
@@ -500,7 +508,7 @@
   <a href="#blocPropositionLieu" class="drawer-link" onclick="fermerMenu()"><span class="drawer-icon">📍</span><span>Proposer un lieu</span><span class="drawer-arrow">›</span></a>
   <a href="#boxNumeros" class="drawer-link" onclick="fermerMenu()"><span class="drawer-icon">🤝</span><span>Soutenir le projet</span><span class="drawer-arrow">›</span></a>
   <div class="drawer-section-title">Explorer les villes</div>
-  <a href="#selectVille" data-compteur-ville="douala" class="drawer-link drawer-city" onclick="choisirVilleMenu('douala')"><span class="drawer-icon">🌆</span><span>Douala</span><span class="drawer-arrow">›</span></a>
+  <a href="#selectVille" data-compteur-ville="douala" class="drawer-link drawer-city" onclick="choisirVilleMenu('douala')"><span class="drawer-icon">⛵</span><span>Douala</span><span class="drawer-arrow">›</span></a>
   <a href="#selectVille" data-compteur-ville="yaounde" class="drawer-link drawer-city" onclick="choisirVilleMenu('yaounde')"><span class="drawer-icon">🏛️</span><span>Yaoundé</span><span class="drawer-arrow">›</span></a>
   <a href="#selectVille" data-compteur-ville="bafoussam" class="drawer-link drawer-city" onclick="choisirVilleMenu('bafoussam')"><span class="drawer-icon">⛰️</span><span>Bafoussam</span><span class="drawer-arrow">›</span></a>
   <a href="#selectVille" data-compteur-ville="garoua" class="drawer-link drawer-city" onclick="choisirVilleMenu('garoua')"><span class="drawer-icon">🌴</span><span>Garoua</span><span class="drawer-arrow">›</span></a>
@@ -818,6 +826,15 @@
               action="https://formspree.io/f/mbgyrdvw"
               method="POST">
 
+            <label for="modePropositionLieu">Type de proposition</label>
+            <select id="modePropositionLieu" name="type_proposition">
+                <option value="nouveau">Proposer un nouveau lieu</option>
+                <option value="mise_a_jour">Proposer une mise à jour de localisation</option>
+            </select>
+            <input type="hidden" id="ancienNomLieu" name="ancien_nom_lieu">
+            <input type="hidden" id="ancienneLatitudeLieu" name="ancienne_latitude">
+            <input type="hidden" id="ancienneLongitudeLieu" name="ancienne_longitude">
+
             <label for="nomNouveauLieu">Nom du lieu *</label>
             <input type="text" id="nomNouveauLieu"
                    name="nom_lieu"
@@ -912,12 +929,6 @@
         👆 Toucher pour afficher
     </div>
 </div>
-<div class="donation-proof">
-  <strong>Comment confirmer votre don ?</strong><br>
-  Après votre transfert, envoyez une capture d’écran du paiement au numéro WhatsApp indiqué en bas de cette page. Précisez dans votre message qu’il s’agit d’un don de soutien au projet TransPrix Cameroun. Le don sera marqué comme reçu après vérification de la confirmation du transfert.
-  <br><a href="https://wa.me/237682583196?text=Bonjour%20TransPrix%2C%20je%20vous%20transmets%20la%20preuve%20de%20mon%20don%20de%20soutien%20au%20projet%20TransPrix%20Cameroun." target="_blank" rel="noopener">Envoyer la preuve par WhatsApp</a>
-</div>
-
 <div class="donation-actions">
     <a class="btn-donation btn-orange-om" href="tel:%23150%2A11%2A691346838%23">Orange OM</a>
     <a class="btn-donation btn-mtn-momo" href="tel:%2A126%2A1%23">MTN Momo</a>
@@ -1048,10 +1059,7 @@
         <li>Pour signaler un lieu manquant, partagez le lien direct de sa fiche cartographique et vérifiez les coordonnées avant l’envoi.</li>
       </ol>
       <p><strong>À retenir :</strong> les estimations sont indicatives ; les tarifs proposés par les utilisateurs doivent être examinés avant publication.</p>
-      
-<a class="guide-download" href="guide-transprix.pdf" download>📥 Télécharger le guide PDF (français)</a>
-<a class="guide-download" href="guide-transprix-en.pdf" download>📥 Télécharger le guide en anglais (PDF)</a>
-
+      <a id="guidePdfLink" class="guide-download" href="guide-transprix.pdf" download>📥 Télécharger le guide PDF</a>
     </div>
   </section>
 </div>
@@ -1187,8 +1195,10 @@ function formaterNomLieu(cle) {
 
   const total = Object.keys(config.lieux || {}).length;
 
-  lien.textContent =
-    "🏙 " + config.nom + " (" + total.toLocaleString("fr-FR") + " lieux)";
+  const etiquette = lien.querySelector("span:nth-child(2)");
+  if (etiquette) {
+    etiquette.textContent = config.nom + " (" + total.toLocaleString("fr-FR") + " lieux)";
+  }
 }
 function preparerDonneesVille(ville, texteCSV) {
   const localTarifs = {};
@@ -1234,7 +1244,9 @@ function preparerDonneesVille(ville, texteCSV) {
       const type = lireColonne(cols, index.type).toLowerCase();
       let sens = lireColonne(cols, index.sens).toLowerCase();
 
-      if (!d || !a || isNaN(m) || m <= 0) continue;
+      const motoValide = Number.isFinite(m) && m > 0;
+      const taxiValide = Number.isFinite(t) && t > 0;
+      if (!d || !a || (!motoValide && !taxiValide)) continue;
 
       const dKey = normaliser(d);
       const aKey = normaliser(a);
@@ -1247,9 +1259,10 @@ function preparerDonneesVille(ville, texteCSV) {
         sens = type === "allerretour" ? "global" : "aller";
       }
 
+      // Ne jamais inventer un tarif taxi en recopiant le tarif moto.
       const tarif = {
-        moto: m,
-        taxi: (!isNaN(t) && t > 0) ? t : m
+        moto: motoValide ? m : null,
+        taxi: taxiValide ? t : null
       };
 
       // Aller-retour global : même tarif dans les deux sens.
@@ -1832,23 +1845,26 @@ async function calculerPrix() {
   // À Douala, les motos ne desservent pas Bonanjo.
   const motoInterdite = villeActive === "douala" &&
     /bonanjo/i.test(d + " " + a);
+  const taxiAutoriseDang = villeActive === "ngaoundere" &&
+    /\bdang\b/i.test(d + " " + a);
 
-  [
-    "prixMotoOfficiel",
-    "prixMotoOSRM",
-    "prixMotoValhalla"
-  ].forEach(id => {
+  ["prixMotoOfficiel","prixMotoOSRM","prixMotoValhalla"].forEach(id => {
     const element = document.getElementById(id);
-    if (element) {
-      element.style.display = motoInterdite ? "none" : "";
-    }
+    if (element) element.style.display = motoInterdite ? "none" : "";
+  });
+  ["prixTaxiOfficiel","prixTaxiOSRM","prixTaxiValhalla"].forEach(id => {
+    const element = document.getElementById(id);
+    if (element) element.style.display = taxiAutoriseDang ? "" : "none";
   });
   if (!d || !a || dKey === aKey) {
     alert("Sélectionnez deux quartiers différents.");
     return;
   }
 
-  const off = tarifs[dKey + "_" + aKey];
+  const tarifBrut = tarifs[dKey + "_" + aKey];
+  const off = tarifBrut && (taxiAutoriseDang
+    ? (tarifBrut.moto || tarifBrut.taxi)
+    : tarifBrut.moto) ? tarifBrut : null;
 
   // Interroger les deux moteurs indépendamment et simultanément.
   const [estOSRM, estValhalla] = await Promise.all([
@@ -1869,11 +1885,13 @@ async function calculerPrix() {
 
   
   if (off) {
-    document.getElementById("prixMotoOfficiel").innerText =
-      "🏍 Moto : " + off.moto + " FCFA";
+    document.getElementById("prixMotoOfficiel").innerText = off.moto
+      ? "🏍 Moto : " + off.moto + " FCFA"
+      : "🏍 Moto : non renseigné";
 
-    document.getElementById("prixTaxiOfficiel").innerText =
-      "🚖 Taxi : " + off.taxi + " FCFA";
+    document.getElementById("prixTaxiOfficiel").innerText = off.taxi
+      ? "🚖 Taxi : " + off.taxi + " FCFA"
+      : "🚖 Taxi : non renseigné";
   }
 
   // Préparer la proposition ou la correction du tarif officiel.
@@ -2148,8 +2166,7 @@ async function analyserLienCarteLieu() {
     let source = "Autre service cartographique";
 
     if (
-        domaine === "google.com" ||
-        domaine.endsWith(".google.com") ||
+        /(^|\.)google\.[a-z.]+$/.test(domaine) ||
         domaine === "maps.app.goo.gl" ||
         domaine === "goo.gl" ||
         domaine === "g.co" ||
@@ -2194,6 +2211,14 @@ async function analyserLienCarteLieu() {
         source = "Wikidata";
     } else if (domaine.includes("wikipedia.org")) {
         source = "Wikipédia";
+    }
+
+    if (source === "Autre service cartographique") {
+        statut.style.display = "block";
+        statut.style.background = "#fff4e5";
+        statut.style.color = "#9a6700";
+        statut.textContent = "⚠️ Cette source cartographique n’est pas prise en charge. Utilisez un lien direct Google Maps, OpenStreetMap, Apple Plans, Waze, Yandex, 2GIS, Mapy.com, Mapcarta, Bing Maps ou MapQuest.";
+        return;
     }
 
     analyseLienEnCours = true;
@@ -2334,19 +2359,20 @@ formulaireLieu.addEventListener("submit", async function(e) {
     statut.style.display = "none";
     confirmation.style.display = "none";
 
-    if ((latitude && !longitude) || (!latitude && longitude)) {
+    if (analyseLienEnCours) {
         statut.style.display = "block";
-        statut.style.background = "#fdecea";
-        statut.style.color = "#c0392b";
-        statut.textContent = "❌ Renseignez les deux coordonnées GPS ou aucune.";
+        statut.style.background = "#fff4e5";
+        statut.style.color = "#9a6700";
+        statut.textContent = "⏳ Attendez la fin de la résolution du lien avant l’envoi.";
         return;
     }
 
-    if (!latitude && !longitude && !lienMaps) {
+    if (!lienMaps || !document.getElementById("sourceCarteNouveauLieu").value ||
+        !latitude || !longitude || !document.getElementById("nomNouveauLieu").value.trim()) {
         statut.style.display = "block";
         statut.style.background = "#fff4e5";
-        statut.style.color = "#b9770e";
-        statut.textContent = "⚠️ Ajoutez les coordonnées GPS ou un lien Google Maps.";
+        statut.style.color = "#9a6700";
+        statut.textContent = "⚠️ Collez un lien direct pris en charge, lancez sa résolution et vérifiez que le nom ainsi que les deux coordonnées GPS ont bien été récupérés avant l’envoi.";
         return;
     }
 
@@ -2364,12 +2390,15 @@ formulaireLieu.addEventListener("submit", async function(e) {
             throw new Error("Échec de l'envoi");
         }
 
+        const typeProposition = document.getElementById("modePropositionLieu").value;
         formulaireLieu.reset();
 
         confirmation.style.display = "block";
         confirmation.style.background = "#eafaf1";
         confirmation.style.color = "#1e8449";
-        confirmation.textContent = "✅ Merci ! Votre proposition de lieu a bien été envoyée.";
+        confirmation.textContent = typeProposition === "mise_a_jour"
+            ? "✅ Merci ! Votre proposition de mise à jour de localisation a bien été envoyée."
+            : "✅ Merci ! Votre proposition de nouveau lieu a bien été envoyée.";
 
     } catch (erreur) {
         statut.style.display = "block";
@@ -2700,9 +2729,6 @@ const traductionsTP = {
 
     "🤝 Soutenir TransPrix Cameroun": "🤝 Support TransPrix Cameroon",
     "Aidez-nous à financer la maintenance et à préparer l’arrivée de Kribi, Édéa et Limbé. Chaque contribution compte, dès 100 FCFA.": "Help us fund maintenance and prepare to add Kribi, Edea and Limbe. Every contribution matters, from 100 FCFA.",
-    "Comment confirmer votre don ?": "How can you confirm your donation?",
-    "Après votre transfert, envoyez une capture d’écran du paiement au numéro WhatsApp indiqué en bas de cette page. Précisez dans votre message qu’il s’agit d’un don de soutien au projet TransPrix Cameroun. Le don sera marqué comme reçu après vérification de la confirmation du transfert.": "After your transfer, send a screenshot of the payment to the WhatsApp number shown at the bottom of this page. State in your message that it is a donation supporting the TransPrix Cameroon project. The donation will be marked as received after the transfer confirmation is verified.",
-    "Envoyer la preuve par WhatsApp": "Send proof via WhatsApp",
     "📘 Guide d’utilisation rapide — Comment utiliser TransPrix ?": "📘 Quick user guide — How to use TransPrix",
     "Télécharger le guide PDF": "Download the PDF guide",
     "À VENIR :": "COMING SOON:",
@@ -2710,8 +2736,6 @@ const traductionsTP = {
     "👆 Toucher pour afficher": "👆 Tap to reveal",
     "🔒 Toucher pour masquer": "🔒 Tap to hide",
     "📥 Exporter le cache OSRM (CSV)": "📥 Export OSRM cache (CSV)",
-    "📥 Télécharger le guide PDF (français)": "📥 Download the PDF guide (French)",
-    "📥 Télécharger le guide en anglais (PDF)": "📥 Download the guide in English (PDF)",
     "✉️ Écrire un message": "✉️ Send us a message",
     "Une question, une remarque ou une demande ? Écrivez-nous.": "Have a question, comment or request? Write to us.",
     "Votre nom (facultatif)": "Your name (optional)",
@@ -2764,9 +2788,6 @@ const traductionsTP = {
     "Le PDF sera ajouté au dépôt avec cette version de la page.": "The PDF guide is provided alongside this page version.",
     "À VENIR :": "COMING SOON:",
     "Kribi, Édéa et Limbé bientôt disponibles !": "Kribi, Edea and Limbe coming soon!",
-    "Comment confirmer votre don ?": "How can you confirm your donation?",
-    "Après votre transfert, envoyez une capture d’écran du paiement au numéro WhatsApp indiqué en bas de cette page. Précisez dans votre message qu’il s’agit d’un don de soutien au projet TransPrix Cameroun. Le don sera marqué comme reçu après vérification de la confirmation du transfert.": "After your transfer, send a screenshot of the payment to the WhatsApp number shown at the bottom of this page. State that it is a donation supporting the TransPrix Cameroon project. It will be recorded as received after the transfer confirmation is verified.",
-    "Envoyer la preuve par WhatsApp": "Send proof via WhatsApp",
     "Mentions légales": "Legal notice",
     "Conditions d’utilisation": "Terms of use",
     "Politique de confidentialité": "Privacy policy",
@@ -2798,6 +2819,27 @@ const traductionsTP = {
     "Mot de passe": "Password",
     "L’inscription sera activée après branchement du service sécurisé d’authentification. Aucun mot de passe n’est enregistré par cette version de l’interface.": "Registration will be enabled once the secure authentication service is connected. This interface version does not store passwords.",
     "Créer mon compte": "Create my account",
+    "Confirmer le mot de passe": "Confirm password",
+    "Les deux mots de passe ne correspondent pas.": "The passwords do not match.",
+    "La création du compte et l’envoi du code de vérification numérique par e-mail nécessitent encore le service sécurisé côté serveur. Aucun compte ne sera créé tant que ce service n’est pas relié.": "Account creation and delivery of the numeric email verification code still require the secure server-side service. No account will be created until that service is connected.",
+    "Le formulaire est vérifié, mais la création du compte et l’envoi du code numérique nécessitent le service sécurisé côté serveur.": "The form has been checked, but account creation and delivery of the numeric code require the secure server-side service.",
+    "La connexion nécessite encore le service sécurisé d’authentification.": "The secure authentication service is still required for login.",
+    "✅ Merci ! Votre proposition de mise à jour de localisation a bien été envoyée.": "✅ Thank you! Your location update suggestion has been sent successfully.",
+    "✅ Merci ! Votre proposition de nouveau lieu a bien été envoyée.": "✅ Thank you! Your new place suggestion has been sent successfully.",
+    "Type de proposition": "Submission type",
+    "Proposer un nouveau lieu": "Suggest a new place",
+    "Proposer une mise à jour de localisation": "Suggest a location update",
+    "Le lien doit commencer par https:// ou http://.": "The link must start with https:// or http://.",
+    "❌ Lien invalide.": "❌ Invalid link.",
+    "⚠️ Cette source cartographique n’est pas prise en charge. Utilisez un lien direct Google Maps, OpenStreetMap, Apple Plans, Waze, Yandex, 2GIS, Mapy.com, Mapcarta, Bing Maps ou MapQuest.": "⚠️ This map source is not supported. Use a direct place link from Google Maps, OpenStreetMap, Apple Maps, Waze, Yandex, 2GIS, Mapy.com, Mapcarta, Bing Maps or MapQuest.",
+    "Source détectée : ": "Detected source: ",
+    ". Recherche du nom et des coordonnées auprès du service de résolution...": ". Retrieving the place name and coordinates from the resolution service...",
+    "⏳ Attendez la fin de la résolution du lien avant l’envoi.": "⏳ Wait for the link resolution to finish before submitting.",
+    "⚠️ Collez un lien direct pris en charge, lancez sa résolution et vérifiez que le nom ainsi que les deux coordonnées GPS ont bien été récupérés avant l’envoi.": "⚠️ Paste a supported direct place link, resolve it, and make sure the place name and both GPS coordinates have been retrieved before submitting.",
+    "Le service a trouvé une position, mais n'a pas identifié le nom du lieu. Aucun résultat n'est validé.": "The service found a location but did not identify the place name. No result has been accepted.",
+    "Le service n'a pas fourni une paire de coordonnées GPS valide.": "The service did not provide a valid pair of GPS coordinates.",
+    "Votre proposition de mise à jour de localisation a bien été envoyée.": "Your location update suggestion has been sent successfully.",
+    "Votre proposition de nouveau lieu a bien été envoyée.": "Your new place suggestion has been sent successfully.",
     "Déjà membre ? ": "Already a member? ",
     "Mon profil": "My profile",
     "Mon tableau de bord": "My dashboard",
@@ -2898,8 +2940,6 @@ const traductionsTP = {
     "Propriété intellectuelle :": "Intellectual property:",
     "Orange Money :": "Orange Money:",
     "MTN MoMo :": "MTN MoMo:",
-    "Comment confirmer votre don ?": "How can you confirm your donation?",
-    "Le don sera marqué comme reçu après vérification de la confirmation du transfert.": "The donation will be marked as received after the transfer confirmation has been verified.",
 
     // Messages générés par les fonctions du site
     "Sélectionnez deux quartiers différents.": "Select two different neighbourhoods.",
@@ -2953,6 +2993,7 @@ function traduireTexteTP(texte) {
         "Officiel CDC": "Official CDC",
         "Axes": "Roads",
         "Moto": "Motorbike",
+    "non renseigné": "not provided",
         "indisponible": "unavailable",
         "Aucune estimation OSRM disponible pour ce trajet.": "No OSRM estimate available for this route.",
         "Aucune estimation Valhalla disponible pour ce trajet.": "No Valhalla estimate available for this route.",
@@ -3051,6 +3092,19 @@ function appliquerLangueTP() {
         }
     });
 
+    // Traduire les options des listes, qui sont exclues du parcours des nœuds de texte.
+    ["selectVille", "modePropositionLieu"].forEach(id => {
+        const select = document.getElementById(id);
+        if (select) Array.from(select.options).forEach(option => {
+            option.textContent = traduireTexteTP(option.textContent);
+        });
+    });
+
+    const guidePdfLink = document.getElementById("guidePdfLink");
+    if (guidePdfLink) {
+        guidePdfLink.href = langueActive === "en" ? "guide-transprix-en.pdf" : "guide-transprix.pdf";
+    }
+
     // Traduire les options fixes du sélecteur de ville si nécessaire.
     const selectVille = document.getElementById("selectVille");
     if (selectVille) {
@@ -3137,8 +3191,34 @@ try {
     console.error("Vérification du trajet en attente :", erreur);
 }
 
-// Charger Douala uniquement lorsqu'aucun trajet préparé n'attend.
-if (!trajetEnAttente) {
+// Préparer le formulaire de mise à jour lorsqu'il est appelé depuis une fiche de lieu.
+const paramsTransPrix = new URLSearchParams(window.location.search);
+const modeMiseAJourTransPrix = paramsTransPrix.get("mode") === "update";
+if (modeMiseAJourTransPrix) {
+    (async () => {
+        const ville = paramsTransPrix.get("ville") || "douala";
+        const nom = paramsTransPrix.get("lieu") || "";
+        const latitude = paramsTransPrix.get("lat") || "";
+        const longitude = paramsTransPrix.get("lon") || "";
+        const selectVille = document.getElementById("selectVille");
+        if (![...selectVille.options].some(option => option.value === ville)) return;
+        selectVille.value = ville;
+        await changerVille();
+        document.getElementById("blocPropositionLieu").open = true;
+        document.getElementById("modePropositionLieu").value = "mise_a_jour";
+        document.getElementById("nomNouveauLieu").value = nom;
+        document.getElementById("villeNouveauLieu").value =
+            [...document.getElementById("villeNouveauLieu").options].find(option =>
+                normaliser(option.value) === normaliser(villesConfig[ville].nom))?.value || villesConfig[ville].nom;
+        document.getElementById("ancienNomLieu").value = nom;
+        document.getElementById("ancienneLatitudeLieu").value = latitude;
+        document.getElementById("ancienneLongitudeLieu").value = longitude;
+        document.getElementById("latitudeNouveauLieu").value = "";
+        document.getElementById("longitudeNouveauLieu").value = "";
+        document.getElementById("mapsNouveauLieu").value = "";
+        document.getElementById("blocPropositionLieu").scrollIntoView({behavior:"smooth",block:"start"});
+    })().catch(erreur => console.error("Préparation de la mise à jour TransPrix :", erreur));
+} else if (!trajetEnAttente) {
     chargerScriptVille("douala")
         .then(() => chargerDonneesVille("douala"))
         .catch(erreur => {
@@ -3150,11 +3230,26 @@ if (!trajetEnAttente) {
 
     
     let numerosVisibles = false;
+let timerMasquageNumerosTP = null;
+function masquerNumerosTP() {
+    numerosVisibles = false;
+    document.getElementById("numOM").innerText = "69XXXXXXX";
+    document.getElementById("numMOMO").innerText = "68XXXXXXX";
+    document.getElementById("indiceToucher").innerText = "👆 Toucher pour afficher";
+    clearTimeout(timerMasquageNumerosTP);
+    timerMasquageNumerosTP = null;
+}
 function basculerNumeros() {
-    numerosVisibles = !numerosVisibles;
-    document.getElementById("numOM").innerText = numerosVisibles ? "691346838" : "69XXXXXXX";
-    document.getElementById("numMOMO").innerText = numerosVisibles ? "682583196" : "68XXXXXXX";
-    document.getElementById("indiceToucher").innerText = numerosVisibles ? "🔒 Toucher pour masquer" : "👆 Toucher pour afficher";
+    if (numerosVisibles) {
+        masquerNumerosTP();
+        return;
+    }
+    numerosVisibles = true;
+    document.getElementById("numOM").innerText = "691346838";
+    document.getElementById("numMOMO").innerText = "682583196";
+    document.getElementById("indiceToucher").innerText = "🔒 Toucher pour masquer";
+    clearTimeout(timerMasquageNumerosTP);
+    timerMasquageNumerosTP = setTimeout(masquerNumerosTP, 5000);
 }
     async function copierNumero(event, numero) {
     event.stopPropagation();
@@ -3251,7 +3346,7 @@ function ouvrirModalCompte(mode) {
   const corps = document.getElementById("accountModalBody");
   if (mode === "register") {
     titre.textContent = "Créer un compte TransPrix";
-    corps.innerHTML = `<form class="modal-form" onsubmit="soumettreCompte(event,'register')"><p>Rejoignez TransPrix pour retrouver vos propositions, vos points et votre espace membre.</p><label for="compteNom">Nom complet</label><input id="compteNom" name="name" autocomplete="name" required><label for="compteEmail">Adresse e-mail</label><input id="compteEmail" name="email" type="email" autocomplete="email" required><label for="compteVille">Ville</label><input id="compteVille" name="city" autocomplete="address-level2" placeholder="Ex. : Douala"><label for="comptePays">Pays</label><input id="comptePays" name="country" value="Cameroun"><label for="compteMotDePasse">Mot de passe</label><input id="compteMotDePasse" name="password" type="password" autocomplete="new-password" minlength="8" required><p class="modal-hint">L’inscription sera activée après branchement du service sécurisé d’authentification. Aucun mot de passe n’est enregistré par cette version de l’interface.</p><button type="submit">Créer mon compte</button><p>Déjà membre ? <a href="#" onclick="ouvrirModalCompte('login');return false;">Se connecter</a></p></form>`;
+    corps.innerHTML = `<form class="modal-form" onsubmit="soumettreCompte(event,'register')"><p>Rejoignez TransPrix pour retrouver vos propositions, vos points et votre espace membre.</p><label for="compteNom">Nom complet</label><input id="compteNom" name="name" autocomplete="name" required><label for="compteEmail">Adresse e-mail</label><input id="compteEmail" name="email" type="email" autocomplete="email" required><label for="compteVille">Ville</label><input id="compteVille" name="city" autocomplete="address-level2" placeholder="Ex. : Douala"><label for="comptePays">Pays</label><input id="comptePays" name="country" value="Cameroun"><label for="compteMotDePasse">Mot de passe</label><input id="compteMotDePasse" name="password" type="password" autocomplete="new-password" minlength="8" required><label for="compteMotDePasseConfirmation">Confirmer le mot de passe</label><input id="compteMotDePasseConfirmation" name="password_confirmation" type="password" autocomplete="new-password" minlength="8" required><p class="modal-hint">La création du compte et l’envoi du code de vérification numérique par e-mail nécessitent encore le service sécurisé côté serveur. Aucun compte ne sera créé tant que ce service n’est pas relié.</p><button type="submit">Créer mon compte</button><p>Déjà membre ? <a href="#" onclick="ouvrirModalCompte('login');return false;">Se connecter</a></p></form>`;
   } else if (mode === "profile" || mode === "dashboard") {
     titre.textContent = mode === "profile" ? "Mon profil" : "Mon tableau de bord";
     corps.innerHTML = `<div class="modal-form"><p>${utilisateurTransPrix ? "Bienvenue " + utilisateurTransPrix.name + "." : "Connectez-vous pour accéder à votre espace."}</p><p class="modal-hint">Le profil, les propositions, les points et les récompenses seront alimentés par l’API membre lors de son intégration.</p></div>`;
@@ -3264,7 +3359,17 @@ function ouvrirModalCompte(mode) {
 }
 function soumettreCompte(event,mode) {
   event.preventDefault();
-  const message = mode === "register" ? "Le formulaire d’inscription est prêt. Le service sécurisé de création de compte reste à connecter." : "Le formulaire de connexion est prêt. Le service sécurisé d’authentification reste à connecter.";
+  if (mode === "register") {
+    const motDePasse = document.getElementById("compteMotDePasse");
+    const confirmation = document.getElementById("compteMotDePasseConfirmation");
+    if (!motDePasse || !confirmation || motDePasse.value !== confirmation.value) {
+      confirmation?.setCustomValidity(traduireTexteTP("Les deux mots de passe ne correspondent pas."));
+      confirmation?.reportValidity();
+      confirmation?.addEventListener("input", () => confirmation.setCustomValidity(""), {once:true});
+      return;
+    }
+  }
+  const message = mode === "register" ? "Le formulaire est vérifié, mais la création du compte et l’envoi du code numérique nécessitent le service sécurisé côté serveur." : "La connexion nécessite encore le service sécurisé d’authentification.";
   const ancien = document.getElementById("accountApiNotice");
   if (ancien) ancien.remove();
   const note = document.createElement("p"); note.id="accountApiNotice"; note.className="modal-hint"; note.textContent=message;
@@ -3282,8 +3387,9 @@ function actualiserLikeTP() {
   boutonLikeTP.setAttribute("aria-label", aime ? "Vous aimez TransPrix" : "J’aime TransPrix");
 }
 boutonLikeTP.addEventListener("click", () => {
-  if (localStorage.getItem(CLE_LIKE_TP) === "1") return;
-  localStorage.setItem(CLE_LIKE_TP, "1");
+  const aime = localStorage.getItem(CLE_LIKE_TP) === "1";
+  if (aime) localStorage.removeItem(CLE_LIKE_TP);
+  else localStorage.setItem(CLE_LIKE_TP, "1");
   actualiserLikeTP();
 });
 actualiserLikeTP();
@@ -3387,15 +3493,7 @@ setInterval(() => {
     <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import {
-    getDatabase,
-    ref,
-    runTransaction,
-    onValue,
-    onDisconnect,
-    set,
-    remove
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+import { getDatabase, ref, runTransaction, onValue, onDisconnect, set } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
 
 const firebaseConfig = {
     apiKey: "AIzaSyCxhzHkHagTtIEcBDOshZIXhuGsIDNx-UM",
@@ -3410,37 +3508,84 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getDatabase(app);
+const onlineCountEl = document.getElementById("visiteursEnLigne");
+const totalVisitsEl = document.getElementById("totalVisites");
+const SESSION_VISIT_KEY = "transprix_last_counted_visit_v2";
+const TAB_CONNECTION_KEY = "transprix_presence_connection_v2";
+const VISIT_GAP_MS = 30 * 60 * 1000;
+
+function afficherNombre(element, value) {
+    if (element) element.textContent = Number(value || 0).toLocaleString("fr-FR");
+}
+
+function obtenirIdentifiantConnexionOnglet() {
+    const nouveauId = () => (crypto.randomUUID ? crypto.randomUUID() :
+        Date.now().toString(36) + Math.random().toString(36).slice(2));
+    try {
+        let id = sessionStorage.getItem(TAB_CONNECTION_KEY);
+        if (!id) {
+            id = nouveauId();
+            sessionStorage.setItem(TAB_CONNECTION_KEY, id);
+        }
+        return id;
+    } catch (_) {
+        return nouveauId();
+    }
+}
 
 async function demarrerCompteur() {
     try {
         const connexion = await signInAnonymously(auth);
         const uid = connexion.user.uid;
 
-        // Compter une visite
-        const compteurRef = ref(db, "stats/totalVisits");
-        const resultat = await runTransaction(compteurRef, valeur => {
-            return (valeur || 0) + 1;
+        // Une visite est comptée une seule fois par période de 30 minutes
+        // pour ce navigateur, même après un simple rechargement ou l'ouverture d'un autre onglet.
+        const maintenant = Date.now();
+        let compterVisite = true;
+        try {
+            const derniereVisite = Number(localStorage.getItem(SESSION_VISIT_KEY) || 0);
+            compterVisite = !derniereVisite || maintenant - derniereVisite >= VISIT_GAP_MS;
+            if (compterVisite) localStorage.setItem(SESSION_VISIT_KEY, String(maintenant));
+        } catch (_) {
+            // Sans stockage local, le compteur conserve un comportement de secours :
+            // la visite courante est comptée, mais un rechargement peut la recompter.
+            compterVisite = true;
+        }
+        if (compterVisite) {
+            await runTransaction(ref(db, "stats/totalVisits"), valeur => (Number(valeur) || 0) + 1);
+        }
+
+        onValue(ref(db, "stats/totalVisits"), snapshot => {
+            afficherNombre(totalVisitsEl, snapshot.val());
         });
 
-        document.getElementById("totalVisites").textContent =
-            resultat.snapshot.val().toLocaleString("fr-FR");
+        // Un enregistrement par onglet. Les onglets d'un même navigateur partagent
+        // le même UID anonyme et ne comptent donc que pour un seul visiteur.
+        const connectionId = obtenirIdentifiantConnexionOnglet();
+        const connectionRef = ref(db, "presenceV2/" + uid + "/" + connectionId);
+        const connectedRef = ref(db, ".info/connected");
 
-        // Enregistrer la présence du visiteur
-        const presenceRef = ref(db, "presence");
-        const maPresenceRef = ref(db, "presence/" + uid);
+        onValue(connectedRef, async snapshot => {
+            if (snapshot.val() !== true) return;
+            try {
+                // Enregistrer le nettoyage côté serveur AVANT de publier la présence.
+                await onDisconnect(connectionRef).remove();
+                await set(connectionRef, { connectedAt: Date.now() });
+            } catch (erreur) {
+                console.error("Impossible d'enregistrer la présence TransPrix :", erreur);
+            }
+        });
 
-        await onDisconnect(maPresenceRef).remove();
-        await set(maPresenceRef, true);
-
-        // Afficher le nombre de visiteurs en ligne
-        onValue(presenceRef, snapshot => {
+        onValue(ref(db, "presenceV2"), snapshot => {
             const visiteurs = snapshot.val() || {};
-            document.getElementById("visiteursEnLigne").textContent =
-                Object.keys(visiteurs).length.toLocaleString("fr-FR");
+            const actifs = Object.values(visiteurs).filter(connexions =>
+                connexions && typeof connexions === "object" && Object.keys(connexions).length > 0
+            ).length;
+            afficherNombre(onlineCountEl, actifs);
         });
-
     } catch (erreur) {
         console.error("Erreur du compteur TransPrix :", erreur);
+        afficherNombre(onlineCountEl, 0);
     }
 }
 

@@ -566,6 +566,15 @@ footer {
 @media(max-width:370px) {
   .grid { grid-template-columns:1fr; }
 }
+
+.place-detail-card{max-width:760px;margin:8px auto;padding:18px;border:1px solid var(--border);border-radius:16px;background:#ffffffed;box-shadow:0 8px 24px #102d5010}
+.place-detail-card h3{margin:0 0 8px;color:var(--navy);font-size:20px}
+.place-detail-meta{margin:0 0 14px;color:var(--muted);font-size:13px;line-height:1.5}
+.place-detail-coords{margin:12px 0;padding:10px 12px;border-radius:10px;background:#f3f7fb;font:13px/1.7 ui-monospace,monospace;overflow-wrap:anywhere}
+.place-detail-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.place-detail-actions button{min-height:40px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:#f5f8fb;color:var(--navy);font-weight:700;cursor:pointer}
+.place-detail-actions .primary{background:var(--navy);color:white;border-color:var(--navy)}
+
 </style>
 </head>
 
@@ -581,7 +590,8 @@ footer {
       aria-label="Page suivante" disabled>›</button>
 
     <a id="btnAccueil" href="index.html"
-      aria-label="Accueil TransPrix">⌂</a>
+      aria-label="Accueil TransPrix"
+      onclick="try{const precedente=new URL(document.referrer);if(precedente.origin===location.origin&&(precedente.pathname.endsWith('/index.html')||precedente.pathname.endsWith('/'))){history.back();return false;}}catch(e){}">⌂</a>
   </nav>
 
   <div class="brand">
@@ -829,6 +839,13 @@ const TRADUCTIONS_VILLES = {
   "Utiliser pour le trajet": "Use for trip",
   "Google Maps": "Google Maps",
   "OpenStreetMap": "OpenStreetMap",
+  "Fiche du lieu": "Place details",
+  "Préparer un trajet": "Prepare a trip",
+  "Mettre à jour sa localisation": "Update its location",
+  "Latitude : ": "Latitude: ",
+  "\nLongitude : ": "\nLongitude: ",
+  "La fiche demandée n’a pas été retrouvée dans la base de cette ville.": "The requested place was not found in this city’s database.",
+  "Impossible d’ouvrir l’explorateur : ": "Unable to open the city explorer: ",
   "Les deux champs sont déjà remplis.\nTape 1 pour remplacer le départ ou 2 pour remplacer l’arrivée :": "Both fields are already filled.\nEnter 1 to replace departure or 2 to replace arrival:",
   "Choisir un lieu": "Choose a place",
 
@@ -1067,7 +1084,8 @@ const state = {
   subcategory:null,
   view:"categories",
   listMode:null,
-  listTitle:null
+  listTitle:null,
+  detailPlaceName:null
 };
 /* HISTORIQUE DE NAVIGATION DANS L'EXPLORATEUR */
 let historiqueVilles = [];
@@ -1083,6 +1101,7 @@ function capturerVue() {
     view:state.view,
     listMode:state.listMode,
     listTitle:state.listTitle,
+    detailPlaceName:state.detailPlaceName,
     query:$("searchInput").value
   };
 }
@@ -1184,6 +1203,14 @@ async function restaurerVue(vue) {
         vue.listTitle || vue.category,
         false
       );
+    }
+
+    else if (vue.view === "detail") {
+      const place = state.allPlaces.find(item =>
+        normalize(item.name) === normalize(vue.detailPlaceName || "")
+      );
+      if (place) showPlaceDetail(place,false);
+      else showCategories(false);
     }
 
     else if (vue.view === "search") {
@@ -1473,6 +1500,7 @@ function setBreadcrumb(items) {
 
 /* AFFICHAGE DES CATÉGORIES */
 function showCategories(trackHistory = true) {
+  state.detailPlaceName = null;
   state.view = "categories";
   state.listMode = null;
   state.listTitle = null;
@@ -1522,6 +1550,7 @@ function showCategories(trackHistory = true) {
 
 /* OUVERTURE D'UNE CATÉGORIE */
 function openCategory(name,trackHistory = true) {
+  state.detailPlaceName = null;
   const category = state.categories.find(c => c.name === name);
   if (!category) return;
 
@@ -1801,6 +1830,7 @@ function creerLigneLieu(place) {
 
 /* AFFICHAGE DES LIEUX */
 function showPlaces(places,title,trackHistory = true) {
+  state.detailPlaceName = null;
   state.view = "places";
   state.listTitle = title;
 
@@ -1837,11 +1867,82 @@ function showPlaces(places,title,trackHistory = true) {
   }
 }
 
+/* FICHE DÉTAILLÉE D'UN LIEU OUVERT DEPUIS LE SIMULATEUR */
+function showPlaceDetail(place,trackHistory = true) {
+  if (!place) return;
+  state.view = "detail";
+  state.detailPlaceName = place.name;
+  state.category = place.category;
+  state.subcategory = place.subcategory || null;
+  state.listTitle = place.name;
+  $("viewTitle").textContent = place.name;
+  setBreadcrumb([
+    {label:cityLabel(state.city),action:() => showCategories()},
+    {label:place.category,action:() => openCategory(place.category)},
+    ...(place.subcategory ? [{label:place.subcategory}] : []),
+    {label:place.name}
+  ]);
+
+  const card = document.createElement("section");
+  card.className = "place-detail-card";
+  const title = document.createElement("h3");
+  title.textContent = place.name;
+  const meta = document.createElement("p");
+  meta.className = "place-detail-meta";
+  meta.textContent = cityLabel(state.city) + " · " + place.category +
+    (place.subcategory ? " · " + place.subcategory : "");
+  const coords = document.createElement("div");
+  coords.className = "place-detail-coords";
+  coords.textContent = "Latitude : " + place.lat + "\nLongitude : " + place.lon;
+  const actions = document.createElement("div");
+  actions.className = "place-detail-actions";
+
+  const transfer = document.createElement("button");
+  transfer.type = "button";
+  transfer.className = "primary";
+  transfer.textContent = "Préparer un trajet";
+  transfer.addEventListener("click",() => transfererLieu(place));
+
+  const google = document.createElement("a");
+  google.className = "place-action";
+  google.textContent = "Google Maps";
+  google.href = "https://www.google.com/maps?q=" + encodeURIComponent(place.lat + "," + place.lon);
+  google.target = "_blank";
+  google.rel = "noopener noreferrer";
+
+  const osm = document.createElement("a");
+  osm.className = "place-action";
+  osm.textContent = "OpenStreetMap";
+  osm.href = "https://www.openstreetmap.org/?mlat=" + encodeURIComponent(place.lat) +
+    "&mlon=" + encodeURIComponent(place.lon) + "#map=18/" + place.lat + "/" + place.lon;
+  osm.target = "_blank";
+  osm.rel = "noopener noreferrer";
+
+  const update = document.createElement("button");
+  update.type = "button";
+  update.textContent = "Mettre à jour sa localisation";
+  update.addEventListener("click",() => {
+    const params = new URLSearchParams({
+      mode:"update", ville:state.city, lieu:place.name,
+      lat:String(place.lat), lon:String(place.lon)
+    });
+    window.location.href = "index.html?" + params.toString() + "#blocPropositionLieu";
+  });
+
+  actions.append(transfer,google,osm,update);
+  card.append(title,meta,coords,actions);
+  $("content").className = "";
+  $("content").replaceChildren(card);
+  $("totalCount").textContent = "Fiche du lieu";
+  if (trackHistory) enregistrerNavigation();
+}
+
 
 /* RECHERCHE DANS TOUS LES LIEUX DE LA VILLE */
 
 /* RECHERCHE DANS TOUS LES LIEUX DE LA VILLE */
 function searchPlaces(trackHistory = true, afficherTous = false) {
+  state.detailPlaceName = null;
   const query = normalize($("searchInput").value);
 
   if (!query) {
@@ -1943,8 +2044,25 @@ window.addEventListener("storage", event => {
   }
 });
 
-/* PREMIER CHARGEMENT */
-loadCity("yaounde",false).then(initialiserHistorique);
+/* PREMIER CHARGEMENT — ouvrir directement la fiche demandée si elle existe */
+(async function initialiserExplorateur() {
+  const params = new URLSearchParams(window.location.search);
+  const villeDemandee = params.get("ville");
+  const lieuDemande = params.get("lieu");
+  const ville = villeDemandee && CITY_FILES[villeDemandee] ? villeDemandee : "yaounde";
+  await loadCity(ville,false);
+  if (lieuDemande) {
+    const place = state.allPlaces.find(item => normalize(item.name) === normalize(lieuDemande));
+    if (place) showPlaceDetail(place,false);
+    else {
+      showCategories(false);
+      $("content").insertAdjacentHTML("beforebegin", "<p class=\"message\">La fiche demandée n’a pas été retrouvée dans la base de cette ville.</p>");
+    }
+  }
+  initialiserHistorique();
+})().catch(erreur => {
+  $("content").textContent = "Impossible d’ouvrir l’explorateur : " + erreur.message;
+});
 
 })();
 </script>
