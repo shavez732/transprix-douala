@@ -370,11 +370,11 @@
 .top-navbar{max-width:1100px;min-height:62px;padding:9px 16px;border-radius:14px;gap:12px}
 .nav-brand{display:flex;align-items:center;gap:12px;margin-right:auto;color:#173f62;letter-spacing:.1px}
 .nav-brand img{width:60px;height:66px;object-fit:contain;border-radius:10px}
-.nav-actions{display:flex;align-items:center;gap:10px}
+.nav-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .nav-divider{height:28px;width:1px;background:#dce4eb}
 .nav-heart{width:40px;height:40px;margin:0;padding:0;display:grid;place-items:center;background:#f6f8fa;color:#64748b;border:1px solid #e3e9ef;border-radius:50%;font-size:22px;line-height:1}
 .nav-heart.is-liked{color:#e3264d;background:#fff0f3;border-color:#ffd1dc;transform:scale(1.04)}
-.nav-account{display:flex;align-items:center;gap:6px;width:auto;margin:0;padding:8px 10px;background:transparent;color:#1d4f75;border:0;font-size:13px;font-weight:750;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.nav-account{display:flex;align-items:center;gap:5px;width:auto;min-width:0;margin:0;padding:7px 5px;background:transparent;color:#1d4f75;border:0;font-size:12px;font-weight:750;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;flex-shrink:1}
 .nav-account .account-icon{font-size:19px;text-decoration:none}
 .nav-account:hover{background:#f1f6fa;color:#0d3859}
 .hamburger-btn{flex:none}
@@ -438,10 +438,21 @@
  .top-navbar{padding:8px 10px;gap:8px}
  .nav-brand{font-size:14px;gap:7px}
  .nav-brand img{width:48px;height:53px}
- .nav-actions{gap:5px}
- .nav-account{padding:7px 5px;font-size:11px}
- .nav-account .account-label{max-width:76px;overflow:hidden;text-overflow:ellipsis}
- .nav-heart{width:35px;height:35px;font-size:20px}
+ 
+  .nav-actions{gap:5px}
+  .nav-account{padding:7px 5px;font-size:11px}
+  .nav-account .account-label{
+    display:inline-block;
+    width:58px;
+    max-width:58px;
+    white-space:normal;
+    overflow:visible;
+    text-overflow:clip;
+    text-align:center;
+    line-height:1.05;
+  }
+  .nav-heart{width:35px;height:35px;font-size:20px}
+
  .side-drawer{width:min(390px,88vw);padding:17px 14px 24px}
  .modal-backdrop{padding:0;align-items:stretch}
  #accountModal{padding:10px;align-items:center;justify-content:flex-end}
@@ -2736,6 +2747,8 @@ const traductionsTP = {
     "👆 Toucher pour afficher": "👆 Tap to reveal",
     "🔒 Toucher pour masquer": "🔒 Tap to hide",
     "📥 Exporter le cache OSRM (CSV)": "📥 Export OSRM cache (CSV)",
+    "📥 Télécharger le guide PDF (français)": "📥 Download the PDF guide (French)",
+    "📥 Télécharger le guide en anglais (PDF)": "📥 Download the guide in English (PDF)",
     "✉️ Écrire un message": "✉️ Send us a message",
     "Une question, une remarque ou une demande ? Écrivez-nous.": "Have a question, comment or request? Write to us.",
     "Votre nom (facultatif)": "Your name (optional)",
