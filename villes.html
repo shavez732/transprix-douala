@@ -534,6 +534,25 @@ main {
   border-color:#c8dceb;
   color:#174f79;
 }
+.place-action-update {
+  display:block !important;
+  visibility:visible;
+  opacity:1;
+  width:100%;
+  min-height:36px;
+  margin-top:9px;
+  padding:7px 10px;
+  border:1px solid #d8e3ed;
+  border-radius:8px;
+  background:#f8fafc;
+  color:#245477;
+  font-size:12px;
+  font-weight:700;
+  text-align:center;
+  cursor:pointer;
+  box-sizing:border-box;
+}
+.place-action-update:hover { background:#eaf2f8; border-color:#a9c2d8; }
 @media(max-width:420px) {
   .trajet-panel { grid-template-columns:1fr; }
   .trajet-panel-title { grid-column:auto; }
@@ -791,6 +810,37 @@ const $ = id => document.getElementById(id);
 let langueVilles = localStorage.getItem("transprix_langue") || "fr";
 
 const TRADUCTIONS_VILLES = {
+  "Éducation, recherche et formation": "Education, research and training",
+  "Santé et action sanitaire": "Healthcare and public health",
+  "Transport, voyages et logistique": "Transport, travel and logistics",
+  "Commerce et marchés": "Trade and markets",
+  "Administration, institutions et organismes publics": "Administration, institutions and public bodies",
+  "Énergie, eau et environnement": "Energy, water and environment",
+  "Industrie, BTP et artisanat": "Industry, construction and crafts",
+  "Tourisme, hôtellerie et restauration": "Tourism, hospitality and food services",
+  "Télécommunications et numérique": "Telecommunications and digital services",
+  "ONG, coopération et développement": "NGOs, cooperation and development",
+  "Banque, finance et assurance": "Banking, finance and insurance",
+  "Religion et lieux de culte": "Religion and places of worship",
+  "Quartiers et secteurs": "Neighborhoods and districts",
+  "Loisirs, sport et espaces verts": "Leisure, sports and green spaces",
+  "Sécurité et justice": "Security and justice",
+  "Services funéraires et lieux de mémoire": "Funeral services and memorial sites",
+  "Médias, culture et communication": "Media, culture and communication",
+  "Immobilier et foncier": "Real estate and land services",
+  "Agriculture et agroalimentaire": "Agriculture and agri-food",
+  "Services professionnels et conseil": "Professional and consulting services",
+  "Services de proximité": "Community services",
+  "À vérifier": "To be verified",
+  "Routes et infrastructures routières": "Roads and road infrastructure",
+  "Agences de voyages et services aux voyageurs": "Travel agencies and traveler services",
+  "Marchés et espaces commerciaux": "Markets and commercial spaces",
+  "Restaurants, bars et cafés": "Restaurants, bars and cafés",
+  "Stations-service et distribution de carburant": "Fuel stations and fuel distribution",
+  "Hôtels et hébergements": "Hotels and accommodation",
+  "Églises, mosquées et lieux de culte": "Churches, mosques and places of worship",
+  "Quartiers, villages et localités": "Neighborhoods, villages and localities",
+  "Banques, microfinance et services financiers": "Banks, microfinance and financial services",
   "TransPrix Cameroun": "TransPrix Cameroon",
   "Explorer les villes et les lieux": "Explore cities and places",
   "DÉCOUVRIR LE CAMEROUN": "DISCOVER CAMEROON",
@@ -1138,6 +1188,8 @@ const escapeHTML = value =>
 
 const rawCityTextCache = Object.create(null);
 const rawCityTextPromises = Object.create(null);
+const cityParsedCache = Object.create(null);
+const cityLoadPromises = Object.create(null);
 
 const state = {
   city:"yaounde",
@@ -1307,40 +1359,24 @@ function configName(city) {
 
 /* CHARGEMENT DU FICHIER JS DE LA VILLE */
 function loadCityScript(city) {
-  return new Promise((resolve,reject) => {
-    const name = configName(city);
-
-    if (window[name] && window[name].lieux &&
-        typeof window[name].lieux === "object") {
-      resolve(window[name]);
-      return;
-    }
-
+  const name = configName(city);
+  if (window[name] && window[name].lieux && typeof window[name].lieux === "object") {
+    return Promise.resolve(window[name]);
+  }
+  if (cityLoadPromises[city]) return cityLoadPromises[city];
+  cityLoadPromises[city] = new Promise((resolve,reject) => {
     const script = document.createElement("script");
     script.src = CITY_FILES[city];
-
+    script.async = true;
     script.onload = () => {
       const config = window[name];
-
-      if (config && config.lieux &&
-          typeof config.lieux === "object") {
-        resolve(config);
-      } else {
-        reject(new Error(
-          "Configuration " + name +
-          " introuvable. Vérifie que le fichier commence par var " +
-          name + " = {"
-        ));
-      }
+      if (config && config.lieux && typeof config.lieux === "object") resolve(config);
+      else reject(new Error("Configuration " + name + " introuvable. Vérifie que le fichier commence par var " + name + " = {"));
     };
-
-    script.onerror = () => reject(new Error(
-      "Impossible de charger " + CITY_FILES[city] +
-      ". Vérifie que ce fichier existe à côté de villes.html."
-    ));
-
+    script.onerror = () => reject(new Error("Impossible de charger " + CITY_FILES[city] + ". Vérifie que ce fichier existe à côté de villes.html."));
     document.head.appendChild(script);
-  });
+  }).catch(error => { delete cityLoadPromises[city]; throw error; });
+  return cityLoadPromises[city];
 }
 
 /*
@@ -1423,8 +1459,8 @@ function parseCityFile(rawText,config) {
 
         result.push({
           ...place,
-          category:classified[1].categorie,
-          subcategory:classified[1].sousCategorie || section.title,
+          category:normaliserCategorieTransPrix(classified[1].categorie),
+          subcategory:normaliserSousCategorieTransPrix(classified[1].sousCategorie || section.title),
           icon:"🏢"
         });
 
@@ -1433,8 +1469,8 @@ function parseCityFile(rawText,config) {
 
         result.push({
           ...place,
-          category:group ? group[1] : section.title,
-          subcategory:section.title,
+          category:normaliserCategorieTransPrix(group ? group[1] : section.title),
+          subcategory:normaliserSousCategorieTransPrix(section.title),
           icon:group ? group[2] : "📌"
         });
       }
@@ -1442,6 +1478,69 @@ function parseCityFile(rawText,config) {
   }
 
   return result;
+}
+
+/* Harmonisation des rubriques : libellés cohérents entre villes, sans supprimer les sous-rubriques utiles. */
+function normaliserCategorieTransPrix(nom) {
+  const n=String(nom||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+  if(/education|recherche|formation|scolaire|enseignement/.test(n)) return "Éducation, recherche et formation";
+  if(/sante|sanitaire|medical|hopital|clinique/.test(n)) return "Santé et action sanitaire";
+  if(/transport|voyage|logistique|mobilite/.test(n)) return "Transport, voyages et logistique";
+  if(/commerce|distribution|marches/.test(n)) return "Commerce et marchés";
+  if(/administration|institution|organisme public|service public|mairie|prefecture/.test(n)) return "Administration, institutions et organismes publics";
+  if(/energie|eau|environnement|assainissement/.test(n)) return "Énergie, eau et environnement";
+  if(/industrie|btp|artisanat|production/.test(n)) return "Industrie, BTP et artisanat";
+  if(/restauration|hotellerie|hebergement|vie nocturne/.test(n)) return "Tourisme, hôtellerie et restauration";
+  if(/medias|culture|patrimoine|communication/.test(n)) return "Médias, culture et communication";
+  if(/loisir|sport|espace vert/.test(n)) return "Loisirs, sport et espaces verts";
+  if(/tourisme/.test(n)) return "Tourisme, hôtellerie et restauration";
+  if(/telecommunication|numerique|services postaux/.test(n)) return "Télécommunications et numérique";
+  if(/ong|cooperation|developpement|association/.test(n)) return "ONG, coopération et développement";
+  if(/banque|finance|assurance|microfinance/.test(n)) return "Banque, finance et assurance";
+  if(/lieux de culte|religion|religieux/.test(n)) return "Religion et lieux de culte";
+  if(/quartier|secteur|village|localite/.test(n)) return "Quartiers et secteurs";
+  if(/nature/.test(n)) return "Loisirs, sport et espaces verts";
+  if(/securite|police|gendarmerie|justice/.test(n)) return "Sécurité et justice";
+  if(/funeraire|cimetiere|lieux de memoire/.test(n)) return "Services funéraires et lieux de mémoire";
+  return String(nom||"Autres lieux").trim();
+}
+function normaliserSousCategorieTransPrix(nom) {
+  const n=String(nom||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+  if(/routes?, rues?|infrastructures de transport|ouvrages routiers/.test(n)) return "Routes et infrastructures routières";
+  if(/agences? de voyages?|agences? de voyage|services aux voyageurs/.test(n)) return "Agences de voyages et services aux voyageurs";
+  if(/marches?, commerces?|commerce general|espaces commerciaux/.test(n)) return "Marchés et espaces commerciaux";
+  if(/restaurants?|bars?|cafes?|restauration/.test(n)) return "Restaurants, bars et cafés";
+  if(/stations.service|distribution de carburant|produits petroliers/.test(n)) return "Stations-service et distribution de carburant";
+  if(/hotels?|auberges?|hebergements?/.test(n)) return "Hôtels et hébergements";
+  if(/eglises?|mosquees?|communautes religieuses|etablissements religieux/.test(n)) return "Églises, mosquées et lieux de culte";
+  if(/quartiers?|villages?|localites|reperes territoriaux/.test(n)) return "Quartiers, villages et localités";
+  if(/banques?|microfinance|credit et services de paiement/.test(n)) return "Banques, microfinance et services financiers";
+  return String(nom||"").trim();
+}
+
+/* Harmonisation visuelle des catégories : icônes cohérentes entre villes. */
+function iconeCategorieTransPrix(nom) {
+  const n=String(nom||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+  const regles=[
+    [/sante|hopital|clinique|pharmacie|medical|laboratoire/ ,"🏥"],
+    [/educ|ecole|college|lycee|universit|formation|scolaire/,"🎓"],
+    [/transport|mobilite|gare|station|route|axe|pont|carrefour/,"🚌"],
+    [/administr|service public|institution|justice|mairie|prefecture/,"🏛️"],
+    [/commerce|marche|boutique|supermarche|magasin/,"🛍️"],
+    [/hotel|hebergement|restaurant|restauration|cafe|bar|auberge/,"🍽️"],
+    [/energie|carburant|station service|electricite|gaz/,"⛽"],
+    [/industrie|artisan|usine|production|atelier/,"🏭"],
+    [/culture|tourisme|cinema|bibliotheque|monument|patrimoine/,"🎭"],
+    [/culte|eglise|mosquee|religieux|paroisse|temple/,"🕌"],
+    [/quartier|secteur|village|localite|zone habitee/,"📍"],
+    [/loisir|sport|parc|jardin|nature|foret|montagne/,"🌳"],
+    [/securite|police|gendarmerie|secours|defense/,"🛡️"],
+    [/entreprise|banque|finance|telecom|numerique|professionnel/,"🏢"],
+    [/eau|environnement|riviere|assainissement|hydraulique/,"💧"],
+    [/social|communaute|proximite|collectif|entraide/,"🤝"]
+  ];
+  const found=regles.find(([rx])=>rx.test(n));
+  return found?found[1]:"📌";
 }
 
 /* CONSTRUCTION DES CATÉGORIES ET SOUS-CATÉGORIES */
@@ -1452,7 +1551,7 @@ function buildCategories(places) {
     if (!map.has(place.category)) {
       map.set(place.category,{
         name:place.category,
-        icon:place.icon || "📌",
+        icon:iconeCategorieTransPrix(place.category) || place.icon || "📌",
         direct:[],
         subs:new Map()
       });
@@ -1476,7 +1575,7 @@ function buildCategories(places) {
 
   return [...map.values()].map(category => ({
     name:category.name,
-    icon:category.icon,
+    icon:iconeCategorieTransPrix(category.name) || category.icon,
     direct:category.direct,
     subs:[...category.subs.entries()].map(([name,places]) => ({
       name,
@@ -1515,38 +1614,47 @@ async function loadCity(city,enregistrer = true) {
   state.city = city;
   state.category = null;
   state.subcategory = null;
-
   $("citySelect").value = city;
+
+  // Une ville déjà analysée est réaffichée immédiatement, sans écran de chargement.
+  if (cityParsedCache[city]) {
+    const cached = cityParsedCache[city];
+    state.categories = cached.categories;
+    state.allPlaces = cached.places;
+    $("totalCount").textContent = cached.places.length.toLocaleString("fr-FR") + " lieux";
+    $("searchInput").value = "";
+    showCategories(false);
+    if (enregistrer) enregistrerNavigation();
+    return;
+  }
+  if (cityLoadPromises["data:" + city]) return cityLoadPromises["data:" + city];
 
   $("content").className = "message";
   $("content").textContent = "Chargement de " + cityLabel(city) + "…";
-
-  try {
-    const [config,rawText] = await Promise.all([
-      loadCityScript(city),
-      obtenirTexteVille(city)
-    ]);
-    const places = parseCityFile(rawText,config);
-
-    state.categories = buildCategories(places);
-    state.allPlaces = places;
-
-    $("totalCount").textContent =
-      places.length.toLocaleString("fr-FR") + " lieux";
-
-    $("searchInput").value = "";
-
-    showCategories(false);
-
-    if (enregistrer) {
-      enregistrerNavigation();
+  cityLoadPromises["data:" + city] = (async () => {
+    try {
+      const [config,rawText] = await Promise.all([loadCityScript(city),obtenirTexteVille(city)]);
+      const places = parseCityFile(rawText,config);
+      const categories = buildCategories(places);
+      cityParsedCache[city] = {places,categories};
+      if (state.city !== city) return;
+      state.categories = categories;
+      state.allPlaces = places;
+      $("totalCount").textContent = places.length.toLocaleString("fr-FR") + " lieux";
+      $("searchInput").value = "";
+      showCategories(false);
+      if (enregistrer) enregistrerNavigation();
+    } catch(error) {
+      if (state.city === city) {
+        $("content").className = "message";
+        $("content").textContent = error.message;
+        $("totalCount").textContent = "";
+      }
+    } finally {
+      delete cityLoadPromises["data:" + city];
     }
-
-  } catch(error) {
-    $("content").className = "message";
-    $("content").textContent = error.message;
-    $("totalCount").textContent = "";
-  }
+  })();
+  return cityLoadPromises["data:" + city];
 }
 
 /* FIL D'ARIANE */
@@ -1839,7 +1947,7 @@ function transfererLieu(place) {
   afficherConfirmationTrajet(type);
 }
 
-/* CONSTRUIRE UNE LIGNE DE LIEU AVEC SES TROIS ACTIONS */
+/* CONSTRUIRE UNE LIGNE DE LIEU AVEC QUATRE ACTIONS */
 function creerLigneLieu(place) {
   const row = document.createElement("div");
   row.className = "place";
@@ -1898,8 +2006,24 @@ function creerLigneLieu(place) {
   osm.rel = "noopener noreferrer";
 
   actions.append(transfer,google,osm);
-  row.append(top,actions);
 
+  const update = document.createElement("button");
+  update.type = "button";
+  update.className = "place-action-update";
+  update.textContent = "⌖  Mettre à jour sa localisation";
+  update.addEventListener("click",() => {
+    const params = new URLSearchParams({
+      mode:"update",
+      ville:state.city,
+      lieu:place.name,
+      lat:String(place.lat),
+      lon:String(place.lon),
+      id:state.city + ":" + place.name + ":" + place.lat + ":" + place.lon
+    });
+    window.location.href = "index.html?" + params.toString() + "#blocPropositionLieu";
+  });
+
+  row.append(top,actions,update);
   return row;
 }
 
@@ -2131,8 +2255,16 @@ window.addEventListener("storage", event => {
   const params = new URLSearchParams(window.location.search);
   const villeDemandee = params.get("ville");
   const lieuDemande = params.get("lieu");
+  const rechercheDemandee = params.get("recherche");
   const ville = villeDemandee && CITY_FILES[villeDemandee] ? villeDemandee : "yaounde";
   await loadCity(ville,false);
+  if (rechercheDemandee && !lieuDemande) {
+    const champRecherche = $("searchInput");
+    if (champRecherche) {
+      champRecherche.value = rechercheDemandee;
+      searchPlaces();
+    }
+  }
   if (lieuDemande) {
     const place = state.allPlaces.find(item => normalize(item.name) === normalize(lieuDemande));
     if (place) showPlaceDetail(place,false);

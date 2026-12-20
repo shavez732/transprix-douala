@@ -367,10 +367,36 @@
 }
 
 /* ===== Refonte ergonomique TransPrix ===== */
-.top-navbar{max-width:1100px;min-height:62px;padding:9px 16px;border-radius:14px;gap:12px}
-.nav-brand{display:flex;align-items:center;gap:12px;margin-right:auto;color:#173f62;letter-spacing:.1px}
-.nav-brand img{width:60px;height:66px;object-fit:contain;border-radius:10px}
-.nav-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.top-navbar{max-width:1100px;margin:0 auto 8px;padding:10px 14px 8px;border-radius:14px;display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:auto auto;align-items:center;gap:5px 10px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.top-navbar>.hamburger-btn{grid-column:1;grid-row:1;justify-self:start}
+.nav-brand{grid-column:2;grid-row:1;display:flex;align-items:center;justify-content:center;gap:9px;margin:0;color:#173f62;letter-spacing:.1px;text-align:left;white-space:nowrap}
+.nav-brand img{width:48px;height:48px;object-fit:contain;border-radius:10px}
+.nav-brand span{font-size:clamp(15px,3.6vw,20px);font-weight:850;line-height:1.12;max-width:190px}
+.brand-mobile-break{display:none}
+.nav-actions{grid-column:3;grid-row:1;display:flex;align-items:center;justify-content:end;gap:7px;flex-shrink:0}
+.nav-actions-secondary{grid-column:1 / -1;grid-row:2;display:flex;align-items:center;justify-content:center;gap:18px;padding-top:5px}
+.nav-actions-secondary .nav-divider{display:none}
+.nav-search{position:relative;z-index:1200;width:min(1100px,100%);margin:0 auto 12px}
+.nav-search-shell{display:flex;align-items:center;gap:9px;min-height:42px;padding:0 13px;border:1px solid #dce5ed;border-radius:24px;background:#fff;box-shadow:0 2px 8px rgba(23,63,98,.055)}
+.nav-search-shell:focus-within{border-color:#4d83aa;box-shadow:0 0 0 3px rgba(45,112,160,.10)}
+.nav-search-icon{color:#55738d;font-size:17px;flex:none}
+#globalSearch{width:100%;min-width:0;margin:0;padding:9px 0;border:0;outline:0;background:transparent;color:#263d52;font-size:13px;box-shadow:none}
+#globalSearch::placeholder{color:#8292a1;opacity:1}
+#globalSearchClear{display:none;flex:none;width:28px;height:28px;margin:0;padding:0;border:0;border-radius:50%;background:#eef3f7;color:#52697e;font-size:18px}
+.global-search-results{display:none;position:absolute;top:calc(100% + 6px);left:0;right:0;max-height:min(62vh,430px);overflow:auto;border:1px solid #dfe7ee;border-radius:14px;background:#fff;box-shadow:0 12px 30px rgba(16,45,80,.16);z-index:1400}
+.global-search-results.open{display:block}
+.global-search-status{padding:12px 14px;color:#718294;font-size:12px}
+.global-search-item{display:flex;align-items:center;gap:10px;width:100%;margin:0;padding:11px 13px;border:0;border-bottom:1px solid #edf1f5;border-radius:0;background:#fff;color:#263d52;text-align:left;font-size:13px;font-weight:600}
+.global-search-item:last-child{border-bottom:0}
+.global-search-item .gsi-icon{width:30px;height:30px;display:grid;place-items:center;flex:none;border-radius:9px;background:#eef4f8;font-size:16px}
+.global-search-item .gsi-copy{min-width:0;flex:1}
+.global-search-item .gsi-name{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.global-search-item .gsi-meta{display:block;margin-top:2px;color:#8190a0;font-size:11px;font-weight:400}
+.global-search-item .gsi-action{color:#557b99;font-size:11px;white-space:nowrap}
+@media(hover:hover) and (pointer:fine){.global-search-item:hover{background:#f4f8fb}}
+@media(max-width:420px){.top-navbar{padding:8px 9px;gap:4px 6px}.nav-brand{gap:6px}.nav-brand img{width:42px;height:42px}.nav-brand span{font-size:15px}.nav-actions{gap:4px}.nav-heart{width:35px;height:35px;font-size:19px}.nav-actions-secondary{gap:14px}.nav-account{font-size:11px}}
+@media(min-width:760px){.top-navbar{padding:10px 20px 8px}.nav-search{margin-bottom:15px}.nav-search-shell{min-height:44px;padding:0 16px}#globalSearch{font-size:14px}}
+
 .nav-divider{height:28px;width:1px;background:#dce4eb}
 .nav-heart{width:40px;height:40px;margin:0;padding:0;display:grid;place-items:center;background:#f6f8fa;color:#64748b;border:1px solid #e3e9ef;border-radius:50%;font-size:22px;line-height:1;transition:background-color .12s ease,color .12s ease,border-color .12s ease;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .nav-heart.is-liked{color:#e3264d;background:#fff0f3;border-color:#ffd1dc;transform:none}
@@ -455,9 +481,9 @@ summary:active, summary:focus {
 .fiche-action:disabled{opacity:.42;cursor:not-allowed}
 @media(max-width:620px){
  body{padding:8px}
- .top-navbar{padding:8px 10px;gap:8px}
- .nav-brand{font-size:14px;gap:7px}
- .nav-brand img{width:48px;height:53px}
+ .top-navbar{padding:8px 9px;gap:4px 6px}
+ .nav-brand{font-size:14px;gap:6px}
+ .nav-brand img{width:42px;height:42px}
  
   .nav-actions{gap:5px}
   .nav-account{padding:7px 5px;font-size:11px}
@@ -494,18 +520,27 @@ button:focus:not(:focus-visible){outline:none}
 </head>
 <body>
 <!-- BARRE SUPÉRIEURE -->
-<div class="top-navbar">
+<div class="top-navbar" role="banner">
   <button class="hamburger-btn" type="button" onclick="ouvrirMenu()" aria-label="Ouvrir le menu">☰</button>
   <div class="nav-brand">
     <img src="images/logo-transprix.png" alt="Logo TransPrix Cameroun">
-    <span>TransPrix Cameroun</span>
+    <span>TransPrix<br class="brand-mobile-break"> Cameroun</span>
   </div>
   <div class="nav-actions">
     <button id="btnLikeTransPrix" class="nav-heart" type="button" aria-label="J’aime TransPrix" aria-pressed="false" title="J’aime TransPrix">♥</button>
-    <span class="nav-divider" aria-hidden="true"></span>
+  </div>
+  <div class="nav-actions-secondary">
     <button id="btnLangue" class="lang-toggle" type="button" onclick="basculerLangue()" aria-label="Passer en anglais">EN</button>
     <button id="btnCompteEntete" class="nav-account" type="button" onclick="ouvrirModalCompte('login')"><span class="account-icon">♙</span><span class="account-label" id="accountHeaderLabel">Se connecter</span></button>
   </div>
+</div>
+<div class="nav-search" id="globalSearchRegion">
+  <div class="nav-search-shell">
+    <span class="nav-search-icon" aria-hidden="true">⌕</span>
+    <input id="globalSearch" type="search" autocomplete="off" spellcheck="false" placeholder="Rechercher un lieu, une ville, une catégorie…" aria-label="Recherche générale TransPrix" aria-controls="globalSearchResults" aria-expanded="false">
+    <button type="button" id="globalSearchClear" aria-label="Effacer la recherche">×</button>
+  </div>
+  <div id="globalSearchResults" class="global-search-results" role="listbox" aria-label="Résultats de recherche"></div>
 </div>
 <div class="announcement" role="status" aria-live="polite">
   <span class="announcement-icon" aria-hidden="true">✨</span>
@@ -1216,6 +1251,9 @@ function lireVilleActiveTP() {
 }
 let villeActive = lireVilleActiveTP();
 const memoireVilles = {};
+const synchronisationsCSVVilles = Object.create(null);
+const dernierSyncCSVVilles = Object.create(null);
+const DELAI_SYNC_CSV_TP = 3 * 60 * 1000;
 let listeQuartiers = [], tarifs = {}, grapheReseau = {}, mapNomsPropres = new Map(), textePartageGlobal = "";
 const normaliser = (t) => t.toString().trim().toLowerCase();
 
@@ -1367,12 +1405,13 @@ async function chargerDonneesVille(ville = villeActive) {
     }
 
     const cleCache = "transprix_csv_" + ville;
+    const cleDateSync = "transprix_csv_sync_at_" + ville;
     const cacheCSV = localStorage.getItem(cleCache);
     const lienCSV = (cfg.urlCSV && cfg.urlCSV !== "https://google.com")
         ? cfg.urlCSV
         : (ville === "douala" ? URL_CSV_DOUALA_SECOURS : "");
 
-    // 1. Affichage instantané (0 ms) dès le switch
+    // La base locale déjà préparée est réutilisée sans reconstruction.
     if (!memoireVilles[ville]) {
         preparerDonneesVille(ville, cacheCSV);
     } else {
@@ -1380,45 +1419,77 @@ async function chargerDonneesVille(ville = villeActive) {
     }
 
     const nbTrajets = memoireVilles[ville]?.nbTrajetsCSV || 0;
-    if (!lienCSV) {
-        statutEl.innerText = "🟢 " + cfg.nom + " : moteur d'estimation actif (" + listeQuartiers.length + " lieux)";
-        statutEl.style.color = "#2ecc71";
-        return;
-    }
+    const afficherStatutPret = () => {
+        if (ville !== villeActive) return;
+        if (!lienCSV) {
+            statutEl.innerText = "🟢 " + cfg.nom + " : moteur d'estimation actif (" + listeQuartiers.length + " lieux)";
+            statutEl.style.color = "#2ecc71";
+        } else if (nbTrajets > 0) {
+            statutEl.innerText = "🟢 " + cfg.nom + " : BD connectée (" + nbTrajets + " tarifs, " + listeQuartiers.length + " lieux)";
+            statutEl.style.color = "#2ecc71";
+        } else {
+            statutEl.innerText = "🟡 " + cfg.nom + " : " + listeQuartiers.length + " lieux prêts";
+            statutEl.style.color = "#f39c12";
+        }
+    };
+    afficherStatutPret();
+    if (!lienCSV) return;
 
-    if (nbTrajets > 0) {
-        statutEl.innerText = "🟢 " + cfg.nom + " : BD connectée (" + nbTrajets + " tarifs, " + listeQuartiers.length + " lieux)";
-        statutEl.style.color = "#2ecc71";
-    } else {
-        statutEl.innerText = "🟡 " + cfg.nom + " : " + listeQuartiers.length + " lieux prêts (connexion BD...)";
-        statutEl.style.color = "#f39c12";
+    // Éviter de resynchroniser la même ville à chaque retour ou changement d'écran.
+    let dernierSync = dernierSyncCSVVilles[ville] || 0;
+    if (!dernierSync) {
+        try { dernierSync = Number(localStorage.getItem(cleDateSync) || 0); } catch(e) {}
+        dernierSyncCSVVilles[ville] = dernierSync;
     }
+    if (cacheCSV && Date.now() - dernierSync < DELAI_SYNC_CSV_TP) return;
+    if (synchronisationsCSVVilles[ville]) return synchronisationsCSVVilles[ville];
 
-    // 2. Synchronisation Google Sheets sans option bloquante
-    try {
-        const response = await fetch(lienCSV, { cache: "no-store" });
-        if (!response.ok) throw new Error("HTTP " + response.status);
-        const texteCSV = await response.text();
-        if (texteCSV && texteCSV.includes(",")) {
-            localStorage.setItem(cleCache, texteCSV);
-            preparerDonneesVille(ville, texteCSV);
-            if (ville === villeActive) {
-                const totalTrajets = memoireVilles[ville].nbTrajetsCSV;
-                statutEl.innerText = "🟢 " + cfg.nom + " : BD en ligne active (" + totalTrajets + " tarifs, " + listeQuartiers.length + " lieux)";
-                statutEl.style.color = "#2ecc71";
+    synchronisationsCSVVilles[ville] = (async () => {
+        try {
+            const response = await fetch(lienCSV, { cache: "no-store" });
+            if (!response.ok) throw new Error("HTTP " + response.status);
+            const texteCSV = await response.text();
+            if (texteCSV && texteCSV.includes(",")) {
+                localStorage.setItem(cleCache, texteCSV);
+                const dateSync = Date.now();
+                dernierSyncCSVVilles[ville] = dateSync;
+                try { localStorage.setItem(cleDateSync, String(dateSync)); } catch(e) {}
+                preparerDonneesVille(ville, texteCSV);
+                if (ville === villeActive) {
+                    const totalTrajets = memoireVilles[ville].nbTrajetsCSV;
+                    statutEl.innerText = "🟢 " + cfg.nom + " : BD en ligne active (" + totalTrajets + " tarifs, " + listeQuartiers.length + " lieux)";
+                    statutEl.style.color = "#2ecc71";
+                }
             }
+        } catch (e) {
+            if (ville === villeActive && nbTrajets === 0) {
+                statutEl.innerText = "🟠 " + cfg.nom + " : hors-ligne (" + listeQuartiers.length + " lieux)";
+                statutEl.style.color = "#e67e22";
+            }
+        } finally {
+            delete synchronisationsCSVVilles[ville];
         }
-    } catch (e) {
-        if (ville === villeActive && nbTrajets === 0) {
-            statutEl.innerText = "🟠 " + cfg.nom + " : hors-ligne (" + listeQuartiers.length + " lieux)";
-            statutEl.style.color = "#e67e22";
-        }
-    }
+    })();
+    return synchronisationsCSVVilles[ville];
 }
 
 async function changerVille() {
-    const nouvelleVille =
-        document.getElementById("selectVille").value;
+    const nouvelleVille = document.getElementById("selectVille").value;
+    const dejaActive = nouvelleVille === villeActive;
+
+    if (dejaActive && villesConfig[nouvelleVille] && memoireVilles[nouvelleVille]) {
+        appliquerVilleDepuisMemoire(nouvelleVille);
+        const cfgDejaChargee = villesConfig[nouvelleVille];
+        document.getElementById("titreApp").innerText = "🇨🇲 TransPrix " + cfgDejaChargee.nom;
+        const statutPret = document.getElementById("statutChargement");
+        if (!statutPret.textContent || statutPret.textContent.includes("Initialisation")) {
+            statutPret.textContent = "🟢 " + cfgDejaChargee.nom + " : " + listeQuartiers.length + " lieux prêts";
+            statutPret.style.color = "#2ecc71";
+        }
+        // Vérification réseau discrète en arrière-plan, uniquement si le cache a expiré.
+        chargerDonneesVille(nouvelleVille);
+        return;
+    }
 
     villeActive = nouvelleVille;
     try {
@@ -1427,8 +1498,7 @@ async function changerVille() {
     } catch (e) {}
 
     document.getElementById("titreApp").innerText =
-        "🇨🇲 TransPrix " +
-        (villesConfig[nouvelleVille]?.nom || nouvelleVille);
+        "🇨🇲 TransPrix " + (villesConfig[nouvelleVille]?.nom || nouvelleVille);
 
     document.getElementById("searchDepart").value = "";
     document.getElementById("searchArrivee").value = "";
@@ -1437,26 +1507,21 @@ async function changerVille() {
         selectionsFicheTP.Arrivee = "";
         actualiserBoutonsFicheTP();
     }
-
     document.getElementById("resultatBox").style.display = "none";
 
     const statut = document.getElementById("statutChargement");
-
-    statut.innerText = "⏳ Chargement de " + nouvelleVille + "...";
-    statut.style.color = "#f39c12";
+    const configDejaChargee = Boolean(villesConfig[nouvelleVille]);
+    const donneesDejaChargees = Boolean(memoireVilles[nouvelleVille]);
+    if (!configDejaChargee || !donneesDejaChargees) {
+        statut.innerText = "⏳ Chargement de " + (villesConfig[nouvelleVille]?.nom || nouvelleVille) + "...";
+        statut.style.color = "#f39c12";
+    }
 
     try {
         await chargerScriptVille(nouvelleVille);
-
-        // Éviter d'afficher une ancienne ville si
-        // l'utilisateur a changé de sélection entre-temps.
         if (villeActive !== nouvelleVille) return;
-
-        document.getElementById("titreApp").innerText =
-            "🇨🇲 TransPrix " + villesConfig[nouvelleVille].nom;
-
+        document.getElementById("titreApp").innerText = "🇨🇲 TransPrix " + villesConfig[nouvelleVille].nom;
         await chargerDonneesVille(nouvelleVille);
-
     } catch (erreur) {
         if (villeActive === nouvelleVille) {
             statut.innerText = "❌ " + erreur.message;
@@ -2793,6 +2858,27 @@ if (estDejaInstallee()) {
 let langueActive = localStorage.getItem("transprix_langue") === "en" ? "en" : "fr";
 
 const traductionsTP = {
+    "Ex : 1 000": "E.g. 1,000",
+    "Ex : 1 400": "E.g. 1,400",
+    "Ex : 4.068600": "E.g. 4.068600",
+    "Ex : 9.688500": "E.g. 9.688500",
+    "Ex : Carrefour Bocom PK14": "E.g. Carrefour Bocom PK14",
+    "Ex : PK14, Bonabéri...": "E.g. PK14, Bonabéri...",
+    "Ex. : Douala": "E.g. Douala",
+    "Facultatif": "Optional",
+    "Google Maps, OpenStreetMap, Apple Plans, Waze, Mapcarta...": "Google Maps, OpenStreetMap, Apple Maps, Waze, Mapcarta...",
+    "Rechercher un lieu, une ville, une catégorie…": "Search for a place, city or category…",
+    "Recherche générale TransPrix": "TransPrix global search",
+    "Recherche dans les villes…": "Searching across cities…",
+    "Aucun résultat. Essaie un autre mot.": "No results. Try another term.",
+    "Lieu": "Place",
+    "Catégorie": "Category",
+    "Sous-catégorie": "Subcategory",
+    "Ville": "City",
+    "Ouvrir la fiche": "Open place details",
+    "Utiliser comme départ": "Use as departure",
+    "Utiliser comme arrivée": "Use as destination",
+
     "Se connecter": "Log in",
     "Créer un compte": "Create an account",
     "Consulter les villes et leurs lieux": "Browse cities and their places",
@@ -3397,8 +3483,11 @@ if (modeMiseAJourTransPrix) {
         villeActive = "douala";
     }
     const statutInitial = document.getElementById("statutChargement");
-    statutInitial.innerText = "⏳ Chargement de " + (selectVilleInitiale?.selectedOptions[0]?.textContent || villeActive) + "...";
-    document.getElementById("titreApp").innerText = "🇨🇲 TransPrix " + (selectVilleInitiale?.selectedOptions[0]?.textContent || "Douala");
+    const nomVilleInitiale = selectVilleInitiale?.selectedOptions[0]?.textContent || "Douala";
+    const cacheInitialDisponible = Boolean(localStorage.getItem("transprix_csv_" + villeActive));
+    statutInitial.innerText = cacheInitialDisponible ? "🟢 " + nomVilleInitiale + " : récupération des données en cache…" : "⏳ Chargement de " + nomVilleInitiale + "...";
+    statutInitial.style.color = cacheInitialDisponible ? "#2ecc71" : "#f39c12";
+    document.getElementById("titreApp").innerText = "🇨🇲 TransPrix " + nomVilleInitiale;
     chargerScriptVille(villeActive)
         .then(() => chargerDonneesVille(villeActive))
         .catch(erreur => {
@@ -3595,19 +3684,29 @@ boutonLikeTP.addEventListener("click", () => {
 });
 actualiserLikeTP();
 
-// Les boutons « Voir la fiche » ne s'activent qu'après sélection d'une suggestion réelle.
+// Les boutons restent actifs dès que le champ contient exactement un lieu de la base active.
 const selectionsFicheTP = {Depart:"",Arrivee:""};
+function trouverLieuBasePourFicheTP(type) {
+  const champ = document.getElementById(type === "Depart" ? "searchDepart" : "searchArrivee");
+  const valeur = (champ?.value || "").trim();
+  if (!valeur || !Array.isArray(listeQuartiers)) return "";
+  return listeQuartiers.find(nom => normaliser(nom) === normaliser(valeur)) || "";
+}
 function actualiserBoutonsFicheTP() {
-  document.getElementById("ficheDepartBtn").disabled = !selectionsFicheTP.Depart;
-  document.getElementById("ficheArriveeBtn").disabled = !selectionsFicheTP.Arrivee;
+  ["Depart","Arrivee"].forEach(type => {
+    const nomBase = trouverLieuBasePourFicheTP(type);
+    selectionsFicheTP[type] = nomBase;
+    const bouton = document.getElementById(type === "Depart" ? "ficheDepartBtn" : "ficheArriveeBtn");
+    if (bouton) bouton.disabled = !nomBase;
+  });
 }
 function ouvrirFicheLieu(type) {
-  const nom = selectionsFicheTP[type];
+  const nom = trouverLieuBasePourFicheTP(type) || selectionsFicheTP[type];
   if (!nom) return;
   const params = new URLSearchParams({ville:villeActive, lieu:nom});
   window.location.href = "villes.html?" + params.toString();
 }
-function reinitialiserFicheLieu(type) { selectionsFicheTP[type] = ""; actualiserBoutonsFicheTP(); }
+function reinitialiserFicheLieu(type) { actualiserBoutonsFicheTP(); }
 actualiserBoutonsFicheTP();
 
 let slideIndex = 0;
@@ -3670,6 +3769,7 @@ setInterval(() => {
 
     champDepart.value = depart;
     champArrivee.value = arrivee;
+    actualiserBoutonsFicheTP();
 
     // Petit signal visuel : les deux champs ont été récupérés.
     [champDepart, champArrivee].forEach(champ => {
@@ -3881,5 +3981,158 @@ demarrerCompteur();
     }
 })();
 </script>    
+
+<script>
+/* RECHERCHE GÉNÉRALE TRANSPRIX — chargement progressif et réutilisation des configs en mémoire */
+(() => {
+  const input = document.getElementById("globalSearch");
+  const panel = document.getElementById("globalSearchResults");
+  const clear = document.getElementById("globalSearchClear");
+  if (!input || !panel || !clear) return;
+
+  const cityNames = {
+    douala:"Douala", yaounde:"Yaoundé", bafoussam:"Bafoussam", garoua:"Garoua",
+    bertoua:"Bertoua", buea:"Buéa", ebolowa:"Ebolowa", bamenda:"Bamenda",
+    ngaoundere:"Ngaoundéré", maroua:"Maroua"
+  };
+  const cityOrder = Object.keys(cityNames);
+  const indexCache = new Map();
+  let debounceTimer = null;
+  let searchToken = 0;
+
+  const norm = value => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+  const escapeHtml = value => String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+  function addPlaceRecords(config, city) {
+    const records = [];
+    const seen = new Set();
+    const classifications = config.classificationEntreprises || {};
+    const classByName = new Map(Object.entries(classifications).map(([name,info])=>[norm(name),info||{}]));
+    const visited = new WeakSet();
+    function walk(node, path, keyName) {
+      if (!node || typeof node !== "object") return;
+      if (visited.has(node)) return;
+      visited.add(node);
+      if (!Array.isArray(node) && (Number.isFinite(Number(node.lat ?? node.latitude)) && Number.isFinite(Number(node.lon ?? node.lng ?? node.longitude)))) {
+        const name = String(node.name || node.nom || keyName || "").trim();
+        if (name) {
+          const unique = city + "|" + norm(name) + "|" + Number(node.lat ?? node.latitude).toFixed(6) + "|" + Number(node.lon ?? node.lng ?? node.longitude).toFixed(6);
+          if (!seen.has(unique)) {
+            seen.add(unique);
+            const classification = classByName.get(norm(name)) || {};
+            records.push({kind:"place",name,city,cityLabel:config.nom || cityNames[city],category:classification.categorie || path[path.length-1] || "Lieu",subcategory:classification.sousCategorie || "",lat:Number(node.lat ?? node.latitude),lon:Number(node.lon ?? node.lng ?? node.longitude)});
+          }
+        }
+        return;
+      }
+      if (Array.isArray(node)) { node.forEach((child,i)=>walk(child,path,String(i))); return; }
+      for (const [key,value] of Object.entries(node)) {
+        if (key === "bareme" || key === "classificationEntreprises" || key === "urlCSV") continue;
+        const nextPath = value && typeof value === "object" && !Array.isArray(value) && !Number.isFinite(Number(value.lat ?? value.latitude)) ? [...path,key] : path;
+        walk(value,nextPath,key);
+      }
+    }
+    walk(config.lieux || {},[],"");
+    return records;
+  }
+
+  function addTaxonomyRecords(config, city) {
+    const out=[]; const seen=new Set();
+    const add=(kind,name,category="")=>{const n=String(name||"").trim();const k=kind+"|"+norm(n)+"|"+norm(category);if(n&&!seen.has(k)){seen.add(k);out.push({kind,name:n,city,cityLabel:config.nom||cityNames[city],category});}};
+    add("city",config.nom||cityNames[city]);
+    const classes=config.classificationEntreprises||{};
+    for(const info of Object.values(classes)) if(info && typeof info==="object") { add("category",info.categorie); add("subcategory",info.sousCategorie,info.categorie||""); }
+    function headings(node,depth=0){if(!node||typeof node!=="object"||depth>1)return;if(Array.isArray(node)){node.forEach(v=>headings(v,depth+1));return;}for(const [k,v] of Object.entries(node)){if(k==="bareme"||k==="classificationEntreprises"||k==="urlCSV")continue;const isPlace=v&&typeof v==="object"&&!Array.isArray(v)&&Number.isFinite(Number(v.lat??v.latitude))&&Number.isFinite(Number(v.lon??v.lng??v.longitude));if(!isPlace)add(depth===0?"category":"subcategory",k);if(v&&typeof v==="object"&&!isPlace)headings(v,depth+1);}}
+    headings(config.lieux||{});
+    return out;
+  }
+
+  async function ensureCityIndex(city) {
+    if(indexCache.has(city)) return indexCache.get(city);
+    const config = await chargerScriptVille(city);
+    const records = [...addPlaceRecords(config,city),...addTaxonomyRecords(config,city)];
+    indexCache.set(city,records);
+    return records;
+  }
+
+  function render(records, query) {
+    const q=norm(query);
+    const scored=records.map(record=>{
+      const name=norm(record.name), city=norm(record.cityLabel), category=norm(record.category), sub=norm(record.subcategory);
+      let score=0;
+      if(name===q)score+=120; else if(name.startsWith(q))score+=75; else if(name.includes(q))score+=48;
+      if(category===q)score+=55; else if(category.includes(q))score+=32;
+      if(sub.includes(q))score+=24;
+      if(city===q)score+=45; else if(city.includes(q))score+=22;
+      if(score===0 && (name.split(" ").some(w=>w.startsWith(q))||category.split(" ").some(w=>w.startsWith(q))))score=16;
+      return {record,score};
+    }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score || a.record.name.localeCompare(b.record.name,"fr")).slice(0,12);
+    if(!scored.length){panel.innerHTML='<div class="global-search-status">'+(langueActive==='en'?'No results. Try another term.':'Aucun résultat. Essaie un autre mot.')+'</div>';return;}
+    panel.innerHTML=scored.map(({record:r})=>{
+      const icon=r.kind==='place'?'📍':r.kind==='city'?'🏙️':r.kind==='subcategory'?'▦':'⌕';
+      const kindLabel=r.kind==='place'?(langueActive==='en'?'Place':'Lieu'):r.kind==='city'?(langueActive==='en'?'City':'Ville'):r.kind==='subcategory'?(langueActive==='en'?'Subcategory':'Sous-catégorie'):(langueActive==='en'?'Category':'Catégorie');
+      const meta=[kindLabel,r.category,r.subcategory,r.cityLabel].filter(Boolean).join(' · ');
+      return '<button type="button" class="global-search-item" data-kind="'+r.kind+'" data-city="'+r.city+'" data-name="'+escapeHtml(r.name)+'" data-lat="'+(r.lat??'')+'" data-lon="'+(r.lon??'')+'"><span class="gsi-icon">'+icon+'</span><span class="gsi-copy"><span class="gsi-name">'+escapeHtml(r.name)+'</span><span class="gsi-meta">'+escapeHtml(meta)+'</span></span><span class="gsi-action">'+(r.kind==='place'?(langueActive==='en'?'Select':'Choisir'):(langueActive==='en'?'Explore':'Explorer'))+' ›</span></button>';
+    }).join('');
+  }
+
+  async function runSearch(query) {
+    const token=++searchToken;
+    if(norm(query).length<2){panel.classList.remove('open');input.setAttribute('aria-expanded','false');return;}
+    panel.classList.add('open');input.setAttribute('aria-expanded','true');
+    panel.innerHTML='<div class="global-search-status">'+(langueActive==='en'?'Searching across cities…':'Recherche dans les villes…')+'</div>';
+    const all=[];
+    // Deux chargements simultanés : recherche multi-ville sans bloquer l'accueil par un gros pic réseau.
+    let cursor=0;
+    async function worker(){while(cursor<cityOrder.length){const city=cityOrder[cursor++];try{all.push(...await ensureCityIndex(city));}catch(e){console.warn('Recherche indisponible pour '+city,e);}}}
+    await Promise.all([worker(),worker()]);
+    if(token!==searchToken)return;
+    render(all,query);
+  }
+
+  input.addEventListener('input',()=>{
+    clear.style.display=input.value?'grid':'none';
+    clearTimeout(debounceTimer);
+    debounceTimer=setTimeout(()=>runSearch(input.value),220);
+  });
+  clear.addEventListener('click',()=>{input.value='';clear.style.display='none';panel.classList.remove('open');input.setAttribute('aria-expanded','false');input.focus();});
+  document.addEventListener('click',event=>{if(!event.target.closest('#globalSearchRegion')){panel.classList.remove('open');input.setAttribute('aria-expanded','false');}});
+  panel.addEventListener('click',async event=>{
+    const button=event.target.closest('.global-search-item');if(!button)return;
+    const city=button.dataset.city;const kind=button.dataset.kind;
+    if(kind==='city'){
+      window.location.href='villes.html?ville='+encodeURIComponent(city);
+      return;
+    }
+    if(kind!=='place'){
+      window.location.href='villes.html?ville='+encodeURIComponent(city)+'&recherche='+encodeURIComponent(button.dataset.name);
+      return;
+    }
+    const name=button.dataset.name,lat=Number(button.dataset.lat),lon=Number(button.dataset.lon);
+    panel.classList.remove('open');
+    const select=document.getElementById('selectVille');
+    if(select&&select.value!==city){select.value=city;await changerVille();}
+    const departActuel=document.getElementById('searchDepart');
+    const arriveeActuelle=document.getElementById('searchArrivee');
+    if(departActuel.value && arriveeActuelle.value){
+      panel.classList.add('open');
+      panel.innerHTML='<div class="global-search-status">'+(langueActive==='en'?'Both trip fields are already filled. Clear one field before selecting another place.':'Le départ et l’arrivée sont déjà remplis. Efface un champ avant de choisir un autre lieu.')+'</div>';
+      return;
+    }
+    const target=!departActuel.value?'Depart':'Arrivee';
+    const field=document.getElementById(target==='Depart'?'searchDepart':'searchArrivee');
+    field.value=name;
+    field.dataset.placeName=name;field.dataset.city=city;field.dataset.lat=String(lat);field.dataset.lon=String(lon);
+    const list=document.getElementById(target==='Depart'?'optionsDepart':'optionsArrivee');if(list)list.style.display='none';
+    const fiche=document.getElementById(target==='Depart'?'ficheDepartBtn':'ficheArriveeBtn');if(fiche)fiche.disabled=false;
+    if(typeof actualiserBoutonsFicheTP==='function')actualiserBoutonsFicheTP();
+    field.dispatchEvent(new Event('change',{bubbles:true}));
+    input.value='';clear.style.display='none';
+    if(typeof actualiserPanneauTrajet==='function')actualiserPanneauTrajet(true);
+    if(typeof ouvrirPanneauTrajet==='function')ouvrirPanneauTrajet();
+  });
+})();
+</script>
+
 </body>
 </html>
