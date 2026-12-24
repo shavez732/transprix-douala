@@ -1,5 +1,4 @@
-
-const CACHE_NAME = 'transprix-douala-v29';
+const CACHE_NAME = 'transprix-douala-v30';
 
 const ASSETS = [
   './',
@@ -39,35 +38,66 @@ const ASSETS = [
 const APP_SCOPE = new URL('./', self.location.href).pathname;
 const INDEX_URL = new URL('index.html', self.registration.scope).toString();
 
+// Délais de sécurité par fichier.
+const DELAI_TELECHARGEMENT_INITIAL = 30000;
+const DELAI_RECUPERATION = 15000;
+
+// Classe les anciens caches du plus récent au plus ancien.
 function comparerVersionsCache(a, b) {
   const numeroA = Number((a.match(/v(\d+)$/) || [])[1] || 0);
   const numeroB = Number((b.match(/v(\d+)$/) || [])[1] || 0);
   return numeroB - numeroA;
 }
 
-// NOUVELLE TENTATIVE INDIVIDUELLE AVEC DELAI MAXIMAL.
-async function telechargerAvecDelai(url, delaiMs) {
+// Télécharge un fichier et attend aussi son enregistrement complet
+// dans le cache avant de considérer l'opération comme réussie.
+async function telechargerEtMettreEnCache(cache, url, delai, asset) {
   const controller = new AbortController();
-  const temporisateur = setTimeout(() => {
-    controller.abort();
-  }, delaiMs);
+  let timer;
 
-  try {
-    return await fetch(
+  const operation = (async () => {
+    const response = await fetch(
       new Request(url, {
         cache: 'reload',
         signal: controller.signal
       })
     );
+
+    if (!response || !response.ok) {
+      throw new Error(
+        'Réponse réseau incorrecte : ' +
+        (response ? response.status : 'aucune réponse')
+      );
+    }
+
+    await cache.put(url, response.clone());
+
+    return true;
+  })();
+
+  const expiration = new Promise((resolve, reject) => {
+    timer = setTimeout(() => {
+      controller.abort();
+      reject(new Error('Délai dépassé : ' + asset));
+    }, delai);
+  });
+
+  try {
+    await Promise.race([operation, expiration]);
+    return true;
   } finally {
-    clearTimeout(temporisateur);
+    clearTimeout(timer);
   }
 }
 
-// INSTALLATION : TELECHARGEMENT INITIAL EN PARALLELE,
-// PUIS RECUPERATION INDIVIDUELLE DES FICHIERS EN ECHEC.
+// INSTALLATION : TÉLÉCHARGEMENT PARALLÈLE ET RÉCUPÉRATION INDIVIDUELLE.
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
+
+    // V30 possède son propre cache : on repart d'un cache propre.
+    // Les anciens caches, notamment V29, restent intacts.
+    await caches.delete(CACHE_NAME);
+
     const cache = await caches.open(CACHE_NAME);
 
     const anciensCaches = (await caches.keys())
@@ -77,145 +107,129 @@ self.addEventListener('install', (event) => {
       )
       .sort(comparerVersionsCache);
 
-    // ETAPE 1 : TOUS LES TELECHARGEMENTS INITIAUX DEMARRENT EN PARALLELE.
-    // AUCUN DELAI MAXIMAL N'EST IMPOSE A CETTE ETAPE.
-    const echecs = (await Promise.all(
+    // 1. TENTATIVE INITIALE : TOUS LES FICHIERS EN PARALLÈLE.
+    // Chaque fichier dispose de sa propre limite de 30 secondes.
+    const resultats = await Promise.all(
       ASSETS.map(async (asset) => {
         const url = new URL(asset, self.registration.scope);
 
         try {
-          const response = await fetch(
-            new Request(url, { cache: 'reload' })
-          );
-
-          if (response && response.ok) {
-            try {
-              await cache.put(url, response.clone());
-              console.log('Fichier téléchargé :', asset);
-              return null;
-            } catch (error) {
-              console.warn('Enregistrement impossible :', asset, error);
-              return {
-                asset,
-                url,
-                nouvelleTentative: false
-              };
-            }
-          }
-
-          console.warn(
-            'Nouvelle version indisponible :',
-            asset,
-            response && response.status
+          await telechargerEtMettreEnCache(
+            cache,
+            url,
+            DELAI_TELECHARGEMENT_INITIAL,
+            asset
           );
 
           return {
-            asset,
-            url,
-            nouvelleTentative: !!response && response.status >= 500
+            asset: asset,
+            url: url,
+            reussi: true
           };
 
         } catch (error) {
-          console.warn('Téléchargement initial impossible :', asset, error);
+          console.warn(
+            'Échec du téléchargement initial :',
+            asset,
+            error
+          );
 
           return {
-            asset,
-            url,
-            nouvelleTentative: true
+            asset: asset,
+            url: url,
+            reussi: false
           };
         }
       })
-    )).filter(Boolean);
+    );
 
-    // ETAPE 2 : NOUVELLE TENTATIVE INDIVIDUELLE ET SEQUENTIELLE.
-    // 15 SECONDES MAXIMUM POUR CHAQUE NOUVELLE TENTATIVE.
-    // SEULEMENT LES FICHIERS EN ECHEC SONT CONCERNES.
-    for (const element of echecs) {
-      let fichierMisAJour = false;
+    // 2. RÉCUPÉRATION INDIVIDUELLE DES FICHIERS EN ÉCHEC.
+    // Une nouvelle tentative réseau de 15 secondes est effectuée.
+    // Les récupérations restent elles aussi parallèles.
+    await Promise.all(
+      resultats
+        .filter(resultat => !resultat.reussi)
+        .map(async (resultat) => {
 
-      if (element.nouvelleTentative) {
-        try {
-          const response = await telechargerAvecDelai(
-            element.url,
-            15000
-          );
+          let fichierRecupere = false;
 
-          if (response && response.ok) {
-            await cache.put(element.url, response.clone());
-            fichierMisAJour = true;
-
-            console.log(
-              'Fichier récupéré lors de la nouvelle tentative :',
-              element.asset
-            );
-          } else {
-            console.warn(
-              'Nouvelle tentative échouée :',
-              element.asset,
-              response && response.status
-            );
-          }
-
-        } catch (error) {
-          console.warn(
-            'Nouvelle tentative impossible :',
-            element.asset,
-            error
-          );
-        }
-      }
-
-      // ETAPE 3 : SI NECESSAIRE, RECHERCHE DANS LES ANCIENS CACHES.
-      // RECHERCHE SEQUENTIELLE, DU PLUS RECENT AU PLUS ANCIEN.
-      // AUCUN DELAI ARTIFICIEL SUR LES LECTURES LOCALES.
-      if (!fichierMisAJour) {
-        for (const ancienNomCache of anciensCaches) {
           try {
-            const ancienCache = await caches.open(ancienNomCache);
-            const ancienneCopie = await ancienCache.match(
-              element.url,
-              { ignoreSearch: true }
+            await telechargerEtMettreEnCache(
+              cache,
+              resultat.url,
+              DELAI_RECUPERATION,
+              resultat.asset
             );
 
-            if (ancienneCopie) {
-              await cache.put(
-                element.url,
-                ancienneCopie.clone()
-              );
+            fichierRecupere = true;
 
-              fichierMisAJour = true;
-
-              console.warn(
-                'Ancienne copie conservée pour :',
-                element.asset,
-                'depuis',
-                ancienNomCache
-              );
-
-              break;
-            }
+            console.info(
+              'Nouvelle version récupérée :',
+              resultat.asset
+            );
 
           } catch (error) {
             console.warn(
-              'Impossible de récupérer l’ancienne copie :',
-              element.asset,
-              ancienNomCache,
+              'Deuxième tentative échouée :',
+              resultat.asset,
               error
             );
           }
-        }
-      }
 
-      if (!fichierMisAJour) {
-        console.warn(
-          'Fichier absent de tous les caches :',
-          element.asset
-        );
-      }
-    }
+          // 3. SI LE RÉSEAU ÉCHOUE ENCORE :
+          // recherche de l'ancienne copie dans les caches,
+          // du plus récent au plus ancien.
+          if (!fichierRecupere) {
 
-    // FIN DES TRAITEMENTS : VERIFICATION DE LA COMPLETUDE DU NOUVEAU CACHE.
-    const ressourcesManquantes = [];
+            for (const ancienNomCache of anciensCaches) {
+              try {
+                const ancienCache = await caches.open(ancienNomCache);
+
+                const ancienneCopie = await ancienCache.match(
+                  resultat.url,
+                  { ignoreSearch: true }
+                );
+
+                if (ancienneCopie) {
+                  await cache.put(
+                    resultat.url,
+                    ancienneCopie.clone()
+                  );
+
+                  fichierRecupere = true;
+
+                  console.warn(
+                    'Ancienne copie conservée :',
+                    resultat.asset,
+                    'depuis',
+                    ancienNomCache
+                  );
+
+                  break;
+                }
+
+              } catch (error) {
+                console.warn(
+                  'Erreur de récupération dans :',
+                  ancienNomCache,
+                  resultat.asset,
+                  error
+                );
+              }
+            }
+          }
+
+          if (!fichierRecupere) {
+            console.error(
+              'Aucune copie disponible :',
+              resultat.asset
+            );
+          }
+        })
+    );
+
+    // 4. VÉRIFICATION FINALE : AUCUN FICHIER NE DOIT MANQUER.
+    const fichiersManquants = [];
 
     for (const asset of ASSETS) {
       const url = new URL(asset, self.registration.scope);
@@ -227,77 +241,97 @@ self.addEventListener('install', (event) => {
         );
 
         if (!copie) {
-          ressourcesManquantes.push(asset);
+          fichiersManquants.push(asset);
         }
+
       } catch (error) {
-        ressourcesManquantes.push(asset);
+        fichiersManquants.push(asset);
       }
     }
 
-    if (ressourcesManquantes.length > 0) {
-      console.warn(
-        'Installation incomplète. Ressources manquantes :',
-        ressourcesManquantes
+    // Si le cache est incomplet, on supprime V30 et on refuse
+    // son installation. L'ancien Service Worker reste en place.
+    if (fichiersManquants.length > 0) {
+
+      console.error(
+        'Installation V30 refusée. Fichiers manquants :',
+        fichiersManquants
       );
-    } else {
-      console.log('Toutes les ressources sont présentes dans le nouveau cache.');
+
+      await caches.delete(CACHE_NAME);
+
+      throw new Error(
+        'Installation V30 annulée : cache incomplet.'
+      );
     }
+
+    // 5. Le nouveau Service Worker ne peut prendre la main
+    // qu'après validation complète du nouveau cache.
+    console.info(
+      'V30 : les ' + ASSETS.length +
+      ' ressources sont présentes dans le cache.'
+    );
 
     await self.skipWaiting();
 
   })());
 });
 
-// ACTIVATION : CONSERVATION DES ANCIENS CACHES
-// SI LE NOUVEAU CACHE EST INCOMPLET.
+
+// ACTIVATION : VÉRIFICATION AVANT SUPPRESSION DES ANCIENS CACHES.
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
-    const cache = await caches.open(CACHE_NAME);
-    let nouveauCacheComplet = true;
 
+    const cache = await caches.open(CACHE_NAME);
+    const fichiersManquants = [];
+
+    // Protection supplémentaire avant de supprimer V29 et les versions
+    // précédentes.
     for (const asset of ASSETS) {
       const url = new URL(asset, self.registration.scope);
 
-      try {
-        const copie = await cache.match(
-          url,
-          { ignoreSearch: true }
-        );
+      const copie = await cache.match(
+        url,
+        { ignoreSearch: true }
+      );
 
-        if (!copie) {
-          nouveauCacheComplet = false;
-          break;
-        }
-      } catch (error) {
-        nouveauCacheComplet = false;
-        break;
+      if (!copie) {
+        fichiersManquants.push(asset);
       }
     }
 
-    if (nouveauCacheComplet) {
-      const keys = await caches.keys();
-
-      await Promise.all(
-        keys
-          .filter(key =>
-            key.startsWith('transprix-douala-') &&
-            key !== CACHE_NAME
-          )
-          .map(key => caches.delete(key))
+    if (fichiersManquants.length > 0) {
+      console.error(
+        'Activation V30 refusée : cache incomplet.',
+        fichiersManquants
       );
 
-      console.log('Anciens caches supprimés : nouveau cache complet.');
-
-    } else {
-      console.warn(
-        'Anciens caches conservés : le nouveau cache est incomplet.'
+      throw new Error(
+        'V30 ne peut pas être activé avec un cache incomplet.'
       );
     }
 
+    // V30 est complet : les anciens caches peuvent être supprimés.
+    const keys = await caches.keys();
+
+    await Promise.all(
+      keys
+        .filter(key =>
+          key.startsWith('transprix-douala-') &&
+          key !== CACHE_NAME
+        )
+        .map(key => caches.delete(key))
+    );
+
     await self.clients.claim();
+
+    console.info('Service Worker V30 activé avec succès.');
+
   })());
 });
 
+
+// INTERCEPTION DES REQUÊTES.
 self.addEventListener('fetch', (event) => {
   const request = event.request;
 
@@ -308,7 +342,10 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (!url.pathname.startsWith(APP_SCOPE)) return;
 
+
   // PAGES HTML : NETWORK-FIRST.
+  // On cherche d'abord la version en ligne.
+  // En cas de panne réseau, on utilise la copie en cache.
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
@@ -351,7 +388,9 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+
   // RESSOURCES STATIQUES : CACHE-FIRST.
+  // On utilise d'abord le cache, puis le réseau si nécessaire.
   const isStaticFile =
     request.destination === 'script' ||
     request.destination === 'style' ||
@@ -389,3 +428,55 @@ self.addEventListener('fetch', (event) => {
     }
   })());
 });
+
+
+// =====================================================================
+// BILAN DES AMÉLIORATIONS : VERSION 30 PAR RAPPORT À LA VERSION 29
+// =====================================================================
+//
+// 1. TÉLÉCHARGEMENT PARALLÈLE
+//    Les 33 ressources sont téléchargées simultanément.
+//    Un fichier lent ne bloque plus le démarrage des autres.
+//
+// 2. DÉTECTION DES TÉLÉCHARGEMENTS BLOQUÉS
+//    Chaque téléchargement initial dispose d'une limite de 30 secondes.
+//    Cela évite qu'un Promise.all attende indéfiniment un fichier bloqué.
+//
+// 3. RÉCUPÉRATION INDIVIDUELLE
+//    Seuls les fichiers ayant échoué sont retentés.
+//    Cette deuxième tentative dispose de 15 secondes par fichier.
+//
+// 4. RETOUR AUX ANCIENS CACHES
+//    Si la nouvelle tentative échoue, le système recherche l'ancienne
+//    copie du fichier dans les caches précédents, du plus récent
+//    au plus ancien.
+//
+// 5. PROTECTION CONTRE LES CACHES INCOMPLETS
+//    Avant l'installation, chaque ressource est vérifiée.
+//    Si une seule ressource manque, V30 est supprimé et son installation
+//    est refusée. L'ancien Service Worker reste actif.
+//
+// 6. PROTECTION AVANT LA SUPPRESSION DE V29
+//    Même pendant l'activation, une nouvelle vérification est effectuée.
+//    Les anciens caches ne sont supprimés qu'après validation de V30.
+//
+// 7. NOUVEAU CACHE SÉPARÉ
+//    V30 utilise son propre espace de stockage.
+//    V29 reste disponible pendant la construction de V30.
+//
+// 8. FONCTIONNEMENT NORMAL CONSERVÉ
+//    Pages HTML : NETWORK-FIRST.
+//    Fichiers statiques : CACHE-FIRST.
+//    Les autres règles de fonctionnement du Service Worker sont conservées.
+//
+// COMPORTEMENT EN CAS DE COUPURE INTERNET
+//    - Coupure pendant un téléchargement : détection de l'échec.
+//    - Retour d'Internet pendant la récupération : nouvelle version possible.
+//    - Internet toujours absent : utilisation de l'ancienne copie si disponible.
+//    - Ressource absente de toutes les versions : installation refusée.
+//
+// IMPORTANT POUR LES PROCHAINES MISES À JOUR
+//    À chaque nouvelle modification du Service Worker, augmenter le numéro
+//    du cache : V31, V32, etc. Ne pas réutiliser un ancien nom de cache.
+//
+// =====================================================================
