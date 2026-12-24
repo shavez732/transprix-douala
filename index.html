@@ -821,7 +821,12 @@ button:focus:not(:focus-visible){outline:none}
   <button class="hamburger-btn" type="button" onclick="ouvrirMenu()" aria-label="Ouvrir le menu">☰</button>
   <button id="btnLangue" class="lang-toggle" type="button" onclick="basculerLangue()" aria-label="Passer en anglais">EN</button>
   <button id="btnCompteEntete" class="nav-account" type="button" onclick="ouvrirModalCompte('login')"><span class="account-icon">♙</span><span class="account-label" id="accountHeaderLabel">Se connecter</span></button>
-  <button id="btnLikeTransPrix" class="nav-heart" type="button" aria-label="J’aime TransPrix" aria-pressed="false" title="J’aime TransPrix">♥</button>
+  <button id="btnLikeTransPrix" class="nav-heart" type="button" aria-label="J’aime TransPrix" aria-pressed="false" title="J’aime TransPrix">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/>
+  </svg>
+  <span class="like-count" id="transPrixLikeCount">0</span>
+  </button>
 </div>
 <div class="nav-search" id="globalSearchRegion">
   <div class="nav-search-shell">
