@@ -39,7 +39,7 @@ const ASSETS = [
 const APP_SCOPE = new URL('./', self.location.href).pathname;
 const INDEX_URL = new URL('index.html', self.registration.scope).toString();
 
-// INSTALLATION : TÉLÉCHARGEMENT DE TOUS LES FICHIERS EN PARALLÈLE.
+// INSTALLATION : TOUS LES FICHIERS SONT TÉLÉCHARGÉS EN PARALLÈLE.
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
@@ -97,17 +97,10 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (!url.pathname.startsWith(APP_SCOPE)) return;
 
-  // PAGES HTML : CACHE-FIRST.
+  // PAGES HTML : NETWORK-FIRST.
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
-
-      const cached = await cache.match(
-        request,
-        { ignoreSearch: true }
-      );
-
-      if (cached) return cached;
 
       try {
         const response = await fetch(request);
@@ -122,6 +115,13 @@ self.addEventListener('fetch', (event) => {
 
         return response;
       } catch (error) {
+        const cached = await cache.match(
+          request,
+          { ignoreSearch: true }
+        );
+
+        if (cached) return cached;
+
         const fallback = await cache.match(INDEX_URL);
 
         return fallback || new Response(
