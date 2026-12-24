@@ -670,13 +670,13 @@ button:focus:not(:focus-visible){outline:none}
 <body>
 <!-- BARRE SUPÉRIEURE -->
 <div class="top-navbar" role="banner">
-  <button class="hamburger-btn" type="button" onclick="ouvrirMenu()" aria-label="Ouvrir le menu">☰</button>
   <div class="nav-brand" aria-label="TransPrix Cameroun">
     <img src="images/logo-transprix.png" alt="Logo TransPrix Cameroun" fetchpriority="high">
     <span class="brand-name"><strong>TransPrix</strong><span class="brand-secondary">Cameroun</span></span>
   </div>
 </div>
 <div class="nav-actions-secondary" aria-label="Commandes du site">
+  <button class="hamburger-btn" type="button" onclick="ouvrirMenu()" aria-label="Ouvrir le menu">☰</button>
   <button id="btnLangue" class="lang-toggle" type="button" onclick="basculerLangue()" aria-label="Passer en anglais">EN</button>
   <button id="btnCompteEntete" class="nav-account" type="button" onclick="ouvrirModalCompte('login')"><span class="account-icon">♙</span><span class="account-label" id="accountHeaderLabel">Se connecter</span></button>
   <button id="btnLikeTransPrix" class="nav-heart" type="button" aria-label="J’aime TransPrix" aria-pressed="false" title="J’aime TransPrix">♥</button>
