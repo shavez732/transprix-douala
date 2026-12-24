@@ -639,31 +639,150 @@ button:focus:not(:focus-visible){outline:none}
 /* ===== Signature TransPrix : titre centré et Cameroun discret ===== */
 
 .nav-brand > .brand-name {
-    flex: 1 1 0;
-    min-width: 0;
-    text-align: center;
-    align-items: center;
-    justify-content: center;
+
+.top-navbar{
+  width:100%;
+  max-width:1100px;
+  box-sizing:border-box;
+  display:block;
+  margin:0 auto 2px;
+  padding:5px 10px 2px;
+  background:#fff;
+  border-radius:18px;
+  box-shadow:0 3px 14px rgba(23,63,98,.085);
+}
+.nav-brand{
+  display:flex;
+  width:100%;
+  align-items:center;
+  justify-content:flex-start;
+  gap:10px;
+  min-width:0;
+  margin:0;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:#173f62;
+  text-align:left;
+  white-space:normal;
+  cursor:default;
+}
+.nav-actions-secondary{
+  width:100%;
+  max-width:1100px;
+  box-sizing:border-box;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:nowrap;
+  gap:clamp(10px,3vw,18px);
+  margin:0 auto 3px;
+  padding:0 6px;
+  border:0;
+  background:transparent;
+  box-shadow:none;
+}
+.nav-actions-secondary .hamburger-btn{
+  flex:none;
+  width:auto;
+  min-width:32px;
+  min-height:34px;
+  margin:0;
+  padding:2px 5px;
+  border:0;
+  border-radius:8px;
+  background:transparent;
+  color:#1d4f75;
+  font-size:24px;
+  line-height:1;
+}
+.nav-actions-secondary .lang-toggle,
+.nav-actions-secondary .nav-account{
+  width:auto;
+  min-width:0;
+  min-height:34px;
+  margin:0;
+  padding:4px 2px;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  color:#1d4f75;
+  font-size:13px;
+  font-weight:700;
+  line-height:1.2;
+}
+.nav-actions-secondary .lang-toggle{color:#d35400;}
+.nav-actions-secondary .nav-account{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  white-space:nowrap;
+}
+.nav-actions-secondary .nav-account .account-label{
+  display:inline;
+  width:auto;
+  max-width:none;
+  white-space:nowrap;
+  overflow:visible;
+  text-overflow:clip;
+}
+.nav-actions-secondary .nav-heart{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  flex:none;
+  width:auto;
+  min-width:48px;
+  min-height:36px;
+  margin:0;
+  padding:4px 9px;
+  border:1px solid #dce5ed;
+  border-radius:10px;
+  background:#fff;
+  box-shadow:0 1px 4px rgba(23,63,98,.08);
+  color:#64748b;
+  font-size:13px;
+  line-height:1;
+}
+.nav-actions-secondary .nav-heart.is-liked{
+  color:#e3264d;
+  border-color:#f2bdca;
+  background:#fff7f9;
+}
+.nav-actions-secondary .nav-heart svg{
+  display:block;
+  width:22px;
+  height:22px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:2.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.nav-actions-secondary .like-count{
+  font-size:12px;
+  font-weight:800;
+  font-variant-numeric:tabular-nums;
+}
+.nav-search{
+  margin-top:0;
+}
+@media(max-width:390px){
+  .top-navbar{padding:4px 9px 2px;}
+  .nav-brand{gap:8px;}
+  .nav-actions-secondary{gap:9px;margin-bottom:2px;}
+  .nav-actions-secondary .lang-toggle,
+  .nav-actions-secondary .nav-account{font-size:12px;}
+  .nav-actions-secondary .hamburger-btn{font-size:22px;}
+}
+@media(min-width:760px){
+  .top-navbar{padding:7px 20px 3px;}
+  .nav-actions-secondary{margin-bottom:4px;}
 }
 
-.nav-brand > .brand-name strong {
-    font-size: clamp(29px, 8.6vw, 42px);
-    font-weight: 850;
-    line-height: 1;
-    letter-spacing: -0.9px;
-    white-space: nowrap;
-}
-
-.nav-brand > .brand-name .brand-secondary {
-    display: block;
-    margin-top: 5px;
-    font-size: clamp(9px, 2.5vw, 11px);
-    font-weight: 600;
-    line-height: 1.2;
-    letter-spacing: 0.20em;
-    opacity: 0.78;
-    white-space: nowrap;
-}
 
 </style> 
 </head>
