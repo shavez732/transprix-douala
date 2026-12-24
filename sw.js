@@ -39,49 +39,69 @@ const ASSETS = [
 const APP_SCOPE = new URL('./', self.location.href).pathname;
 const INDEX_URL = new URL('index.html', self.registration.scope).toString();
 
-// INSTALLATION : LE NOUVEAU CACHE DOIT ÊTRE COMPLET
+function comparerVersionsCache(a, b) {
+  const numeroA = Number((a.match(/v(\d+)$/) || [])[1] || 0);
+  const numeroB = Number((b.match(/v(\d+)$/) || [])[1] || 0);
+  return numeroB - numeroA;
+}
+
+// INSTALLATION : CHAQUE FICHIER EST MIS À JOUR INDÉPENDAMMENT.
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
-    let cache;
+    const cache = await caches.open(CACHE_NAME);
+    const anciensCaches = (await caches.keys())
+      .filter(key => key.startsWith('transprix-douala-') && key !== CACHE_NAME)
+      .sort(comparerVersionsCache);
 
-    try {
-      cache = await caches.open(CACHE_NAME);
+    for (const asset of ASSETS) {
+      const url = new URL(asset, self.registration.scope);
+      let fichierMisAJour = false;
 
-      for (const asset of ASSETS) {
-        const url = new URL(asset, self.registration.scope);
+      // 1. Essayer d'abord de télécharger la nouvelle version.
+      try {
+        const response = await fetch(new Request(url, { cache: 'reload' }));
 
-        const response = await fetch(new Request(url, {
-          cache: 'reload'
-        }));
-
-        if (!response || !response.ok) {
-          throw new Error(
-            'Téléchargement impossible : ' + asset
-          );
+        if (response && response.ok) {
+          await cache.put(url, response.clone());
+          fichierMisAJour = true;
+        } else {
+          console.warn('Nouvelle version indisponible :', asset, response && response.status);
         }
-
-        await cache.put(url, response);
+      } catch (error) {
+        console.warn('Téléchargement impossible :', asset, error);
       }
 
-      // Le nouveau cache est complet : on peut prendre la relève.
-      await self.skipWaiting();
+      // 2. Si le téléchargement échoue, reprendre ce fichier
+      // depuis le cache précédent.
+      if (!fichierMisAJour) {
+        for (const ancienNomCache of anciensCaches) {
+          try {
+            const ancienCache = await caches.open(ancienNomCache);
+            const ancienneCopie = await ancienCache.match(url, { ignoreSearch: true });
 
-    } catch (error) {
-      // Installation annulée : suppression du cache incomplet.
-      await caches.delete(CACHE_NAME);
+            if (ancienneCopie) {
+              await cache.put(url, ancienneCopie.clone());
+              fichierMisAJour = true;
+              console.warn('Ancienne copie conservée pour :', asset, 'depuis', ancienNomCache);
+              break;
+            }
+          } catch (error) {
+            console.warn('Impossible de récupérer l’ancienne copie :', asset, ancienNomCache, error);
+          }
+        }
+      }
 
-      console.error(
-        'Installation annulée : nouveau cache incomplet.',
-        error
-      );
-
-      // Le navigateur conserve l'ancien service worker actif.
-      throw error;
+      // 3. Un fichier manquant ne bloque pas les autres.
+      if (!fichierMisAJour) {
+        console.warn('Fichier absent de tous les caches :', asset);
+      }
     }
+
+    await self.skipWaiting();
   })());
 });
 
-// ACTIVATION : NETTOYAGE APRÈS INSTALLATION RÉUSSIE
+// ACTIVATION : SUPPRESSION DES ANCIENS CACHES.
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
@@ -99,7 +119,7 @@ self.addEventListener('activate', (event) => {
   })());
 });
 
-// CHARGEMENT DES PAGES ET DES RESSOURCES
+// GESTION DES REQUÊTES.
 self.addEventListener('fetch', (event) => {
   const request = event.request;
 
@@ -110,7 +130,7 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (!url.pathname.startsWith(APP_SCOPE)) return;
 
-  // PAGES HTML : NETWORK-FIRST
+  // PAGES HTML : NETWORK-FIRST.
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
@@ -127,23 +147,16 @@ self.addEventListener('fetch', (event) => {
         }
 
         return response;
-
       } catch (error) {
-        const cached = await cache.match(request, {
-          ignoreSearch: true
-        });
-
+        const cached = await cache.match(request, { ignoreSearch: true });
         if (cached) return cached;
 
         const fallback = await cache.match(INDEX_URL);
-
         return fallback || new Response(
           'TransPrix : page indisponible hors connexion. Ouvrez le site une première fois avec Internet.',
           {
             status: 503,
-            headers: {
-              'Content-Type': 'text/plain; charset=utf-8'
-            }
+            headers: { 'Content-Type': 'text/plain; charset=utf-8' }
           }
         );
       }
@@ -152,7 +165,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // RESSOURCES STATIQUES : CACHE-FIRST
+  // RESSOURCES STATIQUES : CACHE-FIRST.
   const isStaticFile =
     request.destination === 'script' ||
     request.destination === 'style' ||
@@ -176,15 +189,12 @@ self.addEventListener('fetch', (event) => {
       }
 
       return response;
-
     } catch (error) {
       return new Response(
         'Ressource indisponible hors connexion.',
         {
           status: 503,
-          headers: {
-            'Content-Type': 'text/plain; charset=utf-8'
-          }
+          headers: { 'Content-Type': 'text/plain; charset=utf-8' }
         }
       );
     }
