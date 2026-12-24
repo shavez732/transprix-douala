@@ -4179,22 +4179,7 @@ window.addEventListener("pageshow", () => {
     }
 });
 
-// Un seul cœur par navigateur : l'état visuel est conservé localement en attendant l'API globale des likes.
-const boutonLikeTP = document.getElementById("btnLikeTransPrix");
-const CLE_LIKE_TP = "transprix_like_v1";
-function actualiserLikeTP() {
-  const aime = localStorage.getItem(CLE_LIKE_TP) === "1";
-  boutonLikeTP.classList.toggle("is-liked", aime);
-  boutonLikeTP.setAttribute("aria-pressed", aime ? "true" : "false");
-  boutonLikeTP.setAttribute("aria-label", aime ? "Vous aimez TransPrix" : "J’aime TransPrix");
-}
-boutonLikeTP.addEventListener("click", () => {
-  const aime = localStorage.getItem(CLE_LIKE_TP) === "1";
-  if (aime) localStorage.removeItem(CLE_LIKE_TP);
-  else localStorage.setItem(CLE_LIKE_TP, "1");
-  actualiserLikeTP();
-});
-actualiserLikeTP();
+
 
 // Les boutons restent actifs dès que le champ contient exactement un lieu de la base active.
 const selectionsFicheTP = {Depart:"",Arrivee:""};
@@ -4321,6 +4306,71 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getDatabase(app);
+        const boutonLikeTP = document.getElementById("btnLikeTransPrix");
+const compteurLikeTP = document.getElementById("transPrixLikeCount");
+let arreterEcouteLikesTP = null;
+let likeEnCoursTP = false;
+
+function actualiserAffichageLikeTP(aime, nombre) {
+    boutonLikeTP.classList.toggle("is-liked", aime);
+    boutonLikeTP.setAttribute("aria-pressed", aime ? "true" : "false");
+    boutonLikeTP.setAttribute("aria-label", aime ? "Vous aimez TransPrix" : "J’aime TransPrix");
+    compteurLikeTP.textContent = String(nombre);
+}
+
+onAuthStateChanged(auth, user => {
+    if (arreterEcouteLikesTP) {
+        arreterEcouteLikesTP();
+        arreterEcouteLikesTP = null;
+    }
+
+    if (!user) {
+        actualiserAffichageLikeTP(false, 0);
+        return;
+    }
+
+    const likesRef = ref(db, "stats/likes");
+
+    arreterEcouteLikesTP = onValue(likesRef, snapshot => {
+        const likes = snapshot.val() || {};
+        const nombre = Object.values(likes).filter(valeur => valeur === true).length;
+        actualiserAffichageLikeTP(likes[user.uid] === true, nombre);
+    }, erreur => {
+        console.error("Lecture des J’aime TransPrix impossible :", erreur);
+        compteurLikeTP.textContent = "—";
+    });
+});
+
+boutonLikeTP.addEventListener("click", async () => {
+    const user = auth.currentUser;
+
+    if (!user || likeEnCoursTP) return;
+
+    likeEnCoursTP = true;
+    boutonLikeTP.disabled = true;
+
+    try {
+        await runTransaction(ref(db, "stats/likes"), likesActuels => {
+            const likes = likesActuels && typeof likesActuels === "object"
+                ? {...likesActuels}
+                : {};
+
+            if (likes[user.uid] === true) {
+                delete likes[user.uid];
+            } else {
+                likes[user.uid] = true;
+            }
+
+            return likes;
+        });
+    } catch (erreur) {
+        console.error("Mise à jour du J’aime TransPrix impossible :", erreur);
+        alert("Impossible de mettre à jour votre J’aime. Vérifiez votre connexion.");
+    } finally {
+        likeEnCoursTP = false;
+        boutonLikeTP.disabled = false;
+    }
+});
 const onlineCountEl = document.getElementById("visiteursEnLigne");
 const totalVisitsEl = document.getElementById("totalVisites");
 const SESSION_VISIT_KEY = "transprix_last_counted_visit_v2";
