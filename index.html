@@ -1545,12 +1545,17 @@ async function chargerDonneesVille(ville = villeActive) {
         if (!lienCSV) {
             statutEl.innerText = "🟢 " + cfg.nom + " : moteur d'estimation actif (" + listeQuartiers.length + " lieux)";
             statutEl.style.color = "#2ecc71";
+        
         } else if (nbTrajets > 0) {
             statutEl.innerText = "🟢 " + cfg.nom + " : BD connectée (" + nbTrajets + " tarifs, " + listeQuartiers.length + " lieux)";
+            statutEl.style.color = "#2ecc71";
+        } else if (cacheCSV && (dernierSyncCSVVilles[ville] || Number(localStorage.getItem(cleDateSync) || 0)) > 0) {
+            statutEl.innerText = "🟢 " + cfg.nom + " : BD synchronisée (0 tarif, " + listeQuartiers.length + " lieux)";
             statutEl.style.color = "#2ecc71";
         } else {
             statutEl.innerText = "🟡 " + cfg.nom + " : " + listeQuartiers.length + " lieux prêts";
             statutEl.style.color = "#f39c12";
+
         }
     };
     afficherStatutPret();
