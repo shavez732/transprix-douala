@@ -1568,6 +1568,7 @@ async function chargerDonneesVille(ville = villeActive) {
         dernierSyncCSVVilles[ville] = dernierSync;
     }
     if (synchronisationsCSVVilles[ville]) return synchronisationsCSVVilles[ville];
+        if (cacheCSV && Date.now() - dernierSync < DELAI_SYNC_CSV_TP) return;
 
     synchronisationsCSVVilles[ville] = (async () => {
         try {
