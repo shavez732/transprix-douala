@@ -1096,10 +1096,11 @@ button:focus:not(:focus-visible){outline:none}
             </button>
 
             <div id="statutPropositionLieu"></div>
-            <div id="confirmationPropositionLieu"></div>
         </form>
     </div>
 </details>
+<div id="confirmationPropositionLieu" role="status" aria-live="polite"
+     style="display:none; max-width:700px; margin:10px auto; padding:10px; border-radius:8px; font-size:12px; font-weight:600; text-align:center;"></div>
 
     <div class="suggestion-box" style="text-align: center;">
     <h3 style="font-size: 15px; margin: 0 0 6px 0; color: #2c3e50;">🤝 Soutenir TransPrix Cameroun</h3>
@@ -2692,6 +2693,7 @@ formulaireLieu.addEventListener("submit", async function(e) {
 
         const typeProposition = document.getElementById("modePropositionLieu").value;
         formulaireLieu.reset();
+        document.getElementById("blocPropositionLieu").open = false;
 
         confirmation.style.display = "block";
         confirmation.style.background = "#eafaf1";
@@ -3562,6 +3564,16 @@ if (modeMiseAJourTransPrix) {
     const latitude = paramsTransPrix.get("lat") || "";
     const longitude = paramsTransPrix.get("lon") || "";
     const idLieu = paramsTransPrix.get("id") || (ville + ":" + nom + ":" + latitude + ":" + longitude);
+
+    // Consommer la demande de mise à jour après avoir récupéré ses données :
+    // une actualisation ultérieure ne rouvrira pas automatiquement le formulaire.
+    ["mode", "ville", "lieu", "lat", "lon", "id"].forEach(cle => paramsTransPrix.delete(cle));
+    const nouvelleQueryTransPrix = paramsTransPrix.toString();
+    const nouvelleUrlTransPrix = window.location.pathname +
+        (nouvelleQueryTransPrix ? "?" + nouvelleQueryTransPrix : "") +
+        window.location.hash;
+    window.history.replaceState(window.history.state, document.title, nouvelleUrlTransPrix);
+
     const selectVille = document.getElementById("selectVille");
     const bloc = document.getElementById("blocPropositionLieu");
     if (selectVille && [...selectVille.options].some(option => option.value === ville)) {
@@ -3930,7 +3942,6 @@ const db = getDatabase(app);
 const onlineCountEl = document.getElementById("visiteursEnLigne");
 const totalVisitsEl = document.getElementById("totalVisites");
 const SESSION_VISIT_KEY = "transprix_last_counted_visit_v2";
-const TAB_CONNECTION_KEY = "transprix_presence_connection_v2";
 const VISIT_GAP_MS = 30 * 60 * 1000;
 
 function afficherNombre(element, value) {
@@ -3938,18 +3949,11 @@ function afficherNombre(element, value) {
 }
 
 function obtenirIdentifiantConnexionOnglet() {
-    const nouveauId = () => (crypto.randomUUID ? crypto.randomUUID() :
-        Date.now().toString(36) + Math.random().toString(36).slice(2));
-    try {
-        let id = sessionStorage.getItem(TAB_CONNECTION_KEY);
-        if (!id) {
-            id = nouveauId();
-            sessionStorage.setItem(TAB_CONNECTION_KEY, id);
-        }
-        return id;
-    } catch (_) {
-        return nouveauId();
-    }
+    // Un identifiant neuf par instance de page évite que deux onglets
+    // partagent accidentellement le même enregistrement de présence.
+    return (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function")
+        ? crypto.randomUUID()
+        : Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
 }
 
 async function demarrerCompteur() {
