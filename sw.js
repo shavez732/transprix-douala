@@ -1,5 +1,5 @@
 
-const CACHE_NAME = 'transprix-douala-v26';
+const CACHE_NAME = 'transprix-douala-v27';
 
 const ASSETS = [
   './',
@@ -39,29 +39,49 @@ const ASSETS = [
 const APP_SCOPE = new URL('./', self.location.href).pathname;
 const INDEX_URL = new URL('index.html', self.registration.scope).toString();
 
+// INSTALLATION : LE NOUVEAU CACHE DOIT ÊTRE COMPLET
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
-    const cache = await caches.open(CACHE_NAME);
+    let cache;
 
-    await Promise.all(ASSETS.map(async (asset) => {
-      try {
+    try {
+      cache = await caches.open(CACHE_NAME);
+
+      for (const asset of ASSETS) {
         const url = new URL(asset, self.registration.scope);
+
         const response = await fetch(new Request(url, {
           cache: 'reload'
         }));
 
-        if (response && response.ok) {
-          await cache.put(url, response);
+        if (!response || !response.ok) {
+          throw new Error(
+            'Téléchargement impossible : ' + asset
+          );
         }
-      } catch (error) {
-        console.warn('Fichier non mis en cache :', asset);
-      }
-    }));
 
-    await self.skipWaiting();
+        await cache.put(url, response);
+      }
+
+      // Le nouveau cache est complet : on peut prendre la relève.
+      await self.skipWaiting();
+
+    } catch (error) {
+      // Installation annulée : suppression du cache incomplet.
+      await caches.delete(CACHE_NAME);
+
+      console.error(
+        'Installation annulée : nouveau cache incomplet.',
+        error
+      );
+
+      // Le navigateur conserve l'ancien service worker actif.
+      throw error;
+    }
   })());
 });
 
+// ACTIVATION : NETTOYAGE APRÈS INSTALLATION RÉUSSIE
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
@@ -79,6 +99,7 @@ self.addEventListener('activate', (event) => {
   })());
 });
 
+// CHARGEMENT DES PAGES ET DES RESSOURCES
 self.addEventListener('fetch', (event) => {
   const request = event.request;
 
@@ -106,6 +127,7 @@ self.addEventListener('fetch', (event) => {
         }
 
         return response;
+
       } catch (error) {
         const cached = await cache.match(request, {
           ignoreSearch: true
@@ -154,6 +176,7 @@ self.addEventListener('fetch', (event) => {
       }
 
       return response;
+
     } catch (error) {
       return new Response(
         'Ressource indisponible hors connexion.',
