@@ -1562,7 +1562,6 @@ async function chargerDonneesVille(ville = villeActive) {
         try { dernierSync = Number(localStorage.getItem(cleDateSync) || 0); } catch(e) {}
         dernierSyncCSVVilles[ville] = dernierSync;
     }
-    if (cacheCSV && Date.now() - dernierSync < DELAI_SYNC_CSV_TP) return;
     if (synchronisationsCSVVilles[ville]) return synchronisationsCSVVilles[ville];
 
     synchronisationsCSVVilles[ville] = (async () => {
