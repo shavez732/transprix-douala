@@ -1067,7 +1067,9 @@ button:focus:not(:focus-visible){outline:none}
                    name="longitude"
                    placeholder="Ex : 9.688500">
 
-        
+            <div id="avertissementDoublonLieu" role="status" aria-live="polite"
+                 style="display:none; margin:8px 0 12px; padding:10px 12px; border-radius:7px; font-size:12px; line-height:1.5; background:#fff7e8; border-left:4px solid #e67e22; color:#805000;"></div>
+
 <label for="mapsNouveauLieu">Lien d'une carte ou d'un lieu</label>
 <input type="url" id="mapsNouveauLieu"
        name="lien_carte"
@@ -2362,6 +2364,7 @@ const boutonAnalyserLien = document.getElementById("btnAnalyserLienLieu");
 const champSourceCarte = document.getElementById("sourceCarteNouveauLieu");
 
 let analyseLienEnCours = false;
+let sequenceAnalyseLienTP = 0;
 
 
 async function analyserLienCarteLieu() {
@@ -2458,6 +2461,8 @@ async function analyserLienCarteLieu() {
     }
 
     analyseLienEnCours = true;
+    const sequenceAnalyse = ++sequenceAnalyseLienTP;
+    const lienAnalyse = lien;
     boutonAnalyserLien.disabled = true;
     boutonAnalyserLien.textContent = "⏳ Résolution du lien...";
 
@@ -2497,6 +2502,12 @@ async function analyserLienCarteLieu() {
 
         const donnees = await reponse.json();
 
+        // Si le lien a changé ou si le panneau a été fermé pendant l'attente,
+        // ignorer intégralement la réponse devenue obsolète.
+        if (sequenceAnalyse !== sequenceAnalyseLienTP ||
+            champLienCarte.value.trim() !== lienAnalyse ||
+            !document.getElementById("blocPropositionLieu").open) return;
+
         if (!donnees || donnees.error) {
             throw new Error(
                 donnees?.error || "Le service n'a fourni aucun résultat exploitable."
@@ -2534,6 +2545,7 @@ async function analyserLienCarteLieu() {
         champLat.value = lat;
         champLon.value = lon;
         champSourceCarte.value = source;
+        programmerVerificationDoublonLieuTP();
 
         statut.style.display = "block";
         statut.style.background = "#eafaf1";
@@ -2547,7 +2559,8 @@ async function analyserLienCarteLieu() {
             " — Les trois informations proviennent du même résultat de résolution.";
 
     } catch (erreur) {
-        // En cas d'échec, aucun ancien résultat ne doit subsister.
+        // Une erreur tardive ne doit jamais effacer les données d'un lien plus récent.
+        if (sequenceAnalyse !== sequenceAnalyseLienTP) return;
         champNom.value = "";
         champLat.value = "";
         champLon.value = "";
@@ -2567,6 +2580,29 @@ async function analyserLienCarteLieu() {
     }
 }
 
+// Modifier le lien invalide immédiatement l'ancien résultat GPS.
+champLienCarte.addEventListener("input", function() {
+    sequenceAnalyseLienTP++;
+    document.getElementById("nomNouveauLieu").value = "";
+    document.getElementById("latitudeNouveauLieu").value = "";
+    document.getElementById("longitudeNouveauLieu").value = "";
+    champSourceCarte.value = "";
+    const statut = document.getElementById("statutPropositionLieu");
+    statut.style.display = "none";
+    if (typeof programmerVerificationDoublonLieuTP === "function") {
+        programmerVerificationDoublonLieuTP();
+    }
+});
+
+// Fermer le panneau invalide toute résolution encore en attente.
+document.getElementById("blocPropositionLieu").addEventListener("toggle", function() {
+    if (!this.open) {
+        sequenceAnalyseLienTP++;
+        if (analyseLienEnCours) {
+            document.getElementById("statutPropositionLieu").style.display = "none";
+        }
+    }
+});
 
 boutonAnalyserLien.addEventListener("click", analyserLienCarteLieu);
 
@@ -2608,37 +2644,139 @@ function distanceMetresTP(lat1,lon1,lat2,lon2) {
     return 6371000 * 2 * Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
 }
 
-async function verifierDoublonLieuTP() {
+async function analyserDoublonsLieuTP() {
     const villeChoisie = document.getElementById("villeNouveauLieu").value;
+    const nomSaisi = document.getElementById("nomNouveauLieu").value.trim();
+    const latitudeSaisie = document.getElementById("latitudeNouveauLieu").value.trim();
+    const longitudeSaisie = document.getElementById("longitudeNouveauLieu").value.trim();
+    const lat = Number(latitudeSaisie);
+    const lon = Number(longitudeSaisie);
+    const mode = document.getElementById("modePropositionLieu").value;
+    const ancienNom = normaliser(document.getElementById("ancienNomLieu").value)
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+    const ancienneLat = Number(document.getElementById("ancienneLatitudeLieu").value);
+    const ancienneLon = Number(document.getElementById("ancienneLongitudeLieu").value);
+
+    if (!villeChoisie || !nomSaisi || !latitudeSaisie || !longitudeSaisie ||
+        !Number.isFinite(lat) || !Number.isFinite(lon) ||
+        Math.abs(lat) > 90 || Math.abs(lon) > 180) {
+        return {niveau:"incomplet", messages:[]};
+    }
+
     const slug = Object.keys(villeFichiers).find(cle =>
         normaliser(villesConfig[cle]?.nom || cle) === normaliser(villeChoisie) || cle === villeChoisie
     );
-    if (!slug) return null;
+    if (!slug) return {niveau:"indisponible", messages:["La base locale de cette ville n'a pas pu être identifiée. Vous pourrez quand même envoyer votre proposition."]};
+
     const config = await chargerScriptVille(slug);
-    const lieux = extraireCoordonneesBaseTP(config.lieux);
-    if (!lieux.length) return null;
-    const lat = Number(document.getElementById("latitudeNouveauLieu").value);
-    const lon = Number(document.getElementById("longitudeNouveauLieu").value);
-    if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
-    const mode = document.getElementById("modePropositionLieu").value;
-    const ancienNom = normaliser(document.getElementById("ancienNomLieu").value);
-    const ancienneLat = Number(document.getElementById("ancienneLatitudeLieu").value);
-    const ancienneLon = Number(document.getElementById("ancienneLongitudeLieu").value);
-    return lieux.find(lieu => {
-        if (mode === "mise_a_jour" && normaliser(lieu.name) === ancienNom &&
+    const lieux = extraireCoordonneesBaseTP(config?.lieux);
+    if (!lieux.length) return {niveau:"indisponible", messages:["La vérification des lieux existants n'a pas abouti. Vous pourrez quand même envoyer votre proposition."]};
+
+    const nomNormalise = normaliser(nomSaisi).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+    const candidats = [];
+
+    lieux.forEach(lieu => {
+        const nomBase = normaliser(lieu.name).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+        const distance = distanceMetresTP(lat, lon, lieu.lat, lieu.lon);
+
+        // En mode mise à jour, ne pas comparer le lieu avec sa propre ancienne position.
+        const estLieuOrigine = mode === "mise_a_jour" &&
+            nomBase === ancienNom &&
             Number.isFinite(ancienneLat) && Number.isFinite(ancienneLon) &&
-            distanceMetresTP(lieu.lat,lieu.lon,ancienneLat,ancienneLon) <= 3) return false;
-        return distanceMetresTP(lat,lon,lieu.lat,lieu.lon) <= 30;
-    }) || null;
+            distanceMetresTP(lieu.lat, lieu.lon, ancienneLat, ancienneLon) <= 3;
+        if (estLieuOrigine) return;
+
+        candidats.push({name:lieu.name, distance, memeNom:!!nomNormalise && nomBase === nomNormalise});
+    });
+
+    const messages = [];
+    const doublonTresProbable = candidats
+        .filter(x => x.memeNom && x.distance <= 10)
+        .sort((a,b) => a.distance-b.distance)[0];
+    const proche = candidats
+        .filter(x => x.distance <= 30)
+        .sort((a,b) => a.distance-b.distance)[0];
+    const memeNomAilleurs = candidats
+        .filter(x => x.memeNom && x.distance > 30)
+        .sort((a,b) => a.distance-b.distance)[0];
+
+    if (doublonTresProbable) {
+        messages.push("⚠️ Doublon très probable : « " + doublonTresProbable.name + " » existe déjà à environ " + Math.round(doublonTresProbable.distance) + " m. Vérifiez le nom et le point GPS.");
+    } else if (proche) {
+        messages.push("📍 Un lieu (« " + proche.name + " ») se trouve à environ " + Math.round(proche.distance) + " m. Deux bâtiments peuvent être proches : vérifiez simplement que vos coordonnées désignent bien un lieu distinct.");
+    }
+
+    if (memeNomAilleurs) {
+        messages.push("🔎 Un lieu portant le même nom (« " + memeNomAilleurs.name + " ») existe aussi à environ " + Math.round(memeNomAilleurs.distance) + " m. Vérifiez qu'il ne s'agit pas d'un doublon éloigné.");
+    }
+
+    if (!messages.length) messages.push("✅ Aucun doublon évident détecté dans la base locale. Vérifiez tout de même le point GPS avant l'envoi.");
+    return {niveau: doublonTresProbable || proche || memeNomAilleurs ? "attention" : "ok", messages};
 }
+
+const zoneAvertissementDoublonTP = document.getElementById("avertissementDoublonLieu");
+let sequenceVerificationDoublonTP = 0;
+let minuterieVerificationDoublonTP = null;
+
+function afficherAvertissementDoublonTP(resultat) {
+    if (!zoneAvertissementDoublonTP) return;
+    if (!resultat || resultat.niveau === "incomplet") {
+        zoneAvertissementDoublonTP.style.display = "none";
+        zoneAvertissementDoublonTP.textContent = "";
+        return;
+    }
+    zoneAvertissementDoublonTP.style.display = "block";
+    zoneAvertissementDoublonTP.style.background = resultat.niveau === "ok" ? "#eafaf1" : "#fff7e8";
+    zoneAvertissementDoublonTP.style.borderLeftColor = resultat.niveau === "ok" ? "#27ae60" : "#e67e22";
+    zoneAvertissementDoublonTP.style.color = resultat.niveau === "ok" ? "#1e8449" : "#805000";
+    zoneAvertissementDoublonTP.textContent = resultat.messages.join(" ");
+}
+
+async function actualiserAvertissementDoublonLieuTP() {
+    const sequence = ++sequenceVerificationDoublonTP;
+    try {
+        const resultat = await analyserDoublonsLieuTP();
+        if (sequence === sequenceVerificationDoublonTP) afficherAvertissementDoublonTP(resultat);
+    } catch (erreur) {
+        console.warn("Vérification indicative des doublons indisponible :", erreur);
+        if (sequence === sequenceVerificationDoublonTP) {
+            afficherAvertissementDoublonTP({niveau:"indisponible",messages:["⚠️ Vérification momentanément indisponible. Votre proposition pourra quand même être envoyée."]});
+        }
+    }
+}
+
+function programmerVerificationDoublonLieuTP() {
+    clearTimeout(minuterieVerificationDoublonTP);
+    minuterieVerificationDoublonTP = setTimeout(actualiserAvertissementDoublonLieuTP, 350);
+}
+
+[
+    "nomNouveauLieu", "villeNouveauLieu", "latitudeNouveauLieu",
+    "longitudeNouveauLieu", "modePropositionLieu"
+].forEach(id => {
+    const champ = document.getElementById(id);
+    if (champ) {
+        champ.addEventListener("input", programmerVerificationDoublonLieuTP);
+        champ.addEventListener("change", programmerVerificationDoublonLieuTP);
+    }
+});
+
+// Actualiser aussi l'avertissement après récupération automatique des coordonnées d'une carte.
+const champsCoordonneesLieuTP = ["nomNouveauLieu", "latitudeNouveauLieu", "longitudeNouveauLieu"];
+champsCoordonneesLieuTP.forEach(id => {
+    const champ = document.getElementById(id);
+    if (champ) champ.addEventListener("change", programmerVerificationDoublonLieuTP);
+});
+
+let envoiPropositionLieuEnCours = false;
 
 formulaireLieu.addEventListener("submit", async function(e) {
     e.preventDefault();
+    if (envoiPropositionLieuEnCours) return;
 
     const bouton = document.getElementById("btnEnvoyerPropositionLieu");
     const statut = document.getElementById("statutPropositionLieu");
     const confirmation = document.getElementById("confirmationPropositionLieu");
-
     const latitude = document.getElementById("latitudeNouveauLieu").value.trim();
     const longitude = document.getElementById("longitudeNouveauLieu").value.trim();
     const lienMaps = document.getElementById("mapsNouveauLieu").value.trim();
@@ -2663,37 +2801,36 @@ formulaireLieu.addEventListener("submit", async function(e) {
         return;
     }
 
-    try {
-        const doublon = await verifierDoublonLieuTP();
-        if (doublon) {
-            statut.style.display = "block";
-            statut.style.background = "#fff4e5";
-            statut.style.color = "#9a6700";
-            statut.textContent = "⚠️ Lieu déjà présent dans la base de cette ville : " + doublon.name + ". Vérifiez les coordonnées avant de proposer ce lieu.";
-            return;
-        }
-    } catch (verificationErreur) {
-        console.warn("Vérification des doublons indisponible :",verificationErreur);
-        // Une indisponibilité du contrôle local ne doit pas empêcher une proposition valide.
-    }
-
+    // Verrou immédiat : bloque les doubles clics et les soumissions répétées au clavier.
+    envoiPropositionLieuEnCours = true;
     bouton.disabled = true;
-    bouton.textContent = "⏳ Envoi en cours...";
+    bouton.textContent = "⏳ Vérification et envoi...";
 
     try {
+        try {
+            const resultatDoublons = await analyserDoublonsLieuTP();
+            afficherAvertissementDoublonTP(resultatDoublons);
+            // Le contrôle est indicatif : un avertissement ne bloque jamais l'envoi.
+        } catch (verificationErreur) {
+            console.warn("Vérification indicative des doublons indisponible :", verificationErreur);
+            afficherAvertissementDoublonTP({niveau:"indisponible",messages:["⚠️ Vérification momentanément indisponible. Votre proposition sera tout de même transmise."]});
+        }
+
+        bouton.textContent = "⏳ Envoi en cours...";
         const reponse = await fetch("https://formspree.io/f/mbgyrdvw", {
             method: "POST",
             body: new FormData(formulaireLieu),
             headers: { "Accept": "application/json" }
         });
 
-        if (!reponse.ok) {
-            throw new Error("Échec de l'envoi");
-        }
+        if (!reponse.ok) throw new Error("Échec de l'envoi");
 
         const typeProposition = document.getElementById("modePropositionLieu").value;
         formulaireLieu.reset();
         document.getElementById("blocPropositionLieu").open = false;
+        sequenceAnalyseLienTP++;
+        sequenceVerificationDoublonTP++;
+        afficherAvertissementDoublonTP({niveau:"incomplet",messages:[]});
 
         confirmation.style.display = "block";
         confirmation.style.background = "#eafaf1";
@@ -2707,10 +2844,11 @@ formulaireLieu.addEventListener("submit", async function(e) {
         statut.style.background = "#fdecea";
         statut.style.color = "#c0392b";
         statut.textContent = "❌ Envoi impossible. Vérifiez votre connexion et réessayez. Vos informations sont conservées.";
+    } finally {
+        envoiPropositionLieuEnCours = false;
+        bouton.disabled = false;
+        bouton.textContent = "Envoyer le lieu";
     }
-
-    bouton.disabled = false;
-    bouton.textContent = "Envoyer le lieu";
 });
 
 document.getElementById("formSuggestion").addEventListener("submit", async function(e) {
@@ -3565,18 +3703,18 @@ if (modeMiseAJourTransPrix) {
     const longitude = paramsTransPrix.get("lon") || "";
     const idLieu = paramsTransPrix.get("id") || (ville + ":" + nom + ":" + latitude + ":" + longitude);
 
-    // Consommer la demande de mise à jour après avoir récupéré ses données :
-    // une actualisation ultérieure ne rouvrira pas automatiquement le formulaire.
-    ["mode", "ville", "lieu", "lat", "lon", "id"].forEach(cle => paramsTransPrix.delete(cle));
-    const nouvelleQueryTransPrix = paramsTransPrix.toString();
-    const nouvelleUrlTransPrix = window.location.pathname +
-        (nouvelleQueryTransPrix ? "?" + nouvelleQueryTransPrix : "") +
-        window.location.hash;
-    window.history.replaceState(window.history.state, document.title, nouvelleUrlTransPrix);
-
     const selectVille = document.getElementById("selectVille");
     const bloc = document.getElementById("blocPropositionLieu");
     if (selectVille && [...selectVille.options].some(option => option.value === ville)) {
+        // Consommer uniquement une demande valide : le formulaire s'ouvre une fois,
+        // puis une actualisation ultérieure le laisse fermé comme prévu.
+        ["mode", "ville", "lieu", "lat", "lon", "id"].forEach(cle => paramsTransPrix.delete(cle));
+        const nouvelleQueryTransPrix = paramsTransPrix.toString();
+        const nouvelleUrlTransPrix = window.location.pathname +
+            (nouvelleQueryTransPrix ? "?" + nouvelleQueryTransPrix : "") +
+            window.location.hash;
+        window.history.replaceState(window.history.state, document.title, nouvelleUrlTransPrix);
+
         villeActive = ville;
         selectVille.value = ville;
         try { sessionStorage.setItem(CLE_VILLE_ACTIVE_TP, ville); localStorage.setItem(CLE_VILLE_ACTIVE_TP, ville); } catch (e) {}
