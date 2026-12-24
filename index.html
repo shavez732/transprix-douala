@@ -1139,10 +1139,10 @@ button:focus:not(:focus-visible){outline:none}
     
 <div style="text-align: right; margin-top: 16px; margin-right: 12px; font-size: 12px; line-height: 1.7;">
     <div style="color: #2471A3; font-style: italic;">
-        👁 Visites totales : <strong id="totalVisites">—</strong>
+        👁 Visites totales : <strong id="totalVisites" aria-live="polite">0</strong>
     </div>
     <div style="color: #16834A; font-style: italic;">
-        ● En ligne : <strong id="visiteursEnLigne">—</strong>
+        ● Visiteurs en ligne : <strong id="visiteursEnLigne" aria-live="polite">0</strong>
     </div>
 </div>
     
@@ -1270,7 +1270,7 @@ button:focus:not(:focus-visible){outline:none}
       <p>L’utilisateur s’engage à fournir des informations exactes, à ne pas transmettre de contenu frauduleux, illicite, diffamatoire ou portant atteinte aux droits d’autrui, et à ne pas tenter de perturber le fonctionnement du service. Les propositions de tarifs et de lieux sont soumises à vérification ; leur envoi ne garantit pas leur publication. TransPrix peut corriger, différer ou retirer un contenu manifestement erroné ou abusif.</p>
       <h3 id="politiqueConfidentialite">Politique de confidentialité</h3>
       <p>Les formulaires peuvent transmettre les informations saisies à leurs prestataires techniques de traitement (notamment Formspree et les services Google déjà utilisés par le site) afin de recevoir les messages et propositions. Le compteur de fréquentation utilise Firebase pour les statistiques de visites et de présence. Évitez de transmettre des données sensibles. Les informations ne doivent être utilisées que pour le fonctionnement, la sécurité, la modération et l’amélioration de TransPrix.</p>
-      <p>Les futures fonctions de compte membre, de récompenses et de suivi des dons ne seront activées qu’après mise en place d’une base sécurisée et de règles d’accès appropriées. Les identifiants de connexion ne seront pas affichés publiquement. Les demandes relatives aux données personnelles peuvent être adressées via le contact TransPrix.</p>
+      <p>La connexion membre utilise Firebase Authentication avec un lien envoyé par e-mail, sans mot de passe. Les profils sont stockés dans Firebase Realtime Database et protégés par des règles limitant l’accès à leur propriétaire. Les identifiants de connexion ne sont pas affichés publiquement. Les demandes relatives aux données personnelles peuvent être adressées via le contact TransPrix.</p>
       <p>Le service vise notamment à tenir compte du cadre camerounais applicable, dont la loi n° 2010/012 du 21 décembre 2010 relative à la cybersécurité et à la cybercriminalité et la loi n° 2011/012 du 6 mai 2011 portant protection du consommateur, ainsi que des règles impératives éventuellement applicables selon le pays de l’utilisateur. Ce texte informatif ne remplace pas une validation juridique professionnelle.</p>
       <p><strong>Propriété intellectuelle :</strong> sauf mention contraire, les éléments originaux de présentation et de marque de TransPrix sont protégés. Les données cartographiques et services tiers restent soumis à leurs propres licences et conditions.</p></div>
   </section>
@@ -2746,7 +2746,17 @@ async function actualiserAvertissementDoublonLieuTP() {
 }
 
 function programmerVerificationDoublonLieuTP() {
+    // Invalide immédiatement toute vérification précédente devenue obsolète.
+    sequenceVerificationDoublonTP++;
     clearTimeout(minuterieVerificationDoublonTP);
+
+    // L'ancien avertissement ne correspond peut-être plus aux champs modifiés.
+    if (zoneAvertissementDoublonTP) {
+        zoneAvertissementDoublonTP.style.display = "none";
+        zoneAvertissementDoublonTP.textContent = "";
+    }
+
+    // Attend 350 ms après la dernière modification avant de relancer le contrôle.
     minuterieVerificationDoublonTP = setTimeout(actualiserAvertissementDoublonLieuTP, 350);
 }
 
@@ -2805,6 +2815,10 @@ formulaireLieu.addEventListener("submit", async function(e) {
     envoiPropositionLieuEnCours = true;
     bouton.disabled = true;
     bouton.textContent = "⏳ Vérification et envoi...";
+
+    // Annule le contrôle différé : l'envoi lance sa propre vérification immédiate.
+    clearTimeout(minuterieVerificationDoublonTP);
+    sequenceVerificationDoublonTP++;
 
     try {
         try {
@@ -3263,7 +3277,7 @@ const traductionsTP = {
     "Politique de confidentialité": "Privacy policy",
     "L’utilisateur s’engage à fournir des informations exactes, à ne pas transmettre de contenu frauduleux, illicite, diffamatoire ou portant atteinte aux droits d’autrui, et à ne pas tenter de perturber le fonctionnement du service. Les propositions de tarifs et de lieux sont soumises à vérification ; leur envoi ne garantit pas leur publication. TransPrix peut corriger, différer ou retirer un contenu manifestement erroné ou abusif.": "Users agree to provide accurate information, not to submit fraudulent, unlawful, defamatory or rights-infringing content, and not to disrupt the service. Fare and place submissions are subject to review; submission does not guarantee publication. TransPrix may correct, delay or remove clearly inaccurate or abusive content.",
     "Les formulaires peuvent transmettre les informations saisies à leurs prestataires techniques de traitement (notamment Formspree et les services Google déjà utilisés par le site) afin de recevoir les messages et propositions. Le compteur de fréquentation utilise Firebase pour les statistiques de visites et de présence. Évitez de transmettre des données sensibles. Les informations ne doivent être utilisées que pour le fonctionnement, la sécurité, la modération et l’amélioration de TransPrix.": "Forms may transmit submitted information to technical processing providers (including Formspree and Google services already used by the site) to receive messages and submissions. The visitor counter uses Firebase for visit and presence statistics. Do not submit sensitive data. Information should only be used to operate, secure, moderate and improve TransPrix.",
-    "Les futures fonctions de compte membre, de récompenses et de suivi des dons ne seront activées qu’après mise en place d’une base sécurisée et de règles d’accès appropriées. Les identifiants de connexion ne seront pas affichés publiquement. Les demandes relatives aux données personnelles peuvent être adressées via le contact TransPrix.": "Future member accounts, rewards and donation tracking will only be activated after a secure database and appropriate access rules are in place. Login credentials will not be displayed publicly. Requests concerning personal data may be sent through TransPrix contact channels.",
+    "La connexion membre utilise Firebase Authentication avec un lien envoyé par e-mail, sans mot de passe. Les profils sont stockés dans Firebase Realtime Database et protégés par des règles limitant l’accès à leur propriétaire. Les identifiants de connexion ne sont pas affichés publiquement. Les demandes relatives aux données personnelles peuvent être adressées via le contact TransPrix.": "Member sign-in uses Firebase Authentication with an email link and no password. Profiles are stored in Firebase Realtime Database and protected by rules that restrict access to their owner. Login credentials are not displayed publicly. Requests concerning personal data may be sent through TransPrix contact channels.",
     "sauf mention contraire, les éléments originaux de présentation et de marque de TransPrix sont protégés. Les données cartographiques et services tiers restent soumis à leurs propres licences et conditions.": "unless otherwise stated, TransPrix's original presentation and brand elements are protected. Map data and third-party services remain subject to their own licences and terms.",
     "Les contenus, estimations et informations cartographiques sont fournis à titre informatif. TransPrix ne garantit pas qu’un tarif estimé corresponde au prix finalement convenu avec un conducteur. Les utilisateurs doivent vérifier les informations sur le terrain.": "Content, estimates and map information are provided for informational purposes. TransPrix does not guarantee that an estimated fare will match the price ultimately agreed with a driver. Users should verify information on the ground.",
     "Propriété intellectuelle :": "Intellectual property:",
@@ -3279,14 +3293,37 @@ const traductionsTP = {
     "Ville": "City",
     "Pays": "Country",
     "Cameroun": "Cameroon",
-    "Mot de passe": "Password",
-    "L’inscription sera activée après branchement du service sécurisé d’authentification. Aucun mot de passe n’est enregistré par cette version de l’interface.": "Registration will be enabled once the secure authentication service is connected. This interface version does not store passwords.",
+    "Un lien de confirmation et de connexion sera envoyé à votre adresse e-mail. Aucun mot de passe n’est nécessaire.": "A confirmation and sign-in link will be sent to your email address. No password is required.",
+    "Nous vous enverrons un lien sécurisé par e-mail. Aucun mot de passe n’est nécessaire.": "We will email you a secure sign-in link. No password is required.",
+    "Envoyer le lien de connexion": "Send sign-in link",
+    "Consultez votre boîte e-mail.": "Check your email inbox.",
+    "Un lien sécurisé de connexion vient de vous être envoyé. Ouvrez-le sur cet appareil pour accéder à votre espace TransPrix.": "A secure sign-in link has been sent. Open it on this device to access your TransPrix account.",
+    "Un lien de confirmation et de connexion vient d’être envoyé à l’adresse indiquée. Ouvrez ce message sur cet appareil pour terminer la création du compte.": "A confirmation and sign-in link has been sent to the address provided. Open the message on this device to finish creating your account.",
+    "Si le message n’apparaît pas, vérifiez également les courriers indésirables.": "If the message does not appear, also check your spam folder.",
+    "Renvoyer un lien": "Resend link",
+    "Modifier mon profil": "Edit my profile",
+    "Enregistrer mon profil": "Save my profile",
+    "Votre profil a été mis à jour.": "Your profile has been updated.",
+    "Contributions": "Contributions",
+    "Révisions": "Reviews",
+    "Points": "Points",
+    "Membre actif": "Active member",
+    "Vos propositions": "Your submissions",
+    "Vos corrections": "Your corrections",
+    "Votre progression": "Your progress",
+    "Votre statut": "Your status",
+    "La déconnexion n’a pas abouti. Réessayez.": "Sign-out failed. Please try again.",
+    "L’adresse e-mail saisie n’est pas valide.": "The email address entered is not valid.",
+    "Veuillez saisir votre adresse e-mail.": "Please enter your email address.",
+    "Trop de tentatives. Attendez quelques minutes avant de réessayer.": "Too many attempts. Wait a few minutes before trying again.",
+    "Ce lien a expiré. Demandez un nouveau lien de connexion.": "This link has expired. Request a new sign-in link.",
+    "Ce lien est invalide ou a déjà été utilisé. Demandez un nouveau lien.": "This link is invalid or has already been used. Request a new link.",
+    "L’adresse du site n’est pas autorisée dans Firebase Authentication.": "This website address is not authorized in Firebase Authentication.",
+    "Connexion réseau impossible. Vérifiez votre accès à Internet.": "Network connection failed. Check your internet access.",
+    "Firebase a refusé l’accès à la base. Les règles de sécurité doivent être mises à jour.": "Firebase denied database access. The security rules must be updated.",
+    "Vous devez d’abord confirmer votre adresse e-mail.": "You must verify your email address first.",
+    "Veuillez remplir le nom, la ville et le pays.": "Please fill in your name, city and country.",
     "Créer mon compte": "Create my account",
-    "Confirmer le mot de passe": "Confirm password",
-    "Les deux mots de passe ne correspondent pas.": "The passwords do not match.",
-    "La création du compte et l’envoi du code de vérification numérique par e-mail nécessitent encore le service sécurisé côté serveur. Aucun compte ne sera créé tant que ce service n’est pas relié.": "Account creation and delivery of the numeric email verification code still require the secure server-side service. No account will be created until that service is connected.",
-    "Le formulaire est vérifié, mais la création du compte et l’envoi du code numérique nécessitent le service sécurisé côté serveur.": "The form has been checked, but account creation and delivery of the numeric code require the secure server-side service.",
-    "La connexion nécessite encore le service sécurisé d’authentification.": "The secure authentication service is still required for login.",
     "✅ Merci ! Votre proposition de mise à jour de localisation a bien été envoyée.": "✅ Thank you! Your location update suggestion has been sent successfully.",
     "✅ Merci ! Votre proposition de nouveau lieu a bien été envoyée.": "✅ Thank you! Your new place suggestion has been sent successfully.",
     "Type de proposition": "Submission type",
@@ -3382,7 +3419,7 @@ const traductionsTP = {
     "Email :": "Email:",
     "Facebook : Bientôt disponible": "Facebook: Coming soon",
     "👁 Visites totales :": "👁 Total visits:",
-    "● En ligne :": "● Online:",
+    "● Visiteurs en ligne :": "● Visitors online:",
     "👆 Toucher pour afficher": "👆 Tap to reveal",
     "🔒 Toucher pour masquer": "🔒 Tap to hide",
 
@@ -3859,7 +3896,7 @@ document.addEventListener("keydown", event => {
   }
 });
 
-// Interface prête à être reliée à l'API d'authentification (aucun mot de passe n'est stocké localement).
+// Gestion du compte membre : l’authentification réelle est assurée par Firebase.
 let utilisateurTransPrix = null;
 function actualiserEtatCompte() {
   const connecte = Boolean(utilisateurTransPrix);
@@ -3870,50 +3907,87 @@ function actualiserEtatCompte() {
   document.getElementById("memberMenuIdentity").textContent = connecte ? "Connecté : " + utilisateurTransPrix.name : "";
 }
 function definirUtilisateurTransPrix(profil) {
-  utilisateurTransPrix = profil ? {name: profil.name || profil.displayName || profil.email || "Membre TransPrix", email: profil.email || ""} : null;
+  utilisateurTransPrix = profil ? {name: profil.name || profil.displayName || profil.email || "Membre TransPrix", email: profil.email || "", city: profil.city || "", country: profil.country || "Cameroun"} : null;
   actualiserEtatCompte();
 }
-function deconnecterMembre() {
-  definirUtilisateurTransPrix(null);
-  ouvrirModalCompte("login");
-  fermerMenu();
+async function deconnecterMembre() {
+  try {
+    if (window.transprixAuth) await window.transprixAuth.signOut();
+    fermerMenu();
+    ouvrirModalCompte("login");
+  } catch (erreur) {
+    afficherNoticeCompte("La déconnexion n’a pas abouti. Réessayez.");
+  }
+}
+function afficherNoticeCompte(message) {
+  const corps = document.getElementById("accountModalBody");
+  if (!corps) return;
+  let note = document.getElementById("accountApiNotice");
+  if (!note) {
+    note = document.createElement("p");
+    note.id = "accountApiNotice";
+    note.className = "modal-hint";
+    corps.appendChild(note);
+  }
+  note.textContent = message;
+}
+function echapperHTMLTP(valeur) {
+  return String(valeur || "").replace(/[&<>"']/g, caractere => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[caractere]));
 }
 function ouvrirModalCompte(mode) {
   const titre = document.getElementById("accountModalTitle");
   const corps = document.getElementById("accountModalBody");
   if (mode === "register") {
     titre.textContent = "Créer un compte TransPrix";
-    corps.innerHTML = `<form class="modal-form" onsubmit="soumettreCompte(event,'register')"><p>Rejoignez TransPrix pour retrouver vos propositions, vos points et votre espace membre.</p><label for="compteNom">Nom complet</label><input id="compteNom" name="name" autocomplete="name" required><label for="compteEmail">Adresse e-mail</label><input id="compteEmail" name="email" type="email" autocomplete="email" required><label for="compteVille">Ville</label><input id="compteVille" name="city" autocomplete="address-level2" placeholder="Ex. : Douala"><label for="comptePays">Pays</label><input id="comptePays" name="country" value="Cameroun"><label for="compteMotDePasse">Mot de passe</label><input id="compteMotDePasse" name="password" type="password" autocomplete="new-password" minlength="8" required><label for="compteMotDePasseConfirmation">Confirmer le mot de passe</label><input id="compteMotDePasseConfirmation" name="password_confirmation" type="password" autocomplete="new-password" minlength="8" required><p class="modal-hint">La création du compte et l’envoi du code de vérification numérique par e-mail nécessitent encore le service sécurisé côté serveur. Aucun compte ne sera créé tant que ce service n’est pas relié.</p><button type="submit">Créer mon compte</button><p>Déjà membre ? <a href="#" onclick="ouvrirModalCompte('login');return false;">Se connecter</a></p></form>`;
-  } else if (mode === "profile" || mode === "dashboard") {
-    titre.textContent = mode === "profile" ? "Mon profil" : "Mon tableau de bord";
-    corps.innerHTML = `<div class="modal-form"><p>${utilisateurTransPrix ? "Bienvenue " + utilisateurTransPrix.name + "." : "Connectez-vous pour accéder à votre espace."}</p><p class="modal-hint">Le profil, les propositions, les points et les récompenses seront alimentés par l’API membre lors de son intégration.</p></div>`;
+    corps.innerHTML = `<form class="modal-form" onsubmit="soumettreCompte(event,'register')"><p>Rejoignez TransPrix pour retrouver vos propositions, vos points et votre espace membre.</p><label for="compteNom">Nom complet</label><input id="compteNom" name="name" autocomplete="name" required><label for="compteEmail">Adresse e-mail</label><input id="compteEmail" name="email" type="email" autocomplete="email" required><label for="compteVille">Ville</label><input id="compteVille" name="city" autocomplete="address-level2" placeholder="Ex. : Douala" required><label for="comptePays">Pays</label><input id="comptePays" name="country" value="Cameroun" autocomplete="country-name" required><p class="modal-hint">Un lien de confirmation et de connexion sera envoyé à votre adresse e-mail. Aucun mot de passe n’est nécessaire.</p><button type="submit">Créer mon compte</button><p>Déjà membre ? <a href="#" onclick="ouvrirModalCompte('login');return false;">Se connecter</a></p></form>`;
+  } else if (mode === "profile") {
+    titre.textContent = "Mon profil";
+    const profil = utilisateurTransPrix || {};
+    corps.innerHTML = `<form class="modal-form" onsubmit="soumettreCompte(event,'profile')"><p>Modifiez les informations de votre profil TransPrix.</p><label for="profilNom">Nom complet</label><input id="profilNom" name="name" autocomplete="name" value="${echapperHTMLTP(profil.name || "")}" required><label for="profilEmail">Adresse e-mail</label><input id="profilEmail" name="email" type="email" value="${echapperHTMLTP(profil.email || "")}" readonly><label for="profilVille">Ville</label><input id="profilVille" name="city" value="${echapperHTMLTP(profil.city || "")}" required><label for="profilPays">Pays</label><input id="profilPays" name="country" value="${echapperHTMLTP(profil.country || "Cameroun")}" required><button type="submit">Enregistrer mon profil</button></form>`;
+  } else if (mode === "dashboard") {
+    titre.textContent = "Mon tableau de bord";
+    corps.innerHTML = `<div class="modal-form"><p>Bienvenue ${echapperHTMLTP(utilisateurTransPrix ? utilisateurTransPrix.name : "")}. Voici votre espace membre TransPrix.</p><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"><div class="modal-hint"><strong>Contributions</strong><br>Vos propositions</div><div class="modal-hint"><strong>Révisions</strong><br>Vos corrections</div><div class="modal-hint"><strong>Points</strong><br>Votre progression</div><div class="modal-hint"><strong>Membre actif</strong><br>Votre statut</div></div><button type="button" onclick="ouvrirModalCompte('profile')">Modifier mon profil</button></div>`;
   } else {
     titre.textContent = "Se connecter à TransPrix";
-    corps.innerHTML = `<form class="modal-form" onsubmit="soumettreCompte(event,'login')"><p>Retrouvez votre espace membre TransPrix.</p><label for="connexionEmail">Adresse e-mail</label><input id="connexionEmail" name="email" type="email" autocomplete="email" required><label for="connexionMotDePasse">Mot de passe</label><input id="connexionMotDePasse" name="password" type="password" autocomplete="current-password" required><p class="modal-hint">La connexion sera activée lorsque le service d’authentification sécurisé sera relié à cette interface.</p><button type="submit">Se connecter</button><p>Pas encore de compte ? <a href="#" onclick="ouvrirModalCompte('register');return false;">Créer un compte</a></p></form>`;
+    corps.innerHTML = `<form class="modal-form" onsubmit="soumettreCompte(event,'login')"><p>Retrouvez votre espace membre TransPrix.</p><label for="connexionEmail">Adresse e-mail</label><input id="connexionEmail" name="email" type="email" autocomplete="email" required><p class="modal-hint">Nous vous enverrons un lien sécurisé par e-mail. Aucun mot de passe n’est nécessaire.</p><button type="submit">Envoyer le lien de connexion</button><p>Pas encore de compte ? <a href="#" onclick="ouvrirModalCompte('register');return false;">Créer un compte</a></p></form>`;
   }
   if (typeof appliquerLangueTP === "function") appliquerLangueTP();
   ouvrirModal("accountModal");
 }
-function soumettreCompte(event,mode) {
+async function soumettreCompte(event,mode) {
   event.preventDefault();
-  if (mode === "register") {
-    const motDePasse = document.getElementById("compteMotDePasse");
-    const confirmation = document.getElementById("compteMotDePasseConfirmation");
-    if (!motDePasse || !confirmation || motDePasse.value !== confirmation.value) {
-      confirmation?.setCustomValidity(traduireTexteTP("Les deux mots de passe ne correspondent pas."));
-      confirmation?.reportValidity();
-      confirmation?.addEventListener("input", () => confirmation.setCustomValidity(""), {once:true});
-      return;
+  const form = event.currentTarget;
+  const donnees = new FormData(form);
+  const bouton = form.querySelector('button[type="submit"]');
+  if (bouton) bouton.disabled = true;
+  try {
+    if (!window.transprixAuth) throw new Error("Le service Firebase n’est pas encore initialisé. Rechargez la page.");
+    if (mode === "register") {
+      await window.transprixAuth.envoyerLien(String(donnees.get("email") || "").trim(), {
+        name: String(donnees.get("name") || "").trim(),
+        city: String(donnees.get("city") || "").trim(),
+        country: String(donnees.get("country") || "").trim()
+      });
+      form.innerHTML = `<p><strong>Votre demande de création de compte est prête.</strong></p><p>Un lien de confirmation et de connexion vient d’être envoyé à l’adresse indiquée. Ouvrez ce message sur cet appareil pour terminer la création du compte.</p><p class="modal-hint">Si le message n’apparaît pas, vérifiez également les courriers indésirables.</p><button type="button" onclick="ouvrirModalCompte('login')">Retour à la connexion</button>`;
+    } else if (mode === "login") {
+      await window.transprixAuth.envoyerLien(String(donnees.get("email") || "").trim(), null);
+      form.innerHTML = `<p><strong>Consultez votre boîte e-mail.</strong></p><p>Un lien sécurisé de connexion vient de vous être envoyé. Ouvrez-le sur cet appareil pour accéder à votre espace TransPrix.</p><p class="modal-hint">Si le message n’apparaît pas, vérifiez également les courriers indésirables.</p><button type="button" onclick="ouvrirModalCompte('login')">Renvoyer un lien</button>`;
+    } else if (mode === "profile") {
+      await window.transprixAuth.enregistrerProfil({
+        name: String(donnees.get("name") || "").trim(),
+        city: String(donnees.get("city") || "").trim(),
+        country: String(donnees.get("country") || "").trim()
+      });
+      ouvrirModalCompte("profile");
+      afficherNoticeCompte("Votre profil a été mis à jour.");
     }
+  } catch (erreur) {
+    console.error("Erreur du compte TransPrix :", erreur);
+    afficherNoticeCompte(window.transprixAuth ? window.transprixAuth.messageErreur(erreur) : erreur.message);
+    if (bouton) bouton.disabled = false;
   }
-  const message = mode === "register" ? "Le formulaire est vérifié, mais la création du compte et l’envoi du code numérique nécessitent le service sécurisé côté serveur." : "La connexion nécessite encore le service sécurisé d’authentification.";
-  const ancien = document.getElementById("accountApiNotice");
-  if (ancien) ancien.remove();
-  const note = document.createElement("p"); note.id="accountApiNotice"; note.className="modal-hint"; note.textContent=message;
-  event.currentTarget.appendChild(note);
 }
 actualiserEtatCompte();
-
 
 window.addEventListener("pageshow", () => {
     const select = document.getElementById("selectVille");
@@ -4061,8 +4135,13 @@ setInterval(() => {
 </script>
     <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import { getDatabase, ref, runTransaction, onValue, onDisconnect, set } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+import {
+    getAuth, signInAnonymously, sendSignInLinkToEmail, isSignInWithEmailLink,
+    signInWithEmailLink, onAuthStateChanged, signOut, EmailAuthProvider, linkWithCredential
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {
+    getDatabase, ref, get, set, remove, runTransaction, onValue, onDisconnect
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
 
 const firebaseConfig = {
     apiKey: "AIzaSyCxhzHkHagTtIEcBDOshZIXhuGsIDNx-UM",
@@ -4073,7 +4152,6 @@ const firebaseConfig = {
     messagingSenderId: "364045909556",
     appId: "1:364045909556:web:16b08ede2c4da1e33c5461"
 };
-
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getDatabase(app);
@@ -4081,83 +4159,188 @@ const onlineCountEl = document.getElementById("visiteursEnLigne");
 const totalVisitsEl = document.getElementById("totalVisites");
 const SESSION_VISIT_KEY = "transprix_last_counted_visit_v2";
 const VISIT_GAP_MS = 30 * 60 * 1000;
+const EMAIL_KEY = "transprix_email_link_email";
+const PENDING_PROFILE_KEY = "transprix_pending_member_profile";
+let presenceUidActif = null;
+let currentConnectionRef = null;
+let unsubscribePresence = null;
+let unsubscribeConnexion = null;
+let derniereVisiteComptee = false;
 
 function afficherNombre(element, value) {
     if (element) element.textContent = Number(value || 0).toLocaleString("fr-FR");
 }
-
 function obtenirIdentifiantConnexionOnglet() {
-    // Un identifiant neuf par instance de page évite que deux onglets
-    // partagent accidentellement le même enregistrement de présence.
     return (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function")
-        ? crypto.randomUUID()
-        : Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
+        ? crypto.randomUUID() : Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
 }
-
-async function demarrerCompteur() {
+function messageErreurFirebase(erreur) {
+    const code = erreur && erreur.code ? erreur.code : "";
+    const messages = {
+        "auth/invalid-email": "L’adresse e-mail saisie n’est pas valide.",
+        "auth/missing-email": "Veuillez saisir votre adresse e-mail.",
+        "auth/too-many-requests": "Trop de tentatives. Attendez quelques minutes avant de réessayer.",
+        "auth/expired-action-code": "Ce lien a expiré. Demandez un nouveau lien de connexion.",
+        "auth/invalid-action-code": "Ce lien est invalide ou a déjà été utilisé. Demandez un nouveau lien.",
+        "auth/unauthorized-continue-uri": "L’adresse du site n’est pas autorisée dans Firebase Authentication.",
+        "auth/network-request-failed": "Connexion réseau impossible. Vérifiez votre accès à Internet.",
+        "PERMISSION_DENIED": "Firebase a refusé l’accès à la base. Les règles de sécurité doivent être mises à jour."
+    };
+    return messages[code] || (erreur && erreur.message) || "Une erreur est survenue. Réessayez.";
+}
+async function envoyerLien(email, profil) {
+    const adresse = String(email || "").trim().toLowerCase();
+    if (!adresse) throw new Error("Veuillez saisir votre adresse e-mail.");
     try {
-        const connexion = await signInAnonymously(auth);
-        const uid = connexion.user.uid;
-
-        // Une visite est comptée une seule fois par période de 30 minutes
-        // pour ce navigateur, même après un simple rechargement ou l'ouverture d'un autre onglet.
-        const maintenant = Date.now();
-        let compterVisite = true;
-        try {
-            const derniereVisite = Number(localStorage.getItem(SESSION_VISIT_KEY) || 0);
-            compterVisite = !derniereVisite || maintenant - derniereVisite >= VISIT_GAP_MS;
-            if (compterVisite) localStorage.setItem(SESSION_VISIT_KEY, String(maintenant));
-        } catch (_) {
-            // Sans stockage local, le compteur conserve un comportement de secours :
-            // la visite courante est comptée, mais un rechargement peut la recompter.
-            compterVisite = true;
-        }
-        if (compterVisite) {
-            await runTransaction(ref(db, "stats/totalVisits"), valeur => (Number(valeur) || 0) + 1);
-        }
-
-        onValue(ref(db, "stats/totalVisits"), snapshot => {
-            afficherNombre(totalVisitsEl, snapshot.val());
-        }, erreur => {
-            console.error("Lecture du total des visites refusée ou indisponible :", erreur);
-            if (totalVisitsEl) totalVisitsEl.textContent = "—";
-        });
-
-        // Un enregistrement par onglet. Les onglets d'un même navigateur partagent
-        // le même UID anonyme et ne comptent donc que pour un seul visiteur.
-        const connectionId = obtenirIdentifiantConnexionOnglet();
-        const connectionRef = ref(db, "presenceV2/" + uid + "/" + connectionId);
-        const connectedRef = ref(db, ".info/connected");
-
-        onValue(connectedRef, async snapshot => {
-            if (snapshot.val() !== true) return;
-            try {
-                // Enregistrer le nettoyage côté serveur AVANT de publier la présence.
-                await onDisconnect(connectionRef).remove();
-                await set(connectionRef, { connectedAt: Date.now() });
-            } catch (erreur) {
-                console.error("Impossible d'enregistrer la présence TransPrix :", erreur);
-            }
-        });
-
-        onValue(ref(db, "presenceV2"), snapshot => {
-            const visiteurs = snapshot.val() || {};
-            const actifs = Object.values(visiteurs).filter(connexions =>
-                connexions && typeof connexions === "object" && Object.keys(connexions).length > 0
-            ).length;
-            afficherNombre(onlineCountEl, actifs);
-        }, erreur => {
-            console.error("Lecture des visiteurs en ligne refusée ou indisponible :", erreur);
-            if (onlineCountEl) onlineCountEl.textContent = "—";
-        });
-    } catch (erreur) {
-        console.error("Erreur du compteur TransPrix :", erreur);
-        if (onlineCountEl) onlineCountEl.textContent = "—";
-        if (totalVisitsEl) totalVisitsEl.textContent = "—";
+        localStorage.setItem(EMAIL_KEY, adresse);
+        if (profil) localStorage.setItem(PENDING_PROFILE_KEY, JSON.stringify({...profil, email:adresse}));
+    } catch (_) {
+        throw new Error("Le navigateur ne permet pas de conserver temporairement les informations nécessaires au lien. Autorisez le stockage local puis réessayez.");
     }
+    await sendSignInLinkToEmail(auth, adresse, {
+        url: window.location.origin + window.location.pathname,
+        handleCodeInApp: true
+    });
 }
-
-demarrerCompteur();
+async function enregistrerProfil(profil) {
+    const user = auth.currentUser;
+    if (!user || user.isAnonymous) throw new Error("Vous devez d’abord confirmer votre adresse e-mail.");
+    const propre = {
+        name: String(profil.name || "").trim(), email: user.email || "",
+        city: String(profil.city || "").trim(), country: String(profil.country || "").trim(),
+        updatedAt: Date.now()
+    };
+    if (!propre.name || !propre.city || !propre.country) throw new Error("Veuillez remplir le nom, la ville et le pays.");
+    const profilRef = ref(db, "users/" + user.uid);
+    const existant = await get(profilRef);
+    propre.createdAt = existant.exists() ? (existant.val().createdAt || Date.now()) : Date.now();
+    await set(profilRef, propre);
+    window.definirUtilisateurTransPrix(propre);
+}
+async function chargerProfilMembre(user) {
+    if (!user || user.isAnonymous) {
+        window.definirUtilisateurTransPrix(null);
+        return;
+    }
+    const profilRef = ref(db, "users/" + user.uid);
+    const snapshot = await get(profilRef);
+    if (snapshot.exists()) {
+        window.definirUtilisateurTransPrix(snapshot.val());
+        try { localStorage.removeItem(PENDING_PROFILE_KEY); } catch (_) {}
+        return;
+    }
+    let brouillon = null;
+    try { brouillon = JSON.parse(localStorage.getItem(PENDING_PROFILE_KEY) || "null"); } catch (_) {}
+    const profil = brouillon && brouillon.email === (user.email || "").toLowerCase()
+        ? brouillon : {name:(user.email || "Membre TransPrix").split("@")[0], city:"", country:"Cameroun"};
+    const nouveauProfil = {
+        name: profil.name || (user.email || "Membre TransPrix").split("@")[0], email:user.email || "",
+        city:profil.city || "", country:profil.country || "Cameroun", createdAt:Date.now(), updatedAt:Date.now()
+    };
+    await set(profilRef, nouveauProfil);
+    try { localStorage.removeItem(PENDING_PROFILE_KEY); } catch (_) {}
+    window.definirUtilisateurTransPrix(nouveauProfil);
+    if (!nouveauProfil.city || !nouveauProfil.name) window.ouvrirModalCompte("profile");
+}
+async function demarrerPresence(user) {
+    if (!user || presenceUidActif === user.uid) return;
+    if (unsubscribePresence) unsubscribePresence();
+    if (unsubscribeConnexion) unsubscribeConnexion();
+    presenceUidActif = user.uid;
+    currentConnectionRef = ref(db, "presence/" + user.uid + "/" + obtenirIdentifiantConnexionOnglet());
+    const connectedRef = ref(db, ".info/connected");
+    unsubscribeConnexion = onValue(connectedRef, async snapshot => {
+        if (snapshot.val() !== true) return;
+        try {
+            await onDisconnect(currentConnectionRef).remove();
+            await set(currentConnectionRef, {connectedAt:Date.now()});
+        } catch (erreur) {
+            console.error("Impossible d’enregistrer la présence TransPrix :", erreur);
+        }
+    });
+    unsubscribePresence = onValue(ref(db, "presence"), snapshot => {
+        const visiteurs = snapshot.val() || {};
+        const actifs = Object.values(visiteurs).filter(connexions =>
+            connexions && typeof connexions === "object" && Object.keys(connexions).length > 0
+        ).length;
+        afficherNombre(onlineCountEl, actifs);
+    }, erreur => {
+        console.error("Lecture des visiteurs en ligne refusée ou indisponible :", erreur);
+        if (onlineCountEl) onlineCountEl.textContent = "—";
+    });
+}
+async function compterVisiteSiNecessaire() {
+    if (derniereVisiteComptee) return;
+    derniereVisiteComptee = true;
+    const maintenant = Date.now();
+    let compterVisite = true;
+    try {
+        const derniereVisite = Number(localStorage.getItem(SESSION_VISIT_KEY) || 0);
+        compterVisite = !derniereVisite || maintenant - derniereVisite >= VISIT_GAP_MS;
+        if (compterVisite) localStorage.setItem(SESSION_VISIT_KEY, String(maintenant));
+    } catch (_) { compterVisite = true; }
+    if (compterVisite) await runTransaction(ref(db, "stats/totalVisits"), valeur => (Number(valeur) || 0) + 1);
+    onValue(ref(db, "stats/totalVisits"), snapshot => afficherNombre(totalVisitsEl, snapshot.val()), erreur => {
+        console.error("Lecture du total des visites refusée ou indisponible :", erreur);
+        if (totalVisitsEl) totalVisitsEl.textContent = "—";
+    });
+}
+async function traiterLienEmailSiPresent() {
+    if (!isSignInWithEmailLink(auth, window.location.href)) return false;
+    let email = "";
+    try { email = localStorage.getItem(EMAIL_KEY) || ""; } catch (_) {}
+    if (!email) email = window.prompt("Confirmez l’adresse e-mail à laquelle vous avez reçu le lien :") || "";
+    if (!email.trim()) throw new Error("L’adresse e-mail est nécessaire pour terminer la connexion.");
+    const credential = EmailAuthProvider.credentialWithLink(email.trim(), window.location.href);
+    if (auth.currentUser && auth.currentUser.isAnonymous) {
+        try {
+            await linkWithCredential(auth.currentUser, credential);
+        } catch (erreur) {
+            if (erreur.code !== "auth/email-already-in-use" && erreur.code !== "auth/credential-already-in-use") throw erreur;
+            if (currentConnectionRef) {
+                try { await remove(currentConnectionRef); } catch (_) {}
+            }
+            await signInWithEmailLink(auth, email.trim(), window.location.href);
+        }
+    } else {
+        await signInWithEmailLink(auth, email.trim(), window.location.href);
+    }
+    try { localStorage.removeItem(EMAIL_KEY); } catch (_) {}
+    window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
+    return true;
+}
+window.transprixAuth = {
+    envoyerLien, enregistrerProfil,
+    signOut: async () => {
+        if (currentConnectionRef) { try { await remove(currentConnectionRef); } catch (_) {} }
+        return signOut(auth);
+    },
+    messageErreur: messageErreurFirebase
+};
+if (onlineCountEl) onlineCountEl.textContent = "0";
+if (totalVisitsEl) totalVisitsEl.textContent = "0";
+try {
+    await traiterLienEmailSiPresent();
+} catch (erreur) {
+    console.error("Impossible de terminer la connexion par e-mail :", erreur);
+    window.ouvrirModalCompte("login");
+    window.afficherNoticeCompte(messageErreurFirebase(erreur));
+}
+onAuthStateChanged(auth, async user => {
+    try {
+        if (!user) { await signInAnonymously(auth); return; }
+        await compterVisiteSiNecessaire();
+        await demarrerPresence(user);
+        await chargerProfilMembre(user);
+    } catch (erreur) {
+        console.error("Erreur d’initialisation du compte ou du compteur TransPrix :", erreur);
+        if (onlineCountEl && onlineCountEl.textContent === "0") onlineCountEl.textContent = "—";
+        if (totalVisitsEl && totalVisitsEl.textContent === "0") totalVisitsEl.textContent = "—";
+        if (erreur && (erreur.code === "PERMISSION_DENIED" || String(erreur.message).includes("Permission denied"))) {
+            console.error("Vérifiez les règles Realtime Database pour stats, presence et users/{uid}.");
+        }
+    }
+});
 </script>
 
 <script>
