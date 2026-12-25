@@ -1,5 +1,5 @@
 
-const CACHE_NAME = 'transprix-douala-v31';
+const CACHE_NAME = 'transprix-douala-v30';
 
 const ASSETS = [
   './',
@@ -39,255 +39,39 @@ const ASSETS = [
 const APP_SCOPE = new URL('./', self.location.href).pathname;
 const INDEX_URL = new URL('index.html', self.registration.scope).toString();
 
-const DELAI_TELECHARGEMENT_INITIAL = 30000;
-const DELAI_RECUPERATION = 15000;
-
-function comparerVersionsCache(a, b) {
-  const numeroA = Number((a.match(/v(\d+)$/) || [])[1] || 0);
-  const numeroB = Number((b.match(/v(\d+)$/) || [])[1] || 0);
-  return numeroB - numeroA;
-}
-
-async function telechargerEtMettreEnCache(cache, url, delai, asset) {
-  const controller = new AbortController();
-  let timer;
-
-  const operation = (async () => {
-    const response = await fetch(
-      new Request(url, {
-        cache: 'reload',
-        signal: controller.signal
-      })
-    );
-
-    if (!response || !response.ok) {
-      throw new Error(
-        'Réponse réseau incorrecte : ' +
-        (response ? response.status : 'aucune réponse')
-      );
-    }
-
-    await cache.put(url, response.clone());
-
-    return true;
-  })();
-
-  const expiration = new Promise((resolve, reject) => {
-    timer = setTimeout(() => {
-      controller.abort();
-      reject(new Error('Délai dépassé : ' + asset));
-    }, delai);
-  });
-
-  try {
-    await Promise.race([operation, expiration]);
-    return true;
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
+// INSTALLATION : TOUS LES FICHIERS SONT TÉLÉCHARGÉS EN PARALLÈLE.
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
-
-    await caches.delete(CACHE_NAME);
-
     const cache = await caches.open(CACHE_NAME);
 
-    const anciensCaches = (await caches.keys())
-      .filter(key =>
-        key.startsWith('transprix-douala-') &&
-        key !== CACHE_NAME
-      )
-      .sort(comparerVersionsCache);
-
-    const resultats = await Promise.all(
-      ASSETS.map(async (asset) => {
-        const url = new URL(asset, self.registration.scope);
-
-        try {
-          await telechargerEtMettreEnCache(
-            cache,
-            url,
-            DELAI_TELECHARGEMENT_INITIAL,
-            asset
-          );
-
-          return {
-            asset: asset,
-            url: url,
-            reussi: true
-          };
-
-        } catch (error) {
-          console.warn(
-            'Échec du téléchargement initial :',
-            asset,
-            error
-          );
-
-          return {
-            asset: asset,
-            url: url,
-            reussi: false
-          };
-        }
-      })
-    );
-
-    await Promise.all(
-      resultats
-        .filter(resultat => !resultat.reussi)
-        .map(async (resultat) => {
-
-          let fichierRecupere = false;
-
-          try {
-            await telechargerEtMettreEnCache(
-              cache,
-              resultat.url,
-              DELAI_RECUPERATION,
-              resultat.asset
-            );
-
-            fichierRecupere = true;
-
-            console.info(
-              'Nouvelle version récupérée :',
-              resultat.asset
-            );
-
-          } catch (error) {
-            console.warn(
-              'Deuxième tentative échouée :',
-              resultat.asset,
-              error
-            );
-          }
-
-          if (!fichierRecupere) {
-
-            for (const ancienNomCache of anciensCaches) {
-              try {
-                const ancienCache = await caches.open(ancienNomCache);
-
-                const ancienneCopie = await ancienCache.match(
-                  resultat.url,
-                  { ignoreSearch: true }
-                );
-
-                if (ancienneCopie) {
-                  await cache.put(
-                    resultat.url,
-                    ancienneCopie.clone()
-                  );
-
-                  fichierRecupere = true;
-
-                  console.warn(
-                    'Ancienne copie conservée :',
-                    resultat.asset,
-                    'depuis',
-                    ancienNomCache
-                  );
-
-                  break;
-                }
-
-              } catch (error) {
-                console.warn(
-                  'Erreur de récupération dans :',
-                  ancienNomCache,
-                  resultat.asset,
-                  error
-                );
-              }
-            }
-          }
-
-          if (!fichierRecupere) {
-            console.error(
-              'Aucune copie disponible :',
-              resultat.asset
-            );
-          }
-        })
-    );
-
-    const fichiersManquants = [];
-
-    for (const asset of ASSETS) {
-      const url = new URL(asset, self.registration.scope);
-
+    await Promise.all(ASSETS.map(async (asset) => {
       try {
-        const copie = await cache.match(
-          url,
-          { ignoreSearch: true }
+        const url = new URL(asset, self.registration.scope);
+        const response = await fetch(
+          new Request(url, { cache: 'reload' })
         );
 
-        if (!copie) {
-          fichiersManquants.push(asset);
+        if (response && response.ok) {
+          await cache.put(url, response.clone());
+        } else {
+          console.warn(
+            'Fichier non mis en cache :',
+            asset,
+            response && response.status
+          );
         }
-
       } catch (error) {
-        fichiersManquants.push(asset);
+        console.warn('Téléchargement impossible :', asset, error);
       }
-    }
-
-    if (fichiersManquants.length > 0) {
-
-      console.error(
-        'Installation refusée. Fichiers manquants :',
-        fichiersManquants
-      );
-
-      await caches.delete(CACHE_NAME);
-
-      throw new Error(
-        'Installation annulée : cache incomplet.'
-      );
-    }
-
-    console.info(
-      'Les ' + ASSETS.length +
-      ' ressources sont présentes dans le cache.'
-    );
+    }));
 
     await self.skipWaiting();
-
   })());
 });
 
+// ACTIVATION : SUPPRESSION DES ANCIENS CACHES.
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
-
-    const cache = await caches.open(CACHE_NAME);
-    const fichiersManquants = [];
-
-    for (const asset of ASSETS) {
-      const url = new URL(asset, self.registration.scope);
-
-      const copie = await cache.match(
-        url,
-        { ignoreSearch: true }
-      );
-
-      if (!copie) {
-        fichiersManquants.push(asset);
-      }
-    }
-
-    if (fichiersManquants.length > 0) {
-      console.error(
-        'Activation refusée : cache incomplet.',
-        fichiersManquants
-      );
-
-      throw new Error(
-        'Activation impossible avec un cache incomplet.'
-      );
-    }
-
     const keys = await caches.keys();
 
     await Promise.all(
@@ -300,9 +84,6 @@ self.addEventListener('activate', (event) => {
     );
 
     await self.clients.claim();
-
-    console.info('Service Worker activé avec succès.');
-
   })());
 });
 
@@ -316,6 +97,7 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (!url.pathname.startsWith(APP_SCOPE)) return;
 
+  // PAGES HTML : NETWORK-FIRST.
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
@@ -332,7 +114,6 @@ self.addEventListener('fetch', (event) => {
         }
 
         return response;
-
       } catch (error) {
         const cached = await cache.match(
           request,
@@ -358,6 +139,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // RESSOURCES STATIQUES : CACHE-FIRST.
   const isStaticFile =
     request.destination === 'script' ||
     request.destination === 'style' ||
@@ -381,7 +163,6 @@ self.addEventListener('fetch', (event) => {
       }
 
       return response;
-
     } catch (error) {
       return new Response(
         'Ressource indisponible hors connexion.',
