@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e5ba8">
+  <meta name="description" content="Explorez les villes, les lieux et préparez vos déplacements avec TransPrix Cameroun.">
+  <title>TransPrix — Application</title>
+  <link rel="manifest" href="../manifest.json">
+  <link rel="icon" href="../icon-192.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="./css/app.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#/home" aria-label="TransPrix accueil">
+        <img src="../images/logo-transprix.png" alt="" onerror="this.style.display='none'">
+        <span class="brand-copy"><strong>TransPrix</strong><small>Cameroun</small></span>
+      </a>
+      <div class="top-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+        <input id="globalSearch" type="search" placeholder="Rechercher une ville ou un lieu…" autocomplete="off" aria-label="Rechercher">
+        <button id="clearSearch" class="clear-search" type="button" aria-label="Effacer la recherche">×</button>
+      </div>
+      <div class="top-actions">
+        <button id="languageToggle" class="language-btn" type="button" aria-label="Changer de langue">EN</button>
+        <a class="classic-link" href="../index.html" title="Version classique">Classique</a>
+      </div>
+    </header>
+
+    <main id="view" class="view" tabindex="-1">
+      <section class="loading-state"><span class="loader"></span><p>Préparation de TransPrix…</p></section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navigation principale">
+      <a href="#/home" data-route="home" class="nav-item active">
+        <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"></path></svg></span><span data-i18n="nav_home">Accueil</span>
+      </a>
+      <a href="#/trips" data-route="trips" class="nav-item">
+        <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 19 19 4M8 4h11v11"></path><path d="M4 8v12h12"></path></svg></span><span data-i18n="nav_trips">Trajets</span>
+      </a>
+      <a href="#/cities" data-route="cities" class="nav-item">
+        <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 21V8l6-4v17M9 10h6v11M15 6l6 3v12M6 11h.01M6 15h.01M12 13h.01M12 17h.01M18 12h.01M18 16h.01"></path></svg></span><span data-i18n="nav_cities">Villes</span>
+      </a>
+      <a href="#/map" data-route="map" class="nav-item">
+        <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg></span><span data-i18n="nav_map">Carte</span>
+      </a>
+      <a href="#/profile" data-route="profile" class="nav-item">
+        <span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg></span><span data-i18n="nav_profile">Compte</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
