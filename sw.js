@@ -1,5 +1,5 @@
 
-const CACHE_NAME = 'transprix-douala-v30';
+const CACHE_NAME = 'transprix-douala-v31';
 
 const ASSETS = [
   './',
@@ -97,10 +97,16 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (!url.pathname.startsWith(APP_SCOPE)) return;
 
-  // PAGES HTML : NETWORK-FIRST.
+  // PAGES HTML : CACHE-FIRST, PUIS RÉSEAU SI ABSENTES DU CACHE.
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
+      const cached = await cache.match(
+        request,
+        { ignoreSearch: true }
+      );
+
+      if (cached) return cached;
 
       try {
         const response = await fetch(request);
@@ -115,13 +121,6 @@ self.addEventListener('fetch', (event) => {
 
         return response;
       } catch (error) {
-        const cached = await cache.match(
-          request,
-          { ignoreSearch: true }
-        );
-
-        if (cached) return cached;
-
         const fallback = await cache.match(INDEX_URL);
 
         return fallback || new Response(
