@@ -1,3 +1,4 @@
+
 const CACHE_NAME = 'transprix-douala-v31';
 
 const ASSETS = [
@@ -38,19 +39,15 @@ const ASSETS = [
 const APP_SCOPE = new URL('./', self.location.href).pathname;
 const INDEX_URL = new URL('index.html', self.registration.scope).toString();
 
-// Délais de sécurité par fichier.
 const DELAI_TELECHARGEMENT_INITIAL = 30000;
 const DELAI_RECUPERATION = 15000;
 
-// Classe les anciens caches du plus récent au plus ancien.
 function comparerVersionsCache(a, b) {
   const numeroA = Number((a.match(/v(\d+)$/) || [])[1] || 0);
   const numeroB = Number((b.match(/v(\d+)$/) || [])[1] || 0);
   return numeroB - numeroA;
 }
 
-// Télécharge un fichier et attend aussi son enregistrement complet
-// dans le cache avant de considérer l'opération comme réussie.
 async function telechargerEtMettreEnCache(cache, url, delai, asset) {
   const controller = new AbortController();
   let timer;
@@ -90,12 +87,9 @@ async function telechargerEtMettreEnCache(cache, url, delai, asset) {
   }
 }
 
-// INSTALLATION : TÉLÉCHARGEMENT PARALLÈLE ET RÉCUPÉRATION INDIVIDUELLE.
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
 
-    // V30 possède son propre cache : on repart d'un cache propre.
-    // Les anciens caches, notamment V29, restent intacts.
     await caches.delete(CACHE_NAME);
 
     const cache = await caches.open(CACHE_NAME);
@@ -107,8 +101,6 @@ self.addEventListener('install', (event) => {
       )
       .sort(comparerVersionsCache);
 
-    // 1. TENTATIVE INITIALE : TOUS LES FICHIERS EN PARALLÈLE.
-    // Chaque fichier dispose de sa propre limite de 30 secondes.
     const resultats = await Promise.all(
       ASSETS.map(async (asset) => {
         const url = new URL(asset, self.registration.scope);
@@ -143,9 +135,6 @@ self.addEventListener('install', (event) => {
       })
     );
 
-    // 2. RÉCUPÉRATION INDIVIDUELLE DES FICHIERS EN ÉCHEC.
-    // Une nouvelle tentative réseau de 15 secondes est effectuée.
-    // Les récupérations restent elles aussi parallèles.
     await Promise.all(
       resultats
         .filter(resultat => !resultat.reussi)
@@ -176,9 +165,6 @@ self.addEventListener('install', (event) => {
             );
           }
 
-          // 3. SI LE RÉSEAU ÉCHOUE ENCORE :
-          // recherche de l'ancienne copie dans les caches,
-          // du plus récent au plus ancien.
           if (!fichierRecupere) {
 
             for (const ancienNomCache of anciensCaches) {
@@ -228,7 +214,6 @@ self.addEventListener('install', (event) => {
         })
     );
 
-    // 4. VÉRIFICATION FINALE : AUCUN FICHIER NE DOIT MANQUER.
     const fichiersManquants = [];
 
     for (const asset of ASSETS) {
@@ -249,26 +234,22 @@ self.addEventListener('install', (event) => {
       }
     }
 
-    // Si le cache est incomplet, on supprime V30 et on refuse
-    // son installation. L'ancien Service Worker reste en place.
     if (fichiersManquants.length > 0) {
 
       console.error(
-        'Installation V30 refusée. Fichiers manquants :',
+        'Installation refusée. Fichiers manquants :',
         fichiersManquants
       );
 
       await caches.delete(CACHE_NAME);
 
       throw new Error(
-        'Installation V30 annulée : cache incomplet.'
+        'Installation annulée : cache incomplet.'
       );
     }
 
-    // 5. Le nouveau Service Worker ne peut prendre la main
-    // qu'après validation complète du nouveau cache.
     console.info(
-      'V30 : les ' + ASSETS.length +
+      'Les ' + ASSETS.length +
       ' ressources sont présentes dans le cache.'
     );
 
@@ -277,16 +258,12 @@ self.addEventListener('install', (event) => {
   })());
 });
 
-
-// ACTIVATION : VÉRIFICATION AVANT SUPPRESSION DES ANCIENS CACHES.
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
 
     const cache = await caches.open(CACHE_NAME);
     const fichiersManquants = [];
 
-    // Protection supplémentaire avant de supprimer V29 et les versions
-    // précédentes.
     for (const asset of ASSETS) {
       const url = new URL(asset, self.registration.scope);
 
@@ -302,16 +279,15 @@ self.addEventListener('activate', (event) => {
 
     if (fichiersManquants.length > 0) {
       console.error(
-        'Activation V30 refusée : cache incomplet.',
+        'Activation refusée : cache incomplet.',
         fichiersManquants
       );
 
       throw new Error(
-        'V30 ne peut pas être activé avec un cache incomplet.'
+        'Activation impossible avec un cache incomplet.'
       );
     }
 
-    // V30 est complet : les anciens caches peuvent être supprimés.
     const keys = await caches.keys();
 
     await Promise.all(
@@ -325,13 +301,11 @@ self.addEventListener('activate', (event) => {
 
     await self.clients.claim();
 
-    console.info('Service Worker V30 activé avec succès.');
+    console.info('Service Worker activé avec succès.');
 
   })());
 });
 
-
-// INTERCEPTION DES REQUÊTES.
 self.addEventListener('fetch', (event) => {
   const request = event.request;
 
@@ -342,10 +316,6 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (!url.pathname.startsWith(APP_SCOPE)) return;
 
-
-  // PAGES HTML : NETWORK-FIRST.
-  // On cherche d'abord la version en ligne.
-  // En cas de panne réseau, on utilise la copie en cache.
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
@@ -388,9 +358,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-
-  // RESSOURCES STATIQUES : CACHE-FIRST.
-  // On utilise d'abord le cache, puis le réseau si nécessaire.
   const isStaticFile =
     request.destination === 'script' ||
     request.destination === 'style' ||
@@ -428,55 +395,3 @@ self.addEventListener('fetch', (event) => {
     }
   })());
 });
-
-
-// =====================================================================
-// BILAN DES AMÉLIORATIONS : VERSION 30 PAR RAPPORT À LA VERSION 29
-// =====================================================================
-//
-// 1. TÉLÉCHARGEMENT PARALLÈLE
-//    Les 33 ressources sont téléchargées simultanément.
-//    Un fichier lent ne bloque plus le démarrage des autres.
-//
-// 2. DÉTECTION DES TÉLÉCHARGEMENTS BLOQUÉS
-//    Chaque téléchargement initial dispose d'une limite de 30 secondes.
-//    Cela évite qu'un Promise.all attende indéfiniment un fichier bloqué.
-//
-// 3. RÉCUPÉRATION INDIVIDUELLE
-//    Seuls les fichiers ayant échoué sont retentés.
-//    Cette deuxième tentative dispose de 15 secondes par fichier.
-//
-// 4. RETOUR AUX ANCIENS CACHES
-//    Si la nouvelle tentative échoue, le système recherche l'ancienne
-//    copie du fichier dans les caches précédents, du plus récent
-//    au plus ancien.
-//
-// 5. PROTECTION CONTRE LES CACHES INCOMPLETS
-//    Avant l'installation, chaque ressource est vérifiée.
-//    Si une seule ressource manque, V30 est supprimé et son installation
-//    est refusée. L'ancien Service Worker reste actif.
-//
-// 6. PROTECTION AVANT LA SUPPRESSION DE V29
-//    Même pendant l'activation, une nouvelle vérification est effectuée.
-//    Les anciens caches ne sont supprimés qu'après validation de V30.
-//
-// 7. NOUVEAU CACHE SÉPARÉ
-//    V30 utilise son propre espace de stockage.
-//    V29 reste disponible pendant la construction de V30.
-//
-// 8. FONCTIONNEMENT NORMAL CONSERVÉ
-//    Pages HTML : NETWORK-FIRST.
-//    Fichiers statiques : CACHE-FIRST.
-//    Les autres règles de fonctionnement du Service Worker sont conservées.
-//
-// COMPORTEMENT EN CAS DE COUPURE INTERNET
-//    - Coupure pendant un téléchargement : détection de l'échec.
-//    - Retour d'Internet pendant la récupération : nouvelle version possible.
-//    - Internet toujours absent : utilisation de l'ancienne copie si disponible.
-//    - Ressource absente de toutes les versions : installation refusée.
-//
-// IMPORTANT POUR LES PROCHAINES MISES À JOUR
-//    À chaque nouvelle modification du Service Worker, augmenter le numéro
-//    du cache : V31, V32, etc. Ne pas réutiliser un ancien nom de cache.
-//
-// =====================================================================
