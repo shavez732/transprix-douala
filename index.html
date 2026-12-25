@@ -4290,7 +4290,7 @@ setInterval(() => {
 </script>
     <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import { getAuth, signInAnonymously, sendSignInLinkToEmail, isSignInWithEmailLink, signInWithEmailLink, EmailAuthProvider, linkWithCredential, signOut, onAuthStateChanged, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getAuth, signInAnonymously, sendSignInLinkToEmail, fetchSignInMethodsForEmail, isSignInWithEmailLink, signInWithEmailLink, EmailAuthProvider, linkWithCredential, signOut, onAuthStateChanged, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import { getDatabase, ref, runTransaction, onValue, onDisconnect, set, get, update, push, remove } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
 
 const firebaseConfig = {
@@ -4399,7 +4399,9 @@ function afficherErreurCompte(erreur) {
       "auth/network-request-failed":"Connexion réseau impossible. Vérifiez votre Internet et réessayez.",
       "auth/unauthorized-continue-uri":"L'adresse de retour n'est pas autorisée dans Firebase Authentication.",
       "auth/operation-not-allowed":"La connexion par lien e-mail n'est pas activée dans Firebase Authentication.",
-      "auth/credential-already-in-use":"Cette adresse e-mail est déjà associée à un compte. Connectez-vous plutôt que de créer un nouveau compte."
+            "auth/credential-already-in-use":"Cette adresse e-mail est déjà associée à un compte. Connectez-vous plutôt que de créer un nouveau compte.",
+      "transprix/account-not-found":"Aucun compte n'est associé à cette adresse e-mail. Veuillez d'abord créer un compte TransPrix.",
+      "transprix/account-already-exists":"Cette adresse possède déjà un compte TransPrix. Utilisez « Se connecter »."
     };
     return codes[erreur?.code] || "Une erreur est survenue. Vérifiez votre connexion et réessayez. (" + (erreur?.code || "erreur inconnue") + ")";
 }
@@ -4469,35 +4471,63 @@ async function attendreEtatAuth() {
 }
 async function finaliserLienEmail() {
     if (!isSignInWithEmailLink(auth, window.location.href)) return false;
+
     let email = localStorage.getItem(PENDING_EMAIL_KEY);
     if (!email) email = window.prompt("Confirmez votre adresse e-mail pour terminer la connexion :");
     if (!email) return true;
+
+    email = String(email).trim().toLowerCase();
+
     const action = localStorage.getItem(PENDING_ACTION_KEY) || "login";
     const pendingProfile = JSON.parse(localStorage.getItem(PENDING_PROFILE_KEY) || "null");
-    const userAvant = await attendreEtatAuth();
+
     try {
+        const userAvant = await attendreEtatAuth();
+        const methodes = await fetchSignInMethodsForEmail(auth, email);
+        const compteExiste = methodes.length > 0;
+
+        if (action === "login" && !compteExiste) {
+            const erreur = new Error("Compte introuvable");
+            erreur.code = "transprix/account-not-found";
+            throw erreur;
+        }
+
+        if (action === "register" && compteExiste) {
+            const erreur = new Error("Compte déjà existant");
+            erreur.code = "transprix/account-already-exists";
+            throw erreur;
+        }
+
         let resultat;
-        if (action === "register" && userAvant?.isAnonymous) {
+
+        if (action === "register") {
+            if (!userAvant?.isAnonymous) {
+                throw new Error("Session d'inscription indisponible. Recommencez l'inscription.");
+            }
+
             const credential = EmailAuthProvider.credentialWithLink(email, window.location.href);
-            try { resultat = await linkWithCredential(userAvant, credential); }
-            catch (erreur) {
-                if (erreur.code !== "auth/credential-already-in-use" && erreur.code !== "auth/email-already-in-use") throw erreur;
+            resultat = await linkWithCredential(userAvant, credential);
+        } else {
+            if (userAvant?.isAnonymous) {
                 await arreterPresence();
                 await signOut(auth);
-                resultat = await signInWithEmailLink(auth, email, window.location.href);
             }
-        } else {
-            if (userAvant?.isAnonymous) { await arreterPresence(); await signOut(auth); }
+
             resultat = await signInWithEmailLink(auth, email, window.location.href);
         }
+
         if (action === "register" && pendingProfile && resultat.user) {
             await enregistrerProfil(resultat.user.uid, pendingProfile);
         }
+
         localStorage.removeItem(PENDING_EMAIL_KEY);
         localStorage.removeItem(PENDING_PROFILE_KEY);
         localStorage.removeItem(PENDING_ACTION_KEY);
+
         history.replaceState({}, document.title, window.location.pathname + window.location.hash);
+
         return true;
+
     } catch (erreur) {
         console.error("Finalisation du lien e-mail :", erreur);
         alert(afficherErreurCompte(erreur));
@@ -4505,13 +4535,34 @@ async function finaliserLienEmail() {
     }
 }
 async function envoyerLien(email, action, profil) {
+    email = String(email || "").trim().toLowerCase();
+
+    const methodes = await fetchSignInMethodsForEmail(auth, email);
+    const compteExiste = methodes.length > 0;
+
+    if (action === "login" && !compteExiste) {
+        const erreur = new Error("Compte introuvable");
+        erreur.code = "transprix/account-not-found";
+        throw erreur;
+    }
+
+    if (action === "register" && compteExiste) {
+        const erreur = new Error("Compte déjà existant");
+        erreur.code = "transprix/account-already-exists";
+        throw erreur;
+    }
+
     await setPersistence(auth, browserLocalPersistence);
+
     const urlRetour = window.location.origin + window.location.pathname;
     const actionCodeSettings = {url:urlRetour, handleCodeInApp:true};
+
     localStorage.setItem(PENDING_EMAIL_KEY, email);
     localStorage.setItem(PENDING_ACTION_KEY, action);
+
     if (profil) localStorage.setItem(PENDING_PROFILE_KEY, JSON.stringify(profil));
     else localStorage.removeItem(PENDING_PROFILE_KEY);
+
     await sendSignInLinkToEmail(auth, email, actionCodeSettings);
 }
 
