@@ -472,6 +472,26 @@ summary:active, summary:focus {
 .modal-form label{margin-top:14px}
 .modal-form input{min-height:46px}
 .modal-hint{padding:12px 14px;border-left:3px solid #e6a23c;border-radius:8px;background:#fff8eb;color:#77551e;font-size:12px;line-height:1.5}
+ .account-email-notice{
+    position:relative;
+    margin:12px 0 0;
+    padding:11px 13px 11px 40px;
+    border:1px solid #f0d49a;
+    border-left:4px solid #e6a23c;
+    border-radius:10px;
+    background:#fff8e8;
+    color:#654b18;
+    font-size:13px;
+    line-height:1.5;
+    white-space:pre-line;
+}
+.account-email-notice::before{
+    content:"✉️";
+    position:absolute;
+    left:12px;
+    top:10px;
+    font-size:17px;
+}       
 .legal-panel,.guide-panel{display:none!important}
 .footer-legal-links{gap:12px 18px;margin-top:15px}
 .footer-legal-links button{width:auto;margin:0;padding:0;background:transparent;color:#dce6ef;text-align:left;text-decoration:underline;font-size:11px;font-weight:500}
@@ -3471,8 +3491,8 @@ const traductionsTP = {
     "Un lien sécurisé sera envoyé à votre adresse e-mail pour confirmer votre inscription et ouvrir votre session.": "A secure link will be sent to your email address to confirm your registration and sign you in.",
     "Aucun mot de passe. Un lien sécurisé sera envoyé à votre adresse e-mail pour confirmer votre inscription et ouvrir votre session.": "No password is needed. A secure link will be sent to your email address to confirm your registration and sign you in.",
     "Envoyer mon lien de connexion": "Send my sign-in link",
-    "Lien d'inscription envoyé. Consultez votre boîte e-mail et cliquez sur le lien pour activer votre compte TransPrix.": "Registration link sent. Check your inbox and click the link to activate your TransPrix account.",
-    "Lien de connexion envoyé. Consultez votre boîte e-mail.": "Sign-in link sent. Check your inbox.",
+    "Lien d'inscription envoyé. Consultez votre boîte de réception et cliquez sur le lien pour activer votre compte TransPrix.\nSi vous ne trouvez pas notre e-mail, vérifiez également le dossier Spam / Courriers indésirables.": "Registration link sent. Check your inbox and click the link to activate your TransPrix account.\nIf you cannot find our email, also check your Spam / Junk folder.",
+    "Lien de connexion envoyé. Consultez votre boîte de réception.\nSi vous ne trouvez pas notre e-mail, vérifiez également le dossier Spam / Courriers indésirables.": "Sign-in link sent. Check your inbox.\nIf you cannot find our email, also check your Spam / Junk folder.",
     "Votre profil a été mis à jour.": "Your profile has been updated.",
     "Gérez les informations de votre compte TransPrix.": "Manage your TransPrix account information.",
     "L'adresse e-mail est liée à votre authentification et ne peut pas être modifiée ici.": "Your email address is linked to your authentication and cannot be changed here.",
@@ -4131,32 +4151,72 @@ function ouvrirModalCompte(mode) {
   if (typeof appliquerLangueTP === "function") appliquerLangueTP();
   ouvrirModal("accountModal");
 }
+
 async function soumettreCompte(event, mode) {
   event.preventDefault();
   const form = event.currentTarget;
   const bouton = form.querySelector('button[type="submit"]');
   const notice = document.getElementById("accountApiNotice");
-  const afficher = message => { if (notice) notice.textContent = message; };
-  if (!window.transPrixAuth) { afficher("Le service de compte est en cours d'initialisation. Réessayez dans quelques secondes."); return; }
+
+  const afficher = (message, succes = false) => {
+    if (notice) {
+      notice.textContent = message;
+      notice.className = succes
+        ? "account-email-notice"
+        : "modal-hint";
+    }
+  };
+
+  if (!window.transPrixAuth) {
+    afficher("Le service de compte est en cours d'initialisation. Réessayez dans quelques secondes.");
+    return;
+  }
+
   if (bouton) bouton.disabled = true;
+
   try {
     if (mode === "register") {
-      const profil = {name:form.elements.name.value.trim(), email:form.elements.email.value.trim(), city:form.elements.city.value.trim(), country:form.elements.country.value.trim() || "Cameroun"};
+      const profil = {
+        name:form.elements.name.value.trim(),
+        email:form.elements.email.value.trim(),
+        city:form.elements.city.value.trim(),
+        country:form.elements.country.value.trim() || "Cameroun"
+      };
+
       await window.transPrixAuth.register(profil);
-      afficher("Lien d'inscription envoyé. Consultez votre boîte e-mail et cliquez sur le lien pour activer votre compte TransPrix.");
+
+      afficher(
+        "Lien d'inscription envoyé. Consultez votre boîte de réception et cliquez sur le lien pour activer votre compte TransPrix.\nSi vous ne trouvez pas notre e-mail, vérifiez également le dossier Spam / Courriers indésirables.",
+        true
+      );
+
     } else if (mode === "login") {
       await window.transPrixAuth.login(form.elements.email.value.trim());
-      afficher("Lien de connexion envoyé. Consultez votre boîte e-mail.");
+
+      afficher(
+        "Lien de connexion envoyé. Consultez votre boîte de réception.\nSi vous ne trouvez pas notre e-mail, vérifiez également le dossier Spam / Courriers indésirables.",
+        true
+      );
+
     } else if (mode === "profile") {
-      const profil = {name:form.elements.name.value.trim(), city:form.elements.city.value.trim(), country:form.elements.country.value.trim() || "Cameroun"};
+      const profil = {
+        name:form.elements.name.value.trim(),
+        city:form.elements.city.value.trim(),
+        country:form.elements.country.value.trim() || "Cameroun"
+      };
+
       await window.transPrixAuth.updateProfile(profil);
       afficher("Votre profil a été mis à jour.");
     }
+
   } catch (erreur) {
     console.error("Compte TransPrix :", erreur);
     afficher(window.transPrixAuth.messageErreur(erreur));
-  } finally { if (bouton) bouton.disabled = false; }
+  } finally {
+    if (bouton) bouton.disabled = false;
+  }
 }
+
 
 
 window.addEventListener("pageshow", () => {
