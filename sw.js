@@ -1,4 +1,4 @@
-const CACHE_NAME = 'transprix-douala-v30';
+const CACHE_NAME = 'transprix-douala-v31';
 
 const ASSETS = [
   './',
