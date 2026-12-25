@@ -827,6 +827,295 @@ button:focus:not(:focus-visible){outline:none}
     opacity: 0.78;
     white-space: nowrap;
 }
+
+/* Ajustement final de l’en-tête : trois zones distinctes, sans nouveau cadre. */
+.top-navbar{
+  margin-bottom:8px;
+  padding-bottom:9px;
+}
+.nav-actions-secondary{
+  display:grid;
+  grid-template-columns:minmax(38px,1fr) auto minmax(46px,1fr);
+  align-items:center;
+  justify-content:stretch;
+  column-gap:8px;
+  width:100%;
+  max-width:1100px;
+  margin:0 auto 10px;
+  padding:4px 10px 6px;
+  box-sizing:border-box;
+  border:0;
+  background:transparent;
+  box-shadow:none;
+}
+.nav-actions-secondary > .hamburger-btn{
+  grid-column:1;
+  justify-self:start;
+  display:grid;
+  place-items:center;
+  width:42px;
+  min-width:42px;
+  height:42px;
+  min-height:42px;
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:10px;
+  background:transparent;
+  color:#1d4f75;
+  font-size:25px;
+  line-height:1;
+}
+.nav-center-controls{
+  grid-column:2;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(14px,3.8vw,25px);
+  min-width:0;
+  white-space:nowrap;
+}
+.nav-center-controls .lang-toggle{
+  min-width:46px;
+  min-height:38px;
+  padding:7px 10px;
+  border:1px solid #ead8c8;
+  border-radius:9px;
+  background:#fff;
+  color:#d35400;
+  font-size:13px;
+  font-weight:800;
+}
+.nav-center-controls .nav-account{
+  min-height:40px;
+  margin:0;
+  padding:7px 5px;
+  gap:7px;
+  flex:none;
+  font-size:13px;
+}
+.nav-actions-secondary > .nav-heart{
+  grid-column:3;
+  justify-self:end;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-width:48px;
+  min-height:42px;
+  margin:0;
+  padding:6px 8px;
+  border:1px solid #e3e9ef;
+  border-radius:12px;
+  background:#fff;
+  color:#64748b;
+}
+.nav-actions-secondary > .nav-heart.is-liked{
+  color:#e3264d;
+  border-color:#f2bdca;
+  background:#fff7f9;
+}
+.nav-actions-secondary > .nav-heart svg{
+  width:25px;
+  height:25px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:2.5;
+  transition:fill .28s ease,stroke .28s ease;
+}
+.nav-actions-secondary > .nav-heart.is-liked svg path{
+  fill:currentColor;
+  stroke:currentColor;
+}
+@keyframes tpHeartPulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.14)}
+}
+.nav-actions-secondary > .nav-heart.is-liked svg{
+  transform-origin:center;
+  animation:tpHeartPulse 2.2s ease-in-out infinite;
+}
+@media(max-width:390px){
+  .top-navbar{margin-bottom:7px;padding-bottom:8px;}
+  .nav-actions-secondary{grid-template-columns:38px auto 44px;column-gap:4px;padding:4px 7px 6px;margin-bottom:9px;}
+  .nav-actions-secondary > .hamburger-btn{width:40px;min-width:40px;height:40px;min-height:40px;font-size:23px;}
+  .nav-center-controls{gap:clamp(12px,3.6vw,17px);}
+  .nav-center-controls .lang-toggle{min-width:43px;min-height:37px;padding:7px 8px;font-size:12px;}
+  .nav-center-controls .nav-account{gap:5px;padding:7px 2px;font-size:12px;}
+  .nav-center-controls .nav-account .account-icon{font-size:17px;}
+  .nav-actions-secondary > .nav-heart{min-width:43px;min-height:40px;padding:5px 6px;}
+  .nav-actions-secondary > .nav-heart svg{width:23px;height:23px;}
+}
+@media(prefers-reduced-motion:reduce){
+  .nav-actions-secondary > .nav-heart.is-liked svg{animation:none;}
+}
+
+
+/* Ajustement fin : commandes plus aérées et réparties sur toute la largeur disponible. */
+.nav-actions-secondary{
+  width:calc(100% + 30px);
+  max-width:1130px;
+  margin:3px auto 12px;
+  padding:5px 16px 7px;
+  grid-template-columns:minmax(44px,1fr) auto minmax(52px,1fr);
+  column-gap:12px;
+}
+.nav-actions-secondary > .hamburger-btn{
+  justify-self:start;
+  margin-left:0;
+}
+.nav-center-controls{
+  gap:clamp(17px,4.4vw,30px);
+}
+.nav-center-controls .lang-toggle{
+  min-width:50px;
+  padding-left:12px;
+  padding-right:12px;
+}
+.nav-actions-secondary > .nav-heart{
+  justify-self:end;
+  margin-right:0;
+}
+.nav-actions-secondary > .nav-heart svg path{
+  fill:none;
+  transition:fill .35s ease,stroke .35s ease;
+}
+.nav-actions-secondary > .nav-heart.is-liked svg path{
+  fill:#e3264d;
+  stroke:#e3264d;
+}
+.nav-actions-secondary > .nav-heart.is-liked svg{
+  animation:tpHeartPulse 2.8s ease-in-out infinite;
+}
+.nav-search{
+  margin-top:4px;
+}
+.top-navbar{
+  margin-bottom:10px;
+}
+@media(max-width:420px){
+  .nav-actions-secondary{
+    width:calc(100% + 30px);
+    padding:5px 14px 7px;
+    grid-template-columns:44px minmax(0,1fr) 52px;
+    column-gap:10px;
+    margin-top:3px;
+    margin-bottom:12px;
+  }
+  .nav-center-controls{
+    gap:clamp(14px,4vw,20px);
+  }
+  .nav-center-controls .lang-toggle{
+    min-width:47px;
+    padding-left:10px;
+    padding-right:10px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .nav-actions-secondary > .nav-heart.is-liked svg{
+    animation:none;
+  }
+}
+
+
+
+/* Présentation finale de l’en-tête : identité bleue, slogan intégré, commandes libres. */
+.top-navbar{
+  width:100%;max-width:1100px;box-sizing:border-box;
+  display:grid;grid-template-columns:minmax(0,1fr);align-items:center;
+  margin:0 auto 9px;padding:13px 15px 12px;
+  border:0;border-radius:18px;
+  background:linear-gradient(115deg,#0755a4 0%,#0879c7 100%);
+  box-shadow:0 4px 14px rgba(10,65,120,.18);
+}
+.top-navbar .nav-brand{
+  display:flex;align-items:center;justify-content:flex-start;gap:12px;
+  min-width:0;margin:0;padding:0;border:0;background:transparent;color:#fff;
+}
+.top-navbar .nav-brand img{
+  display:block;width:clamp(66px,18vw,84px);height:clamp(66px,18vw,84px);
+  flex:0 0 auto;object-fit:contain;object-position:center;
+  border-radius:15px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.12);
+}
+.top-navbar .nav-brand>.brand-name{
+  display:flex;flex:1 1 auto;min-width:0;max-width:none;flex-direction:column;
+  justify-content:center;gap:5px;overflow:visible;white-space:normal;
+  color:#fff;font-size:clamp(23px,6.5vw,34px);font-weight:700;
+  line-height:1.05;letter-spacing:-.65px;
+}
+.top-navbar .brand-title-line{display:flex;align-items:baseline;flex-wrap:nowrap;gap:7px;white-space:nowrap;}
+.top-navbar .brand-title-line strong{display:inline;font-weight:850;color:#fff;}
+.top-navbar .brand-title-line .brand-secondary{display:inline;font-weight:750;color:#ffb52e;}
+.top-navbar .brand-tagline{
+  display:block;color:#fff;font-size:clamp(11px,3.1vw,14px);
+  font-weight:600;font-style:italic;line-height:1.25;letter-spacing:.05px;
+  white-space:normal;
+}
+.nav-actions-secondary{
+  width:100%;max-width:1100px;box-sizing:border-box;position:relative;
+  display:grid;grid-template-columns:44px minmax(0,1fr) 58px;
+  align-items:center;column-gap:clamp(8px,2.5vw,18px);
+  margin:3px auto 11px;padding:5px 5px 6px;
+  border:0;background:transparent;box-shadow:none;
+}
+.nav-actions-secondary>.hamburger-btn{
+  grid-column:1;justify-self:start;display:grid;place-items:center;
+  width:42px;min-width:42px;height:42px;min-height:42px;
+  margin:0;padding:0;border:0;border-radius:0;background:transparent;
+  color:#1d4f75;font-size:25px;line-height:1;
+}
+.nav-center-controls{
+  grid-column:2;display:flex;align-items:center;justify-content:center;
+  gap:clamp(14px,4vw,27px);min-width:0;white-space:nowrap;
+}
+.nav-center-controls .lang-toggle,.nav-center-controls .nav-account{
+  min-height:38px;margin:0;padding:6px 5px;border:0;border-radius:0;
+  background:transparent;box-shadow:none;color:#1d4f75;font-size:13px;font-weight:750;
+}
+.nav-center-controls .lang-toggle{min-width:44px;padding-left:9px;padding-right:9px;color:#d35400;}
+.nav-center-controls .nav-account{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;}
+.nav-actions-secondary>.nav-heart{
+  grid-column:3;justify-self:end;display:inline-flex;align-items:center;justify-content:center;
+  gap:5px;width:auto;min-width:52px;min-height:42px;margin:0;padding:3px 0;
+  border:0;border-radius:0;background:transparent;box-shadow:none;color:#1d4f75;
+}
+.nav-actions-secondary>.nav-heart svg{display:block;width:27px;height:27px;overflow:visible;}
+.nav-actions-secondary>.nav-heart svg path{
+  fill:transparent;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
+  transition:fill .3s ease,stroke .3s ease;
+}
+.nav-actions-secondary>.nav-heart.is-liked{color:#e3264d;background:transparent;border:0;}
+.nav-actions-secondary>.nav-heart.is-liked svg path{fill:#e3264d;stroke:#e3264d;}
+.nav-actions-secondary>.nav-heart.is-liked svg{transform-origin:center;animation:tpHeartPulse 2.8s ease-in-out infinite;}
+.nav-actions-secondary>.nav-heart .like-count{font-size:13px;font-weight:750;line-height:1;color:inherit;}
+@keyframes tpHeartPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.13)}}
+.nav-search{margin-top:2px;}
+@media(max-width:390px){
+  .top-navbar{padding:11px 10px;}
+  .top-navbar .nav-brand{gap:9px;}
+  .top-navbar .nav-brand img{width:64px;height:64px;border-radius:13px;}
+  .top-navbar .nav-brand>.brand-name{font-size:clamp(21px,6.2vw,25px);letter-spacing:-.55px;}
+  .top-navbar .brand-title-line{gap:5px;}
+  .top-navbar .brand-tagline{font-size:11px;}
+  .nav-actions-secondary{grid-template-columns:40px minmax(0,1fr) 54px;column-gap:7px;padding-left:2px;padding-right:2px;margin-bottom:10px;}
+  .nav-actions-secondary>.hamburger-btn{width:38px;min-width:38px;}
+  .nav-center-controls{gap:clamp(12px,3.5vw,17px);}
+  .nav-center-controls .lang-toggle,.nav-center-controls .nav-account{font-size:12px;}
+  .nav-actions-secondary>.nav-heart svg{width:25px;height:25px;}
+}
+@media(prefers-reduced-motion:reduce){
+  .nav-actions-secondary>.nav-heart.is-liked svg{animation:none;}
+}
+
+/* Séparateur discret entre la langue et la connexion, comme sur la maquette. */
+.nav-center-controls .nav-account::before{
+  content:"";display:block;flex:0 0 1px;width:1px;height:27px;
+  margin-right:8px;background:#a9bfd7;border-radius:1px;
+}
+@media(max-width:390px){
+  .nav-center-controls .nav-account::before{height:24px;margin-right:6px;}
+}
+
 </style> 
 </head>
 <body>
@@ -834,13 +1123,15 @@ button:focus:not(:focus-visible){outline:none}
 <div class="top-navbar" role="banner">
   <div class="nav-brand" aria-label="TransPrix Cameroun">
     <img src="images/logo-transprix.png" alt="Logo TransPrix Cameroun" fetchpriority="high">
-    <span class="brand-name"><strong>TransPrix</strong><span class="brand-secondary">Cameroun</span></span>
+    <span class="brand-name"><span class="brand-title-line"><strong>TransPrix</strong><span class="brand-secondary">Cameroun</span></span><span class="brand-tagline">Trouvez le juste prix pour votre trajet</span></span>
   </div>
 </div>
 <div class="nav-actions-secondary" aria-label="Commandes du site">
   <button class="hamburger-btn" type="button" onclick="ouvrirMenu()" aria-label="Ouvrir le menu">☰</button>
-  <button id="btnLangue" class="lang-toggle" type="button" onclick="basculerLangue()" aria-label="Passer en anglais">EN</button>
-  <button id="btnCompteEntete" class="nav-account" type="button" onclick="ouvrirModalCompte('login')"><span class="account-icon">♙</span><span class="account-label" id="accountHeaderLabel">Se connecter</span></button>
+  <div class="nav-center-controls">
+    <button id="btnLangue" class="lang-toggle" type="button" onclick="basculerLangue()" aria-label="Passer en anglais">EN</button>
+    <button id="btnCompteEntete" class="nav-account" type="button" onclick="ouvrirModalCompte('login')"><span class="account-icon">♙</span><span class="account-label" id="accountHeaderLabel">Se connecter</span></button>
+  </div>
   <button id="btnLikeTransPrix" class="nav-heart" type="button" aria-label="J’aime TransPrix" aria-pressed="false" title="J’aime TransPrix">
   <svg viewBox="0 0 24 24" aria-hidden="true">
     <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/>
@@ -976,7 +1267,6 @@ button:focus:not(:focus-visible){outline:none}
 </div>
 <div class="container">
     <h1 id="titreApp">🇨🇲 TransPrix Douala</h1>
-    <p class="subtitle">Trouvez le juste prix pour votre trajet</p>
     <div class="city-bar">
         <label for="selectVille">🏙️ Ville active :</label>
                 <select id="selectVille" onchange="changerVille()">
@@ -3145,7 +3435,10 @@ function actualiserSymetrieTarifs() {
     document.getElementById("symetrieTaxiTarif").value = taxiSym ? "oui" : "non";
     const info = document.getElementById("infoSymetrieTarif");
     if (allerSimple && (motoSym || taxiSym)) {
-        const types = [motoSym ? "moto" : "", taxiSym ? "taxi" : ""].filter(Boolean).join(" et ");
+        const types = [
+            motoSym ? (langueActive === "en" ? "bike taxi" : "moto") : "",
+            taxiSym ? "taxi" : ""
+        ].filter(Boolean).join(langueActive === "en" ? " and " : " et ");
         info.textContent = langueActive === "en"
             ? "✓ Matching outbound and return fares detected for " + types + ". Both amounts remain separate; no round-trip total is calculated automatically."
             : "✓ Tarif aller/retour identique détecté pour " + types + ". Les deux montants restent enregistrés séparément : aucun total aller-retour n’est calculé automatiquement.";
@@ -3380,7 +3673,7 @@ const traductionsTP = {
     "✅ Tarif Officiel (Base de données)": "✅ Official fare (Database)",
     "🗺️ Tarif Estimé — Comparaison des itinéraires": "🗺️ Estimated fare — Route comparison",
     "📢 Un trajet manquant ou un prix différent ?": "📢 Missing route or a different price?",
-    "Ex: Yassa -> Bonabéri (Moto 600, Taxi 700)": "E.g. Yassa -> Bonabéri (MotorBike 600, Taxi 700)",
+    "Ex: Yassa -> Bonabéri (Moto 600, Taxi 700)": "E.g. Yassa -> Bonabéri (Bike taxi 600, Taxi 700)",
     "Envoyer ma suggestion": "Send my suggestion",
     "Proposer un nouveau lieu": "Suggest a new place",
     "💡 Astuce : coller le lien Google Maps de partage tiré d'un lieu précis sur la carte.": "💡 Tip: paste the Google Maps share link for a specific place on the map.",
@@ -3391,21 +3684,21 @@ const traductionsTP = {
     "✏️ Proposer une correction ou un autre tarif": "✏️ Suggest a correction or alternative fare",
     "✏️ Proposer une correction du tarif officiel": "✏️ Suggest a correction to the official fare",
     "📢 Proposition de tarif officiel": "📢 Official fare proposal",
-    "🏍️ Tarif Moto (FCFA) :": "🏍️ Motorbike fare (FCFA):",
+    "🏍️ Tarif Moto (FCFA) :": "🏍️ Bike taxi fare (FCFA):",
     "🚖 Tarif Taxi (FCFA) :": "🚖 Taxi fare (FCFA):",
     "Ex : 500": "E.g. 500",
     "Ex : 700": "E.g. 700",
     "Envoyer ma proposition": "Send my proposal",
     "Correction ou proposition alternative de tarif": "Correction or alternative fare proposal",
     "Proposition d'un nouveau tarif officiel": "Proposal for a new official fare",
-    "Merci ! Votre proposition a été envoyée pour vérification.": "Thank you! Your proposal has been sent for review.",
+    "Merci ! Votre proposition a été envoyée pour vérification.": "Thank you! Your submission has been sent for review.",
     "Erreur lors de l'envoi. Réessayez.": "Error sending your proposal. Please try again.",
     "Connexion impossible. Vérifiez votre Internet.": "Connection failed. Please check your internet connection.",
     "⏳ Envoi en cours...": "⏳ Sending...",
 
     "🤝 Soutenir TransPrix Cameroun": "🤝 Support TransPrix Cameroon",
     "Aidez-nous à financer la maintenance et à préparer l’arrivée de Kribi, Édéa et Limbé. Chaque contribution compte, dès 100 FCFA.": "Help us fund maintenance and prepare to add Kribi, Edea and Limbe. Every contribution matters, from 100 FCFA.",
-    "📘 Guide d’utilisation rapide — Comment utiliser TransPrix ?": "📘 Quick user guide — How to use TransPrix",
+    "📘 Guide d’utilisation rapide — Comment utiliser TransPrix ?": "📘 Quick user guide — How to use TransPrix?",
     "Télécharger le guide PDF": "Download the PDF guide",
     "À VENIR :": "COMING SOON:",
     "Kribi, Édéa et Limbé bientôt disponibles !": "Kribi, Edea and Limbe coming soon!",
@@ -3415,7 +3708,7 @@ const traductionsTP = {
     "📥 Télécharger le guide PDF (français)": "📥 Download the PDF guide (French)",
     "📥 Télécharger le guide en anglais (PDF)": "📥 Download the guide in English (PDF)",
     "✉️ Écrire un message": "✉️ Send us a message",
-    "Une question, une remarque ou une demande ? Écrivez-nous.": "Have a question, comment or request? Write to us.",
+    "Une question, une remarque ou une demande ? Écrivez-nous.": "Have a question, comment or request? Send us a message.",
     "Votre nom (facultatif)": "Your name (optional)",
     "Votre adresse e-mail": "Your email address",
     "Objet du message": "Message subject",
@@ -3427,18 +3720,18 @@ const traductionsTP = {
     "Faire un don": "Make a donation",
     "Nous contacter": "Contact us",
 "WhatsApp :": "WhatsApp:",
-"MTN :": "Phone (MTN):",
+"MTN :": "MTN:",
 "Email :": "Email:",
-"Écrire un message": "Write a message",
+"Écrire un message": "Send a message",
 "Facebook : Bientôt disponible": "Facebook: Coming soon",
 "✉️ Écrire un message": "✉️ Send us a message",
-    "À propos & Contacts": "About & Contact",
+    "À propos & Contacts": "About & contact",
     "🚖 Simulateur de tarifs": "🚖 Fare calculator",
     "📢 Suggérer un tarif": "📢 Suggest a fare",
     "🤝 Soutenir le projet": "🤝 Support the project",
     "👁️ ... visites": "👁️ ... visits",
     "Tous droits réservés — TransPrix Cameroun 2027 🇨🇲": "All rights reserved — TransPrix Cameroon 2027 🇨🇲",
-    "La plateforme citoyenne de référence pour estimer en quelques secondes le juste prix des déplacements en moto-taxi et taxi urbain au Cameroun (Douala, Yaoundé, Bafoussam, Garoua, Bertoua, Buéa, Ebolowa, Bamenda, Ngaoundéré, Maroua).": "A trusted civic platform to estimate fair motorbike-taxi and urban taxi fares in Cameroon (Douala, Yaoundé, Bafoussam, Garoua, Bertoua, Buea, Ebolowa, Bamenda, Ngaoundéré, Maroua) in seconds.",
+    "La plateforme citoyenne de référence pour estimer en quelques secondes le juste prix des déplacements en moto-taxi et taxi urbain au Cameroun (Douala, Yaoundé, Bafoussam, Garoua, Bertoua, Buéa, Ebolowa, Bamenda, Ngaoundéré, Maroua).": "A trusted civic platform to estimate fair bike-taxi and urban taxi fares in Cameroon (Douala, Yaoundé, Bafoussam, Garoua, Bertoua, Buéa, Ebolowa, Bamenda, Ngaoundéré, Maroua) in seconds.",
     "Copier le numéro Orange Money": "Copy Orange Money number",
     "Copier le numéro MTN MoMo": "Copy MTN MoMo number",
     "Menu": "Menu",
@@ -3454,14 +3747,14 @@ const traductionsTP = {
     "📘 Guide d’utilisation": "📘 User guide",
     "📘 Guide d’utilisation rapide — Comment utiliser TransPrix ?": "📘 Quick user guide — How to use TransPrix?",
     "En quelques étapes": "In a few steps",
-    "Choisissez la ville dans la liste « Ville active ».": "Choose the city from the ‘Active city’ list.",
-    "Saisissez le lieu de départ et choisissez une suggestion proposée.": "Enter the departure place and choose one of the suggestions.",
-    "Saisissez le lieu d’arrivée, puis sélectionnez la bonne suggestion.": "Enter the destination and select the correct suggestion.",
-    "Appuyez sur « Afficher les tarifs » pour comparer le tarif disponible et les estimations.": "Tap ‘Show fares’ to compare the available fare and estimates.",
-    "Utilisez « Proposer un tarif » pour signaler un prix réellement pratiqué sur le trajet.": "Use ‘Suggest a fare’ to report a price actually charged on the route.",
+    "Choisissez la ville dans la liste « Ville active ».": "Choose a city from the “Active city” list.",
+    "Saisissez le lieu de départ et choisissez une suggestion proposée.": "Enter your departure point and select one of the suggestions.",
+    "Saisissez le lieu d’arrivée, puis sélectionnez la bonne suggestion.": "Enter your destination, then select the correct suggestion.",
+    "Appuyez sur « Afficher les tarifs » pour comparer le tarif disponible et les estimations.": "Tap “Show prices” to compare the available fare with the estimates.",
+    "Utilisez « Proposer un tarif » pour signaler un prix réellement pratiqué sur le trajet.": "Use “Suggest a fare” to report a fare actually charged for the route.",
     "Pour signaler un lieu manquant, partagez le lien direct de sa fiche cartographique et vérifiez les coordonnées avant l’envoi.": "To report a missing place, share the direct map listing link and check the coordinates before submitting.",
-    "À retenir :": "Remember:",
-    "les estimations sont indicatives ; les tarifs proposés par les utilisateurs doivent être examinés avant validation.": "estimates are indicative; user-submitted fares must be reviewed before approval.",
+    "À retenir :": "Please note:",
+    "les estimations sont indicatives ; les tarifs proposés par les utilisateurs doivent être examinés avant validation.": "estimates are indicative; fares submitted by users must be reviewed before approval.",
     "📥 Télécharger le guide PDF": "📥 Download the PDF guide",
     "Le PDF sera ajouté au dépôt avec cette version de la page.": "The PDF guide is provided alongside this page version.",
     "À VENIR :": "COMING SOON:",
@@ -3469,10 +3762,10 @@ const traductionsTP = {
     "Mentions légales": "Legal notice",
     "Conditions d’utilisation": "Terms of use",
     "Politique de confidentialité": "Privacy policy",
-    "Mentions légales, conditions d’utilisation et confidentialité": "Legal notice, terms of use and privacy",
+    "Mentions légales, conditions d’utilisation et confidentialité": "Legal notice, terms of use and privacy policy",
     "Éditeur :": "Publisher:",
     "TransPrix Cameroun, projet numérique indépendant consacré à l’information et à l’estimation des tarifs de mobilité urbaine au Cameroun.": "TransPrix Cameroon, an independent digital project providing information and estimates for urban mobility fares in Cameroon.",
-    "Contact : utilisez le formulaire de contact ou le numéro WhatsApp affiché sur cette page.": "Contact: use the contact form or the WhatsApp number shown on this page.",
+    "Contact : utilisez le formulaire de contact ou le numéro WhatsApp affiché sur cette page.": "Contact: use the contact form or the WhatsApp number displayed on this page.",
     "Les contenus, estimations et informations cartographiques sont fournis à titre informatif.": "Content, estimates and map information are provided for information purposes only.",
     "Conditions d’utilisation": "Terms of use",
     "Politique de confidentialité": "Privacy policy",
@@ -3523,7 +3816,7 @@ const traductionsTP = {
     "La connexion nécessite encore le service sécurisé d’authentification.": "The secure authentication service is still required for login.",
     "✅ Merci ! Votre proposition de mise à jour de localisation a bien été envoyée.": "✅ Thank you! Your location update suggestion has been sent successfully.",
     "✅ Merci ! Votre proposition de nouveau lieu a bien été envoyée.": "✅ Thank you! Your new place suggestion has been sent successfully.",
-    "Type de proposition": "Submission type",
+    "Type de proposition": "Proposal type",
     "Proposer un nouveau lieu": "Suggest a new place",
     "Proposer une mise à jour de localisation": "Suggest a location update",
     "Le lien doit commencer par https:// ou http://.": "The link must start with https:// or http://.",
@@ -3630,7 +3923,7 @@ const traductionsTP = {
     "Utilisez « Proposer un tarif » pour signaler un prix réellement pratiqué sur le trajet.": "Use “Suggest a fare” to report a fare actually charged for the route.",
     "À retenir :": "Please note:",
     "les estimations sont indicatives ; les tarifs proposés par les utilisateurs doivent être examinés avant validation.": "estimates are indicative; fares submitted by users must be reviewed before approval.",
-    "Le PDF sera ajouté au dépôt avec cette version de la page.": "The PDF will be added to the repository with this version of the page.",
+    "Le PDF sera ajouté au dépôt avec cette version de la page.": "The PDF guide is provided alongside this page version.",
     "Mentions légales, conditions d’utilisation et confidentialité": "Legal notice, terms of use and privacy policy",
     "Éditeur :": "Publisher:",
     "Contact : utilisez le formulaire de contact ou le numéro WhatsApp affiché sur cette page.": "Contact: use the contact form or the WhatsApp number displayed on this page.",
@@ -3690,7 +3983,7 @@ const traductionsTP = {
     "Mon profil": "My profile",
     "Mon tableau de bord": "My dashboard",
     "Se déconnecter": "Log out",
-    "Mon espace membre": "Member area",
+    "Mon espace membre": "My member area",
     "Conçu et développé par": "Designed and developed by",
     "Développement :": "Development:",
     "Mettre à jour sa localisation": "Update location",
@@ -3711,16 +4004,303 @@ const traductionsTP = {
     "Quartier ou secteur": "Neighborhood or area",
     "Informations complémentaires": "Additional information",
     "Envoyer le lieu": "Submit place",
-    "Récupérer le nom et les coordonnées": "Retrieve name and coordinates",
+    "Récupérer le nom et les coordonnées": "Retrieve the name and coordinates",
     "Mise à jour de localisation": "Location update",
     "Nouveau lieu": "New place",
     "Passer en anglais": "Switch to English",
-    "Passer en français": "Switch to French"
+    "Passer en français": "Switch to French",
+
+    // Compléments de traduction vérifiés pour les éléments statiques et dynamiques.
+    "TransPrix Cameroun": "TransPrix Cameroon",
+    "🇨🇲 TransPrix Cameroun": "🇨🇲 TransPrix Cameroon",
+    "Type de trajet :": "Trip type:",
+    "Aller simple": "One-way",
+    "Aller-retour": "Round trip",
+    "Tarifs pour l'aller simple": "One-way fares",
+    "Tarifs pour l'aller-retour complet": "Full round-trip fares",
+    "🏍️ Moto — Aller (FCFA) :": "🏍️ Bike taxi — Outbound (FCFA):",
+    "🚖 Taxi — Aller (FCFA) :": "🚖 Taxi — Outbound (FCFA):",
+    "🏍️ Moto — Retour (FCFA) :": "🏍️ Bike taxi — Return (FCFA):",
+    "🚖 Taxi — Retour (FCFA) :": "🚖 Taxi — Return (FCFA):",
+    "🏍️ Moto — Aller-retour (FCFA) :": "🏍️ Bike taxi — Round trip (FCFA):",
+    "🚖 Taxi — Aller-retour (FCFA) :": "🚖 Taxi — Round trip (FCFA):",
+    "Partager ce tarif (WhatsApp, etc.)": "Share this fare (WhatsApp, etc.)",
+    "Ajouter un lieu manquant": "Add a missing place",
+    "Orange OM": "Orange Money",
+    "MTN Momo": "MTN MoMo",
+    "Résultats de recherche": "Search results",
+    "Contact :": "Contact:",
+    "Tarif copié !": "Fare copied!",
+    "Le service n'a fourni aucun résultat exploitable.": "The service did not return any usable result.",
+    "Vérification indicative des doublons indisponible :": "Informational duplicate check unavailable:",
+    "⚠️ Vérification momentanément indisponible. Votre proposition pourra quand même être envoyée.": "⚠️ The duplicate check is temporarily unavailable. You can still submit your suggestion.",
+    "⚠️ Vérification momentanément indisponible. Votre proposition sera tout de même transmise.": "⚠️ The duplicate check is temporarily unavailable. Your submission will still be sent.",
+    "🔎 Un lieu portant le même nom (« ": "🔎 A place with the same name (“",
+    " ») existe aussi à environ ": "”) also exists about ",
+    " m. Vérifiez qu'il ne s'agit pas d'un doublon éloigné.": " m away. Check that this is not a distant duplicate.",
+    "✅ Aucun doublon évident détecté dans la base locale. Vérifiez tout de même le point GPS avant l'envoi.": "✅ No obvious duplicate was found in the local database. Still check the GPS point before submitting.",
+    "⏳ Vérification et envoi...": "⏳ Checking and submitting...",
+    "Échec de l'envoi": "Submission failed",
+    "❌ Erreur lors de l'envoi.": "❌ Error sending the submission.",
+    "❌ Hors-ligne : impossible d'envoyer sans Internet.": "❌ Offline: cannot submit without an internet connection.",
+    "⏳ Transmission en cours...": "⏳ Submitting...",
+    "Transmission en cours vers la base centrale...": "Submitting to the central database...",
+    "Le service de compte est en cours d'initialisation. Réessayez dans quelques secondes.": "The account service is initializing. Please try again in a few seconds.",
+    "L'adresse e-mail n'est pas valide.": "The email address is invalid.",
+    "Cette adresse e-mail possède déjà un compte. Utilisez « Se connecter ».": "An account already exists for this email address. Please log in.",
+    "Ce lien n'est plus valide ou a déjà été utilisé. Demandez un nouveau lien.": "This link is no longer valid or has already been used. Request a new link.",
+    "Ce lien a expiré. Demandez un nouveau lien.": "This link has expired. Request a new link.",
+    "Trop de tentatives. Veuillez patienter avant de réessayer.": "Too many attempts. Please wait before trying again.",
+    "Connexion réseau impossible. Vérifiez votre Internet et réessayez.": "Network connection failed. Check your internet connection and try again.",
+    "L'adresse de retour n'est pas autorisée dans Firebase Authentication.": "The return URL is not authorized in Firebase Authentication.",
+    "La connexion par lien e-mail n'est pas activée dans Firebase Authentication.": "Email-link sign-in is not enabled in Firebase Authentication.",
+    "Cette adresse e-mail est déjà associée à un compte. Connectez-vous plutôt.": "This email address is already linked to an account. Please log in instead.",
+    "Aucun compte n'est associé à cette adresse e-mail. Veuillez d'abord créer un compte TransPrix.": "No account is associated with this email address. Please create a TransPrix account first.",
+    "Cette adresse possède déjà un compte TransPrix. Utilisez « Se connecter ».": "This address already has a TransPrix account. Please log in.",
+    "Une erreur est survenue. Vérifiez votre connexion et réessayez. (": "An error occurred. Check your connection and try again. (",
+    "erreur inconnue": "unknown error",
+    "Confirmez votre adresse e-mail pour terminer la connexion :": "Confirm your email address to complete sign-in:",
+    "Compte introuvable": "Account not found",
+    "Compte déjà existant": "Account already exists",
+    "Session d'inscription indisponible. Recommencez l'inscription.": "Registration session unavailable. Please start registration again.",
+    "Vous devez être connecté pour modifier votre profil.": "You must be signed in to edit your profile.",
+    "Impossible de mettre à jour votre J’aime. Vérifiez votre connexion.": "Unable to update your like. Check your connection.",
+    "Effacer la recherche": "Clear search",
+    "Installation TransPrix": "TransPrix installation",
+    "Ouvrir le guide d’utilisation": "Open the user guide",
+    "Vider ce champ": "Clear this field",
+    "Fichier ": "File ",
+    " introuvable": " not found",
+    "moteur d’estimation actif": "fare estimation engine active",
+    "BD connectée": "database connected",
+    "BD synchronisée": "database synchronized",
+    "BD en ligne active": "database online",
+    "hors-ligne": "offline",
+    "lieux": "places",
+    "lieux prêts": "places ready",
+    "tarifs": "fares",
+    "Chargement de ": "Loading ",
+    " : récupération des données en cache…": ": retrieving cached data…",
+
+    // Traductions complémentaires des messages dynamiques et des contrôles.
+    "moteur d'estimation actif": "fare estimation engine active",
+    "⚠️ Doublon très probable : « ": "⚠️ Very likely duplicate: “",
+    " » existe déjà à environ ": "” already exists about ",
+    " m. Vérifiez le nom et le point GPS.": " m away. Check the name and GPS point.",
+    "📍 Un lieu (« ": "📍 A place (“",
+    " ») se trouve à environ ": "”) is about ",
+    " m. Deux bâtiments peuvent être proches : vérifiez simplement que vos coordonnées désignent bien un lieu distinct.": " m away. Two buildings can be close together: simply check that your coordinates identify a distinct place.",
+    " — Nom : ": " — Name: ",
+    " — Latitude : ": " — Latitude: ",
+    " — Longitude : ": " — Longitude: ",
+    "Apple Plans": "Apple Maps",
+    "Wikipédia": "Wikipedia",
+    "Autre service cartographique": "Other mapping service",
+    "📖 Guide d’utilisation": "📖 User guide",
+    "📲 Installer l’application sur mon écran": "📲 Install the app on my home screen",
+    "L’adresse e-mail est liée à votre authentification et ne peut pas être modifiée ici.": "Your email address is linked to your authentication and cannot be changed here.",
+    "Pas encore de compte ?": "Don't have an account yet?",
+    "Déjà membre ?": "Already a member?",
+    "OSRM indisponible": "OSRM unavailable",
+    "Valhalla indisponible": "Valhalla unavailable",
+
+    // Libellés d’accessibilité et de statut.
+    "0 tarif, ": "0 fares, ",
+    "Commandes du site": "Site controls",
+    "Fermer le formulaire": "Close the form",
+    "Fermer le guide": "Close the guide",
+    "Fermer les informations légales": "Close legal information",
+    "Simule ici :": "Simulate here:",
+
+    // Traductions des catégories et sous-catégories des dix bases de villes.
+    "Administration, institutions et organismes publics": "Public administration, institutions and agencies",
+    "Agriculture et agroalimentaire": "Agriculture and agri-food",
+    "Banque, finance et assurance": "Banking, finance and insurance",
+    "Cimetières et lieux funéraires": "Cemeteries and funeral sites",
+    "Commerce et distribution": "Trade and distribution",
+    "Commerce et marchés": "Trade and markets",
+    "Culture, patrimoine et tourisme": "Culture, heritage and tourism",
+    "Hôtellerie et hébergement": "Hotels and accommodation",
+    "Immobilier et foncier": "Real estate and land",
+    "Industrie, BTP et artisanat": "Industry, construction and crafts",
+    "Lieux de culte": "Places of worship",
+    "Loisirs, sport et espaces verts": "Leisure, sports and green spaces",
+    "Loisirs, sports et tourisme": "Leisure, sports and tourism",
+    "Médias, culture et communication": "Media, culture and communication",
+    "Nature et environnement": "Nature and environment",
+    "ONG, coopération et développement": "NGOs, cooperation and development",
+    "Quartiers et secteurs": "Neighbourhoods and areas",
+    "Religion et lieux de culte": "Religion and places of worship",
+    "Restauration et vie nocturne": "Dining and nightlife",
+    "Santé et action sanitaire": "Healthcare and public health",
+    "Santé et action sociale": "Health and social services",
+    "Services de proximité": "Local services",
+    "Services funéraires et lieux de mémoire": "Funeral services and memorial sites",
+    "Services professionnels et conseil": "Professional services and consulting",
+    "Sécurité et justice": "Security and justice",
+    "Tourisme, hôtellerie et restauration": "Tourism, hotels and restaurants",
+    "Transport, voyages et logistique": "Transport, travel and logistics",
+    "Télécommunications et numérique": "Telecommunications and digital services",
+    "À vérifier": "To be verified",
+    "Éducation, recherche et formation": "Education, research and training",
+    "Énergie, eau et environnement": "Energy, water and environment",
+    "Accueil et accompagnement des personnes âgées": "Elder care and support",
+    "Administrations et services publics": "Government and public services",
+    "Administrations, délégations et institutions publiques": "Government departments, delegations and public institutions",
+    "Agences de voyage, transport et infrastructures": "Travel agencies, transport and infrastructure",
+    "Agences de voyages, tourisme et billetterie": "Travel agencies, tourism and ticketing",
+    "Agences de voyages, transport et services aux voyageurs": "Travel agencies, transport and traveller services",
+    "Agriculture, agro-industrie et développement des filières": "Agriculture, agro-industry and value-chain development",
+    "Agriculture, élevage et développement des filières": "Agriculture, livestock and value-chain development",
+    "Agrobusiness et accompagnement des entreprises agricoles": "Agribusiness and support for agricultural businesses",
+    "Approvisionnement, forage et gestion de l’eau": "Water supply, drilling and management",
+    "Assistance aux démarches migratoires et visas": "Immigration and visa assistance",
+    "Associations et initiatives communautaires": "Associations and community initiatives",
+    "Associations, organisations de développement et action sociale": "Associations, development organisations and social action",
+    "Assurance, courtage et conseil en assurance": "Insurance, brokerage and advisory services",
+    "Banques, crédit et financement": "Banking, credit and financing",
+    "Banques, crédit et services de paiement": "Banking, credit and payment services",
+    "Banques, microfinance et transferts d’argent": "Banking, microfinance and money transfers",
+    "Bibliothèques, centres culturels et équipements communautaires": "Libraries, cultural centres and community facilities",
+    "Bijouterie et joaillerie": "Jewellery and fine jewellery",
+    "Bâtiments et travaux publics": "Construction and public works",
+    "Cartographie collaborative et données géographiques": "Collaborative mapping and geographic data",
+    "Cimetières et espaces funéraires": "Cemeteries and funeral grounds",
+    "Collecte, traitement et commercialisation de données": "Data collection, processing and commercialisation",
+    "Commerce général, distribution et négoce": "General trade, distribution and wholesale",
+    "Commerce général, marchés et distribution": "General trade, markets and distribution",
+    "Comptabilité, fiscalité et gestion": "Accounting, taxation and management",
+    "Conseil juridique et fiscal": "Legal and tax advisory",
+    "Conseil, expertise et services aux entreprises": "Consulting, expertise and business services",
+    "Construction, génie civil et travaux publics": "Construction, civil engineering and public works",
+    "Coopération internationale et aide humanitaire": "International cooperation and humanitarian aid",
+    "Cours d’eau et plans d’eau": "Rivers and water bodies",
+    "Cours d’eau, lacs et ressources hydriques": "Rivers, lakes and water resources",
+    "Cours d’eau, reliefs et espaces naturels": "Rivers, landforms and natural areas",
+    "Distribution de carburants et produits pétroliers": "Fuel and petroleum product distribution",
+    "Développement des filières cacao et café": "Cocoa and coffee value-chain development",
+    "Emballage et conditionnement": "Packaging",
+    "Emploi, insertion et accompagnement professionnel": "Employment, integration and career support",
+    "Emploi, recrutement et insertion professionnelle": "Employment, recruitment and professional integration",
+    "Enseignement préscolaire et primaire": "Preschool and primary education",
+    "Enseignement secondaire et technique": "Secondary and technical education",
+    "Enseignement supérieur, formation et recherche": "Higher education, training and research",
+    "Enseignement, formation et établissements scolaires": "Education, training and schools",
+    "Entreprises, industries et sites de production": "Businesses, industries and production sites",
+    "Environnement, conservation et gestion des ressources naturelles": "Environment, conservation and natural resource management",
+    "Espaces événementiels et salles de réception": "Event venues and reception halls",
+    "Fondations et œuvres sociales": "Foundations and social welfare",
+    "Forages, traitement et distribution d’eau": "Drilling, water treatment and distribution",
+    "Gardiennage, sécurité privée et protection": "Guarding, private security and protection",
+    "Gardiennage, sécurité privée et surveillance": "Guarding, private security and surveillance",
+    "Gestion transfrontalière des ressources en eau": "Transboundary water resource management",
+    "Gouvernance universitaire et coopération académique": "University governance and academic cooperation",
+    "Gouvernance, droits humains et vie civique": "Governance, human rights and civic life",
+    "Géomatique, topographie et études techniques": "Geomatics, surveying and technical studies",
+    "Hôpitaux, cliniques, centres de santé et pharmacies": "Hospitals, clinics, health centres and pharmacies",
+    "Hôtellerie et tourisme": "Hospitality and tourism",
+    "Hôtels et établissements d’hébergement": "Hotels and accommodation establishments",
+    "Hôtels, auberges et hébergements": "Hotels, inns and accommodation",
+    "Identité ou activité exacte non établie": "Identity or exact activity not established",
+    "Identité ou activité exacte non établie par une source fiable": "Identity or exact activity not established by a reliable source",
+    "Import-export et commerce général": "Import-export and general trade",
+    "Incubation et accompagnement des entreprises agricoles": "Incubation and support for agricultural businesses",
+    "Incubation et accompagnement en agribusiness": "Agribusiness incubation and support",
+    "Industrie agroalimentaire et boissons": "Food processing and beverage industry",
+    "Industrie, production et transformation": "Industry, production and processing",
+    "Industries, production, BTP et artisanat": "Industry, production, construction and crafts",
+    "Innovation, fabrication numérique et formation technologique": "Innovation, digital manufacturing and technology training",
+    "Justice et institutions judiciaires": "Justice and judicial institutions",
+    "Logistique, transit et entreposage": "Logistics, freight forwarding and warehousing",
+    "Marchés, commerces et espaces commerciaux": "Markets, shops and commercial spaces",
+    "Matériaux, métallurgie et équipements": "Materials, metallurgy and equipment",
+    "Mines, carrières et matériaux": "Mining, quarries and materials",
+    "Mobilier et ameublement": "Furniture and furnishings",
+    "Montagnes, sommets et reliefs naturels": "Mountains, peaks and natural landforms",
+    "Monuments, patrimoine et sites historiques": "Monuments, heritage and historic sites",
+    "Médias, bibliothèques et équipements culturels": "Media, libraries and cultural facilities",
+    "ONG, associations et organisations de développement": "NGOs, associations and development organisations",
+    "Opérateurs télécoms, téléphonie et accès internet": "Telecom operators, telephony and internet access",
+    "Organisations internationales et agences intergouvernementales": "International organisations and intergovernmental agencies",
+    "Parcs, équipements sportifs et patrimoine": "Parks, sports facilities and heritage",
+    "Peinture, étanchéité et revêtements": "Painting, waterproofing and coatings",
+    "Peinture, étanchéité, vitrerie et revêtements": "Painting, waterproofing, glazing and coatings",
+    "Plomberie et installations techniques": "Plumbing and technical installations",
+    "Police, gendarmerie, secours et défense": "Police, gendarmerie, emergency services and defence",
+    "Police, gendarmerie, secours, tribunaux et défense": "Police, gendarmerie, emergency services, courts and defence",
+    "Poste de contrôle forestier et de chasse": "Forestry and hunting control post",
+    "Prestations de services — activité précise à confirmer": "Services — specific activity to be confirmed",
+    "Production agricole et filière des champignons": "Agricultural production and mushroom value chain",
+    "Production, distribution et équipements énergétiques": "Energy production, distribution and equipment",
+    "Produits pétroliers, lubrifiants et fournitures techniques": "Petroleum products, lubricants and technical supplies",
+    "Promotion immobilière, gestion et transactions immobilières": "Property development, management and real estate transactions",
+    "Quartiers et repères territoriaux": "Neighbourhoods and territorial landmarks",
+    "Quartiers, villages et localités": "Neighbourhoods, villages and localities",
+    "Radio, télévision, presse et communication": "Radio, television, press and communication",
+    "Recherche agronomique": "Agricultural research",
+    "Recherche médicale et pharmacopée traditionnelle": "Medical research and traditional pharmacopoeia",
+    "Recherche scientifique, agronomique et forestière": "Scientific, agricultural and forestry research",
+    "Recrutement, formation et accompagnement commercial": "Recruitment, training and sales support",
+    "Représentation professionnelle de la microfinance": "Microfinance industry representation",
+    "Restaurants, bars et restauration": "Restaurants, bars and dining",
+    "Restaurants, bars, cafés et débits de boissons": "Restaurants, bars, cafés and drinking establishments",
+    "Routes et infrastructures de transport": "Roads and transport infrastructure",
+    "Routes, rues, carrefours et ouvrages routiers": "Roads, streets, intersections and road structures",
+    "Santé publique, prévention et santé communautaire": "Public health, prevention and community health",
+    "Services administratifs, agences et établissements publics": "Administrative services, agencies and public institutions",
+    "Services et équipements de proximité": "Local services and facilities",
+    "Services funéraires et cimetières": "Funeral services and cemeteries",
+    "Services juridiques et professions réglementées": "Legal services and regulated professions",
+    "Services postaux": "Postal services",
+    "Services touristiques et hôtellerie": "Tourism services and hospitality",
+    "Soins, services médicaux et santé spécialisée": "Healthcare, medical services and specialist care",
+    "Solutions informatiques et numériques": "IT and digital solutions",
+    "Stations-service et distribution de carburant": "Service stations and fuel distribution",
+    "Sécurité, police et justice": "Security, police and justice",
+    "Topographie, géomatique et équipements géospatiaux": "Surveying, geomatics and geospatial equipment",
+    "Transfert d’argent et services de paiement": "Money transfers and payment services",
+    "Transparence des industries extractives et gouvernance": "Extractive industry transparency and governance",
+    "Transport aérien et compagnies aériennes": "Air transport and airlines",
+    "Transport, voyages et infrastructures": "Transport, travel and infrastructure",
+    "Télécommunications, numérique et services techniques": "Telecommunications, digital and technical services",
+    "Télécommunications, services postaux et numériques": "Telecommunications, postal and digital services",
+    "Vente de matériel et consommables informatiques, maintenance informatique": "Sale of IT equipment and supplies, IT maintenance",
+    "Églises, mosquées et communautés religieuses": "Churches, mosques and religious communities",
+    "Églises, mosquées et établissements religieux": "Churches, mosques and religious institutions",
+    "Élevage et productions animales": "Livestock and animal production",
+    "Énergie, eau, assainissement et gestion des déchets": "Energy, water, sanitation and waste management",
+    "Équipements sportifs, parcs et attractions touristiques": "Sports facilities, parks and tourist attractions",
+    "Équipements sportifs, parcs et lieux de loisirs": "Sports facilities, parks and leisure venues",
+    "Études d’impact, audits et expertise environnementale": "Impact assessments, audits and environmental expertise",
+    "Études environnementales, planification et développement durable": "Environmental studies, planning and sustainable development",
+    "Événementiel, conception et organisation": "Event planning, design and organisation",
+
+    // Compléments relevés lors de l’audit des messages dynamiques et du compte membre.
+    "La base locale de cette ville n'a pas pu être identifiée. Vous pourrez quand même envoyer votre proposition.": "The local database for this city could not be identified. You can still submit your suggestion.",
+    "La vérification des lieux existants n'a pas abouti. Vous pourrez quand même envoyer votre proposition.": "The check for existing places could not be completed. You can still submit your suggestion.",
+    "Nous vous enverrons un lien sécurisé par e-mail. Aucun mot de passe n'est nécessaire.": "We will email you a secure sign-in link. No password is required.",
+    "Membre TransPrix": "TransPrix member",
+    "Membre": "Member",
+    "Taxi :": "Taxi:",
+    "🚖 Taxi :": "🚖 Taxi:"
 };
 
 const traductionsTPInversees = Object.fromEntries(
     Object.entries(traductionsTP).map(([fr, en]) => [en, fr])
 );
+function echapperRegExpTP(texte) {
+    return texte.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function remplacerCorrespondanceTP(texte, source, cible) {
+    const debut = /^[\p{L}\p{N}]/u.test(source) ? "(^|[^\\p{L}\\p{N}])" : "";
+    const fin = /[\p{L}\p{N}]$/u.test(source) ? "(?=$|[^\\p{L}\\p{N}])" : "";
+    const expression = new RegExp(debut + echapperRegExpTP(source) + fin, "gu");
+    return texte.replace(expression, (...argumentsRemplacement) =>
+        (debut ? argumentsRemplacement[1] : "") + cible
+    );
+}
+
 function traduireTexteTP(texte) {
     if (!texte) return texte;
 
@@ -3728,11 +4308,9 @@ function traduireTexteTP(texte) {
         "Tarif TransPrix": "TransPrix fare",
         "Officiel CDC": "Official CDC",
         "Axes": "Roads",
-        "Moto": "MotorBike",
+        "Moto": "Bike taxi",
     "non renseigné": "not provided",
         "indisponible": "unavailable",
-        "Aucune estimation OSRM disponible pour ce trajet.": "No OSRM estimate available for this route.",
-        "Aucune estimation Valhalla disponible pour ce trajet.": "No Valhalla estimate available for this route.",
         "Axes non nommés par Valhalla": "Road names not provided by Valhalla",
         "Itinéraire routier OSRM": "OSRM road route",
         "Distance": "Distance",
@@ -3757,13 +4335,24 @@ function traduireTexteTP(texte) {
         Object.entries(toutesTraductions).map(([fr, en]) => [en, fr])
     );
 
-    // Toujours repartir d'un texte français de référence.
-    let texteFrancais = String(texte);
+    const texteInitial = String(texte);
+    if (langueActive === "en" && Object.prototype.hasOwnProperty.call(toutesTraductions, texteInitial)) {
+        return toutesTraductions[texteInitial];
+    }
+    if (langueActive === "fr" && Object.prototype.hasOwnProperty.call(toutesTraductions, texteInitial)) {
+        return texteInitial;
+    }
+    if (langueActive === "fr" && Object.prototype.hasOwnProperty.call(inverses, texteInitial)) {
+        return inverses[texteInitial];
+    }
 
+    // Normaliser les fragments anglais vers le français sans remplacer des mots
+    // contenus dans d'autres mots (par exemple « Install » dans « Installer »).
+    let texteFrancais = texteInitial;
     Object.entries(inverses)
         .sort(([a], [b]) => b.length - a.length)
         .forEach(([anglais, francais]) => {
-            texteFrancais = texteFrancais.replaceAll(anglais, francais);
+            texteFrancais = remplacerCorrespondanceTP(texteFrancais, anglais, francais);
         });
 
     if (langueActive === "fr") {
@@ -3771,11 +4360,10 @@ function traduireTexteTP(texte) {
     }
 
     let resultat = texteFrancais;
-
     Object.entries(toutesTraductions)
         .sort(([a], [b]) => b.length - a.length)
         .forEach(([francais, anglais]) => {
-            resultat = resultat.replaceAll(francais, anglais);
+            resultat = remplacerCorrespondanceTP(resultat, francais, anglais);
         });
 
     resultat = resultat
@@ -3784,6 +4372,38 @@ function traduireTexteTP(texte) {
         .replace(/(\d)\s*F\b/g, "$1 FCFA");
 
     return resultat;
+}
+
+const textesOriginauxTP = new WeakMap();
+const attributsOriginauxTP = new WeakMap();
+
+function actualiserNoeudTexteTP(noeud) {
+    let entree = textesOriginauxTP.get(noeud);
+    const valeurActuelle = noeud.nodeValue;
+    if (!entree || valeurActuelle !== entree.rendu) {
+        entree = {source:valeurActuelle, rendu:valeurActuelle};
+    }
+    const traduction = traduireTexteTP(entree.source);
+    if (valeurActuelle !== traduction) noeud.nodeValue = traduction;
+    entree.rendu = traduction;
+    textesOriginauxTP.set(noeud, entree);
+}
+
+function actualiserAttributTraduitTP(element, attribut) {
+    let entrees = attributsOriginauxTP.get(element);
+    if (!entrees) {
+        entrees = new Map();
+        attributsOriginauxTP.set(element, entrees);
+    }
+    const valeurActuelle = element.getAttribute(attribut);
+    let entree = entrees.get(attribut);
+    if (!entree || valeurActuelle !== entree.rendu) {
+        entree = {source:valeurActuelle, rendu:valeurActuelle};
+    }
+    const traduction = traduireTexteTP(entree.source);
+    if (valeurActuelle !== traduction) element.setAttribute(attribut, traduction);
+    entree.rendu = traduction;
+    entrees.set(attribut, entree);
 }
 
 function appliquerLangueTP() {
@@ -3812,15 +4432,14 @@ function appliquerLangueTP() {
         if (element.closest(".options-list, .place-name, [data-no-translate='true']")) return;
         element.childNodes.forEach(noeud => {
             if (noeud.nodeType === Node.TEXT_NODE && noeud.nodeValue.trim()) {
-                noeud.nodeValue = traduireTexteTP(noeud.nodeValue);
+                actualiserNoeudTexteTP(noeud);
             }
         });
 
-        // Traduire les champs de saisie et les descriptions accessibles.
+        // Conserver la valeur source de chaque attribut pour un aller-retour FR/EN exact.
         ["placeholder", "aria-label", "title", "alt"].forEach(attribut => {
             if (element.hasAttribute(attribut)) {
-                const valeur = element.getAttribute(attribut);
-                element.setAttribute(attribut, traduireTexteTP(valeur));
+                actualiserAttributTraduitTP(element, attribut);
             }
         });
 
@@ -3832,7 +4451,11 @@ function appliquerLangueTP() {
 
     // Traduire les options des listes, qui sont exclues du parcours des nœuds de texte.
     document.querySelectorAll("select option").forEach(option => {
-        option.textContent = traduireTexteTP(option.textContent);
+        option.childNodes.forEach(noeud => {
+            if (noeud.nodeType === Node.TEXT_NODE && noeud.nodeValue.trim()) {
+                actualiserNoeudTexteTP(noeud);
+            }
+        });
     });
 
     const guidePdfLink = document.getElementById("guidePdfLink");
@@ -4441,6 +5064,8 @@ const VISIT_GAP_MS = 30 * 60 * 1000;
 let presenceStop = null;
 let presenceListenerStop = null;
 let currentPresenceRef = null;
+let presenceConnected = false;
+let presenceGeneration = 0;
 let firstAuthResolved = false;
 
 function afficherNombre(element, value) {
@@ -4465,6 +5090,18 @@ function afficherErreurCompte(erreur) {
     };
     return codes[erreur?.code] || "Une erreur est survenue. Vérifiez votre connexion et réessayez. (" + (erreur?.code || "erreur inconnue") + ")";
 }
+async function migrerLikeAnonymeVersCompte(uidAnonyme, uidCompte) {
+    if (!uidAnonyme || !uidCompte || uidAnonyme === uidCompte) return;
+    await runTransaction(ref(db, "stats/likes"), likesActuels => {
+        if (!likesActuels || typeof likesActuels !== "object") return;
+        const likes = {...likesActuels};
+        if (likes[uidAnonyme] !== true) return;
+        if (likes[uidCompte] !== true) likes[uidCompte] = true;
+        delete likes[uidAnonyme];
+        return likes;
+    });
+}
+
 async function lireProfil(uid) {
     const snap = await get(ref(db, "users/" + uid));
     return snap.exists() ? snap.val() : {};
@@ -4477,37 +5114,70 @@ async function enregistrerProfil(uid, donnees) {
     return profil;
 }
 async function arreterPresence() {
+    presenceGeneration++;
+    presenceConnected = false;
     if (presenceStop) { presenceStop(); presenceStop = null; }
     if (presenceListenerStop) { presenceListenerStop(); presenceListenerStop = null; }
     if (currentPresenceRef) {
         try { await remove(currentPresenceRef); } catch (erreur) { console.warn("Nettoyage de présence différé au disconnect :", erreur); }
         currentPresenceRef = null;
     }
+    if (onlineCountEl) onlineCountEl.textContent = "—";
 }
 async function demarrerPresence(uid) {
     await arreterPresence();
     const connectedRef = ref(db, ".info/connected");
     const rootPresenceRef = ref(db, "presence");
-    let currentConnectionRef = null;
+
     presenceListenerStop = onValue(rootPresenceRef, snapshot => {
+        if (!presenceConnected) {
+            if (onlineCountEl) onlineCountEl.textContent = "—";
+            return;
+        }
         const visiteurs = snapshot.val() || {};
-        const actifs = Object.values(visiteurs).filter(connexions => connexions && typeof connexions === "object" && Object.keys(connexions).length > 0).length;
+        const actifs = Object.values(visiteurs).filter(connexions =>
+            connexions && typeof connexions === "object" && Object.keys(connexions).length > 0
+        ).length;
         afficherNombre(onlineCountEl, actifs);
     }, erreur => {
         console.error("Lecture des visiteurs en ligne refusée ou indisponible :", erreur);
         if (onlineCountEl) onlineCountEl.textContent = "—";
     });
+
     presenceStop = onValue(connectedRef, async snapshot => {
-        if (snapshot.val() !== true) return;
-        try {
-            const connectionId = obtenirIdentifiantConnexionOnglet();
-            currentConnectionRef = ref(db, "presence/" + uid + "/" + connectionId);
-            currentPresenceRef = currentConnectionRef;
-            await onDisconnect(currentConnectionRef).remove();
-            await set(currentConnectionRef, {connectedAt:Date.now()});
-        } catch (erreur) {
-            console.error("Impossible d'enregistrer la présence TransPrix :", erreur);
+        presenceConnected = snapshot.val() === true;
+        const generation = ++presenceGeneration;
+
+        if (!presenceConnected) {
+            currentPresenceRef = null;
+            if (onlineCountEl) onlineCountEl.textContent = "—";
+            return;
         }
+
+        const connectionId = obtenirIdentifiantConnexionOnglet();
+        const connectionRef = ref(db, "presence/" + uid + "/" + connectionId);
+
+        try {
+            await onDisconnect(connectionRef).remove();
+            if (generation !== presenceGeneration || !presenceConnected) return;
+
+            await set(connectionRef, {connectedAt:Date.now()});
+            if (generation !== presenceGeneration || !presenceConnected) {
+                try { await remove(connectionRef); } catch (_) {}
+                return;
+            }
+
+            currentPresenceRef = connectionRef;
+        } catch (erreur) {
+            if (generation === presenceGeneration) {
+                console.error("Impossible d'enregistrer la présence TransPrix :", erreur);
+                if (onlineCountEl) onlineCountEl.textContent = "—";
+            }
+        }
+    }, erreur => {
+        presenceConnected = false;
+        console.error("État de connexion Firebase indisponible :", erreur);
+        if (onlineCountEl) onlineCountEl.textContent = "—";
     });
 }
 async function compterVisiteUneFois() {
@@ -4533,7 +5203,7 @@ async function finaliserLienEmail() {
     if (!isSignInWithEmailLink(auth, window.location.href)) return false;
 
     let email = localStorage.getItem(PENDING_EMAIL_KEY);
-    if (!email) email = window.prompt("Confirmez votre adresse e-mail pour terminer la connexion :");
+    if (!email) email = window.prompt(traduireTexteTP("Confirmez votre adresse e-mail pour terminer la connexion :"));
     if (!email) return true;
 
     email = String(email).trim().toLowerCase();
@@ -4574,6 +5244,13 @@ async function finaliserLienEmail() {
             }
 
             resultat = await signInWithEmailLink(auth, email, window.location.href);
+            if (userAvant?.isAnonymous && resultat.user && userAvant.uid !== resultat.user.uid) {
+                try {
+                    await migrerLikeAnonymeVersCompte(userAvant.uid, resultat.user.uid);
+                } catch (erreurMigrationLike) {
+                    console.warn("Migration du J’aime anonyme vers le compte différée :", erreurMigrationLike);
+                }
+            }
         }
 
         if (action === "register" && pendingProfile && resultat.user) {
@@ -4701,8 +5378,8 @@ onAuthStateChanged(auth, async user => {
             bouton.type = "button";
             bouton.className = "btn-effacer-champ";
             bouton.textContent = "×";
-            bouton.setAttribute("aria-label", "Vider ce champ");
-            bouton.title = "Vider ce champ";
+            bouton.setAttribute("aria-label", traduireTexteTP("Vider ce champ"));
+            bouton.title = traduireTexteTP("Vider ce champ");
             wrapper.appendChild(bouton);
 
             function actualiserBouton() {
@@ -4834,21 +5511,29 @@ onAuthStateChanged(auth, async user => {
   function render(records, query) {
     const q=norm(query);
     const scored=records.map(record=>{
-      const name=norm(record.name), city=norm(record.cityLabel), category=norm(record.category), sub=norm(record.subcategory);
+      const nameAffiche = (record.kind === "place" || record.kind === "city")
+        ? record.name
+        : traduireTexteTP(record.name);
+      const categoryAffiche = record.category ? traduireTexteTP(record.category) : "";
+      const subcategoryAffiche = record.subcategory ? traduireTexteTP(record.subcategory) : "";
+      const name=norm(langueActive === "en" ? nameAffiche : record.name);
+      const city=norm(record.cityLabel);
+      const category=norm(categoryAffiche);
+      const sub=norm(subcategoryAffiche);
       let score=0;
       if(name===q)score+=120; else if(name.startsWith(q))score+=75; else if(name.includes(q))score+=48;
       if(category===q)score+=55; else if(category.includes(q))score+=32;
       if(sub.includes(q))score+=24;
       if(city===q)score+=45; else if(city.includes(q))score+=22;
       if(score===0 && (name.split(" ").some(w=>w.startsWith(q))||category.split(" ").some(w=>w.startsWith(q))))score=16;
-      return {record,score};
+      return {record,score,nameAffiche,categoryAffiche,subcategoryAffiche};
     }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score || a.record.name.localeCompare(b.record.name,"fr")).slice(0,12);
     if(!scored.length){panel.innerHTML='<div class="global-search-status">'+(langueActive==='en'?'No results. Try another term.':'Aucun résultat. Essaie un autre mot.')+'</div>';return;}
-    panel.innerHTML=scored.map(({record:r})=>{
+    panel.innerHTML=scored.map(({record:r,nameAffiche,categoryAffiche,subcategoryAffiche})=>{
       const icon=r.kind==='place'?'📍':r.kind==='city'?'🏙️':r.kind==='subcategory'?'▦':'⌕';
       const kindLabel=r.kind==='place'?(langueActive==='en'?'Place':'Lieu'):r.kind==='city'?(langueActive==='en'?'City':'Ville'):r.kind==='subcategory'?(langueActive==='en'?'Subcategory':'Sous-catégorie'):(langueActive==='en'?'Category':'Catégorie');
-      const meta=[kindLabel,r.category,r.subcategory,r.cityLabel].filter(Boolean).join(' · ');
-      return '<button type="button" class="global-search-item" data-kind="'+r.kind+'" data-city="'+r.city+'" data-name="'+escapeHtml(r.name)+'" data-lat="'+(r.lat??'')+'" data-lon="'+(r.lon??'')+'"><span class="gsi-icon">'+icon+'</span><span class="gsi-copy"><span class="gsi-name">'+escapeHtml(r.name)+'</span><span class="gsi-meta">'+escapeHtml(meta)+'</span></span><span class="gsi-action">'+(r.kind==='place'?(langueActive==='en'?'Select':'Choisir'):(langueActive==='en'?'Explore':'Explorer'))+' ›</span></button>';
+      const meta=[kindLabel,categoryAffiche,subcategoryAffiche,r.cityLabel].filter(Boolean).join(' · ');
+      return '<button type="button" class="global-search-item" data-kind="'+r.kind+'" data-city="'+r.city+'" data-name="'+escapeHtml(r.name)+'" data-lat="'+(r.lat??'')+'" data-lon="'+(r.lon??'')+'"><span class="gsi-icon">'+icon+'</span><span class="gsi-copy"><span class="gsi-name">'+escapeHtml(nameAffiche)+'</span><span class="gsi-meta">'+escapeHtml(meta)+'</span></span><span class="gsi-action">'+(r.kind==='place'?(langueActive==='en'?'Select':'Choisir'):(langueActive==='en'?'Explore':'Explorer'))+' ›</span></button>';
     }).join('');
   }
 
