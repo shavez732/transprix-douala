@@ -3,12 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>!function(){try{if(localStorage.getItem("transprix_langue")==="en")document.documentElement.classList.add("tp-lang-pending")}catch(e){}}();</script>
     <title>TransPrix Cameroun</title>
 <meta name="theme-color" content="#087e4b"> <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <style>
+        html.tp-lang-pending body { visibility: hidden; }
         body { font-family: 'Segoe UI', sans-serif; background: #f7f9fa; margin: 0; padding: 15px; color: #333; }
         .container { max-width: 450px; background: white; margin: 10px auto; padding: 20px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
         h1 { color: #e67e22; font-size: 25px; margin: 0 0 4px 0; text-align: center; }
@@ -151,6 +153,30 @@
     font-weight: bold;
     cursor: pointer;
 }
+.lang-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-width: 58px;
+    padding: 3px 5px;
+}
+.lang-toggle .lang-option {
+    min-width: 19px;
+    padding: 4px 3px;
+    border-radius: 4px;
+    color: #d35400;
+    line-height: 1;
+}
+.lang-toggle .lang-option.active {
+    background: #d35400;
+    color: #fff;
+}
+.lang-toggle .lang-separator {
+    color: #c6c6c6;
+    font-weight: normal;
+}
+
 .nav-brand { font-weight: bold; font-size: 16px; color: #e67e22; }
 .menu-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 2000; }
 .side-drawer {
@@ -4301,7 +4327,96 @@ const traductionsTP = {
     "Membre TransPrix": "TransPrix member",
     "Membre": "Member",
     "Taxi :": "Taxi:",
-    "🚖 Taxi :": "🚖 Taxi:"
+    "🚖 Taxi :": "🚖 Taxi:",
+    "Langue sélectionnée : français. Passer en anglais.": "Selected language: French. Switch to English.",
+    "Selected language: English. Switch to French.": "Langue sélectionnée : anglais. Passer en français.",
+
+  "BIBLIOTHÈQUES, CULTURE ET ÉQUIPEMENTS COMMUNAUTAIRES": "LIBRARIES, CULTURE AND COMMUNITY FACILITIES",
+  "SÉCURITÉ, POLICE, SECOURS ET DÉFENSE CIVILE": "SECURITY, POLICE, RESCUE AND CIVIL DEFENSE",
+  "POSTES ET SERVICES DE COMMUNICATION": "POST OFFICES AND COMMUNICATION SERVICES",
+  "TRANSPORT, GARES ET STATIONS": "TRANSPORT, TERMINALS AND STATIONS",
+  "TRANSPORT ET GARES": "TRANSPORT AND STATIONS",
+  "ZONES INDUSTRIELLES, USINES ET ATELIERS": "INDUSTRIAL AREAS, FACTORIES AND WORKSHOPS",
+  "COURS D’EAU, RIVIÈRES ET PLANS D’EAU": "WATERCOURSES, RIVERS AND WATER BODIES",
+  "ÉTABLISSEMENTS SCOLAIRES, UNIVERSITÉS ET FORMATION": "SCHOOLS, UNIVERSITIES AND TRAINING",
+  "ADMINISTRATIONS, SERVICES PUBLICS ET INSTITUTIONS": "ADMINISTRATION, PUBLIC SERVICES AND INSTITUTIONS",
+  "SUPERMARCHÉS ET GRANDS COMMERCES": "SUPERMARKETS AND LARGE STORES",
+  "QUARTIERS ET SECTEURS — REPÈRES LOCAUX": "NEIGHBORHOODS AND DISTRICTS — LOCAL LANDMARKS",
+  "ÉLECTRICITÉ ET ÉNERGIE": "ELECTRICITY AND ENERGY",
+  "ENTREPRISES, SIÈGES ET ORGANISMES — BANQUES ET SERVICES FINANCIERS": "BUSINESSES, HEAD OFFICES AND ORGANIZATIONS — BANKS AND FINANCIAL SERVICES",
+  "STATIONS-SERVICE ET ÉNERGIE": "FUEL STATIONS AND ENERGY",
+  "STATIONS-SERVICE ET CARBURANT": "FUEL STATIONS",
+  "SÉCURITÉ ET JUSTICE": "SECURITY AND JUSTICE",
+  "MARCHÉS, COMMERCES ET ESPACES COMMERCIAUX": "MARKETS, SHOPS AND COMMERCIAL AREAS",
+  "MARCHÉS, COMMERCES, SUPERMARCHÉS ET ESPACES COMMERCIAUX": "MARKETS, SHOPS, SUPERMARKETS AND COMMERCIAL AREAS",
+  "SANTÉ, HÔPITAUX, CLINIQUES, PHARMACIES ET SERVICES MÉDICO-SOCIAUX": "HEALTH, HOSPITALS, CLINICS, PHARMACIES AND MEDICAL-SOCIAL SERVICES",
+  "CIMETIÈRES ET LIEUX FUNÉRAIRES": "CEMETERIES AND FUNERAL SITES",
+  "HÔTELS ET HÉBERGEMENT": "HOTELS AND ACCOMMODATION",
+  "MONTAGNES, SOMMETS ET RELIEFS NATURELS": "MOUNTAINS, PEAKS AND NATURAL RELIEF",
+  "SÉCURITÉ, POLICE, GENDARMERIE ET DÉFENSE": "SECURITY, POLICE, GENDARMERIE AND DEFENSE",
+  "ROUTES, RUES, AVENUES, BOULEVARDS ET PONTS": "ROADS, STREETS, AVENUES, BOULEVARDS AND BRIDGES",
+  "ADMINISTRATIONS ET DIPLOMATIE": "GOVERNMENT AND DIPLOMATIC SERVICES",
+  "HÔTELS, HÉBERGEMENTS ET RÉSIDENCES": "HOTELS, ACCOMMODATION AND RESIDENCES",
+  "LIEUX DE CULTE ET ÉDIFICES RELIGIEUX": "PLACES OF WORSHIP AND RELIGIOUS BUILDINGS",
+  "STATIONS-SERVICE": "FUEL STATIONS",
+  "QUARTIERS, VILLAGES, LOCALITÉS ET SECTEURS HABITÉS": "NEIGHBORHOODS, VILLAGES, LOCALITIES AND SETTLED AREAS",
+  "ENTREPRISES, INDUSTRIES ET ACTIVITÉS PROFESSIONNELLES": "BUSINESSES, INDUSTRIES AND PROFESSIONAL ACTIVITIES",
+  "QUARTIERS ET SECTEURS": "NEIGHBORHOODS AND DISTRICTS",
+  "BANQUES, FINANCES ET TRANSFERTS D’ARGENT": "BANKS, FINANCE AND MONEY TRANSFERS",
+  "BIBLIOTHÈQUES ET LIEUX CULTURELS": "LIBRARIES AND CULTURAL PLACES",
+  "ROUTES, CARREFOURS, PONTS ET INFRASTRUCTURES ROUTIÈRES": "ROADS, JUNCTIONS, BRIDGES AND ROAD INFRASTRUCTURE",
+  "HÔTELS, MOTELS ET HÉBERGEMENTS": "HOTELS, MOTELS AND ACCOMMODATION",
+  "EAU ET ASSAINISSEMENT": "WATER AND SANITATION",
+  "ADMINISTRATIONS PUBLIQUES ET INSTITUTIONS": "PUBLIC ADMINISTRATION AND INSTITUTIONS",
+  "RESTAURANTS ET RESTAURATION — BARS ET VIE NOCTURNE": "RESTAURANTS — BARS AND NIGHTLIFE",
+  "COURS D’EAU ET INFRASTRUCTURES HYDRAULIQUES": "WATERCOURSES AND WATER INFRASTRUCTURE",
+  "BANQUES, FINANCES ET SERVICES DE TRANSFERT D’ARGENT": "BANKS, FINANCE AND MONEY TRANSFER SERVICES",
+  "ADMINISTRATIONS ET SERVICES PUBLICS": "ADMINISTRATION AND PUBLIC SERVICES",
+  "UNIVERSITÉS ET ENSEIGNEMENT SUPÉRIEUR": "UNIVERSITIES AND HIGHER EDUCATION",
+  "BANQUES ET SERVICES FINANCIERS": "BANKS AND FINANCIAL SERVICES",
+  "LIEUX DE CULTE": "PLACES OF WORSHIP",
+  "LOISIRS, SPORTS, JARDINS ET LIEUX TOURISTIQUES": "LEISURE, SPORTS, GARDENS AND TOURIST SITES",
+  "PATRIMOINE ET SITES TOURISTIQUES — CIMETIÈRES ET LIEUX FUNÉRAIRES": "HERITAGE AND TOURIST SITES — CEMETERIES AND FUNERAL SITES",
+  "SANTÉ, HÔPITAUX, CLINIQUES ET PHARMACIES": "HEALTH, HOSPITALS, CLINICS AND PHARMACIES",
+  "SERVICES DIPLOMATIQUES": "DIPLOMATIC SERVICES",
+  "MARCHÉS PUBLICS ET GRANDS COMMERCES": "PUBLIC MARKETS AND LARGE STORES",
+  "CENTRES COMMUNAUTAIRES ET ÉQUIPEMENTS COLLECTIFS": "COMMUNITY CENTERS AND COLLECTIVE FACILITIES",
+  "AGENCES DE VOYAGE ET TRANSPORT": "TRAVEL AGENCIES AND TRANSPORT",
+  "TÉLÉCOMMUNICATIONS ET SERVICES NUMÉRIQUES": "TELECOMMUNICATIONS AND DIGITAL SERVICES",
+  "PATRIMOINE ET SITES TOURISTIQUES": "HERITAGE AND TOURIST SITES",
+  "ROUTES, AXES DE CIRCULATION ET CARREFOURS": "ROADS, TRAFFIC ROUTES AND JUNCTIONS",
+  "FORMATION PROFESSIONNELLE ET SPÉCIALISÉE": "VOCATIONAL AND SPECIALIZED TRAINING",
+  "RESTAURANTS ET RESTAURATION": "RESTAURANTS AND FOOD SERVICES",
+  "ÉCOLES, ENSEIGNEMENT PRIMAIRE ET FORMATION": "SCHOOLS, PRIMARY EDUCATION AND TRAINING",
+  "ADMINISTRATIONS, SERVICES PUBLICS ET JUSTICE": "ADMINISTRATION, PUBLIC SERVICES AND JUSTICE",
+  "ESPACES NATURELS, PLANS D’EAU ET RELIEFS": "NATURAL AREAS, WATER BODIES AND RELIEF",
+  "PARCS ET ÉQUIPEMENTS DE LOISIRS": "PARKS AND RECREATION FACILITIES",
+  "SERVICES PUBLICS ET UTILITÉS": "PUBLIC SERVICES AND UTILITIES",
+  "ÉCOLES, ENSEIGNEMENT ET FORMATION": "SCHOOLS, EDUCATION AND TRAINING",
+  "FORMATION PROFESSIONNELLE": "VOCATIONAL TRAINING",
+  "MONUMENTS, PATRIMOINE ET SITES HISTORIQUES": "MONUMENTS, HERITAGE AND HISTORICAL SITES",
+  "CINÉMAS, CULTURE ET BIBLIOTHÈQUES": "CINEMAS, CULTURE AND LIBRARIES",
+  "INFRASTRUCTURES TECHNIQUES ET ÉNERGÉTIQUES": "TECHNICAL AND ENERGY INFRASTRUCTURE",
+  "HÔPITAUX, CLINIQUES ET SERVICES DE SANTÉ": "HOSPITALS, CLINICS AND HEALTH SERVICES",
+  "ENTREPRISES, SIÈGES ET ORGANISMES": "BUSINESSES, HEAD OFFICES AND ORGANIZATIONS",
+  "COLLÈGES, LYCÉES ET ENSEIGNEMENT SECONDAIRE/TECHNIQUE": "MIDDLE SCHOOLS, HIGH SCHOOLS AND SECONDARY/TECHNICAL EDUCATION",
+  "LOISIRS, SPORTS, JARDINS, MONUMENTS ET LIEUX TOURISTIQUES": "LEISURE, SPORTS, GARDENS, MONUMENTS AND TOURIST SITES",
+  "ENTREPRISES, BUREAUX ET TÉLÉCOMMUNICATIONS": "BUSINESSES, OFFICES AND TELECOMMUNICATIONS",
+  "UNIVERSITÉS ET GRANDES ÉCOLES": "UNIVERSITIES AND HIGHER EDUCATION",
+  "AGENCES DE VOYAGE, TRANSPORT, GARES ET INFRASTRUCTURES": "TRAVEL AGENCIES, TRANSPORT, STATIONS AND INFRASTRUCTURE",
+  "RESTAURANTS, BARS, CAFÉS ET ÉTABLISSEMENTS DE RESTAURATION": "RESTAURANTS, BARS, CAFÉS AND FOOD ESTABLISHMENTS",
+  "ÉTABLISSEMENTS SCOLAIRES ET UNIVERSITAIRES": "SCHOOLS AND UNIVERSITIES",
+  "RESTAURANTS, BARS, CAFÉS ET RESTAURATION": "RESTAURANTS, BARS, CAFÉS AND FOOD SERVICES",
+  "JUSTICE ET INSTITUTIONS JUDICIAIRES": "JUSTICE AND JUDICIAL INSTITUTIONS",
+  "AUTRES SERVICES ET ÉQUIPEMENTS DE PROXIMITÉ": "OTHER LOCAL SERVICES AND FACILITIES",
+  "HÔTELS, AUBERGES ET HÉBERGEMENTS": "HOTELS, INNS AND ACCOMMODATION",
+  "RIVIÈRES ET PLANS D’EAU MAJEURS": "RIVERS AND MAJOR WATERWAYS",
+  "COLLÈGES": "MIDDLE SCHOOLS",
+  "LIEUX DE CULTE ET ÉTABLISSEMENTS RELIGIEUX": "PLACES OF WORSHIP AND RELIGIOUS INSTITUTIONS",
+  "ÉCOLES PRIMAIRES ET SECONDAIRES": "PRIMARY AND SECONDARY SCHOOLS",
+  "ENTREPRISES, BUREAUX ET SERVICES PROFESSIONNELS": "BUSINESSES, OFFICES AND PROFESSIONAL SERVICES",
+  "ZONES INDUSTRIELLES, ENTREPRISES ET SITES DE PRODUCTION": "INDUSTRIAL AREAS, BUSINESSES AND PRODUCTION SITES",
+  "MARCHÉS PUBLICS": "PUBLIC MARKETS",
 };
 
 const traductionsTPInversees = Object.fromEntries(
@@ -4320,10 +4435,7 @@ function remplacerCorrespondanceTP(texte, source, cible) {
     );
 }
 
-function traduireTexteTP(texte) {
-    if (!texte) return texte;
-
-    const correspondances = {
+const correspondancesTP = {
         "Tarif TransPrix": "TransPrix fare",
         "Officiel CDC": "Official CDC",
         "Axes": "Roads",
@@ -4345,67 +4457,128 @@ function traduireTexteTP(texte) {
         "* Prices vary depending on the time, road conditions or weather. Current estimated prices may vary by approximately +/- 100 FCFA in the field.*"
     };
 
-    const toutesTraductions = {
-        ...traductionsTP,
-        ...correspondances
+const toutesTraductionsTP = {
+    ...traductionsTP,
+    ...correspondancesTP
+};
+
+const entreesTraductionsTP = Object.entries(toutesTraductionsTP)
+    .sort(([a], [b]) => b.length - a.length);
+
+const inversesTraductionsTP = Object.fromEntries(
+    Object.entries(toutesTraductionsTP).map(([fr, en]) => [en, fr])
+);
+
+const entreesInversesTP = Object.entries(inversesTraductionsTP)
+    .sort(([a], [b]) => b.length - a.length);
+
+function compilerCorrespondancesTP(entrees, dictionnaire) {
+    const alternatives = entrees.map(([source]) => {
+        const debut = /^[\p{L}\p{N}]/u.test(source)
+            ? "(?<![\\p{L}\\p{N}])" : "";
+        const fin = /[\p{L}\p{N}]$/u.test(source)
+            ? "(?![\\p{L}\\p{N}])" : "";
+        return debut + echapperRegExpTP(source) + fin;
+    });
+    return {
+        regex: new RegExp("(?:" + alternatives.join("|") + ")", "gu"),
+        dictionnaire
     };
+}
 
-    const inverses = Object.fromEntries(
-        Object.entries(toutesTraductions).map(([fr, en]) => [en, fr])
+const reglesAnglaisVersFrancaisTP = compilerCorrespondancesTP(
+    entreesInversesTP, inversesTraductionsTP
+);
+const reglesFrancaisVersAnglaisTP = compilerCorrespondancesTP(
+    entreesTraductionsTP, toutesTraductionsTP
+);
+
+function appliquerCorrespondancesTP(texte, regles) {
+    return texte.replace(regles.regex, correspondance =>
+        Object.prototype.hasOwnProperty.call(regles.dictionnaire, correspondance)
+            ? regles.dictionnaire[correspondance]
+            : correspondance
     );
+}
 
+function traduireTexteTP(texte, langueCible = langueActive) {
+    if (!texte) return texte;
     const texteInitial = String(texte);
-    if (langueActive === "en" && Object.prototype.hasOwnProperty.call(toutesTraductions, texteInitial)) {
-        return toutesTraductions[texteInitial];
+
+    // Les correspondances exactes passent avant les règles partielles :
+    // cela protège les libellés complets et les noms de services.
+    if (langueCible === "en" &&
+        Object.prototype.hasOwnProperty.call(toutesTraductionsTP, texteInitial)) {
+        return toutesTraductionsTP[texteInitial];
     }
-    if (langueActive === "fr" && Object.prototype.hasOwnProperty.call(toutesTraductions, texteInitial)) {
+    if (langueCible === "fr" &&
+        Object.prototype.hasOwnProperty.call(toutesTraductionsTP, texteInitial)) {
         return texteInitial;
     }
-    if (langueActive === "fr" && Object.prototype.hasOwnProperty.call(inverses, texteInitial)) {
-        return inverses[texteInitial];
+    if (langueCible === "fr" &&
+        Object.prototype.hasOwnProperty.call(inversesTraductionsTP, texteInitial)) {
+        return inversesTraductionsTP[texteInitial];
     }
 
-    // Normaliser les fragments anglais vers le français sans remplacer des mots
-    // contenus dans d'autres mots (par exemple « Install » dans « Installer »).
-    let texteFrancais = texteInitial;
-    Object.entries(inverses)
-        .sort(([a], [b]) => b.length - a.length)
-        .forEach(([anglais, francais]) => {
-            texteFrancais = remplacerCorrespondanceTP(texteFrancais, anglais, francais);
-        });
+    const texteFrancais = appliquerCorrespondancesTP(
+        texteInitial, reglesAnglaisVersFrancaisTP
+    );
+    if (langueCible === "fr") return texteFrancais;
 
-    if (langueActive === "fr") {
-        return texteFrancais;
-    }
-
-    let resultat = texteFrancais;
-    Object.entries(toutesTraductions)
-        .sort(([a], [b]) => b.length - a.length)
-        .forEach(([francais, anglais]) => {
-            resultat = remplacerCorrespondanceTP(resultat, francais, anglais);
-        });
-
-    resultat = resultat
+    return appliquerCorrespondancesTP(
+        texteFrancais, reglesFrancaisVersAnglaisTP
+    )
         .replace(/Taxi\s*:/g, "Taxi:")
         .replace(/Distance\s*:/g, "Distance:")
         .replace(/(\d)\s*F\b/g, "$1 FCFA");
-
-    return resultat;
 }
+
+/* Table FR/EN précompilée pour les textes déjà présents dans le HTML. */
+const PRECOMPILED_TEXTES_TP = Object.freeze({"0":{"fr":"0","en":"0"},"\n                Envoyer le lieu\n            ":{"fr":"\n                Envoyer le lieu\n            ","en":"\n                Submit place\n            "},"\n            Aidez-nous à améliorer la précision des lieux sur TransPrix.\n        ":{"fr":"\n            Aidez-nous à améliorer la précision des lieux sur TransPrix.\n        ","en":"\n            Help us improve place accuracy on TransPrix.\n        "},"\n            ×\n        ":{"fr":"\n            ×\n        ","en":"\n            ×\n        "},"\n            ℹ️ ":{"fr":"\n            ℹ️ ","en":"\n            ℹ️ "},"\n            📌🗺️🌐 Ajouter un lieu manquant\n        ":{"fr":"\n            📌🗺️🌐 Ajouter un lieu manquant\n        ","en":"\n            📌🗺️🌐 Add a missing place\n        "},"\n        Aidez-nous à financer la maintenance et à préparer l’arrivée de Kribi, Édéa et Limbé. Chaque contribution compte, dès 100 FCFA.\n    ":{"fr":"\n        Aidez-nous à financer la maintenance et à préparer l’arrivée de Kribi, Édéa et Limbé. Chaque contribution compte, dès 100 FCFA.\n    ","en":"\n        Help us fund maintenance and prepare to add Kribi, Edea and Limbe. Every contribution matters, from 100 FCFA.\n    "},"\n        Envoyer ma proposition\n    ":{"fr":"\n        Envoyer ma proposition\n    ","en":"\n        Send my proposal\n    "},"\n        ×\n    ":{"fr":"\n        ×\n    ","en":"\n        ×\n    "},"\n        ● En ligne : ":{"fr":"\n        ● En ligne : ","en":"\n        ● Online: "},"\n        👁 Visites totales : ":{"fr":"\n        👁 Visites totales : ","en":"\n        👁 Total visits: "},"\n        👆 Toucher pour afficher\n    ":{"fr":"\n        👆 Toucher pour afficher\n    ","en":"\n        👆 Tap to reveal\n    "},"\n        📢 Proposer un tarif officiel pour ce trajet\n    ":{"fr":"\n        📢 Proposer un tarif officiel pour ce trajet\n    ","en":"\n        📢 Suggest an official fare for this route\n    "},"\n        🗺️ Tarif Estimé — Comparaison des itinéraires\n    ":{"fr":"\n        🗺️ Tarif Estimé — Comparaison des itinéraires\n    ","en":"\n        🗺️ Estimated fare — Route comparison\n    "},"\n        🟠 ":{"fr":"\n        🟠 ","en":"\n        🟠 "},"\n        🟡 ":{"fr":"\n        🟡 ","en":"\n        🟡 "},"\n    Facebook : Bientôt disponible\n  ":{"fr":"\n    Facebook : Bientôt disponible\n  ","en":"\n    Facebook: Coming soon\n  "},"\n    La plateforme citoyenne de référence pour estimer en quelques secondes le juste prix des déplacements en moto-taxi et taxi urbain au Cameroun (Douala, Yaoundé, Bafoussam, Garoua, Bertoua, Buéa, Ebolowa, Bamenda, Ngaoundéré, Maroua).\n  ":{"fr":"\n    La plateforme citoyenne de référence pour estimer en quelques secondes le juste prix des déplacements en moto-taxi et taxi urbain au Cameroun (Douala, Yaoundé, Bafoussam, Garoua, Bertoua, Buéa, Ebolowa, Bamenda, Ngaoundéré, Maroua).\n  ","en":"\n    A trusted civic platform to estimate fair bike-taxi and urban taxi fares in Cameroon (Douala, Yaoundé, Bafoussam, Garoua, Bertoua, Buéa, Ebolowa, Bamenda, Ngaoundéré, Maroua) in seconds.\n  "},"\n    Le formulaire essaiera aussi de détecter automatiquement le lien après collage.\n":{"fr":"\n    Le formulaire essaiera aussi de détecter automatiquement le lien après collage.\n","en":"\n    The form will also try to detect the link automatically after you paste it.\n"},"\n    Les tarifs estimés sont indicatifs. Sur le terrain, ils peuvent varier d'environ ":{"fr":"\n    Les tarifs estimés sont indicatifs. Sur le terrain, ils peuvent varier d'environ ","en":"\n    Estimated fares are indicative. In the field, they may vary by approximately "},"\n    MTN : +237 682 58 31 96\n  ":{"fr":"\n    MTN : +237 682 58 31 96\n  ","en":"\n    MTN: +237 682 58 31 96\n  "},"\n    MTN : +237 691 34 68 38\n  ":{"fr":"\n    MTN : +237 691 34 68 38\n  ","en":"\n    MTN: +237 691 34 68 38\n  "},"\n    Tous droits réservés — TransPrix Cameroun 2027 🇨🇲\n  ":{"fr":"\n    Tous droits réservés — TransPrix Cameroun 2027 🇨🇲\n  ","en":"\n    All rights reserved — TransPrix Cameroon 2027 🇨🇲\n  "},"\n    WhatsApp : +237 682 58 31 96\n  ":{"fr":"\n    WhatsApp : +237 682 58 31 96\n  ","en":"\n    WhatsApp: +237 682 58 31 96\n  "},"\n    Écrire un message\n  ":{"fr":"\n    Écrire un message\n  ","en":"\n    Send a message\n  "},"\n    ℹ️ ":{"fr":"\n    ℹ️ ","en":"\n    ℹ️ "},"\n    📧 Email : Pourim2021@outlook.fr\n  ":{"fr":"\n    📧 Email : Pourim2021@outlook.fr\n  ","en":"\n    📧 Email: Pourim2021@outlook.fr\n  "},"\n    🔎 Récupérer le nom et les coordonnées\n":{"fr":"\n    🔎 Récupérer le nom et les coordonnées\n","en":"\n    🔎 Retrieve the name and coordinates\n"},"\n  📥 Exporter le cache OSRM (CSV)\n":{"fr":"\n  📥 Exporter le cache OSRM (CSV)\n","en":"\n  📥 Export OSRM cache (CSV)\n"}," ASTUCE GOOGLE MAPS ":{"fr":" ASTUCE GOOGLE MAPS ","en":" ASTUCE GOOGLE MAPS "}," BARRE SUPÉRIEURE ":{"fr":" BARRE SUPÉRIEURE ","en":" BARRE SUPÉRIEURE "}," CARROUSEL DE PHOTOS DES VILLES ":{"fr":" CARROUSEL DE PHOTOS DES VILLES ","en":" CARROUSEL DE PHOTOS DES VILLES "}," Carte pliée ":{"fr":" Carte pliée ","en":" Carte pliée "}," Email ":{"fr":" Email ","en":" Email "}," Facebook : lien à ajouter plus tard ":{"fr":" Facebook : lien à ajouter plus tard ","en":" Facebook : lien à ajouter plus tard "}," Fenêtres superposées : guide, informations légales et compte membre ":{"fr":" Fenêtres superposées : guide, informations légales et compte membre ","en":" Fenêtres superposées : guide, informations légales et compte membre "}," Kribi, Édéa et Limbé bientôt disponibles !\n":{"fr":" Kribi, Édéa et Limbé bientôt disponibles !\n","en":" Kribi, Edea and Limbe coming soon!\n"}," Les Tarifs varient également selon la météo, l'heure et l'état de la route.\n":{"fr":" Les Tarifs varient également selon la météo, l'heure et l'état de la route.\n","en":" Fares also vary depending on weather, time of day and road conditions.\n"}," MENU LATÉRAL STRUCTURÉ ":{"fr":" MENU LATÉRAL STRUCTURÉ ","en":" MENU LATÉRAL STRUCTURÉ "}," PIED DE PAGE COMPLET ":{"fr":" PIED DE PAGE COMPLET ","en":" PIED DE PAGE COMPLET "}," PROPOSITION D'UN NOUVEAU LIEU ":{"fr":" PROPOSITION D'UN NOUVEAU LIEU ","en":" PROPOSITION D'UN NOUVEAU LIEU "}," Repère rouge avec trou blanc ":{"fr":" Repère rouge avec trou blanc ","en":" Repère rouge avec trou blanc "}," SHL_Tech. ":{"fr":" SHL_Tech. ","en":" SHL_Tech. "}," TransPrix Cameroun, projet numérique indépendant consacré à l’information et à l’estimation des tarifs de mobilité urbaine au Cameroun. ":{"fr":" TransPrix Cameroun, projet numérique indépendant consacré à l’information et à l’estimation des tarifs de mobilité urbaine au Cameroun. ","en":" TransPrix Cameroon, an independent digital project providing information and estimates for urban mobility fares in Cameroon. "}," Téléphone 1 ":{"fr":" Téléphone 1 ","en":" Téléphone 1 "}," Téléphone 2 ":{"fr":" Téléphone 2 ","en":" Téléphone 2 "}," WhatsApp ":{"fr":" WhatsApp ","en":" WhatsApp "}," les estimations sont indicatives ; les tarifs proposés par les utilisateurs doivent être examinés avant publication.":{"fr":" les estimations sont indicatives ; les tarifs proposés par les utilisateurs doivent être examinés avant publication.","en":" estimates are indicative; fares submitted by users must be reviewed before publication."}," sauf mention contraire, les éléments originaux de présentation et de marque de TransPrix sont protégés. Les données cartographiques et services tiers restent soumis à leurs propres licences et conditions.":{"fr":" sauf mention contraire, les éléments originaux de présentation et de marque de TransPrix sont protégés. Les données cartographiques et services tiers restent soumis à leurs propres licences et conditions.","en":" unless otherwise stated, TransPrix's original presentation and brand elements are protected. Map data and third-party services remain subject to their own licences and terms."}," utilisez le formulaire de contact ou le numéro WhatsApp affiché sur cette page.":{"fr":" utilisez le formulaire de contact ou le numéro WhatsApp affiché sur cette page.","en":" use the contact form or the WhatsApp number displayed on this page."}," Écrire un message : main avec stylo ":{"fr":" Écrire un message : main avec stylo ","en":" Send a message : main avec stylo "},"68XXXXXXX":{"fr":"68XXXXXXX","en":"68XXXXXXX"},"69XXXXXXX":{"fr":"69XXXXXXX","en":"69XXXXXXX"},"Accueil":{"fr":"Accueil","en":"Home"},"Afficher les Tarifs":{"fr":"Afficher les Tarifs","en":"Show prices"},"Ajoutez l’application à votre écran d’accueil pour y accéder rapidement.":{"fr":"Ajoutez l’application à votre écran d’accueil pour y accéder rapidement.","en":"Add the app to your home screen for quick access."},"Aller simple":{"fr":"Aller simple","en":"One-way"},"Aller-retour":{"fr":"Aller-retour","en":"Round trip"},"Appuyez sur « Afficher les tarifs » pour comparer le tarif disponible et les estimations.":{"fr":"Appuyez sur « Afficher les tarifs » pour comparer le tarif disponible et les estimations.","en":"Tap “Show prices” to compare the available fare with the estimates."},"Bafoussam":{"fr":"Bafoussam","en":"Bafoussam"},"Bamenda":{"fr":"Bamenda","en":"Bamenda"},"Bertoua":{"fr":"Bertoua","en":"Bertoua"},"Buéa":{"fr":"Buéa","en":"Buéa"},"Cameroun":{"fr":"Cameroun","en":"Cameroon"},"Choisir une ville":{"fr":"Choisir une ville","en":"Choose a city"},"Choisissez la ville dans la liste « Ville active ».":{"fr":"Choisissez la ville dans la liste « Ville active ».","en":"Choose a city from the “Active city” list."},"Commandes du site":{"fr":"Commandes du site","en":"Site controls"},"Conditions d’utilisation":{"fr":"Conditions d’utilisation","en":"Terms of use"},"Consulter les villes et leurs lieux":{"fr":"Consulter les villes et leurs lieux","en":"Browse cities and their places"},"Contact :":{"fr":"Contact :","en":"Contact:"},"Conçu et développé par ":{"fr":"Conçu et développé par ","en":"Designed and developed by "},"Copier le numéro MTN MoMo":{"fr":"Copier le numéro MTN MoMo","en":"Copy MTN MoMo number"},"Copier le numéro Orange Money":{"fr":"Copier le numéro Orange Money","en":"Copy Orange Money number"},"Créer un compte":{"fr":"Créer un compte","en":"Create an account"},"Douala":{"fr":"Douala","en":"Douala"},"Développement :":{"fr":"Développement :","en":"Development:"},"EN":{"fr":"EN","en":"EN"},"Ebolowa":{"fr":"Ebolowa","en":"Ebolowa"},"Effacer la recherche":{"fr":"Effacer la recherche","en":"Clear search"},"En quelques étapes":{"fr":"En quelques étapes","en":"In a few steps"},"Entrez la destination...":{"fr":"Entrez la destination...","en":"Enter the destination..."},"Entrez le point de départ...":{"fr":"Entrez le point de départ...","en":"Enter the departure point..."},"Envoyer le message":{"fr":"Envoyer le message","en":"Send message"},"Envoyer ma suggestion":{"fr":"Envoyer ma suggestion","en":"Send my suggestion"},"Ex : 1 000":{"fr":"Ex : 1 000","en":"E.g. 1,000"},"Ex : 1 400":{"fr":"Ex : 1 400","en":"E.g. 1,400"},"Ex : 4.068600":{"fr":"Ex : 4.068600","en":"E.g. 4.068600"},"Ex : 500":{"fr":"Ex : 500","en":"E.g. 500"},"Ex : 700":{"fr":"Ex : 700","en":"E.g. 700"},"Ex : 9.688500":{"fr":"Ex : 9.688500","en":"E.g. 9.688500"},"Ex : Carrefour Bocom PK14":{"fr":"Ex : Carrefour Bocom PK14","en":"E.g. Carrefour Bocom PK14"},"Ex : PK14, Bonabéri...":{"fr":"Ex : PK14, Bonabéri...","en":"E.g. PK14, Bonabéri..."},"Ex: Yassa -> Bonabéri (Moto 600, Taxi 700)":{"fr":"Ex: Yassa -> Bonabéri (Moto 600, Taxi 700)","en":"E.g. Yassa -> Bonabéri (Bike taxi 600, Taxi 700)"},"Explorer les villes":{"fr":"Explorer les villes","en":"Explore cities"},"Facultatif":{"fr":"Facultatif","en":"Optional"},"Faire un don":{"fr":"Faire un don","en":"Make a donation"},"Fermer":{"fr":"Fermer","en":"Close"},"Fermer le formulaire":{"fr":"Fermer le formulaire","en":"Close the form"},"Fermer le menu":{"fr":"Fermer le menu","en":"Close menu"},"Garoua":{"fr":"Garoua","en":"Garoua"},"Google Maps, OpenStreetMap, Apple Plans, Waze, Mapcarta...":{"fr":"Google Maps, OpenStreetMap, Apple Plans, Waze, Mapcarta...","en":"Google Maps, OpenStreetMap, Apple Maps, Waze, Mapcarta..."},"Guide d’utilisation":{"fr":"Guide d’utilisation","en":"User guide"},"Information importante sur les tarifs estimés":{"fr":"Information importante sur les tarifs estimés","en":"Important information about estimated fares"},"Informations & aide":{"fr":"Informations & aide","en":"Information & help"},"Informations complémentaires":{"fr":"Informations complémentaires","en":"Additional information"},"Installation TransPrix":{"fr":"Installation TransPrix","en":"TransPrix installation"},"Installer":{"fr":"Installer","en":"Install"},"Installer TransPrix":{"fr":"Installer TransPrix","en":"Install TransPrix"},"J’aime TransPrix":{"fr":"J’aime TransPrix","en":"Like TransPrix"},"Latitude":{"fr":"Latitude","en":"Latitude"},"Le service vise notamment à tenir compte du cadre camerounais applicable, dont la loi n° 2010/012 du 21 décembre 2010 relative à la cybersécurité et à la cybercriminalité et la loi n° 2011/012 du 6 mai 2011 portant protection du consommateur, ainsi que des règles impératives éventuellement applicables selon le pays de l’utilisateur. Ce texte informatif ne remplace pas une validation juridique professionnelle.":{"fr":"Le service vise notamment à tenir compte du cadre camerounais applicable, dont la loi n° 2010/012 du 21 décembre 2010 relative à la cybersécurité et à la cybercriminalité et la loi n° 2011/012 du 6 mai 2011 portant protection du consommateur, ainsi que des règles impératives éventuellement applicables selon le pays de l’utilisateur. Ce texte informatif ne remplace pas une validation juridique professionnelle.","en":"The service is intended to take into account the applicable Cameroonian framework, including Law No. 2010/012 of 21 December 2010 on cybersecurity and cybercrime and Law No. 2011/012 of 6 May 2011 on consumer protection, as well as any mandatory rules applicable in the user's country. This informational text does not replace professional legal review."},"Le tarif officiel correspond au prix réellement pratiqué sur le terrain pour ce trajet.":{"fr":"Le tarif officiel correspond au prix réellement pratiqué sur le terrain pour ce trajet.","en":"The official fare is the actual price charged on the ground for this route."},"Les contenus, estimations et informations cartographiques sont fournis à titre informatif. TransPrix ne garantit pas qu’un tarif estimé corresponde au prix finalement convenu avec un conducteur. Les utilisateurs doivent vérifier les informations sur le terrain.":{"fr":"Les contenus, estimations et informations cartographiques sont fournis à titre informatif. TransPrix ne garantit pas qu’un tarif estimé corresponde au prix finalement convenu avec un conducteur. Les utilisateurs doivent vérifier les informations sur le terrain.","en":"Content, estimates and map information are provided for informational purposes. TransPrix does not guarantee that an estimated fare will match the price ultimately agreed with a driver. Users should verify information on the ground."},"Les fonctions de compte membre utilisent Firebase Authentication avec connexion par lien envoyé par e-mail. Les profils sont enregistrés dans Firebase Realtime Database avec des règles limitant l’accès au compte concerné. Les identifiants de connexion ne seront pas affichés publiquement. Les demandes relatives aux données personnelles peuvent être adressées via le contact TransPrix.":{"fr":"Les fonctions de compte membre utilisent Firebase Authentication avec connexion par lien envoyé par e-mail. Les profils sont enregistrés dans Firebase Realtime Database avec des règles limitant l’accès au compte concerné. Les identifiants de connexion ne seront pas affichés publiquement. Les demandes relatives aux données personnelles peuvent être adressées via le contact TransPrix.","en":"Member accounts use Firebase Authentication with email-link sign-in. Profiles are stored in Firebase Realtime Database with rules restricting access to the relevant account. Login credentials are not displayed publicly. Requests concerning personal data may be sent through TransPrix contact channels."},"Les formulaires peuvent transmettre les informations saisies à leurs prestataires techniques de traitement (notamment Formspree et les services Google déjà utilisés par le site) afin de recevoir les messages et propositions. Le compteur de fréquentation utilise Firebase pour les statistiques de visites et de présence. Évitez de transmettre des données sensibles. Les informations ne doivent être utilisées que pour le fonctionnement, la sécurité, la modération et l’amélioration de TransPrix.":{"fr":"Les formulaires peuvent transmettre les informations saisies à leurs prestataires techniques de traitement (notamment Formspree et les services Google déjà utilisés par le site) afin de recevoir les messages et propositions. Le compteur de fréquentation utilise Firebase pour les statistiques de visites et de présence. Évitez de transmettre des données sensibles. Les informations ne doivent être utilisées que pour le fonctionnement, la sécurité, la modération et l’amélioration de TransPrix.","en":"Forms may transmit submitted information to technical processing providers (including Formspree and Google services already used by the site) to receive messages and submissions. The visitor counter uses Firebase for visit and presence statistics. Do not submit sensitive data. Information should only be used to operate, secure, moderate and improve TransPrix."},"Lien d'une carte ou d'un lieu":{"fr":"Lien d'une carte ou d'un lieu","en":"Map or place link"},"Logo TransPrix":{"fr":"Logo TransPrix","en":"Logo TransPrix"},"Logo TransPrix Cameroun":{"fr":"Logo TransPrix Cameroun","en":"TransPrix Cameroon logo"},"Longitude":{"fr":"Longitude","en":"Longitude"},"L’utilisateur s’engage à fournir des informations exactes, à ne pas transmettre de contenu frauduleux, illicite, diffamatoire ou portant atteinte aux droits d’autrui, et à ne pas tenter de perturber le fonctionnement du service. Les propositions de tarifs et de lieux sont soumises à vérification ; leur envoi ne garantit pas leur publication. TransPrix peut corriger, différer ou retirer un contenu manifestement erroné ou abusif.":{"fr":"L’utilisateur s’engage à fournir des informations exactes, à ne pas transmettre de contenu frauduleux, illicite, diffamatoire ou portant atteinte aux droits d’autrui, et à ne pas tenter de perturber le fonctionnement du service. Les propositions de tarifs et de lieux sont soumises à vérification ; leur envoi ne garantit pas leur publication. TransPrix peut corriger, différer ou retirer un contenu manifestement erroné ou abusif.","en":"Users agree to provide accurate information, not to submit fraudulent, unlawful, defamatory or rights-infringing content, and not to disrupt the service. Fare and place submissions are subject to review; submission does not guarantee publication. TransPrix may correct, delay or remove clearly inaccurate or abusive content."},"MTN MoMo :":{"fr":"MTN MoMo :","en":"MTN MoMo:"},"MTN Momo":{"fr":"MTN Momo","en":"MTN MoMo"},"Maroua":{"fr":"Maroua","en":"Maroua"},"Mentions légales":{"fr":"Mentions légales","en":"Legal notice"},"Mentions légales et conditions":{"fr":"Mentions légales et conditions","en":"Legal notice and terms"},"Menu principal":{"fr":"Menu principal","en":"Main menu"},"Mon espace":{"fr":"Mon espace","en":"My account"},"Mon espace / Se connecter":{"fr":"Mon espace / Se connecter","en":"My account / Log in"},"Mon espace TransPrix":{"fr":"Mon espace TransPrix","en":"My TransPrix account"},"Mon profil":{"fr":"Mon profil","en":"My profile"},"Mon tableau de bord":{"fr":"Mon tableau de bord","en":"My dashboard"},"Navigation":{"fr":"Navigation","en":"Navigation"},"Ngaoundéré":{"fr":"Ngaoundéré","en":"Ngaoundéré"},"Nom du lieu *":{"fr":"Nom du lieu *","en":"Place name *"},"Nous contacter":{"fr":"Nous contacter","en":"Contact us"},"Objet du message":{"fr":"Objet du message","en":"Message subject"},"Orange Money :":{"fr":"Orange Money :","en":"Orange Money:"},"Orange OM":{"fr":"Orange OM","en":"Orange Money"},"Ouvrir le guide d’utilisation":{"fr":"Ouvrir le guide d’utilisation","en":"Open the user guide"},"Ouvrir le menu":{"fr":"Ouvrir le menu","en":"Open menu"},"Passer en anglais":{"fr":"Passer en anglais","en":"Switch to English"},"Politique de confidentialité":{"fr":"Politique de confidentialité","en":"Privacy policy"},"Pour signaler un lieu manquant, partagez le lien direct de sa fiche cartographique et vérifiez les coordonnées avant l’envoi.":{"fr":"Pour signaler un lieu manquant, partagez le lien direct de sa fiche cartographique et vérifiez les coordonnées avant l’envoi.","en":"To report a missing place, share the direct map listing link and check the coordinates before submitting."},"Proposer un lieu":{"fr":"Proposer un lieu","en":"Suggest a place"},"Proposer un nouveau lieu":{"fr":"Proposer un nouveau lieu","en":"Suggest a new place"},"Proposer un tarif":{"fr":"Proposer un tarif","en":"Suggest a fare"},"Proposer un trajet":{"fr":"Proposer un trajet","en":"Suggest a route"},"Proposer une mise à jour de localisation":{"fr":"Proposer une mise à jour de localisation","en":"Suggest a location update"},"Propriété intellectuelle :":{"fr":"Propriété intellectuelle :","en":"Intellectual property:"},"Quartier ou secteur":{"fr":"Quartier ou secteur","en":"Neighborhood or area"},"Recherche générale TransPrix":{"fr":"Recherche générale TransPrix","en":"TransPrix global search"},"Rechercher un lieu, une ville, une catégorie…":{"fr":"Rechercher un lieu, une ville, une catégorie…","en":"Search for a place, city or category…"},"Repère, description du lieu...":{"fr":"Repère, description du lieu...","en":"Landmark or place description..."},"Résultats de recherche":{"fr":"Résultats de recherche","en":"Search results"},"SHL_Tech":{"fr":"SHL_Tech","en":"SHL_Tech"},"Saisissez le lieu de départ et choisissez une suggestion proposée.":{"fr":"Saisissez le lieu de départ et choisissez une suggestion proposée.","en":"Enter your departure point and select one of the suggestions."},"Saisissez le lieu d’arrivée, puis sélectionnez la bonne suggestion.":{"fr":"Saisissez le lieu d’arrivée, puis sélectionnez la bonne suggestion.","en":"Enter your destination, then select the correct suggestion."},"Se connecter":{"fr":"Se connecter","en":"Log in"},"Se déconnecter":{"fr":"Se déconnecter","en":"Log out"},"Simulateur de prix":{"fr":"Simulateur de prix","en":"Fare calculator"},"Simulateur de tarifs":{"fr":"Simulateur de tarifs","en":"Fare calculator"},"Soutenir le projet":{"fr":"Soutenir le projet","en":"Support the project"},"Tarifs pour l'aller simple":{"fr":"Tarifs pour l'aller simple","en":"One-way fares"},"Tarifs pour l'aller-retour complet":{"fr":"Tarifs pour l'aller-retour complet","en":"Full round-trip fares"},"TransPrix":{"fr":"TransPrix","en":"TransPrix"},"TransPrix Cameroun":{"fr":"TransPrix Cameroun","en":"TransPrix Cameroon"},"Trouvez le juste prix pour votre trajet":{"fr":"Trouvez le juste prix pour votre trajet","en":"Find the fair price for your journey"},"Type de proposition":{"fr":"Type de proposition","en":"Proposal type"},"Type de trajet :":{"fr":"Type de trajet :","en":"Trip type:"},"Une question, une remarque ou une demande ? Écrivez-nous.":{"fr":"Une question, une remarque ou une demande ? Écrivez-nous.","en":"Have a question, comment or request? Send us a message."},"Utilisez « Proposer un tarif » pour signaler un prix réellement pratiqué sur le trajet.":{"fr":"Utilisez « Proposer un tarif » pour signaler un prix réellement pratiqué sur le trajet.","en":"Use “Suggest a fare” to report a fare actually charged for the route."},"Ville *":{"fr":"Ville *","en":"City *"},"Votre adresse e-mail":{"fr":"Votre adresse e-mail","en":"Your email address"},"Votre message...":{"fr":"Votre message...","en":"Your message..."},"Votre nom (facultatif)":{"fr":"Votre nom (facultatif)","en":"Your name (optional)"},"Yaoundé":{"fr":"Yaoundé","en":"Yaoundé"},"html":{"fr":"html","en":"html"},"±100 FCFA.":{"fr":"±100 FCFA.","en":"±100 FCFA."},"À VENIR :":{"fr":"À VENIR :","en":"COMING SOON:"},"À propos et contacts":{"fr":"À propos et contacts","en":"About & contact"},"À retenir :":{"fr":"À retenir :","en":"Please note:"},"À savoir":{"fr":"À savoir","en":"Good to know"},"Éditeur :":{"fr":"Éditeur :","en":"Publisher:"},"×":{"fr":"×","en":"×"},"—":{"fr":"—","en":"—"},"›":{"fr":"›","en":"›"},"ℹ️ Les prix de l’aller et du retour restent distincts. S’ils sont identiques, TransPrix le signalera sans les convertir en prix total d’aller-retour.":{"fr":"ℹ️ Les prix de l’aller et du retour restent distincts. S’ils sont identiques, TransPrix le signalera sans les convertir en prix total d’aller-retour.","en":"ℹ️ Outbound and return prices remain separate. If they are identical, TransPrix will indicate this without converting them into a round-trip total."},"↗ Voir la fiche de la destination":{"fr":"↗ Voir la fiche de la destination","en":"↗ View destination details"},"↗ Voir la fiche du départ":{"fr":"↗ Voir la fiche du départ","en":"↗ View departure place details"},"↪":{"fr":"↪","en":"↪"},"⌂":{"fr":"⌂","en":"⌂"},"⌕":{"fr":"⌕","en":"⌕"},"▦":{"fr":"▦","en":"▦"},"☀️":{"fr":"☀️","en":"☀️"},"☀️ Maroua — Capitale de l'Extrême-Nord":{"fr":"☀️ Maroua — Capitale de l'Extrême-Nord","en":"☀️ Maroua — Capital of the Far North Region"},"☰":{"fr":"☰","en":"☰"},"♙":{"fr":"♙","en":"♙"},"⚖️":{"fr":"⚖️","en":"⚖️"},"⚖️ Informations légales et conditions":{"fr":"⚖️ Informations légales et conditions","en":"⚖️ Legal information and terms"},"⛰ Bafoussam — Capitale de l'Ouest (... lieux)":{"fr":"⛰ Bafoussam — Capitale de l'Ouest (... lieux)","en":"⛰ Bafoussam — Capital of the West Region (... places)"},"⛰ Bamenda — Capitale du Nord-Ouest":{"fr":"⛰ Bamenda — Capitale du Nord-Ouest","en":"⛰ Bamenda — Capital of the North-West Region"},"⛰️":{"fr":"⛰️","en":"⛰️"},"⛵":{"fr":"⛵","en":"⛵"},"✅ Tarif Officiel (Base de données)":{"fr":"✅ Tarif Officiel (Base de données)","en":"✅ Official fare (Database)"},"✉️":{"fr":"✉️","en":"✉️"},"✉️ Écrire un message":{"fr":"✉️ Écrire un message","en":"✉️ Send us a message"},"✚":{"fr":"✚","en":"✚"},"✨":{"fr":"✨","en":"✨"},"🇨🇲 TransPrix Cameroun":{"fr":"🇨🇲 TransPrix Cameroun","en":"🇨🇲 TransPrix Cameroon"},"🇨🇲 TransPrix Douala":{"fr":"🇨🇲 TransPrix Douala","en":"🇨🇲 TransPrix Douala"},"🌄":{"fr":"🌄","en":"🌄"},"🌅 Bertoua — Capitale de l'Est (lieux)":{"fr":"🌅 Bertoua — Capitale de l'Est (lieux)","en":"🌅 Bertoua — Capital of the East Region (places)"},"🌋":{"fr":"🌋","en":"🌋"},"🌳":{"fr":"🌳","en":"🌳"},"🌳 Ebolowa — Capitale du Sud":{"fr":"🌳 Ebolowa — Capitale du Sud","en":"🌳 Ebolowa — Capital of the South Region"},"🌴":{"fr":"🌴","en":"🌴"},"🍃":{"fr":"🍃","en":"🍃"},"🏁 Lieu d'Arrivée :":{"fr":"🏁 Lieu d'Arrivée :","en":"🏁 Arrival:"},"🏍️ Moto : -- FCFA":{"fr":"🏍️ Moto : -- FCFA","en":"🏍️ Bike taxi : -- FCFA"},"🏍️ Moto — Aller (FCFA) :":{"fr":"🏍️ Moto — Aller (FCFA) :","en":"🏍️ Bike taxi — Outbound (FCFA):"},"🏍️ Moto — Aller-retour (FCFA) :":{"fr":"🏍️ Moto — Aller-retour (FCFA) :","en":"🏍️ Bike taxi — Round trip (FCFA):"},"🏍️ Moto — Retour (FCFA) :":{"fr":"🏍️ Moto — Retour (FCFA) :","en":"🏍️ Bike taxi — Return (FCFA):"},"🏙 Douala — Capitale économique (...lieux)":{"fr":"🏙 Douala — Capitale économique (...lieux)","en":"🏙 Douala — Economic capital (...places)"},"🏙 Garoua — Capitale du Nord (...lieux)":{"fr":"🏙 Garoua — Capitale du Nord (...lieux)","en":"🏙 Garoua — Capital of the North Region (...places)"},"🏙️ Ville active :":{"fr":"🏙️ Ville active :","en":"🏙️ Active city:"},"🏛 Yaoundé — Capitale politique (... lieux)":{"fr":"🏛 Yaoundé — Capitale politique (... lieux)","en":"🏛 Yaoundé — Political capital (... places)"},"🏛️":{"fr":"🏛️","en":"🏛️"},"🐎":{"fr":"🐎","en":"🐎"},"🐎 Ngaoundéré — Capitale de l'Adamaoua":{"fr":"🐎 Ngaoundéré — Capitale de l'Adamaoua","en":"🐎 Ngaoundéré — Capital of the Adamawa Region"},"👤":{"fr":"👤","en":"👤"},"💡 Astuce : coller ici bas le lien Google Maps de partage tiré d'un lieu précis sur la carte.":{"fr":"💡 Astuce : coller ici bas le lien Google Maps de partage tiré d'un lieu précis sur la carte.","en":"💡 Tip: paste here the Google Maps share link for a specific place on the map."},"📋":{"fr":"📋","en":"📋"},"📍":{"fr":"📍","en":"📍"},"📍 Lieu de Départ :":{"fr":"📍 Lieu de Départ :","en":"📍 Departure:"},"📖":{"fr":"📖","en":"📖"},"📖 Guide d’utilisation de TransPrix":{"fr":"📖 Guide d’utilisation de TransPrix","en":"📖 TransPrix user guide"},"📢 Un trajet manquant ou un prix différent ?":{"fr":"📢 Un trajet manquant ou un prix différent ?","en":"📢 Missing route or a different price?"},"📥 Télécharger le guide PDF":{"fr":"📥 Télécharger le guide PDF","en":"📥 Download the PDF guide"},"📲 Installer l'application sur mon écran":{"fr":"📲 Installer l'application sur mon écran","en":"📲 Install the app on my home screen"},"🔄 Initialisation...":{"fr":"🔄 Initialisation...","en":"🔄 Initializing..."},"🔄 Inverser Départ et Arrivée":{"fr":"🔄 Inverser Départ et Arrivée","en":"🔄 Swap departure and arrival"},"🔗 Partager ce tarif (WhatsApp, etc.)":{"fr":"🔗 Partager ce tarif (WhatsApp, etc.)","en":"🔗 Share this fare (WhatsApp, etc.)"},"🔵 OSRM":{"fr":"🔵 OSRM","en":"🔵 OSRM"},"🗺️":{"fr":"🗺️","en":"🗺️"},"🚕":{"fr":"🚕","en":"🚕"},"🚖 Taxi : -- FCFA":{"fr":"🚖 Taxi : -- FCFA","en":"🚖 Taxi: -- FCFA"},"🚖 Taxi — Aller (FCFA) :":{"fr":"🚖 Taxi — Aller (FCFA) :","en":"🚖 Taxi — Outbound (FCFA):"},"🚖 Taxi — Aller-retour (FCFA) :":{"fr":"🚖 Taxi — Aller-retour (FCFA) :","en":"🚖 Taxi — Round trip (FCFA):"},"🚖 Taxi — Retour (FCFA) :":{"fr":"🚖 Taxi — Retour (FCFA) :","en":"🚖 Taxi — Return (FCFA):"},"🚵🧗 Buéa — Capitale du Sud-Ouest ( lieux)":{"fr":"🚵🧗 Buéa — Capitale du Sud-Ouest ( lieux)","en":"🚵🧗 Buéa — Capital of the South-West Region ( places)"},"🟢 Valhalla":{"fr":"🟢 Valhalla","en":"🟢 Valhalla"},"🤝":{"fr":"🤝","en":"🤝"},"🤝 Soutenir TransPrix Cameroun":{"fr":"🤝 Soutenir TransPrix Cameroun","en":"🤝 Support TransPrix Cameroon"},"🧾":{"fr":"🧾","en":"🧾"}});
 
 const textesOriginauxTP = new WeakMap();
 const attributsOriginauxTP = new WeakMap();
+const valeursOriginalesTP = new WeakMap();
+
+const noeudsTraduitsTP = new Set();
+const elementsTraduitsTP = new Set();
+const champsValeurTraduitsTP = new Set();
+let traductionInitialiseeTP = false;
+
+/* Chaque contenu reçoit ses deux versions une seule fois.
+   Un basculement ultérieur ne consulte plus les dictionnaires :
+   il ne fait que réaffecter les chaînes déjà préparées. */
+function creerPaireTraductionTP(source) {
+    const precompilee = PRECOMPILED_TEXTES_TP[source];
+    if (precompilee) {
+        return {source:source, fr:precompilee.fr, en:precompilee.en, rendu:null};
+    }
+    const francais = traduireTexteTP(source, "fr");
+    const anglais = traduireTexteTP(francais, "en");
+    return {source:source, fr:francais, en:anglais, rendu:null};
+}
+
+function elementExcluTraductionTP(element) {
+    return !!(element && element.closest &&
+        element.closest("script, style, noscript, template, .options-list, .place-name, [data-no-translate='true']"));
+}
 
 function actualiserNoeudTexteTP(noeud) {
+    if (!noeud || !noeud.nodeValue || !noeud.nodeValue.trim()) return;
+
     let entree = textesOriginauxTP.get(noeud);
     const valeurActuelle = noeud.nodeValue;
+
     if (!entree || valeurActuelle !== entree.rendu) {
-        entree = {source:valeurActuelle, rendu:valeurActuelle};
+        entree = creerPaireTraductionTP(valeurActuelle);
     }
-    const traduction = traduireTexteTP(entree.source);
-    if (valeurActuelle !== traduction) noeud.nodeValue = traduction;
-    entree.rendu = traduction;
+
+    const resultat = entree[langueActive];
+    if (valeurActuelle !== resultat) noeud.nodeValue = resultat;
+
+    entree.rendu = resultat;
     textesOriginauxTP.set(noeud, entree);
+    noeudsTraduitsTP.add(noeud);
 }
 
 function actualiserAttributTraduitTP(element, attribut) {
@@ -4414,75 +4587,180 @@ function actualiserAttributTraduitTP(element, attribut) {
         entrees = new Map();
         attributsOriginauxTP.set(element, entrees);
     }
+
     const valeurActuelle = element.getAttribute(attribut);
     let entree = entrees.get(attribut);
+
     if (!entree || valeurActuelle !== entree.rendu) {
-        entree = {source:valeurActuelle, rendu:valeurActuelle};
+        entree = creerPaireTraductionTP(valeurActuelle);
     }
-    const traduction = traduireTexteTP(entree.source);
+
+    const traduction = entree[langueActive];
     if (valeurActuelle !== traduction) element.setAttribute(attribut, traduction);
+
     entree.rendu = traduction;
     entrees.set(attribut, entree);
+    elementsTraduitsTP.add(element);
+}
+
+function actualiserValeurBoutonTP(element) {
+    let entree = valeursOriginalesTP.get(element);
+    const valeurActuelle = element.value;
+
+    if (!entree || valeurActuelle !== entree.rendu) {
+        entree = creerPaireTraductionTP(valeurActuelle);
+    }
+
+    const traduction = entree[langueActive];
+    if (valeurActuelle !== traduction) element.value = traduction;
+
+    entree.rendu = traduction;
+    valeursOriginalesTP.set(element, entree);
+    champsValeurTraduitsTP.add(element);
+}
+
+function traiterElementTraductionTP(element) {
+    if (!element || element.nodeType !== Node.ELEMENT_NODE ||
+        elementExcluTraductionTP(element)) return;
+
+    ["placeholder", "aria-label", "title", "alt"].forEach(attribut => {
+        if (element.hasAttribute(attribut)) {
+            actualiserAttributTraduitTP(element, attribut);
+        }
+    });
+
+    if (element instanceof HTMLInputElement &&
+        ["button", "submit", "reset"].includes(element.type)) {
+        actualiserValeurBoutonTP(element);
+    }
+}
+
+/* Un seul TreeWalker par sous-arbre nouvellement créé.
+   Aucun parcours global n'est relancé lors d'un changement de langue. */
+function traiterSousArbreTP(racine) {
+    if (!racine) return;
+
+    if (racine.nodeType === Node.TEXT_NODE) {
+        if (!elementExcluTraductionTP(racine.parentElement)) {
+            actualiserNoeudTexteTP(racine);
+        }
+        return;
+    }
+
+    if (racine.nodeType !== Node.ELEMENT_NODE &&
+        racine.nodeType !== Node.DOCUMENT_FRAGMENT_NODE) return;
+
+    if (racine.nodeType === Node.ELEMENT_NODE) {
+        traiterElementTraductionTP(racine);
+    }
+
+    const parcours = document.createTreeWalker(
+        racine,
+        NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT
+    );
+    let noeud;
+
+    while ((noeud = parcours.nextNode())) {
+        if (noeud.nodeType === Node.ELEMENT_NODE) {
+            traiterElementTraductionTP(noeud);
+        } else if (!elementExcluTraductionTP(noeud.parentElement)) {
+            actualiserNoeudTexteTP(noeud);
+        }
+    }
+}
+
+function oublierSousArbreTP(racine) {
+    if (!racine) return;
+    if (racine.nodeType === Node.TEXT_NODE) {
+        noeudsTraduitsTP.delete(racine);
+        return;
+    }
+    if (racine.nodeType !== Node.ELEMENT_NODE &&
+        racine.nodeType !== Node.DOCUMENT_FRAGMENT_NODE) return;
+
+    if (racine.nodeType === Node.ELEMENT_NODE) {
+        elementsTraduitsTP.delete(racine);
+        champsValeurTraduitsTP.delete(racine);
+    }
+
+    const parcours = document.createTreeWalker(
+        racine,
+        NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT
+    );
+    let noeud;
+    while ((noeud = parcours.nextNode())) {
+        if (noeud.nodeType === Node.TEXT_NODE) {
+            noeudsTraduitsTP.delete(noeud);
+        } else {
+            elementsTraduitsTP.delete(noeud);
+            champsValeurTraduitsTP.delete(noeud);
+        }
+    }
 }
 
 function appliquerLangueTP() {
+    /* Suspendre l'observateur pendant le lot : les écritures de traduction
+       ne doivent pas déclencher une seconde traduction. */
+    observateurLangueTP.disconnect();
+
     document.documentElement.lang = langueActive;
     document.title = langueActive === "fr"
         ? "TransPrix Cameroun"
         : "TransPrix Cameroon";
 
     const bouton = document.getElementById("btnLangue");
-
     if (bouton) {
-        bouton.innerText = langueActive === "fr" ? "EN" : "FR";
+        bouton.innerHTML =
+            '<span class="lang-option' + (langueActive === "fr" ? ' active' : '') +
+            '" data-no-translate="true">FR</span>' +
+            '<span class="lang-separator" data-no-translate="true">|</span>' +
+            '<span class="lang-option' + (langueActive === "en" ? ' active' : '') +
+            '" data-no-translate="true">EN</span>';
         bouton.setAttribute(
             "aria-label",
-            langueActive === "fr" ? "Passer en anglais" : "Passer en français"
+            langueActive === "fr" ? "Langue sélectionnée : français. Passer en anglais."
+                                  : "Selected language: English. Switch to French."
         );
+        bouton.setAttribute("aria-pressed", langueActive === "en" ? "true" : "false");
     }
 
-    // Traduire les textes visibles sans modifier les noms des lieux.
-    const elements = document.querySelectorAll(
-        "body *:not(script):not(style):not(option)"
-    );
-
-    elements.forEach(element => {
-        // Les suggestions contiennent des noms de lieux réels : ne jamais les traduire.
-        if (element.closest(".options-list, .place-name, [data-no-translate='true']")) return;
-        element.childNodes.forEach(noeud => {
-            if (noeud.nodeType === Node.TEXT_NODE && noeud.nodeValue.trim()) {
-                actualiserNoeudTexteTP(noeud);
-            }
+    if (!traductionInitialiseeTP) {
+        traiterSousArbreTP(document.body);
+        traductionInitialiseeTP = true;
+    } else {
+        /* Les deux versions sont déjà en mémoire : aucune recherche de traduction,
+           aucune reconstruction de dictionnaire et aucun nouveau scan du document. */
+        noeudsTraduitsTP.forEach(noeud => {
+            if (noeud.isConnected) actualiserNoeudTexteTP(noeud);
+            else noeudsTraduitsTP.delete(noeud);
         });
 
-        // Conserver la valeur source de chaque attribut pour un aller-retour FR/EN exact.
-        ["placeholder", "aria-label", "title", "alt"].forEach(attribut => {
-            if (element.hasAttribute(attribut)) {
-                actualiserAttributTraduitTP(element, attribut);
+        elementsTraduitsTP.forEach(element => {
+            if (!element.isConnected) {
+                elementsTraduitsTP.delete(element);
+                return;
             }
+            const entrees = attributsOriginauxTP.get(element);
+            if (entrees) entrees.forEach((_, attribut) => {
+                if (element.hasAttribute(attribut)) {
+                    actualiserAttributTraduitTP(element, attribut);
+                }
+            });
         });
 
-        // Traduire uniquement les boutons HTML à valeur fixe, jamais les champs saisis.
-        if ((element instanceof HTMLInputElement) && ["button", "submit", "reset"].includes(element.type)) {
-            element.value = traduireTexteTP(element.value);
-        }
-    });
-
-    // Traduire les options des listes, qui sont exclues du parcours des nœuds de texte.
-    document.querySelectorAll("select option").forEach(option => {
-        option.childNodes.forEach(noeud => {
-            if (noeud.nodeType === Node.TEXT_NODE && noeud.nodeValue.trim()) {
-                actualiserNoeudTexteTP(noeud);
-            }
+        champsValeurTraduitsTP.forEach(element => {
+            if (element.isConnected) actualiserValeurBoutonTP(element);
+            else champsValeurTraduitsTP.delete(element);
         });
-    });
+    }
 
     const guidePdfLink = document.getElementById("guidePdfLink");
     if (guidePdfLink) {
-        guidePdfLink.href = langueActive === "en" ? "guide-transprix-en.pdf" : "guide-transprix.pdf";
+        guidePdfLink.href = langueActive === "en"
+            ? "guide-transprix-en.pdf"
+            : "guide-transprix.pdf";
     }
 
-    // Traduire les options fixes du sélecteur de ville si nécessaire.
     const selectVille = document.getElementById("selectVille");
     if (selectVille) {
         selectVille.setAttribute(
@@ -4490,6 +4768,15 @@ function appliquerLangueTP() {
             langueActive === "fr" ? "Ville active" : "Active city"
         );
     }
+
+    document.documentElement.classList.remove("tp-lang-pending");
+    observateurLangueTP.observe(document.body, {
+        childList: true,
+        subtree: true,
+        characterData: true,
+        attributes: true,
+        attributeFilter: ["placeholder", "aria-label", "title", "alt"]
+    });
 }
 
 function basculerLangue() {
@@ -4502,28 +4789,61 @@ function basculerLangue() {
     // Le texte partagé est traduit au moment du partage.
 }
 
-// Traduire les messages générés après le chargement,
-// sans provoquer de boucle de mutations.
-const observateurLangueTP = new MutationObserver(() => {
-    if (langueActive !== "en") return;
-
+// Traduire uniquement les nouveaux éléments ou les textes modifiés.
+// Aucun nouveau parcours global du document n'est déclenché par l'observateur.
+const observateurLangueTP = new MutationObserver(mutations => {
     observateurLangueTP.disconnect();
 
-    try {
-        appliquerLangueTP();
-    } finally {
-        observateurLangueTP.observe(document.body, {
-            childList: true,
-            subtree: true,
-            characterData: true
-        });
-    }
+    mutations.forEach(mutation => {
+        if (mutation.type === "characterData") {
+            if (!elementExcluTraductionTP(mutation.target.parentElement)) {
+                actualiserNoeudTexteTP(mutation.target);
+            }
+            return;
+        }
+
+        if (mutation.type === "attributes") {
+            actualiserAttributTraduitTP(mutation.target, mutation.attributeName);
+            return;
+        }
+
+        mutation.removedNodes.forEach(noeud => oublierSousArbreTP(noeud));
+        mutation.addedNodes.forEach(noeud => traiterSousArbreTP(noeud));
+    });
+
+    observateurLangueTP.observe(document.body, {
+        childList: true,
+        subtree: true,
+        characterData: true,
+        attributes: true,
+        attributeFilter: ["placeholder", "aria-label", "title", "alt"]
+    });
 });
 
-observateurLangueTP.observe(document.body, {
-    childList: true,
-    subtree: true,
-    characterData: true
+window.addEventListener("storage", event => {
+    if (event.key !== "transprix_langue" || !event.newValue) return;
+    langueActive = event.newValue === "en" ? "en" : "fr";
+    appliquerLangueTP();
+});
+
+/* Retour depuis l'autre page, y compris lorsque le navigateur restaure le BFCache.
+   La page reste masquée jusqu'à ce que la préférence commune soit réappliquée. */
+window.addEventListener("pagehide", () => {
+    document.documentElement.classList.add("tp-lang-pending");
+});
+
+window.addEventListener("pageshow", () => {
+    let langueMemorisee = "fr";
+    try {
+        langueMemorisee = localStorage.getItem("transprix_langue") === "en" ? "en" : "fr";
+    } catch (erreur) {}
+
+    if (langueMemorisee !== langueActive) {
+        langueActive = langueMemorisee;
+        appliquerLangueTP();
+    } else {
+        document.documentElement.classList.remove("tp-lang-pending");
+    }
 });
 
 // Traduction des alertes générées par les fonctions du site.

@@ -3,10 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>!function(){try{if(localStorage.getItem("transprix_langue")==="en")document.documentElement.classList.add("tp-lang-pending")}catch(e){}}();</script>
 <meta name="theme-color" content="#102d50">
 <title>Explorer les villes - TransPrix Cameroun</title>
 
 <style>
+html.tp-lang-pending body { visibility:hidden; }
 :root {
   --navy:#102d50;
   --blue:#1c5685;
@@ -72,7 +74,31 @@ header {
   transition:background-color .12s ease,border-color .12s ease;
   touch-action:manipulation;
   -webkit-tap-highlight-color:transparent;
-} 
+}
+.lang-toggle-villes {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  min-width:58px;
+  padding:3px 5px;
+}
+.lang-toggle-villes .lang-option-villes {
+  min-width:19px;
+  padding:4px 3px;
+  border-radius:5px;
+  color:#fff;
+  line-height:1;
+}
+.lang-toggle-villes .lang-option-villes.active {
+  background:#fff;
+  color:#145da0;
+}
+.lang-toggle-villes .lang-separator-villes {
+  color:#ffffff99;
+  font-weight:normal;
+}
+ 
 .navigation-villes {
   display:flex;
   align-items:center;
@@ -615,6 +641,33 @@ footer {
 @media (hover: hover) and (pointer: fine) {.place-update-location:hover{background:#edf4f8;border-color:#c8d8e4}}
 .developer-credit{display:inline-block;margin-top:6px;color:#b8c9d8;font-size:10px}
 
+
+/* En-tête adaptatif : conserve les commandes accessibles sur petits écrans. */
+.brand {
+  min-width:0;
+  flex:1 1 auto;
+  line-height:1.25;
+  overflow-wrap:anywhere;
+  font-size:clamp(12px,1.15vw,16px);
+}
+@media(max-width:480px) {
+  header { gap:8px; padding:9px 10px; }
+  .navigation-villes { gap:4px; }
+  .navigation-villes button,
+  .navigation-villes a { width:32px; height:32px; font-size:20px; }
+  .brand { font-size:clamp(11px,3.4vw,14px); }
+  .lang-toggle-villes { min-width:54px; padding:3px 4px; }
+  .lang-toggle-villes .lang-option-villes { min-width:18px; padding:4px 2px; }
+}
+@media(max-width:350px) {
+  header { gap:6px; padding:8px 7px; }
+  .brand { font-size:11px; }
+  .navigation-villes { gap:3px; }
+  .navigation-villes button,
+  .navigation-villes a { width:30px; height:30px; }
+  .lang-toggle-villes { min-width:51px; }
+}
+
 </style>
 </head>
 
@@ -807,7 +860,7 @@ const $ = id => document.getElementById(id);
    Synchronisée avec index.html
 ========================================= */
 
-let langueVilles = localStorage.getItem("transprix_langue") || "fr";
+let langueVilles = localStorage.getItem("transprix_langue") === "en" ? "en" : "fr";
 
 const TRADUCTIONS_VILLES = {
   "Éducation, recherche et formation": "Education, research and training",
@@ -1070,39 +1123,218 @@ const TRADUCTIONS_VILLES = {
   "depuis leur catégorie générale.": "from their main category.",
   "Effacer le départ": "Clear departure",
   "Effacer l’arrivée": "Clear arrival",
-  "Tous droits réservés": "All rights reserved"
+  "Tous droits réservés": "All rights reserved",
+  "Navigation dans les villes": "City navigation",
+  "Préparation du trajet": "Trip preparation",
+  "Effacer": "Clear",
+  "résultat(s) correspondant à votre recherche.": "result(s) matching your search.",
+
+  "Langue sélectionnée : français. Passer en anglais.": "Selected language: French. Switch to English.",
+  "Selected language: English. Switch to French.": "Langue sélectionnée : anglais. Passer en français.",
+
+  "QUARTIERS ET SECTEURS — REPÈRES LOCAUX": "NEIGHBORHOODS AND DISTRICTS — LOCAL LANDMARKS",
+  "ENTREPRISES, SIÈGES ET ORGANISMES — BANQUES ET SERVICES FINANCIERS": "BUSINESSES, HEAD OFFICES AND ORGANIZATIONS — BANKS AND FINANCIAL SERVICES",
+  "QUARTIERS ET SECTEURS": "NEIGHBORHOODS AND DISTRICTS",
+  "EAU ET ASSAINISSEMENT": "WATER AND SANITATION",
+  "ADMINISTRATIONS ET SERVICES PUBLICS": "ADMINISTRATION AND PUBLIC SERVICES",
+  "LIEUX DE CULTE": "PLACES OF WORSHIP",
+  "ENTREPRISES, BUREAUX ET SERVICES PROFESSIONNELS": "BUSINESSES, OFFICES AND PROFESSIONAL SERVICES",
 };
 
-/* Revenir d'abord au français avant chaque traduction */
-function traduireInterfaceVilles(texte) {
-  if (!texte) return texte;
+/* Précompiler les dictionnaires : une seule recherche par sens, par nœud. */
+const TRADUCTIONS_VILLES_FR = Object.entries(TRADUCTIONS_VILLES)
+  .sort(([a],[b]) => b.length - a.length);
 
-  let francais = String(texte);
+const TRADUCTIONS_VILLES_EN = TRADUCTIONS_VILLES_FR
+  .map(([fr,en]) => [en,fr])
+  .sort(([a],[b]) => b.length - a.length);
 
-  Object.entries(TRADUCTIONS_VILLES)
-    .map(([fr,en]) => [en,fr])
-    .sort((a,b) => b[0].length - a[0].length)
-    .forEach(([en,fr]) => {
-      francais = francais.replaceAll(en,fr);
-    });
-
-  if (langueVilles !== "en") return francais;
-
-  let anglais = francais;
-
-  Object.entries(TRADUCTIONS_VILLES)
-    .sort((a,b) => b[0].length - a[0].length)
-    .forEach(([fr,en]) => {
-      anglais = anglais.replaceAll(fr,en);
-    });
-
-  return anglais;
+function compilerDictionnaireVilles(entrees) {
+  const dictionnaire = Object.fromEntries(entrees);
+  const alternatives = entrees.map(([source]) =>
+    source.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")
+  );
+  return {
+    dictionnaire,
+    regex:new RegExp("(?:" + alternatives.join("|") + ")", "gu")
+  };
 }
 
-/* Appliquer la langue à toute l'interface */
-function appliquerLangueVilles() {
-  document.documentElement.lang = langueVilles;
+const REGLES_VILLES_FR = compilerDictionnaireVilles(TRADUCTIONS_VILLES_FR);
+const REGLES_VILLES_EN = compilerDictionnaireVilles(TRADUCTIONS_VILLES_EN);
 
+function appliquerDictionnaireVilles(texte, regles) {
+  return texte.replace(regles.regex, correspondance =>
+    Object.prototype.hasOwnProperty.call(regles.dictionnaire,correspondance)
+      ? regles.dictionnaire[correspondance]
+      : correspondance
+  );
+}
+
+/* La source reste française : le retour EN/FR est déterministe et immédiat. */
+function traduireInterfaceVilles(texte, langueCible = langueVilles) {
+  if (!texte) return texte;
+  const texteInitial = String(texte);
+
+  if (langueCible === "en" &&
+      Object.prototype.hasOwnProperty.call(REGLES_VILLES_FR.dictionnaire,texteInitial)) {
+    return REGLES_VILLES_FR.dictionnaire[texteInitial];
+  }
+  if (langueCible === "en" &&
+      Object.prototype.hasOwnProperty.call(REGLES_VILLES_EN.dictionnaire,texteInitial)) {
+    return texteInitial;
+  }
+  if (langueCible !== "en" &&
+      Object.prototype.hasOwnProperty.call(REGLES_VILLES_FR.dictionnaire,texteInitial)) {
+    return texteInitial;
+  }
+  if (langueCible !== "en" &&
+      Object.prototype.hasOwnProperty.call(REGLES_VILLES_EN.dictionnaire,texteInitial)) {
+    return REGLES_VILLES_EN.dictionnaire[texteInitial];
+  }
+
+  const francais = appliquerDictionnaireVilles(texteInitial,REGLES_VILLES_EN);
+  if (langueCible !== "en") return francais;
+  return appliquerDictionnaireVilles(francais,REGLES_VILLES_FR);
+}
+
+/* Préparer les deux versions d'un texte dès sa première apparition.
+   Les bascules suivantes ne font que réaffecter les chaînes déjà en mémoire. */
+/* Table FR/EN précompilée pour les textes déjà présents dans le HTML. */
+const PRECOMPILED_TEXTES_VILLES = Object.freeze({"\n      Parcourez les villes, leurs catégories et leurs sous-catégories\n      pour retrouver facilement les lieux enregistrés.\n    ":{"fr":"\n      Parcourez les villes, leurs catégories et leurs sous-catégories\n      pour retrouver facilement les lieux enregistrés.\n    ","en":"\n      Browse cities, their categories and subcategories\n      to easily find saved places.\n    "},"\n    🇨🇲 TransPrix Cameroun\n    ":{"fr":"\n    🇨🇲 TransPrix Cameroun\n    ","en":"\n    🇨🇲 TransPrix Cameroon\n    "},"\n  Certaines catégories possèdent plusieurs sous-catégories.\n  Elles sont signalées et peuvent être ouvertes séparément.\n  Les lieux sans sous-catégorie restent accessibles directement\n  depuis leur catégorie générale.\n":{"fr":"\n  Certaines catégories possèdent plusieurs sous-catégories.\n  Elles sont signalées et peuvent être ouvertes séparément.\n  Les lieux sans sous-catégorie restent accessibles directement\n  depuis leur catégorie générale.\n","en":"\n  Some categories contain several subcategories.\n  They are marked and can be opened separately.\n  Places without a subcategory remain directly accessible\n  from their main category.\n"},"ARRIVÉE":{"fr":"ARRIVÉE","en":"ARRIVAL"},"Accueil TransPrix":{"fr":"Accueil TransPrix","en":"TransPrix home"},"Bafoussam":{"fr":"Bafoussam","en":"Bafoussam"},"Bamenda":{"fr":"Bamenda","en":"Bamenda"},"Bertoua":{"fr":"Bertoua","en":"Bertoua"},"Buéa":{"fr":"Buéa","en":"Buéa"},"Catégories":{"fr":"Catégories","en":"Categories"},"Chargement des lieux…":{"fr":"Chargement des lieux…","en":"Loading places…"},"Choisir un lieu de départ":{"fr":"Choisir un lieu de départ","en":"Choose a departure place"},"Choisir un lieu d’arrivée":{"fr":"Choisir un lieu d’arrivée","en":"Choose an arrival place"},"Choisissez un lieu dans les catégories pour remplir le départ puis l’arrivée.":{"fr":"Choisissez un lieu dans les catégories pour remplir le départ puis l’arrivée.","en":"Choose a place in the categories to set departure and arrival."},"Conçu et développé par ":{"fr":"Conçu et développé par ","en":"Designed and developed by "},"Douala":{"fr":"Douala","en":"Douala"},"DÉCOUVRIR LE CAMEROUN":{"fr":"DÉCOUVRIR LE CAMEROUN","en":"DISCOVER CAMEROON"},"DÉPART":{"fr":"DÉPART","en":"DEPARTURE"},"Départ et arrivée à choisir":{"fr":"Départ et arrivée à choisir","en":"Choose departure and arrival"},"EN":{"fr":"EN","en":"EN"},"Ebolowa":{"fr":"Ebolowa","en":"Ebolowa"},"Effacer":{"fr":"Effacer","en":"Clear"},"Effacer le départ":{"fr":"Effacer le départ","en":"Clear departure"},"Effacer l’arrivée":{"fr":"Effacer l’arrivée","en":"Clear arrival"},"Ex. : hôpital, école, marché, quartier…":{"fr":"Ex. : hôpital, école, marché, quartier…","en":"E.g. hospital, school, market, neighborhood…"},"Explorer les lieux":{"fr":"Explorer les lieux","en":"Explore places"},"Explorer les villes - TransPrix Cameroun":{"fr":"Explorer les villes - TransPrix Cameroun","en":"Explorer les villes - TransPrix Cameroon"},"Explorer les villes et les lieux":{"fr":"Explorer les villes et les lieux","en":"Explore cities and places"},"Garoua":{"fr":"Garoua","en":"Garoua"},"Le Cameroun, à portée de route.":{"fr":"Le Cameroun, à portée de route.","en":"Cameroon, within reach by road."},"Maroua":{"fr":"Maroua","en":"Maroua"},"Navigation dans les villes":{"fr":"Navigation dans les villes","en":"City navigation"},"Ngaoundéré":{"fr":"Ngaoundéré","en":"Ngaoundéré"},"Ouvrir":{"fr":"Ouvrir","en":"Open"},"Page précédente":{"fr":"Page précédente","en":"Previous page"},"Page suivante":{"fr":"Page suivante","en":"Next page"},"Passer en anglais":{"fr":"Passer en anglais","en":"Switch to English"},"Préparation du trajet":{"fr":"Préparation du trajet","en":"Trip preparation"},"Préparer un trajet":{"fr":"Préparer un trajet","en":"Prepare a trip"},"RECHERCHER UN LIEU OU UNE CATÉGORIE":{"fr":"RECHERCHER UN LIEU OU UNE CATÉGORIE","en":"SEARCH FOR A PLACE OR CATEGORY"},"SHL_Tech":{"fr":"SHL_Tech","en":"SHL_Tech"},"VILLE":{"fr":"VILLE","en":"CITY"},"Yaoundé":{"fr":"Yaoundé","en":"Yaoundé"},"html":{"fr":"html","en":"html"},"© TransPrix Cameroun — Tous droits réservés":{"fr":"© TransPrix Cameroun — Tous droits réservés","en":"© TransPrix Cameroon — All rights reserved"},"×":{"fr":"×","en":"×"},"‹":{"fr":"‹","en":"‹"},"›":{"fr":"›","en":"›"},"⌂":{"fr":"⌂","en":"⌂"},"⌄":{"fr":"⌄","en":"⌄"}});
+
+const textesOriginauxVilles = new WeakMap();
+const attributsOriginauxVilles = new WeakMap();
+const noeudsTraduitsVilles = new Set();
+const elementsTraduitsVilles = new Set();
+let traductionInitialiseeVilles = false;
+
+function creerPaireTraductionVilles(source) {
+  const precompilee = PRECOMPILED_TEXTES_VILLES[source];
+  if (precompilee) {
+    return {source:source,fr:precompilee.fr,en:precompilee.en,rendu:null};
+  }
+  const francais = traduireInterfaceVilles(source,"fr");
+  const anglais = traduireInterfaceVilles(francais,"en");
+  return {source:source,fr:francais,en:anglais,rendu:null};
+}
+
+function elementExcluTraductionVilles(element) {
+  return !!(element && element.closest &&
+    element.closest("script, style, noscript, template, .place-name, [data-no-translate='true']"));
+}
+
+function actualiserTexteVilles(noeud) {
+  if (!noeud || !noeud.nodeValue || !noeud.nodeValue.trim()) return;
+
+  let entree = textesOriginauxVilles.get(noeud);
+  const actuel = noeud.nodeValue;
+
+  if (!entree || actuel !== entree.rendu) {
+    entree = creerPaireTraductionVilles(actuel);
+  }
+
+  const resultat = entree[langueVilles];
+  if (actuel !== resultat) noeud.nodeValue = resultat;
+
+  entree.rendu = resultat;
+  textesOriginauxVilles.set(noeud,entree);
+  noeudsTraduitsVilles.add(noeud);
+}
+
+function actualiserAttributVilles(element, attribut) {
+  let entrees = attributsOriginauxVilles.get(element);
+  if (!entrees) {
+    entrees = new Map();
+    attributsOriginauxVilles.set(element,entrees);
+  }
+
+  const actuel = element.getAttribute(attribut);
+  let entree = entrees.get(attribut);
+
+  if (!entree || actuel !== entree.rendu) {
+    entree = creerPaireTraductionVilles(actuel);
+  }
+
+  const resultat = entree[langueVilles];
+  if (actuel !== resultat) element.setAttribute(attribut,resultat);
+
+  entree.rendu = resultat;
+  entrees.set(attribut,entree);
+  elementsTraduitsVilles.add(element);
+}
+
+function traiterElementVilles(element) {
+  if (!element || element.nodeType !== Node.ELEMENT_NODE ||
+      elementExcluTraductionVilles(element)) return;
+
+  ["placeholder","aria-label","title","alt"].forEach(attribut => {
+    if (element.hasAttribute(attribut)) {
+      actualiserAttributVilles(element,attribut);
+    }
+  });
+}
+
+function traiterSousArbreVilles(racine) {
+  if (!racine) return;
+
+  if (racine.nodeType === Node.TEXT_NODE) {
+    if (!elementExcluTraductionVilles(racine.parentElement)) {
+      actualiserTexteVilles(racine);
+    }
+    return;
+  }
+
+  if (racine.nodeType !== Node.ELEMENT_NODE &&
+      racine.nodeType !== Node.DOCUMENT_FRAGMENT_NODE) return;
+
+  if (racine.nodeType === Node.ELEMENT_NODE) traiterElementVilles(racine);
+
+  const parcours = document.createTreeWalker(
+    racine,
+    NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT
+  );
+  let noeud;
+  while ((noeud = parcours.nextNode())) {
+    if (noeud.nodeType === Node.ELEMENT_NODE) {
+      traiterElementVilles(noeud);
+    } else if (!elementExcluTraductionVilles(noeud.parentElement)) {
+      actualiserTexteVilles(noeud);
+    }
+  }
+}
+
+function oublierSousArbreVilles(racine) {
+  if (!racine) return;
+  if (racine.nodeType === Node.TEXT_NODE) {
+    noeudsTraduitsVilles.delete(racine);
+    return;
+  }
+  if (racine.nodeType !== Node.ELEMENT_NODE &&
+      racine.nodeType !== Node.DOCUMENT_FRAGMENT_NODE) return;
+
+  if (racine.nodeType === Node.ELEMENT_NODE) {
+    elementsTraduitsVilles.delete(racine);
+  }
+
+  const parcours = document.createTreeWalker(
+    racine,
+    NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT
+  );
+  let noeud;
+  while ((noeud = parcours.nextNode())) {
+    if (noeud.nodeType === Node.TEXT_NODE) {
+      noeudsTraduitsVilles.delete(noeud);
+    } else {
+      elementsTraduitsVilles.delete(noeud);
+    }
+  }
+}
+
+function appliquerLangueVilles() {
+  observateurLangueVilles.disconnect();
+
+  document.documentElement.lang = langueVilles;
   document.title = langueVilles === "fr"
     ? "Explorer les villes - TransPrix Cameroun"
     : "Explore cities - TransPrix Cameroon";
@@ -1110,66 +1342,115 @@ function appliquerLangueVilles() {
   const bouton = $("btnLangueVilles");
 
   if (bouton) {
-    bouton.textContent = langueVilles === "fr" ? "EN" : "FR";
+    bouton.innerHTML =
+      '<span class="lang-option-villes' + (langueVilles === "fr" ? ' active' : '') +
+      '" data-no-translate="true">FR</span>' +
+      '<span class="lang-separator-villes" data-no-translate="true">|</span>' +
+      '<span class="lang-option-villes' + (langueVilles === "en" ? ' active' : '') +
+      '" data-no-translate="true">EN</span>';
+
     bouton.setAttribute(
       "aria-label",
       langueVilles === "fr"
-        ? "Passer en anglais"
-        : "Passer en français"
+        ? "Langue sélectionnée : français. Passer en anglais."
+        : "Selected language: English. Switch to French."
     );
+    bouton.setAttribute("aria-pressed",langueVilles === "en" ? "true" : "false");
   }
 
-  document.querySelectorAll(
-    "body *:not(script):not(style):not(option)"
-  ).forEach(element => {
-
-    /* Ne jamais traduire les noms réels des lieux */
-    if (element.closest(".place-name")) return;
-
-    element.childNodes.forEach(noeud => {
-      if (
-        noeud.nodeType === Node.TEXT_NODE &&
-        noeud.nodeValue.trim()
-      ) {
-        noeud.nodeValue =
-          traduireInterfaceVilles(noeud.nodeValue);
-      }
+  if (!traductionInitialiseeVilles) {
+    traiterSousArbreVilles(document.body);
+    traductionInitialiseeVilles = true;
+  } else {
+    noeudsTraduitsVilles.forEach(noeud => {
+      if (noeud.isConnected) actualiserTexteVilles(noeud);
+      else noeudsTraduitsVilles.delete(noeud);
     });
 
-    ["placeholder", "aria-label", "title"].forEach(attribut => {
-      if (element.hasAttribute(attribut)) {
-        element.setAttribute(
-          attribut,
-          traduireInterfaceVilles(
-            element.getAttribute(attribut)
-          )
-        );
+    elementsTraduitsVilles.forEach(element => {
+      if (!element.isConnected) {
+        elementsTraduitsVilles.delete(element);
+        return;
       }
+
+      const entrees = attributsOriginauxVilles.get(element);
+      if (entrees) entrees.forEach((_,attribut) => {
+        if (element.hasAttribute(attribut)) {
+          actualiserAttributVilles(element,attribut);
+        }
+      });
     });
+  }
+
+  document.documentElement.classList.remove("tp-lang-pending");
+  observateurLangueVilles.observe(document.body,{
+    childList:true,
+    subtree:true,
+    characterData:true,
+    attributes:true,
+    attributeFilter:["placeholder","aria-label","title","alt"]
   });
 }
 
 /* Changer de langue et mémoriser le choix */
 function basculerLangueVilles() {
   langueVilles = langueVilles === "fr" ? "en" : "fr";
-
-  localStorage.setItem("transprix_langue", langueVilles);
-
+  localStorage.setItem("transprix_langue",langueVilles);
   appliquerLangueVilles();
 }
 
-/* Traduire aussi les éléments créés après le chargement */
-const observateurLangueVilles = new MutationObserver(() => {
+/* Ne traiter que les nouveaux éléments et les textes effectivement modifiés */
+const observateurLangueVilles = new MutationObserver(mutations => {
   observateurLangueVilles.disconnect();
 
+  mutations.forEach(mutation => {
+    if (mutation.type === "characterData") {
+      if (!elementExcluTraductionVilles(mutation.target.parentElement)) {
+        actualiserTexteVilles(mutation.target);
+      }
+      return;
+    }
+
+    if (mutation.type === "attributes") {
+      actualiserAttributVilles(mutation.target,mutation.attributeName);
+      return;
+    }
+
+    mutation.removedNodes.forEach(noeud => oublierSousArbreVilles(noeud));
+    mutation.addedNodes.forEach(noeud => traiterSousArbreVilles(noeud));
+  });
+
+  observateurLangueVilles.observe(document.body,{
+    childList:true,
+    subtree:true,
+    characterData:true,
+    attributes:true,
+    attributeFilter:["placeholder","aria-label","title","alt"]
+  });
+});
+
+window.addEventListener("storage",event => {
+  if (event.key !== "transprix_langue" || !event.newValue) return;
+  langueVilles = event.newValue === "en" ? "en" : "fr";
+  appliquerLangueVilles();
+});
+
+/* Retour depuis l'autre page, y compris après restauration depuis le BFCache. */
+window.addEventListener("pagehide",() => {
+  document.documentElement.classList.add("tp-lang-pending");
+});
+
+window.addEventListener("pageshow",() => {
+  let langueMemorisee = "fr";
   try {
+    langueMemorisee = localStorage.getItem("transprix_langue") === "en" ? "en" : "fr";
+  } catch (erreur) {}
+
+  if (langueMemorisee !== langueVilles) {
+    langueVilles = langueMemorisee;
     appliquerLangueVilles();
-  } finally {
-    observateurLangueVilles.observe(document.body, {
-      childList: true,
-      subtree: true,
-      characterData: true
-    });
+  } else {
+    document.documentElement.classList.remove("tp-lang-pending");
   }
 });
 
@@ -1621,7 +1902,7 @@ async function loadCity(city,enregistrer = true) {
     const cached = cityParsedCache[city];
     state.categories = cached.categories;
     state.allPlaces = cached.places;
-    $("totalCount").textContent = cached.places.length.toLocaleString("fr-FR") + " lieux";
+    $("totalCount").textContent = cached.places.length.toLocaleString(langueVilles === "en" ? "en-US" : "fr-FR") + (langueVilles === "en" ? " places" : " lieux");
     $("searchInput").value = "";
     showCategories(false);
     if (enregistrer) enregistrerNavigation();
@@ -1640,7 +1921,7 @@ async function loadCity(city,enregistrer = true) {
       if (state.city !== city) return;
       state.categories = categories;
       state.allPlaces = places;
-      $("totalCount").textContent = places.length.toLocaleString("fr-FR") + " lieux";
+      $("totalCount").textContent = places.length.toLocaleString(langueVilles === "en" ? "en-US" : "fr-FR") + (langueVilles === "en" ? " places" : " lieux");
       $("searchInput").value = "";
       showCategories(false);
       if (enregistrer) enregistrerNavigation();
@@ -1695,7 +1976,7 @@ function showCategories(trackHistory = true) {
 
   $("viewTitle").textContent = "Catégories de " + cityLabel(state.city);
   $("totalCount").textContent =
-    state.allPlaces.length.toLocaleString("fr-FR") + " lieux";
+    state.allPlaces.length.toLocaleString(langueVilles === "en" ? "en-US" : "fr-FR") + (langueVilles === "en" ? " places" : " lieux");
 
   setBreadcrumb([{label:cityLabel(state.city)}]);
 
@@ -1712,7 +1993,7 @@ function showCategories(trackHistory = true) {
     button.innerHTML =
       '<div class="tile-top">' +
         '<span class="tile-icon">' + category.icon + '</span>' +
-        '<span class="tile-count">' + count.toLocaleString("fr-FR") + ' lieux</span>' +
+        '<span class="tile-count">' + count.toLocaleString(langueVilles === "en" ? "en-US" : "fr-FR") + ' lieux</span>' +
       '</div>' +
       '<h3>' + escapeHTML(category.name) + '</h3>' +
       '<p>' + (category.subs.length
@@ -1769,7 +2050,7 @@ function openCategory(name,trackHistory = true) {
       '<div class="tile-top">' +
         '<span class="tile-icon">📂</span>' +
         '<span class="tile-count">' +
-        sub.places.length.toLocaleString("fr-FR") + ' lieux</span>' +
+        sub.places.length.toLocaleString(langueVilles === "en" ? "en-US" : "fr-FR") + ' lieux</span>' +
       '</div>' +
       '<h3>' + escapeHTML(sub.name) + '</h3>' +
       '<p>Afficher les lieux de cette sous-catégorie</p>';
@@ -2062,7 +2343,7 @@ function showPlaces(places,title,trackHistory = true) {
 
   $("content").replaceChildren(list);
   $("totalCount").textContent =
-    places.length.toLocaleString("fr-FR") + " lieux affichés";
+    places.length.toLocaleString(langueVilles === "en" ? "en-US" : "fr-FR") + " lieux affichés";
 
   if (trackHistory) {
     enregistrerNavigation();
@@ -2209,7 +2490,7 @@ function searchPlaces(trackHistory = true, afficherTous = false) {
     content.append(note);
   }
 
-  $("totalCount").textContent = matches.length.toLocaleString("fr-FR") + " résultat(s)";
+  $("totalCount").textContent = matches.length.toLocaleString(langueVilles === "en" ? "en-US" : "fr-FR") + (langueVilles === "en" ? " result(s)" : " résultat(s)");
   if (trackHistory) enregistrerNavigation(etaitRecherche);
 }
 
@@ -2235,20 +2516,6 @@ $("btnLangueVilles").addEventListener(
 
 /* APPLIQUER LA LANGUE DÉJÀ CHOISIE SUR INDEX.HTML */
 appliquerLangueVilles();
-
-observateurLangueVilles.observe(document.body, {
-  childList:true,
-  subtree:true,
-  characterData:true
-});
-
-/* SYNCHRONISATION SI LA LANGUE CHANGE DANS UN AUTRE ONGLET */
-window.addEventListener("storage", event => {
-  if (event.key === "transprix_langue" && event.newValue) {
-    langueVilles = event.newValue === "en" ? "en" : "fr";
-    appliquerLangueVilles();
-  }
-});
 
 /* PREMIER CHARGEMENT — ouvrir directement la fiche demandée si elle existe */
 (async function initialiserExplorateur() {
