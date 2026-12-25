@@ -1019,18 +1019,20 @@ button:focus:not(:focus-visible){outline:none}
 
 
 
-/* Présentation finale de l’en-tête : identité bleue, slogan intégré, commandes libres. */
+/* En-tête TransPrix — règles finales unifiées pour éviter les anciennes surcharges. */
 .top-navbar{
   width:100%;max-width:1100px;box-sizing:border-box;
-  display:grid;grid-template-columns:minmax(0,1fr);align-items:center;
-  margin:0 auto 9px;padding:13px 15px 12px;
+  display:block;align-items:center;
+  margin:0 auto 9px;padding:8px 8px;
   border:0;border-radius:18px;
   background:linear-gradient(115deg,#0755a4 0%,#0879c7 100%);
   box-shadow:0 4px 14px rgba(10,65,120,.18);
 }
 .top-navbar .nav-brand{
-  display:flex;align-items:center;justify-content:flex-start;gap:12px;
-  min-width:0;margin:0;padding:0;border:0;background:transparent;color:#fff;
+  display:flex;align-items:center;justify-content:flex-start;gap:8px;
+  grid-column:auto;grid-row:auto;justify-self:stretch;
+  width:100%;min-width:0;margin:0;padding:0;border:0;
+  background:transparent;color:#fff;
 }
 .top-navbar .nav-brand img{
   display:block;width:clamp(82px,23vw,96px);height:clamp(82px,23vw,96px);
@@ -1039,17 +1041,29 @@ button:focus:not(:focus-visible){outline:none}
   box-shadow:0 2px 9px rgba(0,0,0,.18);
 }
 .top-navbar .nav-brand>.brand-name{
-  display:flex;flex:1 1 auto;min-width:0;max-width:none;flex-direction:column;
-  justify-content:center;gap:6px;overflow:visible;white-space:normal;
-  color:#fff;font-size:clamp(22px,6.3vw,29px);font-weight:700;
-  line-height:1.05;letter-spacing:-.55px;
+  display:flex;flex:1 1 0;min-width:0;max-width:none;
+  flex-direction:column;align-items:flex-start;justify-content:center;
+  gap:4px;overflow:visible;white-space:normal;text-align:left;
+  color:#fff;font-size:clamp(29px,9vw,40px);font-weight:700;
+  line-height:1.03;letter-spacing:-.7px;
 }
-.top-navbar .brand-title-line{display:flex;align-items:baseline;flex-wrap:nowrap;gap:5px;white-space:nowrap;}
-.top-navbar .brand-title-line strong{display:inline;font-size:1em;font-weight:850;color:#fff;}
-.top-navbar .brand-title-line .brand-secondary{display:inline;font-size:.48em;font-weight:750;letter-spacing:.13em;color:#ffb52e;}
+.top-navbar .brand-title-line{
+  display:flex;align-items:baseline;flex-wrap:nowrap;gap:3px;
+  width:100%;font-size:1em;white-space:nowrap;
+}
+.top-navbar .brand-title-line strong{
+  display:inline;flex:0 0 auto;color:#fff;font-size:1em;
+  font-weight:850;letter-spacing:-.7px;
+}
+.top-navbar .brand-title-line .brand-secondary{
+  display:inline;flex:0 0 auto;margin:0;color:#ffb52e;
+  font-size:.45em;font-weight:750;letter-spacing:.06em;
+  line-height:1;white-space:nowrap;
+}
 .top-navbar .brand-tagline{
-  display:block;color:#fff;font-size:clamp(12px,3.5vw,15px);
-  font-weight:600;font-style:italic;line-height:1.25;letter-spacing:.05px;
+  display:block;width:100%;color:#fff;
+  font-size:clamp(12px,3.7vw,16px);font-weight:650;
+  font-style:italic;line-height:1.2;letter-spacing:0;
   white-space:normal;
 }
 .nav-actions-secondary{
@@ -1067,7 +1081,7 @@ button:focus:not(:focus-visible){outline:none}
 }
 .nav-center-controls{
   grid-column:2;display:flex;align-items:center;justify-content:center;
-  gap:clamp(14px,4vw,27px);min-width:0;white-space:nowrap;
+  gap:clamp(12px,3.5vw,22px);min-width:0;white-space:nowrap;
 }
 .nav-center-controls .lang-toggle,.nav-center-controls .nav-account{
   min-height:38px;margin:0;padding:6px 5px;border:0;border-radius:0;
@@ -1075,6 +1089,10 @@ button:focus:not(:focus-visible){outline:none}
 }
 .nav-center-controls .lang-toggle{min-width:44px;padding-left:9px;padding-right:9px;color:#d35400;}
 .nav-center-controls .nav-account{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;}
+.nav-center-controls .nav-account::before{
+  content:"";display:block;flex:0 0 1px;width:1px;height:27px;
+  margin-right:8px;background:#a9bfd7;border-radius:1px;
+}
 .nav-actions-secondary>.nav-heart{
   grid-column:3;justify-self:end;display:inline-flex;align-items:center;justify-content:center;
   gap:5px;width:auto;min-width:52px;min-height:42px;margin:0;padding:3px 0;
@@ -1092,29 +1110,29 @@ button:focus:not(:focus-visible){outline:none}
 @keyframes tpHeartPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.13)}}
 .nav-search{margin-top:2px;}
 @media(max-width:390px){
-  .top-navbar{padding:13px 11px;}
-  .top-navbar .nav-brand{gap:9px;}
+  .top-navbar{padding:8px 7px;}
+  .top-navbar .nav-brand{gap:7px;}
   .top-navbar .nav-brand img{width:82px;height:82px;border-radius:18px;}
-  .top-navbar .nav-brand>.brand-name{font-size:clamp(22px,6.3vw,25px);letter-spacing:-.5px;}
-  .top-navbar .brand-title-line{gap:4px;}
-  .top-navbar .brand-tagline{font-size:clamp(12px,3.4vw,13px);}
+  .top-navbar .nav-brand>.brand-name{font-size:clamp(29px,9vw,34px);letter-spacing:-.7px;}
+  .top-navbar .brand-title-line{gap:2px;}
+  .top-navbar .brand-title-line .brand-secondary{font-size:.43em;letter-spacing:.05em;}
+  .top-navbar .brand-tagline{font-size:clamp(12px,3.7vw,14px);line-height:1.18;}
   .nav-actions-secondary{grid-template-columns:40px minmax(0,1fr) 54px;column-gap:7px;padding-left:2px;padding-right:2px;margin-bottom:10px;}
   .nav-actions-secondary>.hamburger-btn{width:38px;min-width:38px;}
-  .nav-center-controls{gap:clamp(12px,3.5vw,17px);}
+  .nav-center-controls{gap:clamp(10px,3vw,16px);}
   .nav-center-controls .lang-toggle,.nav-center-controls .nav-account{font-size:12px;}
+  .nav-center-controls .nav-account::before{height:24px;margin-right:6px;}
   .nav-actions-secondary>.nav-heart svg{width:25px;height:25px;}
+}
+@media(max-width:390px){
+  .top-navbar{display:block;}
+  .top-navbar .nav-brand{display:flex;grid-column:auto;grid-row:auto;justify-self:stretch;}
+  .top-navbar .brand-title-line{font-size:1em;}
+  .top-navbar .brand-title-line strong{font-size:1em;}
+  .top-navbar .brand-title-line .brand-secondary{font-size:.43em;}
 }
 @media(prefers-reduced-motion:reduce){
   .nav-actions-secondary>.nav-heart.is-liked svg{animation:none;}
-}
-
-/* Séparateur discret entre la langue et la connexion, comme sur la maquette. */
-.nav-center-controls .nav-account::before{
-  content:"";display:block;flex:0 0 1px;width:1px;height:27px;
-  margin-right:8px;background:#a9bfd7;border-radius:1px;
-}
-@media(max-width:390px){
-  .nav-center-controls .nav-account::before{height:24px;margin-right:6px;}
 }
 
 </style> 
