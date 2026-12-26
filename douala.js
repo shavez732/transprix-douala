@@ -2886,7 +2886,6 @@ var configDouala = {
         "Supermarché": { lat: 4.0471816, lon: 9.7297791 }, // OSM way/299876060
         "Supermarché KADO": { lat: 4.0262634, lon: 9.7005849 }, // OSM node/9083918817
         "Supermarché Le Bouquet F.P.": { lat: 4.0441472, lon: 9.7440436 }, // OSM node/4510782405
-        "Total": { lat: 4.0989583, lon: 9.6370815 }, // OSM way/409957878
         "TOTAL Grand MALL": { lat: 4.0249662, lon: 9.7203478 }, // OSM node/9151890917
         "Touristique Express": { lat: 4.0339417, lon: 9.7399531 }, // OSM node/14452105380
         "Vita Shop": { lat: 4.0678118, lon: 9.7108955 }, // OSM node/4393873412
@@ -3664,6 +3663,8 @@ var configDouala = {
         "Temple du Centenaire": { lat: 4.0507260, lon: 9.6920642 }, // OSM way/299539066
         "U.E.B.C Church Mambanda": { lat: 4.0716819, lon: 9.6662794 },
         "Zion Baptist Church": { lat: 4.0880090, lon: 9.6544993 }, // OSM node/4444144976
+        "Bethel des Témoins de Jéhovah": { lat: 4.082175299999999, lon: 9.777342899999999 },
+      "Salle d'assemblée des Témoins de Jéhovah": { lat: 4.081791399999999, lon: 9.7783111 },
 // --- QUARTIERS ET SECTEURS (300 lieux) ---
         "Akwa": { lat: 4.0525440, lon: 9.6963304 }, // OSM node/401736801
         "Akwa Palace": { lat: 4.0499868, lon: 9.6955191 }, // OSM way/456011466
