@@ -1,4 +1,4 @@
-const CACHE_NAME = 'transprix-douala-v113';
+const CACHE_NAME = 'transprix-douala-v114';
 
 // Ces ressources conditionnent l'ouverture et les fonctions principales des deux interfaces.
 // Une nouvelle version ne doit pas s'activer si l'une d'elles manque : l'ancienne
@@ -49,6 +49,8 @@ const ASSETS = [
   'images/logo-transprix.png',
   'guide-transprix.pdf',
   'guide-transprix-en.pdf',
+  'Guide-SPA-FR.pdf',
+  'Guide-SPA-EN.pdf',
   'images/douala.jpg',
   'images/yaounde.jpg',
   'images/bafoussam.jpg',
