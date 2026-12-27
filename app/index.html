@@ -15,6 +15,7 @@
 </head>
 <body>
   <div class="app-shell">
+    <a class="skip-link" href="#view" id="skipToContent" data-i18n="skip_content">Aller au contenu</a>
     <header class="topbar">
       <a class="brand" href="#/home" aria-label="TransPrix accueil">
         <img src="../images/logo-transprix.png" alt="" onerror="this.style.display='none'">
@@ -26,13 +27,31 @@
         <button id="clearSearch" class="clear-search" type="button" aria-label="Effacer la recherche">×</button>
       </div>
       <div class="top-actions">
-        <button id="languageToggle" class="language-btn" type="button" aria-label="Changer de langue">EN</button>
-        <a class="classic-link" href="../index.html" title="Version classique">Classique</a>
+        <a class="tp-version-link" href="../index.html" data-tp-version="classic">Site classique</a>
+        <button id="languageToggle" class="language-btn language-switch" type="button" aria-label="Changer la langue de l’interface vers l’anglais" title="Langue actuelle : français · Appuyer pour English" aria-pressed="false">🌐 EN</button>
+        <button id="openMainMenu" class="language-btn" type="button" aria-controls="spaMenu" aria-expanded="false" aria-label="Menu principal">☰</button>
       </div>
     </header>
 
+    <section id="spaInstallBanner" class="spa-install-banner" hidden aria-label="Installation de TransPrix">
+      <div class="spa-install-copy"><strong data-install-title data-i18n="install_title">Installez TransPrix sur votre écran d’accueil</strong><span data-install-description data-i18n="install_description">Retrouvez l’application rapidement, comme une application normale.</span></div>
+      <button id="installPwaButton" class="spa-install-action" type="button" data-i18n="install_action">📲 Installer TransPrix</button>
+    </section>
+    <div id="spaInstallToast" class="spa-install-toast" role="status" aria-live="polite" hidden>
+      <span class="spa-install-toast-icon" aria-hidden="true">📲</span>
+      <p data-install-toast-text data-i18n="install_toast">TransPrix peut être installé sur votre écran d’accueil.</p>
+      <button id="installPwaToastButton" type="button" data-i18n="install_button">Installer</button>
+      <button id="dismissPwaToast" class="spa-install-dismiss" type="button" aria-label="Fermer" data-i18n-aria-label="close">×</button>
+    </div>
+    <div id="menuShade" class="spa-menu-shade" hidden></div>
+    <aside id="spaMenu" class="spa-menu" role="dialog" aria-modal="true" aria-labelledby="menuHeading" aria-label="Menu principal" hidden>
+      <header><strong id="menuHeading" data-i18n="menu_title">Menu principal</strong><button id="closeMainMenu" class="language-btn" type="button" aria-label="Fermer" data-i18n-aria-label="close">×</button></header>
+      <nav id="menuLinks"></nav>
+    </aside>
+    <div id="connectionNotice" class="connection-notice" role="status" hidden></div>
+    <div id="languageAnnouncement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
     <main id="view" class="view" tabindex="-1">
-      <section class="loading-state"><span class="loader"></span><p>Préparation de TransPrix…</p></section>
+      <section class="loading-state"><span class="loader"></span><p data-i18n="loading_app">Préparation de TransPrix…</p></section>
     </main>
 
     <nav class="bottom-nav" aria-label="Navigation principale">
@@ -56,6 +75,8 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="./js/version-links.js" defer></script>
   <script type="module" src="./js/main.js"></script>
+  <script src="../pwa-update.js" defer></script>
 </body>
 </html>
