@@ -1,21 +1,35 @@
-let map=null,layer=null,markers=[],mapContainer=null;
-export function clearMap(){if(layer){layer.clearLayers();}markers=[];}
+let map=null,layer=null,markers=[];
+export function clearMap(){if(layer)layer.clearLayers();markers=[];}
 export function showMap(containerId,center,places,onSelect){
   const el=document.getElementById(containerId);
-  if(!el||!window.L) return false;
-  if(map && map.getContainer()!==el){map.remove();map=null;layer=null;markers=[];}
-  if(!map){map=L.map(containerId,{zoomControl:true,preferCanvas:true}).setView(center,12);mapContainer=el;
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+  if(!el||!window.L)return false;
+  if(map&&map.getContainer()!==el){map.remove();map=null;layer=null;markers=[];}
+  if(!map){map=L.map(containerId,{zoomControl:true,preferCanvas:true}).setView(center,12);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
     layer=L.layerGroup().addTo(map);
   }else{map.invalidateSize();map.setView(center,12);clearMap();}
   places.forEach(place=>{
     const marker=L.marker([place.lat,place.lon]).addTo(layer);
-    marker.bindPopup(`<strong>${escapeHtml(place.name)}</strong><br><small>${escapeHtml(place.city)}</small><br><button class="map-popup-action" data-place="${escapeHtml(place.id)}">Choisir ce lieu</button>`);
-    marker.on("popupopen",()=>{const b=document.querySelector(".map-popup-action");if(b)b.onclick=()=>onSelect(place);});
-    markers.push(marker);
+    // A separate DOM node per marker avoids binding another popup's button.
+    const content=document.createElement('div');
+    const name=document.createElement('strong');name.textContent=place.name;content.appendChild(name);
+    content.appendChild(document.createElement('br'));
+    const city=document.createElement('small');city.textContent=place.city;content.appendChild(city);
+    content.appendChild(document.createElement('br'));
+    const button=document.createElement('button');button.type='button';button.className='map-popup-action';
+    button.textContent=document.documentElement.lang==='en'?'Choose this place':'Choisir ce lieu';
+    button.addEventListener('click',()=>onSelect(place));content.appendChild(button);
+    marker.bindPopup(content);markers.push({marker,id:place.id});
   });
-  setTimeout(()=>map.invalidateSize(),120);
+  const activeMap=map;
+  requestAnimationFrame(()=>{if(map===activeMap&&activeMap.getContainer().isConnected)activeMap.invalidateSize();});
   return true;
 }
-export function focusPlace(place){if(map&&place){map.setView([place.lat,place.lon],16);const m=markers.find(x=>{const p=x.getLatLng();return Math.abs(p.lat-place.lat)<1e-8&&Math.abs(p.lng-place.lon)<1e-8;});if(m)m.openPopup();}}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+export function focusPlace(place){
+  if(!map||!place||!map.getContainer().isConnected)return false;
+  const m=markers.find(x=>x.id===place.id);
+  if(!m)return false;
+  map.setView([place.lat,place.lon],16);m.marker.openPopup();return true;
+}
+
+export function resetMap(center){if(map&&center){map.closePopup();map.setView(center,12);map.invalidateSize();}}

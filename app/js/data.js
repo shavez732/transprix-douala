@@ -13,13 +13,25 @@ export const CITY_DEFS = [
 ];
 
 const loaded = new Map();
+// Une ville indisponible ne doit pas laisser la recherche en attente indéfiniment.
 function loadScript(src){
   return new Promise((resolve,reject)=>{
-    const existing=[...document.scripts].find(s=>s.dataset.citySource===src);
-    if(existing){ if(existing.dataset.loaded==="1") return resolve(); existing.addEventListener("load",resolve,{once:true}); existing.addEventListener("error",reject,{once:true}); return; }
-    const s=document.createElement("script"); s.src=src; s.async=true; s.dataset.citySource=src;
-    s.onload=()=>{s.dataset.loaded="1";resolve();}; s.onerror=()=>reject(new Error("Chargement impossible : "+src));
-    document.head.appendChild(s);
+    let s=[...document.scripts].find(el=>el.dataset.citySource===src);
+    if(s?.dataset.loaded==="1") { resolve(); return; }
+    const fresh=!s;
+    if(fresh){s=document.createElement("script");s.src=src;s.async=true;s.dataset.citySource=src;}
+    let settled=false;
+    const finish=(error)=>{
+      if(settled)return;
+      settled=true;clearTimeout(timer);
+      s.removeEventListener("load",onLoad);s.removeEventListener("error",onError);
+      if(error){s.remove();reject(new Error("Chargement impossible : "+src));}
+      else{s.dataset.loaded="1";resolve();}
+    };
+    const onLoad=()=>finish(false),onError=()=>finish(true);
+    const timer=setTimeout(onError,20000);
+    s.addEventListener("load",onLoad,{once:true});s.addEventListener("error",onError,{once:true});
+    if(fresh)document.head.appendChild(s);
   });
 }
 export async function loadCity(def){
@@ -30,7 +42,7 @@ export async function loadCity(def){
     if(!cfg || !cfg.lieux) throw new Error("Structure de données non reconnue pour "+def.name);
     const places=Object.entries(cfg.lieux).map(([name,geo])=>{
       const classification=cfg.classificationEntreprises && (cfg.classificationEntreprises[name] || cfg.classificationEntreprises[name.toLowerCase()]);
-      return {id:def.id+"-"+name.toLowerCase().replace(/[^a-z0-9]+/g,"-").slice(0,70),name,city:def.name,cityId:def.id,lat:Number(geo.lat),lon:Number(geo.lon),category:classification?.categorie||classification?.category||"",subcategory:classification?.sousCategorie||classification?.subcategory||""};
+      return {id:def.id+":"+name,name,city:def.name,cityId:def.id,lat:Number(geo.lat),lon:Number(geo.lon),category:classification?.categorie||classification?.category||"",subcategory:classification?.sousCategorie||classification?.subcategory||""};
     }).filter(p=>Number.isFinite(p.lat)&&Number.isFinite(p.lon));
     return {def,cfg,places};
   })();
@@ -38,4 +50,10 @@ export async function loadCity(def){
   try{return await promise;}catch(e){loaded.delete(def.id);throw e;}
 }
 export async function loadAllCities(){return Promise.all(CITY_DEFS.map(loadCity));}
+// A failed city must not block the other cities in global search.
+export async function loadAvailableCities(){
+  const results=await Promise.allSettled(CITY_DEFS.map(loadCity));
+  return {cities:results.filter(r=>r.status==="fulfilled").map(r=>r.value),
+    failed:CITY_DEFS.filter((_,i)=>results[i].status==="rejected")};
+}
 export function cityDef(id){return CITY_DEFS.find(c=>c.id===id)||CITY_DEFS[0];}
