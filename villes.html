@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+<script>if(new URLSearchParams(location.search).get('spa')==='1' && parent!==window)document.documentElement.classList.add('tp-embedded');</script>
+<style>.tp-embedded header{display:none!important}.tp-embedded body{margin:0!important}.tp-embedded .hero{display:none!important}</style>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>!function(){try{if(localStorage.getItem("transprix_langue")==="en")document.documentElement.classList.add("tp-lang-pending")}catch(e){}}();</script>
@@ -669,12 +671,20 @@ footer {
 }
 
 </style>
+<style>
+.tp-version-link{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:6px 10px;border:1px solid #7891a8;border-radius:8px;color:inherit;text-decoration:none;font:600 12px/1.3 Arial,sans-serif;white-space:nowrap}
+.tp-version-link:focus-visible{outline:3px solid #ed8b23;outline-offset:2px}
+.tp-embedded .tp-version-link{display:none!important}
+@media(max-width:520px){header .tp-version-link{padding:5px;font-size:11px}header:has(.tp-version-link){gap:5px;flex-wrap:wrap}}
+</style>
+<script defer src="app/js/version-links.js"></script>
 </head>
 
 <body>
   <div class="filigrane-carte" aria-hidden="true"></div>
 
 <header>
+  <a class="tp-version-link" href="app/index.html#/cities" data-tp-version="spa">Ouvrir la SPA</a>
   <nav class="navigation-villes" aria-label="Navigation dans les villes">
     <button id="btnPrecedent" type="button"
       aria-label="Page précédente" disabled>‹</button>
@@ -800,6 +810,7 @@ footer {
 
 <script>
 (() => {
+let tpDistance=null;
 "use strict";
 
 /* FICHIERS DES VILLES */
@@ -2204,6 +2215,7 @@ actualiserPanneauTrajet(false);
 
 /* TRANSFÉRER UN LIEU VERS LE PANNEAU DÉPART / ARRIVÉE */
 function transfererLieu(place) {
+  if(document.documentElement.classList.contains('tp-embedded')) { parent.postMessage({type:"tp-place",ville:state.city,lieu:place.name},location.origin); return; }
   const depart = $("lieuDepart");
   const arrivee = $("lieuArrivee");
   let cible = !depart.value ? depart : !arrivee.value ? arrivee : null;
@@ -2301,6 +2313,7 @@ function creerLigneLieu(place) {
       lon:String(place.lon),
       id:state.city + ":" + place.name + ":" + place.lat + ":" + place.lon
     });
+    if(document.documentElement.classList.contains('tp-embedded')) {parent.postMessage({type:"tp-update",params:params.toString()},location.origin);return;}
     window.location.href = "index.html?" + params.toString() + "#blocPropositionLieu";
   });
 
@@ -2413,11 +2426,17 @@ function showPlaceDetail(place,trackHistory = true) {
       id:state.city + ":" + place.name + ":" + place.lat + ":" + place.lon
     });
     // Navigation directe vers le formulaire ; index ouvre celui-ci sans attendre le chargement réseau.
+    if(document.documentElement.classList.contains('tp-embedded')) {parent.postMessage({type:"tp-update",params:params.toString()},location.origin);return;}
     window.location.href = "index.html?" + params.toString() + "#blocPropositionLieu";
   });
 
   actions.append(transfer,google,osm);
   card.append(title,meta,coords,actions,update);
+  if(document.documentElement.classList.contains('tp-embedded') && typeof tpDistance !== 'undefined' && tpDistance && tpDistance.trip.ville===state.city && [tpDistance.trip.depart,tpDistance.trip.arrivee].some(n=>normalize(n)===normalize(place.name))) {
+    const distance=document.createElement('p');
+    distance.textContent=(langueVilles==='en'?'Last calculated route: ':'Dernier trajet calculé : ')+Object.entries(tpDistance.distances).map(([engine,r])=>engine+' '+r.km+' km').join(' · ');
+    card.append(distance);
+  }
   $("content").className = "";
   $("content").replaceChildren(card);
   $("totalCount").textContent = "Fiche du lieu";
@@ -2545,6 +2564,16 @@ appliquerLangueVilles();
   $("content").textContent = "Impossible d’ouvrir l’explorateur : " + erreur.message;
 });
 
+if(document.documentElement.classList.contains('tp-embedded')) {
+
+ window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent||e.data?.type!=="tp-distance")return;tpDistance=e.data;});
+ window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent||e.data?.type!=="tp-explore")return;
+  const {ville,lieu}=e.data; if(ville && CITY_FILES[ville]) loadCity(ville,false).then(()=>{if(lieu){const place=state.allPlaces.find(x=>normalize(x.name)===normalize(lieu));if(place)showPlaceDetail(place,false);}});
+ });
+ document.getElementById("btnAccueil").onclick=e=>{e.preventDefault();parent.postMessage({type:"tp-home"},location.origin);};
+ window.addEventListener("storage",e=>{if(e.key==="transprix_langue" && (e.newValue==="en"?"en":"fr")!==langueVilles)basculerLangueVilles();});
+ parent.postMessage({type:"tp-explorer-ready"},location.origin);
+}
 })();
 </script>
 

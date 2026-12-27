@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#087e4b">
+  <title>Ouverture de TransPrix…</title>
+  <link rel="icon" href="icon-192.png">
+</head>
+<body>
+  <p>Ouverture de TransPrix…</p>
+  <script>
+    (function () {
+      var destination = 'index.html';
+      try {
+        if (localStorage.getItem('transprix_pwa_preferred_version') === 'spa') {
+          destination = 'app/index.html';
+        }
+      } catch (error) {
+        // En cas de stockage indisponible, conserver le comportement classique par défaut.
+      }
+      window.location.replace(destination);
+    }());
+  </script>
+</body>
+</html>

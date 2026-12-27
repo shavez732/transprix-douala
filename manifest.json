@@ -1,4 +1,3 @@
-
 {
   "id": "/transprix-douala/",
   "short_name": "TransPrix",
@@ -26,10 +25,9 @@
       "purpose": "maskable"
     }
   ],
-  "start_url": "/transprix-douala/",
+  "start_url": "/transprix-douala/launch.html",
   "scope": "/transprix-douala/",
   "background_color": "#0e5ba8",
   "theme_color": "#087e4b",
-  "display": "standalone",
-  "orientation": "portrait"
+  "display": "standalone"
 }
