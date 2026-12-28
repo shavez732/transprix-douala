@@ -441,3 +441,70 @@ body{line-height:1.5;-webkit-font-smoothing:antialiased}
 .hero p,.section-head p,.page-title p{line-height:1.55}
 .brand-copy strong{letter-spacing:-.035em}
 @media(max-width:640px){.hero h1,.page-title h1{letter-spacing:-.025em}.hero p{font-size:15px}}
+
+/* Navigation et préformulaire : le fond ne défile pas sous le menu. */
+html.spa-menu-open,html.spa-menu-open body{overflow:hidden!important;overscroll-behavior:none}
+.spa-menu{overscroll-behavior:contain;touch-action:pan-y}
+.top-actions .tp-version-link{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:6px 10px;border:1px solid #b6c9db;border-radius:10px;color:#174c78;text-decoration:none;font-size:12px;font-weight:700;white-space:nowrap}
+@media(max-width:640px){.top-actions .tp-version-link{display:inline-flex;font-size:10px;padding:5px;min-height:32px}.top-actions{gap:4px}.topbar .brand-copy small{display:none}}
+.trip-preview{width:min(480px,calc(100% - 24px));max-height:85dvh;overflow:auto;border:1px solid #d4e0eb;border-radius:20px;padding:20px;color:#173653;background:#fff;box-shadow:0 18px 65px #1235;overscroll-behavior:contain}
+.trip-preview::backdrop{background:#10283e80}.trip-preview header,.preview-input{display:flex;align-items:center;justify-content:space-between;gap:8px}.trip-preview h2{margin:0;font-size:21px}.trip-preview header button,.preview-input button{border:0;background:#eaf1f8;border-radius:8px;font-size:22px;min-width:36px;min-height:36px;color:#234969}.trip-preview p{color:#526b80}.preview-field{position:relative;margin:14px 0}.preview-field label{display:block;font-weight:700;margin-bottom:5px}.preview-input{border:1px solid #b9cddd;border-radius:10px;padding:4px}.preview-input input{min-width:0;flex:1;border:0;padding:8px;font:inherit}.preview-options{max-height:180px;overflow:auto;border:1px solid #c7d7e5;border-radius:8px;background:#fff}.preview-options button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #e5edf4;background:white;padding:9px;color:#173653}.preview-options small{display:block;color:#62778a}.preview-calculate{width:100%;padding:12px;border:0;border-radius:12px;background:#0e5ba8;color:white;font-weight:700}.preview-calculate[hidden],.preview-options[hidden]{display:none!important}
+/* Les suggestions de l’accueil suivent le champ, sans décaler le formulaire. */
+#homeTrip .trip-options{top:100%}
+.trip-clear[hidden]{display:none!important}
+.trip-options [aria-selected="true"]{background:#eaf3fc;outline:2px solid #a8c9e6;outline-offset:-2px}
+#homeCalculate:disabled{opacity:.55;cursor:not-allowed}
+
+/* Menu modal : seul le panneau défile, jamais la page en arrière-plan. */
+html.spa-menu-open .spa-menu{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;scroll-behavior:auto}
+html.spa-menu-open .spa-menu-shade{touch-action:none;overscroll-behavior:none}
+
+/* Annonce de la page d'accueil, hors simulateur embarqué. */
+.spa-announcement{margin:14px 0;padding:9px 12px;border:1px solid #f7e2b9;border-radius:10px;background:#fff9ec;color:#68491d;font-size:13px;line-height:1.45}
+.spa-announcement strong{color:#a34f0b}
+#tpNumbers[hidden],#fareSymmetryInfo[hidden]{display:none!important}
+
+/* Brouillon de trajet non modal : aucun voile ni blocage du défilement. */
+.trip-draft-notice{max-width:1100px;margin:10px auto;padding:12px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#f0f7fc;border:1px solid #cbddeb;border-radius:12px;color:#173f62}
+.trip-draft-notice>div{flex:1 1 190px;min-width:0;overflow-wrap:anywhere}.trip-draft-notice p{margin:4px 0;font-size:13px}.trip-draft-notice .btn{width:auto;margin:0}.trip-draft-dismiss{width:36px;height:36px;margin:0;border:0;border-radius:8px;background:#e1edf6;color:#173f62;font-size:22px}
+@media(max-width:640px){.trip-draft-notice .btn{flex:1 1 auto}.trip-draft-notice{gap:8px}}
+/* Accès J’aime dans l’en-tête, sans action de vote involontaire. */
+.header-like{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:36px;min-width:44px;padding:4px 7px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.header-like-icon{font-size:22px;line-height:1}
+.header-like.is-liked{color:#b42340;background:#fff1f4;border-color:#f2bdca}
+.header-like:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(max-width:640px){.header-like{padding:3px 5px;min-width:36px}.top-actions{gap:4px}}
+
+/* Cœur : même tracé, couleur et pulsation que le site classique. */
+.header-like{background:transparent;border:0;color:#64748b;cursor:pointer;touch-action:manipulation;}
+.header-like .header-like-icon{width:25px;height:25px;overflow:visible;transform-origin:center;}
+.header-like .header-like-icon path{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:fill .35s ease,stroke .35s ease;}
+.header-like.is-liked{color:#e3264d;background:transparent;border:0;}
+.header-like.is-liked .header-like-icon path{fill:#e3264d;stroke:#e3264d;}
+.header-like.is-liked .header-like-icon{animation:tpHeaderHeartPulse 2.8s ease-in-out infinite;}
+@keyframes tpHeaderHeartPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.13)}}
+@media(prefers-reduced-motion:reduce){.header-like.is-liked .header-like-icon{animation:none;}}
+
+/* Les grilles de tarifs masquées ne doivent pas rester visibles en mode aller simple/retour. */
+.fare-price-grid[hidden]{display:none!important}
+
+/* Retour classique toujours accessible, y compris sur mobile. */
+.top-actions .classic-link.tp-version-link{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:6px 10px;border:1px solid #b6c9db;border-radius:10px;color:#174c78;text-decoration:none;font-size:12px;font-weight:700;white-space:nowrap}
+@media(max-width:640px){.top-actions .classic-link.tp-version-link{font-size:11px;padding:5px;min-height:32px}}
+
+/* Les fournisseurs masqués doivent rester masqués malgré les styles de panneau. */
+.provider-panel[hidden], .map-layout > div > div > [hidden] { display:none!important; }
+.provider-panel { margin-top:12px; }
+
+/* Le bouton du menu est un élément distinct de la marque. */
+.topbar{grid-template-columns:auto auto minmax(0,1fr) auto}
+.menu-toggle{display:inline-flex;align-items:center;justify-content:center;min-width:42px;min-height:42px;border:1px solid var(--line);border-radius:12px;background:var(--white);color:var(--blue);font-size:21px}
+.menu-toggle:focus-visible,.spa-menu button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#closeMainMenu{border:0;border-radius:10px;background:#eef3f8;color:#173b61;min-width:40px;min-height:40px;font-size:24px}
+@media(max-width:640px){.topbar{grid-template-columns:auto minmax(0,1fr) auto}.topbar .top-actions{grid-column:3;grid-row:1}.topbar .top-search{grid-column:1/-1;grid-row:2}.menu-toggle{min-width:36px;min-height:36px}.topbar .brand{grid-column:2;grid-row:1}}
+
+/* Repli pour Safari et navigateurs sans unités dynamiques ; saisie tactile sans zoom iOS. */
+.spa-menu{max-height:100vh;max-height:100dvh}
+.trip-preview{max-height:85vh;max-height:85dvh}
+@media (pointer:coarse){.view input:not([type=checkbox]):not([type=radio]),.view select,.view textarea,.trip-preview input,.top-search input{font-size:16px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
