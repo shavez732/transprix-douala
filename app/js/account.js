@@ -23,7 +23,9 @@ const messages={
 function error(e){const pair=messages[e?.code];return new Error(pair?tx(...pair):e?.message||tx('Service de compte indisponible.','Account service is unavailable.'));}
 async function init(){
  const [app,auth,db]=await Promise.all([import('https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js'),import('https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js'),import('https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js')]);
- const a=app.initializeApp(config,'transprix-spa'),u=auth.getAuth(a),d=db.getDatabase(a);
+ // Le site classique utilise l’application Firebase par défaut. Le même nom
+ // est nécessaire pour retrouver sa persistance Auth lors du changement d’interface.
+ const a=app.getApps().find(x=>x.name==='[DEFAULT]')||app.initializeApp(config),u=auth.getAuth(a),d=db.getDatabase(a);
  await auth.setPersistence(u,auth.browserLocalPersistence);
  const ready=()=>new Promise(resolve=>{const off=auth.onAuthStateChanged(u,user=>{off();resolve(user);});});
  const read=async uid=>(await db.get(db.ref(d,'users/'+uid))).val()||{};
@@ -33,31 +35,96 @@ async function init(){
  const visitKey='transprix_last_counted_visit_v2';
  const countVisit=async()=>{let count=true;const now=Date.now();try{const last=Number(localStorage.getItem(visitKey)||0);count=!last||now-last>=30*60*1000;if(count)localStorage.setItem(visitKey,String(now));}catch{}if(count)await db.runTransaction(db.ref(d,'stats/totalVisits'),v=>(Number(v)||0)+1);};
  db.onValue(db.ref(d,'stats/totalVisits'),s=>publishStats({visits:Number(s.val()||0)}),()=>publishStats({visits:null}));
- db.onValue(db.ref(d,'presence'),s=>{const v=s.val()||{};publishStats({online:Object.values(v).filter(x=>x&&typeof x==='object'&&Object.keys(x).length>0).length});},()=>publishStats({online:null}));
+ let connected=false, presenceCount=null;
+ db.onValue(db.ref(d,'presence'),s=>{const v=s.val()||{};presenceCount=Object.values(v).filter(x=>x&&typeof x==='object'&&Object.keys(x).length>0).length;publishStats({online:connected?presenceCount:null});},()=>{presenceCount=null;publishStats({online:null});});
  db.onValue(db.ref(d,'stats/likes'),s=>{const v=s.val()||{};publishStats({likes:Object.values(v).filter(x=>x===true).length,liked:!!u.currentUser&&v[u.currentUser.uid]===true});},()=>publishStats({likes:null,liked:false}));
- db.onValue(db.ref(d,'.info/connected'),s=>{if(!s.val())publishStats({online:null});});
- let presenceOff=null,presenceRef=null;
- const stop=async()=>{if(presenceOff){presenceOff();presenceOff=null;}if(presenceRef){const r=presenceRef;presenceRef=null;try{await db.remove(r);}catch{}}};
- const presence=async user=>{await stop();if(!user||u.currentUser?.uid!==user.uid)return;presenceOff=db.onValue(db.ref(d,'.info/connected'),async snap=>{if(!snap.val()||u.currentUser?.uid!==user.uid)return;const id=globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);const r=db.ref(d,'presence/'+user.uid+'/'+id);try{await db.onDisconnect(r).remove();if(u.currentUser?.uid!==user.uid)return;await db.set(r,{connectedAt:Date.now()});if(u.currentUser?.uid===user.uid)presenceRef=r;else await db.remove(r);}catch(e){console.warn('Présence TransPrix',e);}});};
+ db.onValue(db.ref(d,'.info/connected'),s=>{connected=s.val()===true;publishStats({online:connected?presenceCount:null});});
+ let presenceOff=null,presenceRef=null,presenceGeneration=0;
+ const stop=async()=>{
+  ++presenceGeneration;
+  if(presenceOff){presenceOff();presenceOff=null;}
+  const r=presenceRef;presenceRef=null;
+  if(r)try{await db.remove(r);}catch(e){console.warn('Nettoyage présence',e);}
+ };
+ const presence=async user=>{
+  const stopping=stop(),generation=presenceGeneration;
+  await stopping;
+  if(generation!==presenceGeneration||!user||u.currentUser?.uid!==user.uid)return;
+  presenceOff=db.onValue(db.ref(d,'.info/connected'),async snap=>{
+   if(generation!==presenceGeneration)return;
+   if(!snap.val()){presenceRef=null;return;}
+   if(u.currentUser?.uid!==user.uid)return;
+   const id=globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+   const r=db.ref(d,'presence/'+user.uid+'/'+id);
+   try{
+    await db.onDisconnect(r).remove();
+    if(generation!==presenceGeneration||u.currentUser?.uid!==user.uid)return;
+    await db.set(r,{connectedAt:Date.now()});
+    if(generation===presenceGeneration&&u.currentUser?.uid===user.uid)presenceRef=r;
+    else try{await db.remove(r);}catch{}
+   }catch(e){console.warn('Présence TransPrix',e);}
+  },e=>console.warn('Connexion présence',e));
+ };
  const migrate=async(from,to)=>{if(from===to)return;await db.runTransaction(db.ref(d,'stats/likes'),v=>{if(!v||v[from]!==true)return;const n={...v};n[to]=true;delete n[from];return n;});};
  const url=new URL(location.href);
  if(auth.isSignInWithEmailLink(u,url.href)){
   const email=localStorage.getItem(pendingEmail)||window.prompt(tx('Confirmez votre adresse e-mail pour terminer la connexion :','Confirm your email address to complete sign-in:'));
-  if(email){const action=localStorage.getItem(pendingAction)||'login';const profile=JSON.parse(localStorage.getItem(pendingProfile)||'null');const before=await ready();
-   try{let result;if(action==='register'&&before?.isAnonymous){result=await auth.linkWithCredential(before,auth.EmailAuthProvider.credentialWithLink(email.trim(),url.href));}else{result=await auth.signInWithEmailLink(u,email.trim(),url.href);if(before?.isAnonymous)try{await migrate(before.uid,result.user.uid);}catch(e){console.warn('Migration du like',e);}}
-   if(action==='register'&&profile)await save(result.user.uid,profile);
-   [pendingEmail,pendingProfile,pendingAction].forEach(k=>localStorage.removeItem(k));history.replaceState({},document.title,location.pathname+'#/profile');
+  if(email){
+   const action=localStorage.getItem(pendingAction)||'login';
+   let profile=null;
+   try{profile=JSON.parse(localStorage.getItem(pendingProfile)||'null');}catch{profile=null;}
+   const before=await ready();
+   try{
+    // Même garde-fou que le site classique : l'inscription doit rattacher
+    // le lien e-mail à la session anonyme qui a initié le formulaire.
+    let result;
+    if(action==='register'){
+     if(!before?.isAnonymous)throw new Error(tx('Session d’inscription indisponible. Recommencez l’inscription.','Registration session unavailable. Please start again.'));
+     result=await auth.linkWithCredential(before,auth.EmailAuthProvider.credentialWithLink(email.trim(),url.href));
+    }else{
+     // Le classique ferme explicitement la session anonyme avant le login.
+     // On garde son UID pour transférer ensuite son J’aime au compte membre.
+     if(before?.isAnonymous){await stop();await auth.signOut(u);}
+     result=await auth.signInWithEmailLink(u,email.trim(),url.href);
+     if(auth.getAdditionalUserInfo(result)?.isNewUser){
+      try{await auth.deleteUser(result.user);}finally{if(u.currentUser)await auth.signOut(u);}
+      throw new Error(tx('Aucun compte associé à cette adresse.','No account is associated with this address.'));
+     }
+     if(before?.isAnonymous)try{await migrate(before.uid,result.user.uid);}catch(e){console.warn('Migration du like',e);}
+    }
+    if(action==='register'&&profile)await save(result.user.uid,profile);
+    [pendingEmail,pendingProfile,pendingAction].forEach(k=>localStorage.removeItem(k));
+    history.replaceState({},document.title,location.pathname+'#/profile');
    }catch(e){alert(error(e).message);}
   }
  }
- let first=true;
- auth.onAuthStateChanged(u,async user=>{try{if(!user&&first){first=false;await auth.signInAnonymously(u);return;}first=false;publishStats({liked:false});if(user){db.get(db.ref(d,'stats/likes/'+user.uid)).then(s=>{if(u.currentUser?.uid===user.uid)publishStats({liked:s.val()===true});}).catch(()=>{});countVisit().catch(e=>console.warn('Compteur visites',e));await presence(user);}await show(user);}catch(e){console.warn('Compte TransPrix',e);}});
- await ready();
+ let first=true,resolveInitialAuth;
+ const initialAuthReady=new Promise(resolve=>{resolveInitialAuth=resolve;});
+ auth.onAuthStateChanged(u,async user=>{
+  try{
+   if(!user&&first){
+    first=false;
+    const anonymous=await auth.signInAnonymously(u);
+    resolveInitialAuth(anonymous.user);
+    return;
+   }
+   first=false;
+   resolveInitialAuth(user);
+   publishStats({liked:false});
+   if(user){
+    db.get(db.ref(d,'stats/likes/'+user.uid)).then(s=>{if(u.currentUser?.uid===user.uid)publishStats({liked:s.val()===true});}).catch(()=>{});
+    countVisit().catch(e=>console.warn('Compteur visites',e));
+    presence(user).catch(e=>console.warn('Présence TransPrix',e));
+   }
+   await show(user);
+  }catch(e){resolveInitialAuth(null);console.warn('Compte TransPrix',e);}
+ });
+ // Ne pas rendre les actions de compte disponibles avant la fin de la
+ // restauration/création de la session anonyme initiale.
+ await initialAuthReady;
  return async (operation,values={})=>{
   if(operation==='login'||operation==='register'){
-   const email=String(values.email||'').trim().toLowerCase();const methods=await auth.fetchSignInMethodsForEmail(u,email);
-   if(operation==='login'&&!methods.length)throw Error(tx('Aucun compte associé à cette adresse.','No account is associated with this address.'));
-   if(operation==='register'&&methods.length)throw Error(tx('Cette adresse possède déjà un compte.','An account already exists for this address.'));
+   const email=String(values.email||'').trim().toLowerCase();
    localStorage.setItem(pendingEmail,email);localStorage.setItem(pendingAction,operation);if(operation==='register')localStorage.setItem(pendingProfile,JSON.stringify(values));else localStorage.removeItem(pendingProfile);
    await auth.sendSignInLinkToEmail(u,email,{url:location.origin+location.pathname,handleCodeInApp:true});return {};
   }

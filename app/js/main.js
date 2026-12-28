@@ -2,29 +2,39 @@ import {accountAction, watchAccount, startAccount, watchStats} from "./account.j
 import {renderLegal} from "./legal.js";
 import {renderHelp} from "./help.js";
 import {renderSuggestion,renderPlaceProposal,renderFareProposal} from "./contributions.js";
-import {calculate} from "./engine.js";
+import {calculate,exportOSRMCache} from "./engine.js";
 import {CITY_DEFS,loadCity,loadAllCities,loadAvailableCities,cityDef} from "./data.js";
 import {setLanguage,language,t,translateMessage} from "./i18n.js";
 import {showMap,focusPlace,clearMap,resetMap} from "./map.js";
 
 // Préférences de l’interface : repli en mémoire si le stockage est bloqué.
 // Ce stockage de secours ne remplace pas celui de l’authentification.
-const uiMemory=new Map();
+const uiMemory=new Map(),uiPending=new Set();
 const uiStorage={
- getItem(key){try{const value=localStorage.getItem(key);if(value!==null){uiMemory.set(key,value);return value;}}catch{}return uiMemory.get(key)??null;},
- setItem(key,value){value=String(value);uiMemory.set(key,value);try{localStorage.setItem(key,value);}catch{}}
+ getItem(key){
+  // Une écriture refusée reste disponible dans cet onglet, sans masquer
+  // une suppression réelle effectuée par l’autre interface.
+  if(uiPending.has(key))return uiMemory.get(key)??null;
+  try{const value=localStorage.getItem(key);if(value===null)uiMemory.delete(key);else uiMemory.set(key,value);return value;}
+  catch{return uiMemory.get(key)??null;}
+ },
+ setItem(key,value){value=String(value);uiMemory.set(key,value);try{localStorage.setItem(key,value);uiPending.delete(key);}catch{uiPending.add(key);}}
 };
 
 const view=document.getElementById("view");
 const search=document.getElementById("globalSearch");
 const clearSearch=document.getElementById("clearSearch");
-let currentCityId=uiStorage.getItem("transprix_ville_active_v1")||"douala";
+const sharedCityKey="transprix_ville_active_v1";
+let currentCityId=uiStorage.getItem(sharedCityKey)||"douala";
 let cityRenderSequence=0;
 let pendingMapPlace=null;
 let currentRoute="home",allLoaded=false,allPlaces=[],visiblePlaces=[],mapPlaces=[],mapCityId=currentCityId,searchSequence=0;
 let selectedDeparture=null,selectedArrival=null;
 let lang=uiStorage.getItem("transprix_langue")||"fr";
 setLanguage(lang);
+// Les catégories restent stockées en français pour préserver filtres et identifiants ;
+// seul leur libellé affiché suit la langue choisie.
+const displayLabel=value=>translateMessage(value,"fr",language());
 function syncLanguageChrome(){
  const fr=language()==="fr",tr=(a,b)=>fr?a:b;
  document.title=fr?"TransPrix — Application":"TransPrix — App";
@@ -50,30 +60,102 @@ syncLanguageChrome();
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const countLabel=n=>`${n.toLocaleString(language()==="fr"?"fr-FR":"en-US")} ${t("places")}`;
 let tripState={}, compareReturn=false;
-// Brouillon de trajet limité à cet onglet ; aucun compte ni résultat tarifaire stocké.
+// Brouillon local à l’onglet + contrat partagé avec le site classique.
+// Le contrat conserve les noms et la ville, jamais les résultats tarifaires.
 const tripDraftKey="transprix_spa_trip_draft_v1";
+const sharedTripKey="transprix_trajet_villes";
+const placeUpdateSessionKey="transprix_spa_place_update_v1";
+const validTripDraft=d=>!!(d&&CITY_DEFS.some(c=>c.id===d.city)&&typeof d.depart==="string"&&typeof d.arrivee==="string");
+function readClassicTrip(){
+ try{
+  const raw=JSON.parse(localStorage.getItem(sharedTripKey)||"null");
+  if(!raw||typeof raw!=="object")return null;
+  const city=raw.departVille||raw.arriveeVille;
+  const departure=String(raw.departNom||raw.depart||"").trim();
+  const arrival=String(raw.arriveeNom||raw.arrivee||"").trim();
+  if(!city||!CITY_DEFS.some(c=>c.id===city)||(raw.departVille&&raw.arriveeVille&&raw.departVille!==raw.arriveeVille)||(!departure&&!arrival))return null;
+  return {city,depart:departure,arrivee:arrival,round:raw.round===true,calculated:false,updatedAt:Number(raw.updatedAt)||0};
+ }catch{return null;}
+}
+let initialTripDraft=null;
+try{
+ const saved=JSON.parse(sessionStorage.getItem(tripDraftKey)||"null");
+ if(validTripDraft(saved)&&saved.city===currentCityId)initialTripDraft=saved;
+ else if(saved)sessionStorage.removeItem(tripDraftKey);
+}catch{}
+const classicTrip=readClassicTrip();
+// Un transfert classique plus récent prime ; un ancien brouillon de session
+// ne peut jamais réimposer une ville qui vient d’être changée dans le classique.
+if(classicTrip&&(!initialTripDraft||classicTrip.updatedAt>Number(initialTripDraft.updatedAt||0))){
+ initialTripDraft=classicTrip;
+ try{sessionStorage.setItem(tripDraftKey,JSON.stringify({...classicTrip,updatedAt:classicTrip.updatedAt||Date.now(),source:"classic"}));}catch{}
+}
+let restoreTripResults=false;
+if(validTripDraft(initialTripDraft)){
+ currentCityId=initialTripDraft.city;tripState={depart:initialTripDraft.depart,arrivee:initialTripDraft.arrivee};compareReturn=initialTripDraft.round===true;
+ restoreTripResults=initialTripDraft.calculated===true;
+ uiStorage.setItem(sharedCityKey,currentCityId);
+}
 function saveTripDraft(city,depart,arrivee,round,calculated=false){
  restoreTripResults=false;
  if(!CITY_DEFS.some(c=>c.id===city))return;
- try{sessionStorage.setItem(tripDraftKey,JSON.stringify({city,depart:String(depart||""),arrivee:String(arrivee||""),round:!!round,calculated:!!calculated}));}catch{}
+ const departure=String(depart||"").trim(),arrival=String(arrivee||"").trim(),updatedAt=Date.now();
+ const draft={city,depart:departure,arrivee:arrival,round:!!round,calculated:!!calculated,updatedAt};
+ try{sessionStorage.setItem(tripDraftKey,JSON.stringify(draft));}catch{}
+ // Même schéma que villes.html -> index.html ; pret=false invalide proprement un ancien trajet complet.
+ try{localStorage.setItem(sharedTripKey,JSON.stringify({version:1,source:"spa",pret:!!(departure&&arrival),departVille:city,arriveeVille:city,departNom:departure,arriveeNom:arrival,round:!!round,updatedAt}));}catch{}
+ uiStorage.setItem(sharedCityKey,city);
+}
+function activateCity(id){
+ if(!CITY_DEFS.some(c=>c.id===id))return false;
+ if(currentCityId!==id){
+  currentCityId=id;mapCityId=id;tripState={depart:"",arrivee:""};compareReturn=false;
+  saveTripDraft(id,"","",false,false);
+ }else uiStorage.setItem(sharedCityKey,id);
+ return true;
+}
+
+// Les anciens liens du site classique ?mode=update sont aussi des points d’entrée SPA.
+function normalizePlaceUpdate(raw){
+ if(!raw||!CITY_DEFS.some(c=>c.id===raw.cityId)||typeof raw.name!=="string"||!raw.name.trim()||raw.lat==null||String(raw.lat).trim()===""||raw.lon==null||String(raw.lon).trim()==="")return null;
+ const lat=Number(raw.lat),lon=Number(raw.lon);
+ if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)return null;
+ const def=CITY_DEFS.find(c=>c.id===raw.cityId);
+ return {id:String(raw.id||raw.cityId+":"+raw.name+":"+lat+":"+lon),name:raw.name.trim(),cityId:raw.cityId,city:def.name,lat,lon,category:"",subcategory:""};
+}
+let pendingPlaceUpdate=null,invalidPlaceUpdate=false;
+function clearPlaceUpdateQuery(){
+ const params=new URLSearchParams(location.search);
+ for(const key of ["mode","ville","lieu","lat","lon","id"])params.delete(key);
+ const query=params.toString();
+ history.replaceState(history.state,document.title,location.pathname+(query?"?"+query:"")+location.hash);
 }
 try{
- const d=JSON.parse(sessionStorage.getItem(tripDraftKey)||"null");
- if(d&&CITY_DEFS.some(c=>c.id===d.city)&&typeof d.depart==="string"&&typeof d.arrivee==="string"){
-  currentCityId=d.city;tripState={depart:d.depart,arrivee:d.arrivee};compareReturn=d.round===true;
+ const params=new URLSearchParams(location.search);
+ if(params.get("mode")==="update"){
+  pendingPlaceUpdate=normalizePlaceUpdate({cityId:params.get("ville"),name:params.get("lieu"),lat:params.get("lat"),lon:params.get("lon"),id:params.get("id")});
+  invalidPlaceUpdate=!pendingPlaceUpdate;
+  if(pendingPlaceUpdate){try{sessionStorage.setItem(placeUpdateSessionKey,JSON.stringify(pendingPlaceUpdate));}catch{}currentCityId=pendingPlaceUpdate.cityId;uiStorage.setItem(sharedCityKey,currentCityId);}
+  // Garder les paramètres pendant l’affichage : l’URL reste rechargeable et partageable.
+  if(location.hash!=="#/place")history.replaceState(history.state,document.title,location.pathname+location.search+"#/place");
+ }else if(!location.hash||location.hash==="#/place"){
+  const saved=JSON.parse(sessionStorage.getItem(placeUpdateSessionKey)||"null");pendingPlaceUpdate=normalizePlaceUpdate(saved);
+  if(pendingPlaceUpdate){currentCityId=pendingPlaceUpdate.cityId;uiStorage.setItem(sharedCityKey,currentCityId);}
  }
-}catch{}
-let restoreTripResults=false;
-try{const d=JSON.parse(sessionStorage.getItem(tripDraftKey)||"null");restoreTripResults=!!(d&&d.calculated===true&&CITY_DEFS.some(c=>c.id===d.city)&&typeof d.depart==="string"&&typeof d.arrivee==="string");}catch{}
+}catch{invalidPlaceUpdate=true;}
 let account=null, accountKnown=false;
 function accountRequest(operation,values={}){return accountAction(operation,values);}
 let liveStats={visits:null,online:null,likes:null,liked:false};
 function updateStats(){
  const fmt=n=>n==null?'—':Number(n).toLocaleString(language()==='fr'?'fr-FR':'en-US');
  document.querySelectorAll('[data-live-stat]').forEach(el=>{el.textContent=fmt(liveStats[el.dataset.liveStat]);});
+ const headerLike=document.querySelector(".header-like");
+ if(headerLike){const fr=language()==="fr";headerLike.setAttribute("aria-label",fr?"J’aime TransPrix":"Like TransPrix");headerLike.setAttribute("aria-pressed",String(!!liveStats.liked));headerLike.classList.toggle("is-liked",!!liveStats.liked);}
  const b=document.getElementById('toggleLike');if(b&&liveStats.likes!==null){b.setAttribute('aria-pressed',String(liveStats.liked));b.textContent=liveStats.liked?(language()==='fr'?'♥ Retirer mon J’aime':'♥ Unlike'):(language()==='fr'?'♡ J’aime TransPrix':'♡ Like TransPrix');}
 }
 watchStats(s=>{liveStats=s;updateStats();});
+const headerLikeButton=document.querySelector(".header-like");
+headerLikeButton?.addEventListener("click",async()=>{if(headerLikeButton.disabled)return;headerLikeButton.disabled=true;try{await accountRequest("like");}catch(e){alert(e.message||tr("Impossible de mettre à jour votre J’aime.","Unable to update your like."));}finally{headerLikeButton.disabled=false;}});
 startAccount().catch(()=>{});
 watchAccount(value=>{account=value;accountKnown=true;if(["profile","dashboard","register"].includes(route()))renderProfile();if(route()==="like")renderLike();});
 function route(){const h=location.hash.replace(/^#\/?/,"").split("/");return h[0]||"home";}
@@ -93,21 +175,23 @@ function requestCacheVersion(){
  }).catch(()=>{});
 }
 requestCacheVersion();
-function footer(){const fr=language()==="fr";return `<footer class="app-footer"><div class="app-footer-brand"><strong>TransPrix <span>Cameroun</span></strong><small>${fr?'Mobilité urbaine · Informations et estimations':'Urban mobility · Information and estimates'}</small></div><nav aria-label="${fr?'Informations':'Information'}"><a href="#/about">${fr?'À propos':'About'}</a><a href="#/contact">${fr?'Contact':'Contact'}</a><a href="#/legal/notice">${fr?'Mentions légales':'Legal notice'}</a><a href="#/legal/privacy">${fr?'Confidentialité':'Privacy'}</a></nav><div class="app-footer-meta"><span>© ${new Date().getFullYear()} TransPrix Cameroun · ${fr?'Tous droits réservés':'All rights reserved'}</span><span>${fr?'Version du cache':'Cache version'} <b data-cache-version>${esc(activeCacheVersion)}</b></span></div></footer>`;}
+function footer(){const fr=language()==="fr";return `<footer class="app-footer"><div class="app-footer-brand"><strong>TransPrix <span>${tr('Cameroun','Cameroon')}</span></strong><small>${fr?'Mobilité urbaine · Informations et estimations':'Urban mobility · Information and estimates'}</small></div><nav aria-label="${fr?'Informations':'Information'}"><a href="#/about">${fr?'À propos':'About'}</a><a href="#/contact">${fr?'Contact':'Contact'}</a><a href="#/legal/notice">${fr?'Mentions légales':'Legal notice'}</a><a href="#/legal/privacy">${fr?'Confidentialité':'Privacy'}</a></nav><div class="app-footer-meta"><span>© 2027 TransPrix Cameroun · ${fr?'Tous droits réservés':'All rights reserved'}</span><span>${fr?'Version du cache':'Cache version'} <b data-cache-version>${esc(activeCacheVersion)}</b></span></div></footer>`;}
 function renderAbout(){
  const fr=language()==="fr",tr=(a,b)=>fr?a:b;
- view.innerHTML=`<div class="page-title"><h1>${tr('À propos de TransPrix','About TransPrix')}</h1><p>${tr('Une plateforme camerounaise dédiée à l’information sur la mobilité urbaine.','A Cameroonian platform dedicated to urban mobility information.')}</p></div><section class="panel about-brand-panel"><div class="about-brand-mark"><img src="../images/logo-transprix.png" alt="TransPrix" onerror="this.style.display='none'"><div><strong>TransPrix</strong><span>Cameroun</span></div></div><p>${tr('TransPrix aide les usagers à explorer les villes, retrouver des lieux et préparer leurs déplacements en consultant les informations et estimations disponibles. Le projet évolue progressivement pour mieux servir les mobilités urbaines au Cameroun.','TransPrix helps people explore cities, find places and plan journeys using available information and estimates. The project is evolving to better serve urban mobility in Cameroon.')}</p><div class="about-values"><span>🇨🇲 ${tr('Ancrage camerounais','Rooted in Cameroon')}</span><span>📍 ${tr('Villes et lieux','Cities and places')}</span><span>↗ ${tr('Mobilité urbaine','Urban mobility')}</span></div></section><section class="panel about-info-panel"><h2>${tr('Informations sur l’application','Application information')}</h2><dl><div><dt>${tr('Plateforme','Platform')}</dt><dd>TransPrix Cameroun</dd></div><div><dt>${tr('Développement','Development')}</dt><dd>SHL_Tech</dd></div><div><dt>${tr('Interface','Interface')}</dt><dd>${tr('Nouvelle expérience SPA','New SPA experience')}</dd></div><div><dt>${tr('Version du cache actif','Active cache version')}</dt><dd><strong data-cache-version>${esc(activeCacheVersion)}</strong></dd></div></dl><p class="muted small">${tr('La version du cache identifie les ressources techniques actuellement utilisées par cette installation. Elle peut évoluer lors des mises à jour et ne représente pas un numéro de version commerciale.','The cache version identifies the technical resources currently used by this installation. It can change during updates and is not a commercial app version.')}</p></section><section class="panel about-links-panel"><h2>${tr('Repères et informations utiles','Useful information')}</h2><div class="info-links"><a href="#/guide">${tr('Guide d’utilisation','User guide')} <span>›</span></a><a href="#/contact">${tr('Contacter l’équipe','Contact the team')} <span>›</span></a><a href="#/legal/notice">${tr('Mentions légales','Legal notice')} <span>›</span></a><a href="#/legal/terms">${tr('Conditions d’utilisation','Terms of use')} <span>›</span></a><a href="#/legal/privacy">${tr('Confidentialité','Privacy')} <span>›</span></a><a href="../index.html" data-tp-version="classic">${tr('Retrouver le site classique','Open the classic site')} <span>↗</span></a></div></section>${footer()}`;
+ view.innerHTML=`<div class="page-title"><h1>${tr('À propos de TransPrix','About TransPrix')}</h1><p>${tr('Une plateforme camerounaise dédiée à l’information sur la mobilité urbaine.','A Cameroonian platform dedicated to urban mobility information.')}</p></div><section class="panel about-brand-panel"><div class="about-brand-mark"><img src="../images/logo-transprix.png" alt="TransPrix" onerror="this.style.display='none'"><div><strong>TransPrix</strong><span>${tr('Cameroun','Cameroon')}</span></div></div><p>${tr('TransPrix aide les usagers à explorer les villes, retrouver des lieux et préparer leurs déplacements en consultant les informations et estimations disponibles. Le projet évolue progressivement pour mieux servir les mobilités urbaines au Cameroun.','TransPrix helps people explore cities, find places and plan journeys using available information and estimates. The project is evolving to better serve urban mobility in Cameroon.')}</p><div class="about-values"><span>🇨🇲 ${tr('Ancrage camerounais','Rooted in Cameroon')}</span><span>📍 ${tr('Villes et lieux','Cities and places')}</span><span>↗ ${tr('Mobilité urbaine','Urban mobility')}</span></div></section><section class="panel about-info-panel"><h2>${tr('Informations sur l’application','Application information')}</h2><dl><div><dt>${tr('Plateforme','Platform')}</dt><dd>${tr('TransPrix Cameroun','TransPrix Cameroon')}</dd></div><div><dt>${tr('Développement','Development')}</dt><dd>SHL_Tech</dd></div><div><dt>${tr('Interface','Interface')}</dt><dd>${tr('Nouvelle expérience SPA','New SPA experience')}</dd></div><div><dt>${tr('Version du cache actif','Active cache version')}</dt><dd><strong data-cache-version>${esc(activeCacheVersion)}</strong></dd></div></dl><p class="muted small">${tr('La version du cache identifie les ressources techniques actuellement utilisées par cette installation. Elle peut évoluer lors des mises à jour et ne représente pas un numéro de version commerciale.','The cache version identifies the technical resources currently used by this installation. It can change during updates and is not a commercial app version.')}</p></section><section class="panel about-links-panel"><h2>${tr('Repères et informations utiles','Useful information')}</h2><div class="info-links"><a href="#/guide">${tr('Guide d’utilisation','User guide')} <span>›</span></a><a href="#/contact">${tr('Contacter l’équipe','Contact the team')} <span>›</span></a><a href="#/legal/notice">${tr('Mentions légales','Legal notice')} <span>›</span></a><a href="#/legal/terms">${tr('Conditions d’utilisation','Terms of use')} <span>›</span></a><a href="#/legal/privacy">${tr('Confidentialité','Privacy')} <span>›</span></a><a href="../index.html" data-tp-version="classic">${tr('Retrouver le site classique','Open the classic site')} <span>↗</span></a></div></section>${footer()}`;
  paintCacheVersion();
 }
 function cityCard(c){return `<button class="city-card" data-city="${c.id}"><div class="city-photo"><img src="../images/${c.image}" alt="" onerror="this.outerHTML='<span>${c.emoji}</span>'"></div><div class="city-info"><strong>${c.name}</strong><small>${t("open_city")||"Explorer la ville"} →</small></div></button>`;}
 function quickCard(icon,title,sub,href){return `<a class="quick-card" href="#/${href}"><span class="quick-icon">${icon}</span><strong>${title}</strong><small>${sub}</small></a>`;}
+function homeTripField(id,label,value){return `<div class="form-group trip-place-field"><label for="${id}">${label}</label><div class="trip-input-wrap"><input id="${id}" class="field" required autocomplete="off" aria-autocomplete="list" aria-controls="${id}Options" aria-expanded="false" value="${esc(value||"")}" placeholder="${language()==="fr"?"Saisissez puis choisissez un lieu…":"Type and choose a place…"}"><button class="trip-clear" type="button" id="${id}Clear" aria-label="${language()==="fr"?"Effacer":"Clear"}">×</button></div><div class="trip-options" id="${id}Options" role="listbox" hidden></div></div>`;}
 async function renderHome(){
  view.innerHTML=`<section class="hero"><div class="hero-copy"><p class="eyebrow">${t("eyebrow")}</p><span class="app-experience-tag"><span aria-hidden="true">✦</span> ${language()==="fr"?"Nouvelle expérience TransPrix":"The new TransPrix experience"}</span><h1>${t("hero_title")}</h1><p>${t("hero_text")}</p></div><div class="hero-visual"><svg viewBox="0 0 260 190" fill="none" aria-hidden="true"><path d="M25 145C67 95 90 165 137 103S206 78 235 35" stroke="white" stroke-width="5" stroke-linecap="round" stroke-dasharray="8 11"/><circle cx="25" cy="145" r="10" fill="#fff"/><circle cx="235" cy="35" r="10" fill="#f4a340"/><path d="M108 42c0-15 12-27 27-27s27 12 27 27c0 20-27 48-27 48s-27-28-27-48Z" fill="#fff" fill-opacity=".95"/><circle cx="135" cy="42" r="8" fill="#0e6ba8"/></svg><span class="pin">✦</span></div></section>
+ <div class="spa-announcement" role="status"><span aria-hidden="true">✨</span> <strong>${language()==="fr"?"À VENIR :":"COMING SOON:"}</strong> ${language()==="fr"?"Kribi, Édéa et Limbé bientôt disponibles !":"Kribi, Edéa and Limbe coming soon!"}</div>
  <section class="panel" id="homeTrip"><h2>${t("trip_title")}</h2><form id="homeTripForm" class="trip-form">
  <div class="form-group"><label for="homeCity">${t("city")}</label><select id="homeCity" class="field">${CITY_DEFS.map(c=>`<option value="${c.id}" ${c.id===currentCityId?"selected":""}>${c.name}</option>`).join("")}</select></div>
- <div class="form-group"><label for="homeDepart">${t("departure")}</label><input id="homeDepart" class="field" list="homePlaces" required value="${esc(tripState.depart||"")}" autocomplete="off"></div>
- <div class="form-group"><label for="homeArrival">${t("arrival")}</label><input id="homeArrival" class="field" list="homePlaces" required value="${esc(tripState.arrivee||"")}" autocomplete="off"></div>
- <datalist id="homePlaces"></datalist><button class="btn" type="submit">${t("prepare")}</button></form></section>
+ ${homeTripField("homeDepart",t("departure"),tripState.depart)}
+ ${homeTripField("homeArrival",t("arrival"),tripState.arrivee)}
+ <button class="btn" id="homeCalculate" type="submit" disabled>${t("prepare")}</button></form></section>
  <div class="section-head"><div><h2>${t("quick_title")}</h2><p>${t("quick_sub")}</p></div></div>
  <div class="quick-grid home-shortcuts">${quickCard("↗",t("q_trip"),t("q_trip_sub"),"trips")}${quickCard("▦",t("q_city"),t("q_city_sub"),"cities")}${quickCard("⌖",t("q_map"),t("q_map_sub"),"map")}${quickCard("◎",t("nav_profile"),t("profile_guest"),"profile")}</div>
  <div class="section-head"><div><h2>${t("featured")}</h2><p>${t("featured_sub")}</p></div><a class="text-link" href="#/cities">${t("see_all")} →</a></div>
@@ -131,16 +215,28 @@ async function renderHome(){
  const prev=document.getElementById("cityPrev"),next=document.getElementById("cityNext");
  const move=dir=>carousel.scrollBy({left:dir*(carousel.firstElementChild?.getBoundingClientRect().width+12||180),behavior:"smooth"});
  prev.onclick=()=>move(-1);next.onclick=()=>move(1);
- const sync=()=>{prev.disabled=carousel.scrollLeft<=1;next.disabled=carousel.scrollLeft+carousel.clientWidth>=carousel.scrollWidth-1;};
- carousel.addEventListener("scroll",sync,{passive:true});requestAnimationFrame(sync);
+ const syncCarousel=()=>{prev.disabled=carousel.scrollLeft<=1;next.disabled=carousel.scrollLeft+carousel.clientWidth>=carousel.scrollWidth-1;};
+ carousel.addEventListener("scroll",syncCarousel,{passive:true});requestAnimationFrame(syncCarousel);
  updateStats();
  const city=document.getElementById("homeCity"), form=document.getElementById("homeTripForm");
- async function options(){const id=city.value;document.getElementById("homePlaces").innerHTML="";try{const d=await loadCity(cityDef(id));if(!form.isConnected||city.value!==id)return;document.getElementById("homePlaces").innerHTML=d.places.map(p=>`<option value="${esc(p.name)}"></option>`).join("");}catch(e){console.warn(e);}}
- const hd=document.getElementById("homeDepart"),ha=document.getElementById("homeArrival");
- const saveHome=()=>{currentCityId=city.value;tripState={depart:hd.value,arrivee:ha.value};saveTripDraft(city.value,hd.value,ha.value,compareReturn);};
- hd.oninput=ha.oninput=saveHome;
- city.onchange=()=>{hd.value="";ha.value="";saveHome();options();};options();
- form.onsubmit=e=>{e.preventDefault();currentCityId=city.value;uiStorage.setItem("transprix_ville_active_v1",currentCityId);tripState={depart:document.getElementById("homeDepart").value.trim(),arrivee:document.getElementById("homeArrival").value.trim()};saveTripDraft(city.value,tripState.depart,tripState.arrivee,compareReturn);location.hash="#/trips";};
+ const fields=[document.getElementById("homeDepart"),document.getElementById("homeArrival")];
+ const submit=document.getElementById("homeCalculate");let places=[],loadSeq=0;
+ const selected=new Map();
+ const listFor=i=>document.getElementById(i.id+"Options");
+ const close=i=>{listFor(i).hidden=true;i.setAttribute("aria-expanded","false");i.removeAttribute("aria-activedescendant");};
+ const sync=()=>{submit.disabled=!(fields.every(i=>selected.has(i)&&selected.get(i).name===i.value)&&selected.get(fields[0])?.id!==selected.get(fields[1])?.id);fields.forEach(i=>{document.getElementById(i.id+"Clear").hidden=!i.value;});};
+ const save=()=>{tripState={depart:fields[0].value,arrivee:fields[1].value};saveTripDraft(city.value,tripState.depart,tripState.arrivee,compareReturn);};
+ function draw(i){fields.filter(x=>x!==i).forEach(close);const box=listFor(i),q=i.value.trim();if(!q||selected.has(i)){close(i);return;}
+ const hits=suggestTripPlaces(places,q);box.innerHTML=hits.map(p=>`<button type="button" role="option" aria-selected="false" data-trip-option data-id="${esc(p.id)}"><strong>${esc(p.name)}</strong><small>${esc(displayLabel(p.subcategory||p.category||""))}</small></button>`).join("")||`<p class="trip-no-options">${language()==="fr"?"Aucun lieu correspondant":"No matching place"}</p>`;
+ box.hidden=false;i.setAttribute("aria-expanded","true");}
+ function choose(i,p){i.value=p.name;selected.set(i,p);close(i);save();sync();}
+ fields.forEach(i=>{const box=listFor(i);i.addEventListener("input",()=>{selected.delete(i);save();sync();draw(i);});i.addEventListener("focus",()=>draw(i));i.addEventListener("blur",()=>setTimeout(()=>{if(!box.contains(document.activeElement))close(i);},100));
+ box.addEventListener("pointerdown",e=>{if(e.target.closest("button"))e.preventDefault();});box.addEventListener("click",e=>{const b=e.target.closest("button[data-id]");const p=b&&places.find(x=>x.id===b.dataset.id);if(p)choose(i,p);});
+ i.addEventListener("keydown",e=>{if(e.key==="Escape"){close(i);return;}if(box.hidden)return;const buttons=[...box.querySelectorAll("button[data-id]")];if(!buttons.length)return;let k=buttons.findIndex(b=>b.getAttribute("aria-selected")==="true");if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();k=(k+(e.key==="ArrowDown"?1:-1)+buttons.length)%buttons.length;buttons.forEach((b,j)=>b.setAttribute("aria-selected",String(j===k)));buttons[k].id=i.id+"Option"+k;i.setAttribute("aria-activedescendant",buttons[k].id);buttons[k].scrollIntoView({block:"nearest"});}else if(e.key==="Enter"&&k>=0){e.preventDefault();buttons[k].click();}});
+ document.getElementById(i.id+"Clear").onclick=()=>{i.value="";selected.delete(i);close(i);save();sync();i.focus();};});
+ async function fill(){const id=city.value,n=++loadSeq;places=[];selected.clear();fields.forEach(close);sync();try{const d=await loadCity(cityDef(id));if(!form.isConnected||n!==loadSeq||city.value!==id)return;places=d.places;fields.forEach(i=>{const p=places.find(x=>norm(x.name)===norm(i.value));if(p)selected.set(i,p);});sync();}catch(e){console.warn(e);}}
+ city.onchange=()=>{currentCityId=city.value;uiStorage.setItem("transprix_ville_active_v1",currentCityId);fields.forEach(i=>i.value="");save();fill();};fill();
+ form.onsubmit=e=>{e.preventDefault();if(submit.disabled)return;currentCityId=city.value;uiStorage.setItem("transprix_ville_active_v1",currentCityId);save();restoreTripResults=true;location.hash="#/trips";};
 }
 async function renderCities(){
  const fr=language()==="fr";
@@ -149,13 +245,20 @@ async function renderCities(){
  await Promise.all(rows.map(async row=>{try{const d=await loadCity(cityDef(row.dataset.city));row.querySelector("small").textContent=countLabel(d.places.length);}catch(e){row.querySelector("small").textContent=t("error");}}));
 }
 async function renderCity(id,q=""){
+ if(!CITY_DEFS.some(c=>c.id===id)){location.hash="#/cities";return;}
  const sequence=++cityRenderSequence;
- currentCityId=id;uiStorage.setItem("transprix_ville_active_v1",id);
+ activateCity(id);
  const def=cityDef(id);view.innerHTML=pageTitle(def.name,t("loading"))+`<div class="toolbar"><button class="btn secondary" id="backCities">← ${t("back")}</button><input class="field" id="placeFilter" type="search" placeholder="${t("map_search")}" value="${esc(q)}"></div><nav class="city-explorer-nav" aria-label="${language()==="fr"?"Navigation dans les catégories":"Category navigation"}"><div id="cityBreadcrumbs" class="city-breadcrumbs"></div><div class="city-history-controls"><button class="btn secondary" id="cityHistoryBack" type="button" disabled aria-label="${language()==="fr"?"Étape précédente":"Previous step"}">←</button><button class="btn secondary" id="cityHistoryForward" type="button" disabled aria-label="${language()==="fr"?"Étape suivante":"Next step"}">→</button></div></nav><div id="cityCount" class="muted small"></div><div id="categoryTiles" class="category-tiles" aria-label="${t("category")}"></div><div class="city-filter-panel"><label for="categoryFilter">${t("category")}</label><select id="categoryFilter" class="field"><option value="">${language()==="fr"?"Toutes les catégories":"All categories"}</option></select><label for="subFilter">${language()==="fr"?"Sous-catégorie":"Subcategory"}</label><select id="subFilter" class="field"></select></div><div id="places" class="place-list"></div><div id="placePages" class="place-actions"></div>`;
  document.getElementById("backCities").onclick=()=>location.hash="#/cities";
 
  if(location.hash.split("/")[3]){
-  const name=decodeURIComponent(location.hash.split("/").slice(3).join("/"));
+  // Un lien partagé mal encodé ne doit pas bloquer toute la fiche ville.
+  let name;
+  try{name=decodeURIComponent(location.hash.split("/").slice(3).join("/"));}
+  catch{
+   view.innerHTML=pageTitle(def.name,language()==="fr"?"Lien de lieu invalide.":"Invalid place link.")+`<div class="empty"><a class="btn secondary" href="#/city/${id}">${language()==="fr"?"Retour aux lieux":"Back to places"}</a></div>`;
+   return;
+  }
   const d=await loadCity(def); if(sequence!==cityRenderSequence||route()!=="city"||location.hash.split("/")[2]!==id)return; const p=d.places.find(x=>x.name===name);
   if(!p){view.innerHTML=`<div class="empty">${t("no_results")}</div>`;return;}
   renderPlace(p);return;
@@ -163,7 +266,7 @@ async function renderCity(id,q=""){
  const d=await loadCity(def);if(sequence!==cityRenderSequence||route()!=="city"||!document.getElementById("cityCount")||!document.getElementById("placeFilter"))return;visiblePlaces=d.places;document.getElementById("cityCount").textContent=countLabel(d.places.length);
  const input=document.getElementById("placeFilter");
  const cat=document.getElementById("categoryFilter");
- for(const c of [...new Set(d.places.map(p=>p.category).filter(Boolean))].sort()){const o=document.createElement("option");o.value=c;o.textContent=c;cat.appendChild(o);}
+ for(const c of [...new Set(d.places.map(p=>p.category).filter(Boolean))].sort()){const o=document.createElement("option");o.value=c;o.textContent=displayLabel(c);cat.appendChild(o);}
  const tiles=document.getElementById("categoryTiles");
  const categories=[...new Set(d.places.map(p=>p.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
  const icons=[[/transport|gare|station|route/i,"🚉"],[/santé|sante|hôpital|hopital|pharm/i,"✚"],[/éduc|educ|école|ecole|univers/i,"🎓"],[/commerce|magasin|marché|marche|boutique/i,"🛍"],[/restaur|hotel|hôtel|alimentation/i,"🍽"],[/administr|service|public/i,"🏛"],[/sport|loisir|parc/i,"⚽"],[/industrie|industri/i,"🏭"],[/relig|église|eglise|mosqu/i,"⛪"]];
@@ -172,17 +275,17 @@ async function renderCity(id,q=""){
  const breadcrumb=document.getElementById("cityBreadcrumbs"),historyBack=document.getElementById("cityHistoryBack"),historyForward=document.getElementById("cityHistoryForward");
  const navHistory=[];let navIndex=-1,restoringNav=false;
  const snapshot=()=>({category:cat.value,subcategory:sub.value,query:input.value,page});
- function updateBreadcrumb(){const all=language()==="fr"?"Tous les lieux":"All places";const parts=[{label:def.name,category:null,subcategory:null},{label:cat.value||all,category:cat.value||"",subcategory:""}];if(sub.value)parts.push({label:sub.value,category:cat.value,subcategory:sub.value});breadcrumb.innerHTML=parts.map((part,i)=>`${i?'<span aria-hidden="true">›</span>':''}<button type="button" data-crumb="${i}" ${i===parts.length-1?'aria-current="page"':''}>${esc(part.label)}</button>`).join("");}
+ function updateBreadcrumb(){const all=language()==="fr"?"Tous les lieux":"All places";const parts=[{label:def.name,category:null,subcategory:null},{label:cat.value||all,category:cat.value||"",subcategory:""}];if(sub.value)parts.push({label:sub.value,category:cat.value,subcategory:sub.value});breadcrumb.innerHTML=parts.map((part,i)=>`${i?'<span aria-hidden="true">›</span>':''}<button type="button" data-crumb="${i}" ${i===parts.length-1?'aria-current="page"':''}>${esc(displayLabel(part.label))}</button>`).join("");}
  function syncHistoryButtons(){historyBack.disabled=navIndex<=0;historyForward.disabled=navIndex>=navHistory.length-1;}
  function recordNavigation(){if(restoringNav)return;const state=snapshot(),last=navHistory[navIndex];if(last&&last.category===state.category&&last.subcategory===state.subcategory&&last.query===state.query)return;navHistory.splice(navIndex+1);navHistory.push(state);navIndex=navHistory.length-1;syncHistoryButtons();}
  function restoreNavigation(state){restoringNav=true;cat.value=state.category;fillSub();sub.value=state.subcategory;input.value=state.query;page=state.page||0;drawTiles();draw();updateBreadcrumb();restoringNav=false;syncHistoryButtons();}
- function drawTiles(){tiles.innerHTML=["",...categories].map(c=>`<button type="button" class="category-tile" data-category="${esc(c)}" aria-pressed="${cat.value===c}"><span class="category-symbol" aria-hidden="true">${c?iconFor(c):"▦"}</span><strong>${esc(c|| (language()==="fr"?"Tous les lieux":"All places"))}</strong><small>${countLabel(c?d.places.filter(p=>p.category===c).length:d.places.length)}</small></button>`).join("");}
+ function drawTiles(){tiles.innerHTML=["",...categories].map(c=>`<button type="button" class="category-tile" data-category="${esc(c)}" aria-pressed="${cat.value===c}"><span class="category-symbol" aria-hidden="true">${c?iconFor(c):"▦"}</span><strong>${esc(c?displayLabel(c):(language()==="fr"?"Tous les lieux":"All places"))}</strong><small>${countLabel(c?d.places.filter(p=>p.category===c).length:d.places.length)}</small></button>`).join("");}
  tiles.onclick=e=>{const b=e.target.closest("[data-category]");if(!b)return;cat.value=b.dataset.category;cat.dispatchEvent(new Event("change"));};
  breadcrumb.onclick=e=>{const b=e.target.closest("[data-crumb]");if(!b)return;const index=Number(b.dataset.crumb);if(index===0){cat.value="";fillSub();sub.value="";}else if(index===1)sub.value="";page=0;drawTiles();draw();updateBreadcrumb();recordNavigation();};
  historyBack.onclick=()=>{if(navIndex>0){navIndex--;restoreNavigation(navHistory[navIndex]);}};
  historyForward.onclick=()=>{if(navIndex<navHistory.length-1){navIndex++;restoreNavigation(navHistory[navIndex]);}};
- function fillSub(){sub.replaceChildren(new Option(language()==="fr"?"Toutes les sous-catégories":"All subcategories",""));for(const x of [...new Set(d.places.filter(p=>!cat.value||p.category===cat.value).map(p=>p.subcategory).filter(Boolean))].sort())sub.add(new Option(x,x));}
- function draw(){const query=norm(input.value);const filtered=d.places.filter(p=>(!cat.value||p.category===cat.value)&&(!sub.value||p.subcategory===sub.value)&&(norm(p.name).includes(query)||norm(p.category).includes(query)||norm(p.subcategory).includes(query)));
+ function fillSub(){sub.replaceChildren(new Option(language()==="fr"?"Toutes les sous-catégories":"All subcategories",""));for(const x of [...new Set(d.places.filter(p=>!cat.value||p.category===cat.value).map(p=>p.subcategory).filter(Boolean))].sort())sub.add(new Option(displayLabel(x),x));}
+ function draw(){const query=searchText(input.value);const words=query.split(/\s+/).filter(Boolean);const filtered=d.places.filter(p=>(!cat.value||p.category===cat.value)&&(!sub.value||p.subcategory===sub.value)&&words.every(w=>searchText([p.name,p.category,p.subcategory].join(" ")).includes(w)));
  const count=Math.ceil(filtered.length/size);page=Math.min(page,Math.max(0,count-1));
  document.getElementById("places").innerHTML=filtered.length?filtered.slice(page*size,(page+1)*size).map(p=>placeCard(p)).join(""):`<div class="empty">${t("no_results")}</div>`;
  pages.innerHTML=count>1?`<button class="btn secondary" id="prevPlaces" ${page===0?"disabled":""}>‹</button><span>${page+1} / ${count}</span><button class="btn secondary" id="nextPlaces" ${page===count-1?"disabled":""}>›</button>`:"";
@@ -216,8 +319,7 @@ async function renderFavorites(){
 }
 function renderPlace(p){
  const fr=language()==="fr", tr=(a,b)=>fr?a:b;
- const params=new URLSearchParams({mode:"update",ville:p.cityId,lieu:p.name,lat:String(p.lat),lon:String(p.lon),id:p.cityId+":"+p.name+":"+p.lat+":"+p.lon});
- view.innerHTML=pageTitle(esc(p.name),esc(p.city)+" · "+esc(p.category||t("category"))+(p.subcategory?" · "+esc(p.subcategory):""))+
+ view.innerHTML=pageTitle(esc(p.name),esc(p.city)+" · "+esc(displayLabel(p.category||t("category")))+(p.subcategory?" · "+esc(displayLabel(p.subcategory)):""))+
  `<section class="panel"><p>Latitude : ${p.lat}<br>Longitude : ${p.lon}</p> <div class="place-actions"><button class="btn" id="placeTrip">${tr("Départ","Set as departure")}</button><button class="btn secondary" id="placeArrival">${tr("Arrivée","Set as arrival")}</button>
  <a class="btn secondary" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps?q=${p.lat},${p.lon}">Google Maps</a>
  <a class="btn secondary" target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org/?mlat=${p.lat}&amp;mlon=${p.lon}#map=18/${p.lat}/${p.lon}">OpenStreetMap</a>
@@ -228,9 +330,13 @@ function renderPlace(p){
  fav.onclick=()=>{try{toggleFavorite(p.id);syncFav();}catch{fav.textContent=tr("Enregistrement impossible","Could not save");}};
  document.getElementById("placeTrip").onclick=()=>selectPlaceForTrip(p,"depart");
  document.getElementById("placeArrival").onclick=()=>selectPlaceForTrip(p,"arrivee");
- document.getElementById("placeUpdate").onclick=()=>{renderPlaceProposal(view,{fr,city:p.cityId,cities:CITY_DEFS,esc,place:p});};
+ document.getElementById("placeUpdate").onclick=()=>{
+  pendingPlaceUpdate=normalizePlaceUpdate(p);
+  invalidPlaceUpdate=!pendingPlaceUpdate;
+  if(pendingPlaceUpdate){try{sessionStorage.setItem(placeUpdateSessionKey,JSON.stringify(pendingPlaceUpdate));}catch{}location.hash="#/place";}
+ };
 }
-function placeCard(p){const fr=language()==="fr";return `<article class="place-card"><strong>${esc(p.name)}</strong><small>${esc(p.category||t("category"))}${p.subcategory?" · "+esc(p.subcategory):""}</small><p class="place-coordinates">${fr?"Latitude":"Latitude"} : ${Number(p.lat).toFixed(6)} · ${fr?"Longitude":"Longitude"} : ${Number(p.lon).toFixed(6)}</p><div class="place-actions"><button class="btn" data-trip-depart="${esc(p.id)}">${fr?"Choisir comme départ":"Set as departure"}</button><button class="btn secondary" data-trip-arrival="${esc(p.id)}">${fr?"Choisir comme arrivée":"Set as arrival"}</button><button class="btn secondary" data-fiche="${esc(p.id)}">${fr?"Fiche du lieu":"Place details"}</button><button class="btn secondary" data-show-map="${esc(p.id)}">${t("map_open")}</button><a class="btn ghost" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}&amp;travelmode=driving">${t("directions")}</a><a class="btn ghost" target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org/?mlat=${p.lat}&amp;mlon=${p.lon}#map=18/${p.lat}/${p.lon}">OpenStreetMap</a></div></article>`;}
+function placeCard(p){const fr=language()==="fr";return `<article class="place-card"><strong>${esc(p.name)}</strong><small>${esc(displayLabel(p.category||t("category")))}${p.subcategory?" · "+esc(displayLabel(p.subcategory)):""}</small><p class="place-coordinates">${fr?"Latitude":"Latitude"} : ${Number(p.lat).toFixed(6)} · ${fr?"Longitude":"Longitude"} : ${Number(p.lon).toFixed(6)}</p><div class="place-actions"><button class="btn" data-trip-depart="${esc(p.id)}">${fr?"Choisir comme départ":"Set as departure"}</button><button class="btn secondary" data-trip-arrival="${esc(p.id)}">${fr?"Choisir comme arrivée":"Set as arrival"}</button><button class="btn secondary" data-fiche="${esc(p.id)}">${fr?"Fiche du lieu":"Place details"}</button><button class="btn secondary" data-show-map="${esc(p.id)}">${t("map_open")}</button><a class="btn ghost" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}&amp;travelmode=driving">${t("directions")}</a><a class="btn ghost" target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org/?mlat=${p.lat}&amp;mlon=${p.lon}#map=18/${p.lat}/${p.lon}">OpenStreetMap</a></div></article>`;}
 // Point d’entrée commun aux fiches, listes et carte : conserver le brouillon
 // et ne pas laisser un même lieu aux deux extrémités du trajet.
 function selectPlaceForTrip(p,slot){
@@ -241,11 +347,29 @@ function selectPlaceForTrip(p,slot){
  tripState={...tripState,[slot]:p.name};
  if(tripState[other]===p.name)tripState[other]="";
  saveTripDraft(p.cityId,tripState.depart,tripState.arrivee,compareReturn);
- if(location.hash==="#/trips")render();else location.hash="#/trips";
+ showTripDraftNotice();
 }
+// Brouillon non modal : choisir un lieu ne bloque jamais l’exploration.
+function showTripDraftNotice(){
+ let notice=document.getElementById('tripDraftNotice');
+ if(!notice){notice=document.createElement('aside');notice.id='tripDraftNotice';notice.className='trip-draft-notice';notice.setAttribute('aria-label',language()==='fr'?'Trajet en préparation':'Journey draft');view.before(notice);}
+ const fr=language()==='fr';
+ notice.innerHTML=`<div><strong>${fr?'Trajet en préparation':'Journey draft'}</strong><p>${fr?'Départ':'Departure'} : ${esc(tripState.depart||'—')} · ${fr?'Arrivée':'Arrival'} : ${esc(tripState.arrivee||'—')}</p></div><a class="btn secondary" href="#/trips">${fr?'Reprendre ou modifier le trajet':'Resume or edit journey'} →</a><button type="button" class="trip-draft-dismiss" aria-label="${fr?'Masquer':'Dismiss'}">×</button>`;
+ notice.querySelector('button').onclick=()=>notice.remove();
+ notice.querySelector('a').onclick=()=>{restoreTripResults=false;notice.remove();};
+}
+
 function norm(s){return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();}
 // Match words independently so punctuation and word order do not block a result.
 function searchText(s){return norm(s).replace(/[^a-z0-9]+/g," ").trim();}
+// Suggestions du simulateur classique : nom exact, préfixe, inclusion, mots, fautes.
+function suggestTripPlaces(data,query){
+ const q=searchText(query);if(!q)return [];
+ const words=q.split(/\s+/);
+ function distance(a,b){const row=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let diagonal=row[0];row[0]=i;for(let j=1;j<=b.length;j++){const old=row[j];row[j]=Math.min(row[j]+1,row[j-1]+1,diagonal+(a[i-1]===b[j-1]?0:1));diagonal=old;}}return row[b.length];}
+ function score(name){const n=searchText(name),parts=n.split(/\s+/);if(n===q)return 0;if(n.startsWith(q))return 10;if(n.includes(q))return 20;if(words.every(w=>parts.some(p=>p.includes(w))))return 30;if(words.every(w=>w.length>=4&&parts.some(p=>{const t=w.length<=6?1:2;return Math.abs(p.length-w.length)<=t&&distance(w,p)<=t;})))return 40;return Infinity;}
+ return data.map(p=>({p,score:score(p.name)})).filter(x=>Number.isFinite(x.score)).sort((a,b)=>a.score-b.score||a.p.name.localeCompare(b.p.name,'fr')).slice(0,30).map(x=>x.p);
+}
 function searchPlaces(data,query){
  const q=searchText(query), words=q.split(/\s+/).filter(Boolean);
  if(!words.length)return [];
@@ -278,13 +402,82 @@ function showPartialNotice(){
  notice.textContent=(fr?"Villes temporairement indisponibles : ":"Temporarily unavailable cities: ")+failedCities.map(c=>c.name).join(", ")+". ";
  const retry=document.createElement("button");retry.type="button";retry.className="btn secondary";
  retry.textContent=fr?"Réessayer":"Retry";
- retry.onclick=()=>{if(search.value.trim().length>=2)search.dispatchEvent(new Event("input"));else render();};
+ retry.onclick=()=>{if(currentRoute!=="favorites"&&search.value.trim().length>=2)search.dispatchEvent(new Event("input"));else render();};
  notice.append(retry);view.insertBefore(notice,view.children[1]||null);
 }
+// Transfert explicite depuis le simulateur classique vers la carte.
+const mapHandoffKey="transprix_map_handoff_v1";
+const mapHandoffSessionKey="transprix_map_handoff_active_v2";
+function readMapHandoff(){
+ try{const incoming=localStorage.getItem(mapHandoffKey);
+  const h=JSON.parse(incoming||sessionStorage.getItem(mapHandoffSessionKey)||"null");
+  if(!h||!CITY_DEFS.some(c=>c.id===h.city)||typeof h.depart!=="string"||typeof h.arrivee!=="string"||!h.depart.trim()||!h.arrivee.trim()||norm(h.depart)===norm(h.arrivee))return null;
+  return h;
+ }catch{return null;}
+}
+// Google Maps reste un lien externe : aucune clé, aucun appel API ni facturation.
+function googlePanel(params,mode="view"){
+ const fr=language()==="fr",box=document.createElement("section");box.className="panel provider-panel";
+ const title=document.createElement("h3");title.textContent="Google Maps";box.append(title);
+ const url=new URL(mode==="directions"?"https://www.google.com/maps/dir/":"https://www.google.com/maps/search/");
+ url.searchParams.set("api","1");
+ if(mode==="directions"){url.searchParams.set("travelmode","driving");url.searchParams.set("origin",params.origin);url.searchParams.set("destination",params.destination);}
+ else url.searchParams.set("query",params.center);
+ const link=document.createElement("a");link.className="btn secondary";link.href=url.href;link.target="_blank";link.rel="noopener noreferrer";
+ link.textContent=fr?"Ouvrir dans Google Maps ↗":"Open in Google Maps ↗";box.append(link);
+ const note=document.createElement("p");note.className="muted small";note.textContent=fr?"S’ouvre dans Google Maps ; les itinéraires Google sont consultables sur ce service.":"Opens Google Maps, where Google routes can be viewed.";box.append(note);return box;
+}
+function providerSelector(host,osm,google){
+ // La carte OpenStreetMap reste visible ; Google est un accès externe explicite.
+ osm.hidden=false;google.hidden=false;
+}
 async function renderMap(){
+ const handoff=readMapHandoff();
+ if(handoff){
+  try{const raw=localStorage.getItem(mapHandoffKey);if(raw){sessionStorage.setItem(mapHandoffSessionKey,raw);if(localStorage.getItem(mapHandoffKey)===raw)localStorage.removeItem(mapHandoffKey);}}catch{}
+  mapCityId=handoff.city;currentCityId=handoff.city;tripState={depart:handoff.depart,arrivee:handoff.arrivee};compareReturn=handoff.round===true;saveTripDraft(handoff.city,handoff.depart,handoff.arrivee,compareReturn);
+ }
  const def=cityDef(mapCityId);
  view.innerHTML=pageTitle(t("map_title"),t("map_sub"))+`<div class="map-layout"><aside class="panel map-sidebar"><div class="form-group"><label for="mapCity">${t("filter_city")}</label><select class="field" id="mapCity" style="width:100%">${CITY_DEFS.map(c=>`<option value="${c.id}" ${c.id===mapCityId?"selected":""}>${c.name}</option>`).join("")}</select></div><div style="margin-top:13px"><input class="field" aria-label="${t("map_search")}" id="mapFilter" style="width:100%" placeholder="${t("map_search")}"></div><div class="map-tools"><button type="button" class="btn secondary" id="mapClearFilter">${language()==="fr"?"Effacer la recherche":"Clear search"}</button><button type="button" class="btn secondary" id="mapReset">${language()==="fr"?"Recentrer la carte":"Reset map view"}</button></div><div id="mapCount" role="status" class="muted small" style="margin-top:12px"></div><div id="mapResults" class="map-results"></div><p class="map-note">${t("map_help")}</p></aside><div><div id="map"></div></div></div>${footer()}`;
+ if(handoff){
+  const fr=language()==="fr", panel=document.createElement("section");panel.className="panel map-handoff-panel";panel.setAttribute("aria-live","polite");
+  panel.innerHTML=`<h2>${fr?"Votre trajet en voiture":"Your driving journey"}</h2><p>${esc(handoff.depart)} → ${esc(handoff.arrivee)} · ${esc(def.name)}</p><p>${fr?"Chargement des itinéraires et tarifs…":"Loading routes and fares…"}</p>`;
+  view.querySelector(".map-layout").before(panel);
+  const link=document.createElement("a");link.className="btn secondary";link.textContent=fr?"Ouvrir dans Google Maps":"Open in Google Maps";
+  const url=new URL("https://www.google.com/maps/dir/");url.searchParams.set("api","1");url.searchParams.set("travelmode","driving");
+  url.searchParams.set("origin",handoff.depart+", "+def.name+", Cameroon");url.searchParams.set("destination",handoff.arrivee+", "+def.name+", Cameroon");link.href=url.href;link.target="_blank";link.rel="noopener noreferrer";
+  try{
+   const d=await loadCity(def);if(!panel.isConnected)return;
+   const p1=d.places.find(p=>norm(p.name)===norm(handoff.depart)),p2=d.places.find(p=>norm(p.name)===norm(handoff.arrivee));
+   if(!p1||!p2){panel.innerHTML=`<h2>${fr?"Trajet":"Journey"}</h2><p>${fr?"Un lieu est introuvable dans cette ville. Vérifiez les noms dans le simulateur.":"A place was not found in this city. Check the names in the simulator."}</p>`;panel.append(link);}
+   else{
+    url.searchParams.set("origin",`${p1.lat},${p1.lon}`);url.searchParams.set("destination",`${p2.lat},${p2.lon}`);link.href=url.href;
+    const data=await calculate(handoff.city,handoff.depart,handoff.arrivee);if(!panel.isConnected)return;
+    panel.innerHTML=`<h2>${fr?"Votre trajet en voiture":"Your driving journey"}</h2><p>${esc(p1.name)} → ${esc(p2.name)} · ${esc(def.name)}</p><p>${fr?"Carte OpenStreetMap · itinéraires OSRM / Valhalla":"OpenStreetMap · OSRM / Valhalla routes"}</p>`;
+    const fares=document.createElement("p");
+    const fareText=(label,x)=>{if(!x)return "";const parts=[];if(!data.bonanjo)parts.push(`${fr?"moto":"bike taxi"} ${x.moto??"—"}`);if(data.dang)parts.push(`taxi ${x.taxi??"—"}`);return parts.length?`${label} · ${parts.join(" / ")} FCFA`:"";};
+    fares.textContent=(fr?"Tarifs : ":"Fares: ")+([fareText(fr?"officiel":"official",data.off),fareText("OSRM",data.osrm),fareText("Valhalla",data.valhalla)].filter(Boolean).join(" · ")||(fr?"indisponibles":"unavailable"));panel.append(fares);
+    const details=document.createElement("div");details.className="place-list";
+    for(const [label,p] of [[fr?"Départ":"Departure",p1],[fr?"Arrivée":"Arrival",p2]]){
+     const item=document.createElement("article");item.className="place-card";
+     const title=document.createElement("strong");title.textContent=label+" · "+p.name;item.append(title);
+     const info=document.createElement("p");info.textContent=[def.name,displayLabel(p.category||""),displayLabel(p.subcategory||""),`${p.lat}, ${p.lon}`].filter(Boolean).join(" · ");item.append(info);details.append(item);
+    }panel.append(details);
+    const maps=document.createElement("div");panel.append(maps);
+    const host=document.createElement("section");host.className="panel provider-panel";const heading=document.createElement("h3");heading.textContent="OpenStreetMap";host.append(heading);const route=document.createElement("div");host.append(route);maps.append(host);
+    drawRoutes([data.osrm,data.valhalla].filter(Boolean),route);
+    const google=googlePanel({origin:`${p1.lat},${p1.lon}`,destination:`${p2.lat},${p2.lon}`,mode:"driving"},"directions");maps.append(google);providerSelector(maps,host,google);panel.append(link);
+   }
+  }catch(e){if(panel.isConnected){panel.append(document.createTextNode(fr?" Impossible de charger le trajet.":" Could not load the journey."),link);}}
+ }
  const mapCity=document.getElementById("mapCity"),filter=document.getElementById("mapFilter");
+ const osmArea=document.getElementById("map").parentElement, mapHost=document.createElement("div");
+ osmArea.before(mapHost);mapHost.append(osmArea);const osmTitle=document.createElement("h3");osmTitle.textContent="OpenStreetMap";osmArea.prepend(osmTitle);
+ let googleArea=googlePanel({center:cityDef(mapCity.value).center.join(","),zoom:"12"});mapHost.append(googleArea);providerSelector(mapHost,osmArea,googleArea);
+ function updateGoogleCity(){const replacement=googlePanel({center:cityDef(mapCity.value).center.join(","),zoom:"12"});replacement.hidden=googleArea.hidden;googleArea.replaceWith(replacement);googleArea=replacement;
+  // Rebind provider controls to the replacement panel.
+  mapHost.querySelector(':scope > .place-actions')?.remove();providerSelector(mapHost,osmArea,googleArea);
+ }
  const clearFilter=document.getElementById("mapClearFilter"),reset=document.getElementById("mapReset");
  clearFilter.onclick=()=>{filter.value="";update();filter.focus();};
  reset.onclick=()=>{resetMap(cityDef(mapCity.value).center);};
@@ -295,7 +488,7 @@ async function renderMap(){
   mapPlaces=[];clearMap();
   document.getElementById("mapCount").textContent=t("loading");
   document.getElementById("mapResults").innerHTML="";
-  mapCityId=mapCity.value;currentCityId=mapCityId;uiStorage.setItem("transprix_ville_active_v1",mapCityId);
+  mapCityId=mapCity.value;activateCity(mapCityId);
   let d;
   try{d=await loadCity(cityDef(mapCityId));}catch(e){
    if(sequence!==mapUpdateSequence||!mapCity.isConnected)return;
@@ -321,12 +514,12 @@ async function renderMap(){
    list.innerHTML=`<div id="mapResultItems" class="map-results"></div><button type="button" id="mapMore" class="btn secondary">${fr?"Afficher plus":"Show more"}</button>`;
    const items=list.querySelector("#mapResultItems"),more=list.querySelector("#mapMore");let shown=0;
    const append=()=>{if(!items.isConnected)return;const end=Math.min(shown+12,mapPlaces.length);
-    items.insertAdjacentHTML("beforeend",mapPlaces.slice(shown,end).map(p=>`<button type="button" class="map-result" data-map-place="${esc(p.id)}" aria-pressed="false"><strong>${esc(p.name)}</strong><small>${esc(p.subcategory||p.category||p.city)}</small></button>`).join(""));
+    items.insertAdjacentHTML("beforeend",mapPlaces.slice(shown,end).map(p=>`<button type="button" class="map-result" data-map-place="${esc(p.id)}" aria-pressed="false"><strong>${esc(p.name)}</strong><small>${esc(displayLabel(p.subcategory||p.category||p.city))}</small></button>`).join(""));
     shown=end;more.hidden=shown>=mapPlaces.length;};
    more.onclick=append;append();
   }
   if(!window.L){document.getElementById("map").innerHTML=`<div class="empty">${t("map_error")}</div>`;return;}
-  const ok=showMap("map",cityDef(mapCityId).center,mapPlaces,p=>selectPlaceFromMap(p));
+  const ok=showMap("map",cityDef(mapCityId).center,mapPlaces,(p,slot)=>selectPlaceFromMap(p,slot));
   if(!ok)document.getElementById("map").innerHTML=`<div class="empty">${t("map_error")}</div>`;
   else if(requested&&requested===pendingMapPlace&&requested.cityId===mapCityId){
    const target=mapPlaces.find(p=>p.id===requested.id);
@@ -334,24 +527,29 @@ async function renderMap(){
    if(target)focusPlace(target);
   }
  }
- mapCity.onchange=()=>{pendingMapPlace=null;update();};filter.oninput=()=>{pendingMapPlace=null;update();};await update();
+ mapCity.onchange=()=>{pendingMapPlace=null;try{sessionStorage.removeItem(mapHandoffSessionKey);}catch{} view.querySelector(".map-handoff-panel")?.remove();updateGoogleCity();update();};filter.oninput=()=>{pendingMapPlace=null;update();};await update();
 }
-function selectPlaceFromMap(p){selectPlaceForTrip(p,"depart");}
+function selectPlaceFromMap(p,slot="depart"){selectPlaceForTrip(p,slot);}
 async function renderTrips(){
  view.innerHTML=pageTitle(t("trip_title"),t("trip_sub"))+`<section class="panel"><form id="tripForm" class="trip-form"><div class="form-group"><label for="tripCity">${t("city")}</label><select id="tripCity" class="field">${CITY_DEFS.map(c=>`<option value="${c.id}" ${c.id===currentCityId?"selected":""}>${c.name}</option>`).join("")}</select></div><div class="form-group trip-place-field"><label for="tripDeparture">${t("departure")}</label><div class="trip-input-wrap"><input required id="tripDeparture" class="field" value="${esc(tripState.depart||"")}" autocomplete="off" aria-autocomplete="list" aria-controls="tripDepartureOptions" aria-expanded="false" placeholder="${language()==="fr"?"Saisissez puis choisissez un lieu…":"Type and choose a place…"}"><button class="trip-clear" id="clearDeparture" type="button" aria-label="${language()==="fr"?"Vider le départ":"Clear departure"}" title="${language()==="fr"?"Effacer":"Clear"}">×</button></div><div class="trip-options" id="tripDepartureOptions" role="listbox" hidden></div><button class="trip-fiche" id="ficheDeparture" type="button" disabled>↗ ${language()==="fr"?"Voir la fiche du départ":"View departure details"}</button></div><div class="form-group trip-place-field"><label for="tripArrival">${t("arrival")}</label><div class="trip-input-wrap"><input required id="tripArrival" class="field" value="${esc(tripState.arrivee||"")}" autocomplete="off" aria-autocomplete="list" aria-controls="tripArrivalOptions" aria-expanded="false" placeholder="${language()==="fr"?"Saisissez puis choisissez un lieu…":"Type and choose a place…"}"><button class="trip-clear" id="clearArrival" type="button" aria-label="${language()==="fr"?"Vider l’arrivée":"Clear arrival"}" title="${language()==="fr"?"Effacer":"Clear"}">×</button></div><div class="trip-options" id="tripArrivalOptions" role="listbox" hidden></div><button class="trip-fiche" id="ficheArrival" type="button" disabled>↗ ${language()==="fr"?"Voir la fiche de la destination":"View destination details"}</button></div><label class="trip-return"><input type="checkbox" id="roundTrip" ${compareReturn?"checked":""}> ${language()==="fr"?"Comparer aussi le retour":"Compare return journey too"}</label><button class="btn" id="calculateTrip" type="submit">${t("prepare")}</button></form><div class="place-actions"><button class="btn secondary" id="swapTrip" type="button">⇄ ${language()==="fr"?"Inverser":"Swap"}</button></div><div id="nativeResult" aria-live="polite"></div></section>${footer()}`;
  const city=document.getElementById("tripCity"),dep=document.getElementById("tripDeparture"),arr=document.getElementById("tripArrival"),result=document.getElementById("nativeResult"),round=document.getElementById("roundTrip"),calculateButton=document.getElementById("calculateTrip");let seq=0,cityPlaces=[];
+ // Même commande de révélation que le classique, sans la traiter comme un lieu.
+ const exportButton=document.createElement("button");exportButton.type="button";exportButton.className="btn secondary";exportButton.hidden=true;exportButton.textContent=language()==="fr"?"Exporter le cache OSRM (CSV)":"Export OSRM cache (CSV)";
+ const exportStatus=document.createElement("p");exportStatus.setAttribute("role","status");calculateButton.after(exportButton,exportStatus);
+ const updateExport=()=>{exportButton.hidden=![dep,arr].some(el=>norm(el.value)==="admincsv");exportStatus.textContent="";};
+ exportButton.onclick=()=>{try{if(!exportOSRMCache())exportStatus.textContent=language()==="fr"?"Aucun trajet OSRM en cache à exporter.":"No OSRM routes cached to export.";}catch{exportStatus.textContent=language()==="fr"?"Export impossible.":"Export failed.";}};
  const calculateLabel=calculateButton.textContent;
  function setCalculating(active){calculateButton.disabled=active;calculateButton.textContent=active?(language()==="fr"?"⏳ Calcul en cours…":"⏳ Calculating…"):calculateLabel;calculateButton.setAttribute("aria-busy",String(active));result.setAttribute("aria-busy",String(active));}
  let fillSeq=0;
  const fieldConfig=[{input:dep,slot:"depart",list:document.getElementById("tripDepartureOptions"),clear:document.getElementById("clearDeparture"),fiche:document.getElementById("ficheDeparture")},{input:arr,slot:"arrivee",list:document.getElementById("tripArrivalOptions"),clear:document.getElementById("clearArrival"),fiche:document.getElementById("ficheArrival")}];
  function exactPlace(input){const q=norm(input.value);return q?cityPlaces.find(p=>norm(p.name)===q)||null:null;}
- function closeOptions(config){config.list.hidden=true;config.input.setAttribute("aria-expanded","false");}
+ function closeOptions(config){config.list.hidden=true;config.input.setAttribute("aria-expanded","false");config.input.removeAttribute("aria-activedescendant");}
  function refreshFiche(config){config.fiche.disabled=!exactPlace(config.input);}
- function drawOptions(config){const q=searchText(config.input.value);if(!q){closeOptions(config);return;}const hits=searchPlaces(cityPlaces,config.input.value).slice(0,9);config.list.innerHTML=hits.length?hits.map((p,i)=>`<button type="button" role="option" aria-selected="false" data-trip-option="${esc(p.id)}"><strong>${esc(p.name)}</strong><small>${esc(p.subcategory||p.category||p.city||"")}</small></button>`).join(""):`<p class="trip-no-options">${language()==="fr"?"Aucun lieu correspondant":"No matching place"}</p>`;config.list.hidden=false;config.input.setAttribute("aria-expanded","true");}
+ function drawOptions(config){updateExport();if(norm(config.input.value)==="admincsv"){closeOptions(config);return;}const q=searchText(config.input.value);if(!q){closeOptions(config);return;}const hits=suggestTripPlaces(cityPlaces,config.input.value);config.list.innerHTML=hits.length?hits.map((p,i)=>`<button type="button" role="option" aria-selected="false" data-trip-option="${esc(p.id)}"><strong>${esc(p.name)}</strong><small>${esc(p.subcategory||p.category||p.city||"")}</small></button>`).join(""):`<p class="trip-no-options">${language()==="fr"?"Aucun lieu correspondant":"No matching place"}</p>`;config.list.hidden=false;config.input.setAttribute("aria-expanded","true");}
  async function fill(){
   const id=city.value,n=++fillSeq;
   currentCityId=id;uiStorage.setItem("transprix_ville_active_v1",id);cityPlaces=[];
-  fieldConfig.forEach(c=>{closeOptions(c);refreshFiche(c);});
+  fieldConfig.forEach(c=>{c.clear.hidden=!c.input.value;closeOptions(c);refreshFiche(c);});
   try{
    const d=await loadCity(cityDef(id));
    if(n!==fillSeq||city.value!==id||!city.isConnected)return;
@@ -363,12 +561,19 @@ async function renderTrips(){
    console.error(e);
   }
  }
- function changed(){seq++;setCalculating(false);result.querySelectorAll(".native-route").forEach(h=>{const m=routeMaps.get(h);if(m){m.remove();routeMaps.delete(h);}});result.innerHTML="";result.removeAttribute("aria-busy");tripState={depart:dep.value,arrivee:arr.value};saveTripDraft(city.value,dep.value,arr.value,round.checked);fieldConfig.forEach(refreshFiche);}
+ function changed(){updateExport();fieldConfig.forEach(c=>{c.clear.hidden=!c.input.value;});seq++;setCalculating(false);result.querySelectorAll(".native-route").forEach(h=>{const m=routeMaps.get(h);if(m){m.remove();routeMaps.delete(h);}});result.innerHTML="";result.removeAttribute("aria-busy");tripState={depart:dep.value,arrivee:arr.value};saveTripDraft(city.value,dep.value,arr.value,round.checked);fieldConfig.forEach(refreshFiche);}
  fieldConfig.forEach(config=>{
   config.input.addEventListener("input",()=>{changed();drawOptions(config);});
   config.input.addEventListener("focus",()=>{if(config.input.value.trim())drawOptions(config);});
   config.input.addEventListener("blur",()=>setTimeout(()=>{if(!config.list.contains(document.activeElement))closeOptions(config);},100));
-  config.input.addEventListener("keydown",e=>{if(e.key==="Escape")closeOptions(config);});
+  config.input.addEventListener("keydown",e=>{
+   if(e.key==="Escape"){closeOptions(config);return;}
+   if(config.list.hidden)return;
+   const buttons=[...config.list.querySelectorAll("[data-trip-option]")];if(!buttons.length)return;
+   let k=buttons.findIndex(b=>b.getAttribute("aria-selected")==="true");
+   if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();k=(k+(e.key==="ArrowDown"?1:-1)+buttons.length)%buttons.length;buttons.forEach((b,j)=>b.setAttribute("aria-selected",String(j===k)));buttons[k].id=config.input.id+"Option"+k;config.input.setAttribute("aria-activedescendant",buttons[k].id);buttons[k].scrollIntoView({block:"nearest"});}
+   else if(e.key==="Enter"&&k>=0){e.preventDefault();buttons[k].click();}
+  });
   config.list.addEventListener("pointerdown",e=>{if(e.target.closest("[data-trip-option]"))e.preventDefault();});
   config.list.addEventListener("click",e=>{const b=e.target.closest("[data-trip-option]");if(!b)return;const p=cityPlaces.find(x=>x.id===b.dataset.tripOption);if(!p)return;config.input.value=p.name;closeOptions(config);changed();config.input.focus();});
   config.clear.onclick=()=>{config.input.value="";closeOptions(config);changed();config.input.focus();};
@@ -376,9 +581,14 @@ async function renderTrips(){
  });
  city.onchange=()=>{dep.value="";arr.value="";fieldConfig.forEach(c=>closeOptions(c));changed();fill().catch(console.error);};
  round.onchange=()=>{compareReturn=round.checked;changed();};
- document.getElementById("swapTrip").onclick=()=>{const a=dep.value;dep.value=arr.value;arr.value=a;changed();fieldConfig.forEach(c=>{closeOptions(c);refreshFiche(c);});};
- fill().catch(console.error);
- document.getElementById("tripForm").onsubmit=async e=>{e.preventDefault();const n=++seq;setCalculating(true);result.querySelectorAll(".native-route").forEach(h=>{const m=routeMaps.get(h);if(m){m.remove();routeMaps.delete(h);}});tripState={depart:dep.value.trim(),arrivee:arr.value.trim()};saveTripDraft(city.value,tripState.depart,tripState.arrivee,round.checked);result.innerHTML=`<p>${t("loading")}</p>`;
+ document.getElementById("swapTrip").onclick=()=>{
+  const a=dep.value;dep.value=arr.value;arr.value=a;changed();
+  fieldConfig.forEach(c=>{closeOptions(c);refreshFiche(c);});
+  // Comme dans le classique, recalculer dans le nouveau sens si les deux lieux sont renseignés.
+  if(dep.value.trim()&&arr.value.trim()&&exactPlace(dep)&&exactPlace(arr)&&norm(dep.value)!==norm(arr.value))document.getElementById("tripForm").requestSubmit();
+ };
+ updateExport();fill().catch(console.error);
+ document.getElementById("tripForm").onsubmit=async e=>{e.preventDefault();if([dep,arr].some(el=>norm(el.value)==="admincsv")){updateExport();return;}const n=++seq;setCalculating(true);result.querySelectorAll(".native-route").forEach(h=>{const m=routeMaps.get(h);if(m){m.remove();routeMaps.delete(h);}});tripState={depart:dep.value.trim(),arrivee:arr.value.trim()};saveTripDraft(city.value,tripState.depart,tripState.arrivee,round.checked);result.innerHTML=`<p>${t("loading")}</p>`;
  try{
  const trip={...tripState}, both=round.checked;
  const [r,back]=await Promise.all([calculate(city.value,trip.depart,trip.arrivee),both?calculate(city.value,trip.arrivee,trip.depart):Promise.resolve(null)]);
@@ -388,7 +598,7 @@ async function renderTrips(){
  saveTripDraft(city.value,trip.depart,trip.arrivee,both,true);
  restoreTripResults=true;
  const fr=language()==="fr", money=v=>v==null?(fr?"Non renseigné":"Not available"):v+" FCFA";
- const card=(label,x,flags)=>`<article class="place-card"><strong>${label}</strong>${x?`${!flags.bonanjo?`<p>🏍 ${fr?"Moto":"Bike taxi"} : ${money(x.moto)}</p>`:""}${flags.dang?`<p>🚕 Taxi : ${money(x.taxi)}</p>`:""}${x.km?`<small>${esc(x.km)} km · ${Math.round(x.dureeSecondes/60)} min</small>`:""}${x.cheminTexte?`<p class="muted small">${esc(x.cheminTexte)}</p>`:""}`:`<p>${fr?"Indisponible":"Unavailable"}</p>`}</article>`;
+ const card=(label,x,flags)=>`<article class="place-card"><strong>${label}</strong>${x?`${!flags.bonanjo?`<p>🏍 ${fr?"Moto":"Bike taxi"} : ${money(x.moto)}</p>`:""}${flags.dang?`<p>🚕 Taxi : ${money(x.taxi)}</p>`:""}${x.km?`<small>${esc(x.km)} km · ${Math.round(x.dureeSecondes/60)} min</small>`:""}${x.nombreAlternatives?`<p class="muted small">${esc(String(x.nombreAlternatives))} ${fr?"itinéraire(s) comparé(s)":"route(s) compared"}</p>`:""}${x.cheminTexte?`<p class="muted small">${esc(x.cheminTexte)}</p>`:""}`:`<p>${fr?"Indisponible":"Unavailable"}</p>`}</article>`;
  const sourceChip=(name,available,detail="")=>`<span class="trip-source ${available?"is-ready":"is-missing"}"><i aria-hidden="true">${available?"✓":"–"}</i><span><strong>${name}</strong>${detail?`<small>${detail}</small>`:""}</span></span>`;
  const section=(data,from,to,label)=>{
   const officialDetail=data.off?(data.csvStatus==="cache"?(fr?"Données enregistrées":"Cached data"):(fr?"Données actualisées":"Updated data")):(data.csvStatus==="unavailable"?(fr?"Source tarifaire inaccessible":"Fare source unavailable"):(fr?"Aucun tarif pour cette liaison":"No fare for this route"));
@@ -403,7 +613,7 @@ async function renderTrips(){
  const newTrip=document.getElementById("newTrip");if(newTrip)newTrip.onclick=()=>{dep.value="";arr.value="";round.checked=false;compareReturn=false;fieldConfig.forEach(c=>{closeOptions(c);refreshFiche(c);});changed();dep.focus();};
  const maps=result.querySelectorAll(".native-route");drawRoutes([r.osrm,r.valhalla].filter(Boolean),maps[0]);if(back)drawRoutes([back.osrm,back.valhalla].filter(Boolean),maps[1]);
  document.getElementById("suggestFare").onclick=()=>{window.tpFareContext={city:cityDef(city.value).name,trip,official:!!r.off};location.hash="#/fare-proposal";};
- document.getElementById("shareFare").onclick=async()=>{const describe=(data,from,to)=>`${from} → ${to}\n`+[[fr?"Officiel":"Official",data.off],["OSRM",data.osrm],["Valhalla",data.valhalla]].map(([name,x])=>`${name}: ${x?[!data.bonanjo?"Moto "+money(x.moto):"",data.dang?"Taxi "+money(x.taxi):""].filter(Boolean).join(" · "):"—"}`).join("\n");const text=describe(r,trip.depart,trip.arrivee)+(back?"\n\n"+describe(back,trip.arrivee,trip.depart):"");try{if(navigator.share)await navigator.share({title:"TransPrix",text});else if(navigator.clipboard)await navigator.clipboard.writeText(text);else window.prompt(fr?"Copier le résultat":"Copy result",text);}catch(e){if(e.name!=="AbortError")window.prompt(fr?"Copier le résultat":"Copy result",text);}};
+ document.getElementById("shareFare").onclick=async()=>{const describe=(data,from,to)=>`${from} → ${to}\n`+[[fr?"Officiel":"Official",data.off],["OSRM",data.osrm],["Valhalla",data.valhalla]].map(([name,x])=>`${name}: ${x?[!data.bonanjo?"Moto "+money(x.moto):"",data.dang?"Taxi "+money(x.taxi):""].filter(Boolean).join(" · "):"—"}`).join("\n");const text=describe(r,trip.depart,trip.arrivee)+(back?"\n\n"+describe(back,trip.arrivee,trip.depart):"")+"\n\n"+(fr?"Simule ici : ":"Simulate here: ")+new URL("?spa=1#/trips",location.href).href;try{if(navigator.share)await navigator.share({title:"TransPrix",text});else if(navigator.clipboard)await navigator.clipboard.writeText(text);else window.prompt(fr?"Copier le résultat":"Copy result",text);}catch(e){if(e.name!=="AbortError")window.prompt(fr?"Copier le résultat":"Copy result",text);}};
 
  }catch(err){if(n!==seq||!result.isConnected)return;
   setCalculating(false);
@@ -500,18 +710,31 @@ function resumeView(){
  if(parts[0]==="city"&&!CITY_DEFS.some(c=>c.id===parts[1]))return "#/cities";
  return saved;
 }
-async function render(){
+async function render({keepSearch=false}={}){
  rememberView();
- ++cityRenderSequence;
+ const renderSequence=++cityRenderSequence;
  ++searchSequence;
- currentRoute=route();view.classList.toggle("geographic-view",["cities","city"].includes(currentRoute));if(currentRoute!=="profile")window.tpAccountMode="login";setActiveNav(currentRoute);headerSearch("");
+ currentRoute=route();
+ if(currentRoute!=="map"){try{sessionStorage.removeItem(mapHandoffSessionKey);}catch{}}
+ if(currentRoute!=="place"){
+  if(invalidPlaceUpdate)invalidPlaceUpdate=false;
+  if(new URLSearchParams(location.search).get("mode")==="update")clearPlaceUpdateQuery();
+ }
+ if(currentRoute==="place"&&location.hash.split("/")[2]==="new"){
+  pendingPlaceUpdate=null;invalidPlaceUpdate=false;try{sessionStorage.removeItem(placeUpdateSessionKey);}catch{}
+  if(new URLSearchParams(location.search).get("mode")==="update")clearPlaceUpdateQuery();
+ }
+ if(currentRoute==="trips")document.getElementById("tripDraftNotice")?.remove();view.classList.toggle("geographic-view",["cities","city"].includes(currentRoute));if(currentRoute!=="profile")window.tpAccountMode="login";setActiveNav(currentRoute);if(!keepSearch)headerSearch("");
  
- if(currentRoute==="favorites"){try{await renderFavorites();}catch(e){view.innerHTML=`<p class="empty">${esc(e.message)}</p>`;}return;}
+ if(currentRoute==="favorites"){try{await renderFavorites();}catch(e){if(renderSequence===cityRenderSequence)view.innerHTML=`<p class="empty">${esc(e.message)}</p>`;}return;}
  if(["profile","dashboard","register"].includes(currentRoute)){renderProfile();return;}
  if(currentRoute==="fare-proposal"){if(!window.tpFareContext){location.hash="#/trips";return;}renderFareProposal(view,{fr:language()==="fr",esc,...window.tpFareContext});return;}
  if(currentRoute==="suggest"){const city=cityDef(currentCityId);renderSuggestion(view,{fr:language()==="fr",city:city?.name||currentCityId,esc});return;}
  if(["support","contact","donate","guide"].includes(currentRoute)){renderHelp(view,currentRoute,{fr:language()==="fr",esc});return;}
- if(currentRoute==="place"){renderPlaceProposal(view,{fr:language()==="fr",city:currentCityId,cities:CITY_DEFS,esc});return;}
+ if(currentRoute==="place"){
+  if(invalidPlaceUpdate){view.innerHTML=`<section class="panel"><p class="trip-feedback is-warning" role="alert">${language()==="fr"?"Le lien de correction est incomplet ou contient des coordonnées invalides. Ouvrez la fiche du lieu et relancez la correction.":"The correction link is incomplete or contains invalid coordinates. Open the place details and start the correction again."}</p><div class="place-actions"><a class="btn" href="#/place/new">${language()==="fr"?"Proposer un nouveau lieu":"Suggest a new place"}</a><a class="btn secondary" href="#/cities">${language()==="fr"?"Explorer les villes":"Explore cities"}</a></div></section>`;return;}
+  renderPlaceProposal(view,{fr:language()==="fr",city:pendingPlaceUpdate?.cityId||currentCityId,cities:CITY_DEFS,esc,place:pendingPlaceUpdate,onClose:()=>{pendingPlaceUpdate=null;invalidPlaceUpdate=false;try{sessionStorage.removeItem(placeUpdateSessionKey);}catch{}if(new URLSearchParams(location.search).get("mode")==="update")clearPlaceUpdateQuery();}});return;
+ }
  if(currentRoute==="legal"){renderLegal(view,language()==="fr",location.hash.split("/")[2]||"");return;}
  if(currentRoute==="like"){renderLike();return;}
  if(currentRoute==="about"){renderAbout();return;}
@@ -523,13 +746,13 @@ async function render(){
   else if(currentRoute==="map")await renderMap();
   else if(currentRoute==="profile")renderProfile();
   else await renderHome();
- }catch(e){console.error(e);view.innerHTML=`<div class="empty"><div class="empty-icon">⚠️</div><strong>${t("error")}</strong><p class="small">${esc(e.message)}</p><button class="btn secondary" onclick="location.reload()">${language()==="fr"?"Réessayer":"Try again"}</button></div>`;}
+ }catch(e){if(renderSequence!==cityRenderSequence)return;console.error(e);view.innerHTML=`<div class="empty"><div class="empty-icon">⚠️</div><strong>${t("error")}</strong><p class="small">${esc(e.message)}</p><button class="btn secondary" onclick="location.reload()">${language()==="fr"?"Réessayer":"Try again"}</button></div>`;}
 }
 document.addEventListener("click",e=>{
  const tripDeparture=e.target.closest("[data-trip-depart]");if(tripDeparture){const id=tripDeparture.dataset.tripDepart;const p=visiblePlaces.find(x=>x.id===id)||allPlaces.find(x=>x.id===id);if(p)selectPlaceForTrip(p,"depart");return;}
  const tripArrival=e.target.closest("[data-trip-arrival]");if(tripArrival){const id=tripArrival.dataset.tripArrival;const p=visiblePlaces.find(x=>x.id===id)||allPlaces.find(x=>x.id===id);if(p)selectPlaceForTrip(p,"arrivee");return;}
  const remove=e.target.closest("[data-remove-favorite]");if(remove){try{if(readFavorites().includes(remove.dataset.removeFavorite))toggleFavorite(remove.dataset.removeFavorite);renderFavorites();}catch(err){console.error(err);}return;}
- const fiche=e.target.closest("[data-fiche]");if(fiche){const p=visiblePlaces.find(x=>x.id===fiche.dataset.fiche)||allPlaces.find(x=>x.id===fiche.dataset.fiche);if(p){currentCityId=p.cityId;location.hash="#/city/"+p.cityId+"/"+encodeURIComponent(p.name);}return;}
+ const fiche=e.target.closest("[data-fiche]");if(fiche){const p=visiblePlaces.find(x=>x.id===fiche.dataset.fiche)||allPlaces.find(x=>x.id===fiche.dataset.fiche);if(p){location.hash="#/city/"+p.cityId+"/"+encodeURIComponent(p.name);}return;}
  const city=e.target.closest("[data-city]");if(city){location.hash="#/city/"+city.dataset.city;return;}
  const mapBtn=e.target.closest("[data-show-map]");if(mapBtn){const id=mapBtn.dataset.showMap;const p=visiblePlaces.find(x=>x.id===id)||allPlaces.find(x=>x.id===id);if(p){mapCityId=p.cityId;pendingMapPlace={id:p.id,cityId:p.cityId};}if(location.hash==="#/map"){render();}else location.hash="#/map";return;}
  const result=e.target.closest("[data-map-place]");if(result){const p=mapPlaces.find(x=>x.id===result.dataset.mapPlace);if(p){document.querySelectorAll("[data-map-place]").forEach(b=>b.setAttribute("aria-pressed",String(b===result)));focusPlace(p);}}
@@ -542,11 +765,15 @@ window.addEventListener("hashchange",async()=>{
  await render();
  if(sequence===navigationSequence&&location.hash===destination&&document.getElementById("spaMenu").hidden)view.focus({preventScroll:true});
 });
-search.addEventListener("input",async()=>{
- const seq=++searchSequence;const q=norm(search.value);if(q.length>=2)clearSearch.classList.toggle("visible",!!q);
- if(!q){render();return;}
- if(q.length<2){render();return;}
+let globalSearchTimer=null;
+search.addEventListener("input",()=>{
+ clearTimeout(globalSearchTimer);
+ const seq=++searchSequence;const q=norm(search.value);clearSearch.classList.toggle("visible",!!search.value);
+ // Ne pas effacer la première lettre pendant le retour à la vue courante.
+ if(q.length<2){render({keepSearch:true});return;}
  view.innerHTML=pageTitle(t("search_results"),t("search_hint"))+`<div class="loading-state"><span class="loader"></span><p>${t("loading")}</p></div>`;
+ globalSearchTimer=setTimeout(async()=>{
+ if(seq!==searchSequence)return;
  try{
   const data=await ensureAll();if(seq!==searchSequence)return;
   const hits=searchPlaces(data,q);
@@ -557,8 +784,9 @@ search.addEventListener("input",async()=>{
    const append=()=>{if(seq!==searchSequence||!list.isConnected)return;const end=Math.min(shown+pageSize,hits.length);list.insertAdjacentHTML("beforeend",hits.slice(shown,end).map(placeCard).join(""));shown=end;count.textContent=fr?`${shown} sur ${hits.length} résultats`:`${shown} of ${hits.length} results`;more.hidden=shown>=hits.length;};
    more.onclick=append;append();}
  }catch(e){if(seq===searchSequence)view.innerHTML=`<div class="empty">${t("error")}</div>`;}
+ },220);
 });
-clearSearch.onclick=()=>{search.value="";clearSearch.classList.remove("visible");render();};
+clearSearch.onclick=()=>{clearTimeout(globalSearchTimer);search.value="";clearSearch.classList.remove("visible");render();};
 let languageSwitching=false;
 let requestedLanguage=null;
 async function switchInterfaceLanguage(){
@@ -579,7 +807,9 @@ async function switchInterfaceLanguage(){
   if(el.type==="file")return;
   snapshot.fields.push({id:el.id,name:el.getAttribute("name")||"",index,tag:el.tagName,type:el.type,value:el.value,checked:!!el.checked,selected:el.tagName==="SELECT"?Array.from(el.options).map(o=>o.selected):null});
  });
- view.querySelectorAll('[role="status"],[aria-live="polite"]').forEach((el,index)=>snapshot.statuses.push({id:el.id,index,text:el.textContent,className:el.className}));
+ // Ne restaurer que les messages simples identifiés : les régions composées
+ // sont reconstruites par render() dans la nouvelle langue.
+ view.querySelectorAll('[role="status"][id],[aria-live="polite"][id]').forEach(el=>{if(!el.children.length)snapshot.statuses.push({id:el.id,text:el.textContent,className:el.className});});
  lang=next;uiStorage.setItem("transprix_langue",lang);setLanguage(lang);syncLanguageChrome();refreshPwaInstallButton();
  if(!menu.hidden)drawMenu(menuLevel);
  if(!connectionNotice.hidden)updateConnectionNotice({type:connectionNotice.dataset.state==="offline"?"offline":"online"});
@@ -596,8 +826,7 @@ async function switchInterfaceLanguage(){
   if(subcategory){subcategory.value=snapshot.cityExplorer.subcategory;subcategory.dispatchEvent(new Event("change"));}
   if(filter){filter.value=snapshot.cityExplorer.query;filter.dispatchEvent(new Event("input"));}
  }
- const live=Array.from(view.querySelectorAll('[role="status"],[aria-live="polite"]'));
- for(const saved of snapshot.statuses){const el=saved.id?view.querySelector(`#${CSS.escape(saved.id)}`):live[saved.index];if(el){el.textContent=translateMessage(saved.text,previous,next);el.className=saved.className;}}
+ for(const saved of snapshot.statuses){const el=view.querySelector(`#${CSS.escape(saved.id)}`);if(el&&!el.children.length&&saved.text){const translated=translateMessage(saved.text,previous,next);if(translated!==saved.text){el.textContent=translated;el.className=saved.className;}}}
  if(snapshot.focus){let target=snapshot.focus.insideView?(snapshot.focus.id?view.querySelector(`#${CSS.escape(snapshot.focus.id)}`):null):snapshot.focus.element;if(snapshot.focus.insideView&&!target&&snapshot.focus.name)target=controls.find(x=>x.getAttribute("name")===snapshot.focus.name);if(target?.isConnected){target.focus({preventScroll:true});if(snapshot.focus.selectionStart!==null&&typeof target.setSelectionRange==="function")try{target.setSelectionRange(snapshot.focus.selectionStart,snapshot.focus.selectionEnd);}catch{}}}
  window.scrollTo({top:snapshot.scrollY,behavior:"auto"});
  if(query){search.value=query;clearSearch.classList.add("visible");if(query.trim().length>=2)search.dispatchEvent(new Event("input"));}
@@ -619,8 +848,41 @@ function syncSharedLanguage(){
  requestedLanguage=saved;
  if(!languageSwitching)void switchInterfaceLanguage();
 }
-window.addEventListener("storage",event=>{if(event.key==="transprix_langue"||event.key===null)syncSharedLanguage();});
-window.addEventListener("pageshow",syncSharedLanguage);
+function syncSharedTrip(){
+ const shared=readClassicTrip();
+ if(!shared||shared.city!==currentCityId)return false;
+ let saved=null;
+ try{saved=JSON.parse(sessionStorage.getItem(tripDraftKey)||"null");}catch{}
+ if(validTripDraft(saved)&&shared.updatedAt<=Number(saved.updatedAt||0))return false;
+ tripState={depart:shared.depart,arrivee:shared.arrivee};
+ compareReturn=shared.round===true;
+ restoreTripResults=false;
+ try{sessionStorage.setItem(tripDraftKey,JSON.stringify({...shared,calculated:false,updatedAt:shared.updatedAt||Date.now(),source:"classic"}));}catch{}
+ if(route()==="trips")void render();
+ return true;
+}
+function syncSharedCity(){
+ const next=uiStorage.getItem(sharedCityKey);
+ if(!CITY_DEFS.some(c=>c.id===next))return;
+ if(next!==currentCityId){
+  // Si le classique vient de préparer un trajet pour cette ville, l’importer
+  // avant de réinitialiser le brouillon ; ne jamais écraser ce transfert.
+  const shared=readClassicTrip();
+  if(shared&&shared.city===next){
+   currentCityId=next;mapCityId=next;tripState={depart:shared.depart,arrivee:shared.arrivee};compareReturn=shared.round===true;restoreTripResults=false;
+   try{sessionStorage.setItem(tripDraftKey,JSON.stringify({...shared,calculated:false,updatedAt:shared.updatedAt||Date.now(),source:"classic"}));}catch{}
+   uiStorage.setItem(sharedCityKey,next);
+  }else activateCity(next);
+  if(["home","trips","map"].includes(route()))void render();
+  else if(route()==="city")location.hash="#/city/"+next;
+ }else syncSharedTrip();
+}
+window.addEventListener("storage",event=>{
+ if(event.key==="transprix_langue"||event.key===null)syncSharedLanguage();
+ if(event.key===sharedCityKey||event.key===null)syncSharedCity();
+ if(event.key===sharedTripKey||event.key===null)syncSharedTrip();
+});
+window.addEventListener("pageshow",()=>{syncSharedLanguage();syncSharedCity();syncSharedTrip();});
 
 // Installation PWA : invitation commune à toutes les vues de la SPA.
 const installPwaButton=document.getElementById("installPwaButton");
@@ -648,6 +910,8 @@ function refreshPwaInstallButton(showToast){
  const title=installPwaBanner.querySelector("[data-install-title]");
  const description=installPwaBanner.querySelector("[data-install-description]");
  const toastText=installPwaToast?.querySelector("[data-install-toast-text]");
+ if(installPwaToastButton)installPwaToastButton.textContent=fr?"Installer":"Install";
+ if(dismissPwaToast)dismissPwaToast.setAttribute("aria-label",fr?"Fermer":"Close");
  if(title)title.textContent=fr?"Installez TransPrix sur votre écran d’accueil":"Install TransPrix on your home screen";
  if(description)description.textContent=fr?"Retrouvez l’application rapidement, comme une application normale.":"Open TransPrix quickly, just like a regular app.";
  if(toastText)toastText.textContent=fr?"TransPrix peut être installé sur votre écran d’accueil.":"TransPrix can be added to your home screen.";
@@ -673,7 +937,8 @@ async function launchPwaInstall(){
  alert(message);
 }
 window.addEventListener("beforeinstallprompt",event=>{
- event.preventDefault();deferredPwaInstall=event;refreshPwaInstallButton(true);
+ // Laisser le navigateur gérer son invitation native d’installation.
+ deferredPwaInstall=event;refreshPwaInstallButton(true);
 });
 window.addEventListener("appinstalled",()=>{
  try{localStorage.setItem("transprix_pwa_installed","1");}catch(e){}
@@ -686,7 +951,7 @@ dismissPwaToast?.addEventListener("click",()=>{
  try{sessionStorage.setItem(INSTALL_DISMISSED_KEY,"1");}catch(e){}
 });
 refreshPwaInstallButton(false);
-if(!isPwaInstalled())setTimeout(()=>refreshPwaInstallButton(true),900);
+if(isAppleMobile&&!isPwaInstalled())setTimeout(()=>refreshPwaInstallButton(true),900);
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("../sw.js",{updateViaCache:"none"}).then(()=>requestCacheVersion()).catch(err=>console.warn("Service Worker non enregistré",err)));navigator.serviceWorker.addEventListener("controllerchange",requestCacheVersion);}
 if(!location.hash)location.replace(resumeView());else render();
 
@@ -718,7 +983,25 @@ let menuLevel='main';
 // Le panneau est modal : les éléments derrière lui ne doivent pas recevoir le focus.
 const menuBackground=[...menu.parentElement.children].filter(el=>el!==menu&&el!==shade);
 const previousInert=new Map();
+// Freeze the page at its current position, including on mobile browsers where
+// overflow:hidden alone still permits background scrolling.
+let menuScrollLock=null;
+function lockMenuScroll(){
+ if(menuScrollLock)return;
+ const body=document.body;
+ menuScrollLock={x:window.scrollX,y:window.scrollY,position:body.style.position,top:body.style.top,left:body.style.left,right:body.style.right,width:body.style.width};
+ Object.assign(body.style,{position:'fixed',top:`-${menuScrollLock.y}px`,left:`-${menuScrollLock.x}px`,right:'0',width:'100%'});
+}
+function unlockMenuScroll(){
+ if(!menuScrollLock)return;
+ const saved=menuScrollLock;menuScrollLock=null;
+ Object.assign(document.body.style,{position:saved.position,top:saved.top,left:saved.left,right:saved.right,width:saved.width});
+ window.scrollTo({left:saved.x,top:saved.y,behavior:'instant'});
+}
 function setMenuBackgroundInert(enabled){
+ if(enabled)lockMenuScroll();
+ document.documentElement.classList.toggle('spa-menu-open',enabled);
+ if(!enabled)unlockMenuScroll();
  if(enabled){menuBackground.forEach(el=>{previousInert.set(el,el.inert);el.inert=true;});}
  else{previousInert.forEach((wasInert,el)=>{el.inert=wasInert;});previousInert.clear();}
 }
@@ -734,15 +1017,15 @@ function drawMenu(level='main'){
  `<div class="spa-menu-feature">${link('trips',tr('Préparer un trajet','Plan a trip'),'↗')}<small>${tr('Le service principal · calculer et comparer','Main service · calculate and compare')}</small></div>`+
  section(tr('Navigation','Navigation'))+link('home',tr('Accueil','Home'),'⌂')+link('cities',tr('Villes et lieux','Cities and places'),'▦')+link('map',tr('Carte interactive','Interactive map'),'⌖')+
  section(tr('Mon espace','My account'))+(account?`<div class="spa-menu-identity">${esc(account.name||account.email)}</div>`+link('profile',tr('Mon profil','My profile'),'♙')+link('dashboard',tr('Tableau de bord','Dashboard'),'▤'):`${link('profile',tr('Se connecter','Sign in'),'♙')}${link('register',tr('Créer un compte','Create account'),'＋')}`)+link('favorites',tr('Mes favoris','My favorites'),'☆')+link('like',tr('J’aime TransPrix','Like TransPrix'),'♡')+
- section(tr('Contribuer','Contribute'))+link('suggest',tr('Signaler un trajet manquant','Report a missing route'),'🧾')+link('trips',tr('Calculer puis proposer un tarif','Calculate then suggest a fare'),'💶')+link('place',tr('Proposer ou corriger un lieu','Suggest or correct a place'),'📍')+link('donate',tr('Soutenir le projet','Support the project'),'🤝')+
+ section(tr('Contribuer','Contribute'))+link('suggest',tr('Signaler un trajet manquant','Report a missing route'),'🧾')+link('trips',tr('Calculer puis proposer un tarif','Calculate then suggest a fare'),'💶')+link('place/new',tr('Proposer un lieu','Suggest a place'),'📍')+link('donate',tr('Soutenir le projet','Support the project'),'🤝')+
  section(tr('Explorer les villes','Explore cities'))+`<button class="spa-menu-link spa-menu-city-button" type="button" data-menu-level="cities"><span class="menu-link-icon" aria-hidden="true">🏙</span><span class="menu-link-label">${tr('Choisir une ville','Choose a city')}</span><span class="menu-link-arrow">›</span></button>`+
  section(tr('Informations et aide','Information and help'))+link('about',tr('À propos de TransPrix','About TransPrix'),'🇨🇲')+link('contact',tr('Contact et assistance','Contact and support'),'✉')+link('guide',tr('Guide d’utilisation','User guide'),'▤')+link('legal',tr('Mentions légales et conditions','Legal notice and terms'),'⚖')+
- `<div class="spa-menu-footer"><a href="../index.html" data-tp-version="classic">${tr('Ouvrir le site classique','Open classic site')} ↗</a><small>TransPrix Cameroun · SHL_Tech · ${tr('Cache','Cache')} <b data-cache-version>${esc(activeCacheVersion)}</b></small></div>`+stats;
+ `<div class="spa-menu-footer"><a href="../index.html" data-tp-version="classic">${tr('Ouvrir le site classique','Open classic site')} ↗</a><small>${tr('TransPrix Cameroun','TransPrix Cameroon')} · SHL_Tech · ${tr('Cache','Cache')} <b data-cache-version>${esc(activeCacheVersion)}</b></small></div>`+stats;
  updateStats();paintCacheVersion();
 }
-menuButton.addEventListener('click',()=>{if(!menu.hidden){closeMenu();return;}drawMenu();menu.hidden=false;shade.hidden=false;setMenuBackgroundInert(true);menuButton.setAttribute('aria-expanded','true');document.getElementById('closeMainMenu').focus();});
+menuButton.addEventListener('click',()=>{if(!menu.hidden){closeMenu();return;}drawMenu();menu.hidden=false;shade.hidden=false;setMenuBackgroundInert(true);menu.scrollTop=0;menuButton.setAttribute('aria-expanded','true');document.getElementById('closeMainMenu').focus();});
 document.getElementById('closeMainMenu').addEventListener('click',()=>closeMenu());shade.addEventListener('click',()=>closeMenu());
-menu.addEventListener('click',e=>{const level=e.target.closest('[data-menu-level]');if(level){drawMenu(level.dataset.menuLevel);document.getElementById('menuLinks').querySelector('button,a')?.focus();return;}const a=e.target.closest('a');if(a){closeMenu(false);if(a.hash===location.hash)render();}});
+menu.addEventListener('click',e=>{const level=e.target.closest('[data-menu-level]');if(level){drawMenu(level.dataset.menuLevel);menu.scrollTop=0;document.getElementById('menuLinks').querySelector('button,a')?.focus();return;}const a=e.target.closest('a');if(a){closeMenu(false);if(a.hash===location.hash)render();}});
 document.addEventListener('keydown',e=>{
  if(menu.hidden)return;
  if(e.key==='Escape'){e.preventDefault();closeMenu();return;}

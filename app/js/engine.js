@@ -299,7 +299,7 @@ async function estimerTrajetValhalla(departKey, arriveeKey) {
  const raw=fares.tarifs[d+'_'+a]||null;
  const bonanjo=city==='douala'&&/bonanjo/i.test(departure+' '+arrival);
  const dang=city==='ngaoundere'&&/\bdang\b/i.test(departure+' '+arrival);
- const off=raw&&(dang?(raw.moto||raw.taxi):raw.moto)?raw:null;
+ const off=raw&&((!bonanjo&&raw.moto)||(dang&&raw.taxi))?raw:null;
  return {off,osrm,valhalla,bonanjo,dang,csvStatus:fares.status};
 }
 // CSV directionnel : mêmes conventions que le simulateur classique.
@@ -313,7 +313,29 @@ export function isFareCSV(csv){
 }
 export function parseFares(csv,carte){const tarifs={};if(!csv)return tarifs;const lines=csv.replace(/^\uFEFF/,'').split(/\r?\n/),h=cells(lines.shift()||'').map(x=>x.toLowerCase());const idx=Object.fromEntries(['depart','arrivee','moto','taxi','typetrajet','sens'].map(k=>[k,h.indexOf(k)]));for(const line of lines){if(!line.trim())continue;const c=cells(line),get=k=>c[idx[k]]||'',d=normaliser(get('depart')),a=normaliser(get('arrivee')),num=k=>{const n=parseInt(get(k).replace(/\D/g,''),10);return n>0?n:null;},moto=num('moto'),taxi=num('taxi'),type=get('typetrajet').toLowerCase();let sens=get('sens').toLowerCase();if(!d||!a||!carte[d]||!carte[a]||(!moto&&!taxi))continue;if(!sens)sens=type==='allerretour'?'global':'aller';const fare={moto,taxi};if(type==='allerretour'&&sens==='global'){tarifs[d+'_'+a]=fare;tarifs[a+'_'+d]=fare;}else if(type==='allersimple'&&sens==='aller')tarifs[d+'_'+a]=fare;else if(type==='allersimple'&&sens==='retour')tarifs[a+'_'+d]=fare;}return tarifs;}
 const syncing=new Map();
-async function official(city,cfg,carte){const key='transprix_csv_'+city,stamp='transprix_csv_sync_at_'+city;let csv='';try{csv=cacheStore.getItem(key)||'';}catch{}if(!isFareCSV(csv))csv='';let status=csv?'cache':'unavailable';const url=cfg.urlCSV;if(url&&url!=='https://google.com'&&(!csv||Date.now()-Number(cacheStore.getItem(stamp)||0)>180000)){
+// Même source de secours Douala que le site classique.
+const URL_CSV_DOUALA_SECOURS='https://docs.google.com/spreadsheets/d/e/2PACX-1vSq9OEZUP1AT0zs08bc4G3Z4gmirf0g8tRq0WztCRCXsOfMf_tZTZI9qupwPm-8sPMDvGvHnTzGjaCo/pub?output=csv';
+async function official(city,cfg,carte){const key='transprix_csv_'+city,stamp='transprix_csv_sync_at_'+city;let csv='';try{csv=cacheStore.getItem(key)||'';}catch{}if(!isFareCSV(csv))csv='';let status=csv?'cache':'unavailable';const url=(cfg.urlCSV&&cfg.urlCSV!=='https://google.com')?cfg.urlCSV:(city==='douala'?URL_CSV_DOUALA_SECOURS:'');if(url&&url!=='https://google.com'&&(!csv||Date.now()-Number(cacheStore.getItem(stamp)||0)>180000)){
  if(!syncing.has(city))syncing.set(city,(async()=>{const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),10000);try{const r=await fetch(url,{cache:'no-store',signal:ctrl.signal});if(!r.ok)throw Error('CSV');const text=await r.text();if(!isFareCSV(text))throw Error('CSV');try{cacheStore.setItem(key,text);cacheStore.setItem(stamp,String(Date.now()));}catch{}return text;}catch{return null;}finally{clearTimeout(timer);}})().finally(()=>syncing.delete(city)));
  const fresh=await syncing.get(city);if(fresh){csv=fresh;status='online';}
  }return {tarifs:parseFares(csv,carte),status};}
+
+// Export du cache OSRM de la SPA : les clés incluent les coordonnées et le sens.
+export function exportOSRMCache(){
+ const rows=['Ville,Depart,Arrivee,Moto_FCFA,Taxi_FCFA,Distance_Km,Axes'];
+ const cell=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ try{
+  for(let i=0;i<localStorage.length;i++){
+   const key=localStorage.key(i);if(!key?.startsWith('["transprix-route-v3",'))continue;
+   try{
+    const [version,engine,city,depart,arrivee]=JSON.parse(key);
+    if(version!=='transprix-route-v3'||engine!=='OSRM')continue;
+    const data=JSON.parse(localStorage.getItem(key));if(!isUsableRouteCache(data,'OSRM'))continue;
+    rows.push([cityDef(city)?.name||city,depart,arrivee,data.moto,data.taxi,data.km,data.cheminTexte].map(cell).join(','));
+   }catch{}
+  }
+ }catch{return false;}
+ if(rows.length===1)return false;
+ const url=URL.createObjectURL(new Blob(['\uFEFF'+rows.join('\r\n')],{type:'text/csv;charset=utf-8;'}));
+ const a=document.createElement('a');a.href=url;a.download='cache_osrm_transprix.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);return true;
+}
