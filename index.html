@@ -10,7 +10,7 @@
 .tp-embedded .modal-backdrop{z-index:99999!important}
 </style>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <script>!function(){try{if(localStorage.getItem("transprix_langue")==="en")document.documentElement.classList.add("tp-lang-pending")}catch(e){}}();</script>
     <title>TransPrix Cameroun</title>
 <meta name="theme-color" content="#087e4b"> <link rel="manifest" href="manifest.json">
@@ -1178,6 +1178,22 @@ button:focus:not(:focus-visible){outline:none}
 @media(max-width:520px){header .tp-version-link{padding:5px;font-size:11px}header:has(.tp-version-link){gap:5px;flex-wrap:wrap}}
 </style>
 <script defer src="app/js/version-links.js"></script>
+<style>
+/* Accès à la nouvelle interface : ligne dédiée, sans déplacer les commandes. */
+.nav-actions-secondary > .tp-version-link{grid-column:1/-1;grid-row:2;justify-self:center;gap:8px;background:#eaf3fb;color:#174e79;border:1px solid #b9d2e7;border-radius:999px;padding:7px 16px;min-height:34px;font:700 13px/1.2 system-ui,sans-serif;box-shadow:none}
+.nav-actions-secondary > .hamburger-btn,.nav-actions-secondary > .nav-center-controls,.nav-actions-secondary > .nav-heart{grid-row:1}
+.nav-actions-secondary > .tp-version-link:hover{background:#d9eafa}
+.tp-embedded .nav-actions-secondary > .tp-version-link{display:none!important}
+</style>
+<style>#ouvrirCarteTrajetTP:disabled{opacity:.35;cursor:not-allowed}#ouvrirCarteTrajetTP:focus-visible{outline:3px solid #1769aa;outline-offset:3px}@media(min-width:980px){.container>#simulateurLieuxTP{grid-column:1}}</style>
+<style id="tp-device-compat">
+/* Zones sûres et repli pour les navigateurs sans unités de viewport dynamiques. */
+body{padding-left:max(15px,env(safe-area-inset-left,0px));padding-right:max(15px,env(safe-area-inset-right,0px));padding-bottom:max(15px,env(safe-area-inset-bottom,0px))}
+.side-drawer{height:100vh;max-height:100vh;padding-top:max(20px,env(safe-area-inset-top,0px));padding-bottom:max(28px,env(safe-area-inset-bottom,0px));padding-left:max(18px,env(safe-area-inset-left,0px))}
+@supports(height:100dvh){.side-drawer{height:100dvh;max-height:100dvh}}
+@media (pointer:coarse){input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px}}
+@media (max-width:620px){.modal-window{max-height:100vh;max-height:100dvh;padding-bottom:env(safe-area-inset-bottom,0px)}}
+</style>
 </head>
 <body>
 <!-- BARRE SUPÉRIEURE -->
@@ -1188,7 +1204,7 @@ button:focus:not(:focus-visible){outline:none}
   </div>
 </div>
 <div class="nav-actions-secondary" aria-label="Commandes du site">
-  <a class="tp-version-link" href="app/index.html#/home" data-tp-version="spa">Ouvrir la SPA</a>
+  <a class="tp-version-link" href="app/index.html#/home" data-tp-version="spa">Découvrir la nouvelle interface →</a>
   <button class="hamburger-btn" type="button" onclick="ouvrirMenu()" aria-label="Ouvrir le menu">☰</button>
   <div class="nav-center-controls">
     <button id="btnLangue" class="lang-toggle" type="button" onclick="basculerLangue()" aria-label="Passer en anglais">EN</button>
@@ -1242,7 +1258,7 @@ button:focus:not(:focus-visible){outline:none}
     <a href="#" class="drawer-link" id="memberDashboardLink" onclick="ouvrirModalCompte('dashboard');fermerMenu();return false;"><span class="drawer-icon">▦</span><span>Mon tableau de bord</span><span class="drawer-arrow">›</span></a>
     <a href="#" class="drawer-link" id="memberLogoutLink" onclick="deconnecterMembre();return false;"><span class="drawer-icon">↪</span><span>Se déconnecter</span></a>
   </div>
-  <a class="drawer-link" href="app/"><span class="drawer-icon">▦</span><span>Nouvelle interface</span><span class="drawer-arrow">›</span></a>
+  <a class="drawer-link" data-tp-version="spa" href="app/index.html#/home"><span class="drawer-icon">▦</span><span>Nouvelle interface</span><span class="drawer-arrow">›</span></a>
   <div class="drawer-section-title">TransPrix</div>
   <a href="#titreApp" class="drawer-link" onclick="fermerMenu()"><span class="drawer-icon">🚕</span><span>Simulateur de tarifs</span><span class="drawer-arrow">›</span></a>
   <a href="villes.html" class="drawer-link"><span class="drawer-icon">🗺️</span><span>Consulter les villes et leurs lieux</span><span class="drawer-arrow">›</span></a>
@@ -1330,7 +1346,7 @@ button:focus:not(:focus-visible){outline:none}
 </div>
 <div class="container">
     <h1 id="titreApp">🇨🇲 TransPrix Douala</h1>
-    <a class="tp-new-interface" href="app/" style="display:inline-block;font-size:.9rem;margin:0 0 12px;color:#145fa4">▦ Nouvelle interface</a>
+    <a class="tp-new-interface" data-tp-version="spa" href="app/index.html#/home" style="display:inline-block;font-size:.9rem;margin:0 0 12px;color:#145fa4">▦ Nouvelle interface</a>
     <div class="city-bar">
         <label for="selectVille">🏙️ Ville active :</label>
                 <select id="selectVille" onchange="changerVille()">
@@ -1348,6 +1364,7 @@ button:focus:not(:focus-visible){outline:none}
     </div>
     <div id="statutChargement">🔄 Initialisation...</div>
     <button id="btnPWAInstall" class="btn-pwa">📲 Installer l'application sur mon écran</button>
+    <div id="simulateurLieuxTP" style="position:relative;padding-right:50px">
     <label for="searchDepart">📍 Lieu de Départ :</label>
     <div class="search-container">
         <input type="text" id="searchDepart"
@@ -1367,6 +1384,8 @@ button:focus:not(:focus-visible){outline:none}
         <div id="optionsArrivee" class="options-list"></div>
     </div>
     <div class="fiche-actions"><button type="button" id="ficheArriveeBtn" class="fiche-action" disabled onclick="ouvrirFicheLieu('Arrivee')">↗ Voir la fiche de la destination</button></div>
+    <button type="button" id="ouvrirCarteTrajetTP" disabled title="Afficher le trajet dans la carte" aria-label="Afficher le trajet dans la carte" style="position:absolute;right:0;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;background:#bd3038;color:white;display:grid;place-items:center;padding:8px;border:0;cursor:pointer" aria-disabled="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 2a8 8 0 0 0-8 8c0 6 8 13 8 13s8-7 8-13a8 8 0 0 0-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg></button>
+    </div>
     <button onclick="calculerPrix()">Afficher les Tarifs</button>
     <div id="resultatBox" class="result-box">
         <div id="blocOfficiel" class="card-tarif card-officiel" style="display: none;">
@@ -1620,10 +1639,11 @@ button:focus:not(:focus-visible){outline:none}
             <div id="avertissementDoublonLieu" role="status" aria-live="polite"
                  style="display:none; margin:8px 0 12px; padding:10px 12px; border-radius:7px; font-size:12px; line-height:1.5; background:#fff7e8; border-left:4px solid #e67e22; color:#805000;"></div>
 
-<label for="mapsNouveauLieu">Lien d'une carte ou d'un lieu</label>
+<label for="mapsNouveauLieu">Lien de la carte *</label>
 <input type="url" id="mapsNouveauLieu"
        name="lien_carte"
-       placeholder="Google Maps, OpenStreetMap, Apple Plans, Waze, Mapcarta...">
+       placeholder="Google Maps, OpenStreetMap, Apple Plans, Waze, Mapcarta..."
+       required aria-required="true">
 
 <input type="hidden" id="sourceCarteNouveauLieu" name="source_carte">
 
@@ -1916,7 +1936,7 @@ function chargerScriptVille(ville) {
 const CLE_VILLE_ACTIVE_TP = "transprix_ville_active_v1";
 function lireVilleActiveTP() {
     try {
-        const memorisee = sessionStorage.getItem(CLE_VILLE_ACTIVE_TP) || localStorage.getItem(CLE_VILLE_ACTIVE_TP);
+        const memorisee = localStorage.getItem(CLE_VILLE_ACTIVE_TP) || sessionStorage.getItem(CLE_VILLE_ACTIVE_TP);
         return memorisee && /^[a-z]+$/.test(memorisee) && villeFichiers[memorisee] ? memorisee : "douala";
     } catch (e) { return "douala"; }
 }
@@ -3133,7 +3153,7 @@ async function analyserLienCarteLieu() {
         statut.style.color = "#c0392b";
         statut.textContent =
             "❌ Extraction non validée : " + erreur.message +
-            " Vérifiez le lien ou renseignez les informations manuellement.";
+            " Vérifiez le lien direct et réessayez. Le lien et sa résolution sont obligatoires.";
     } finally {
         analyseLienEnCours = false;
         boutonAnalyserLien.disabled = false;
@@ -3645,7 +3665,7 @@ function afficherInviteInstallation() {
     toastPWA.style.display = "flex";
 }
 window.addEventListener("beforeinstallprompt", (e) => {
-    e.preventDefault();
+    // Laisser le navigateur proposer son interface native d’installation.
     deferredPrompt = e;
     afficherInviteInstallation();
 });
@@ -3958,7 +3978,7 @@ const traductionsTP = {
     "Choisir une ville": "Choose a city",
     "Nom du lieu *": "Place name *",
     "Ville *": "City *",
-    "Lien d'une carte ou d'un lieu": "Map or place link",
+    "Lien de la carte *": "Map link *",
     "Informations complémentaires": "Additional information",
     "Repère, description du lieu...": "Landmark or place description...",
     "Le formulaire essaiera aussi de détecter automatiquement le lien après collage.": "The form will also try to detect the link automatically after you paste it.",
@@ -4035,7 +4055,7 @@ const traductionsTP = {
     "Source détectée : ": "Detected source: ",
     " — Les trois informations proviennent du même résultat de résolution.": " — All three details come from the same resolution result.",
     "❌ Extraction non validée : ": "❌ Extraction not validated: ",
-    " Vérifiez le lien ou renseignez les informations manuellement.": " Check the link or enter the information manually.",
+    " Vérifiez le lien direct et réessayez. Le lien et sa résolution sont obligatoires.": " Check the direct link and try again. The link and its resolution are required.",
     "Merci !": "Thank you!",
     "Erreur Réception Google :": "Google submission error:",
     "Erreur du compteur TransPrix :": "TransPrix counter error:",
@@ -4898,17 +4918,16 @@ try {
 
     const selectVille = document.getElementById("selectVille");
 
+    const villeTrajet = trajet && (trajet.departVille || trajet.arriveeVille);
+    const departTrajet = trajet && String(trajet.departNom || trajet.depart || "").trim();
+    const arriveeTrajet = trajet && String(trajet.arriveeNom || trajet.arrivee || "").trim();
     trajetEnAttente = Boolean(
         trajet &&
-        trajet.pret &&
-        trajet.departNom &&
-        trajet.arriveeNom &&
-        trajet.departVille &&
-        trajet.departVille === trajet.arriveeVille &&
+        villeTrajet &&
+        (departTrajet || arriveeTrajet) &&
+        (!trajet.departVille || !trajet.arriveeVille || trajet.departVille === trajet.arriveeVille) &&
         selectVille &&
-        [...selectVille.options].some(
-            option => option.value === trajet.departVille
-        )
+        [...selectVille.options].some(option => option.value === villeTrajet)
     );
 } catch (erreur) {
     console.error("Vérification du trajet en attente :", erreur);
@@ -4987,6 +5006,19 @@ if (modeMiseAJourTransPrix) {
         });
 }
 
+// Synchroniser la ville active lorsque l’autre interface change de ville dans un autre onglet.
+window.addEventListener("storage", event => {
+  if (event.key !== CLE_VILLE_ACTIVE_TP && event.key !== null) return;
+  let villePartagee = "";
+  try { villePartagee = localStorage.getItem(CLE_VILLE_ACTIVE_TP) || ""; } catch {}
+  if (!villePartagee || !villeFichiers[villePartagee] || villePartagee === villeActive) return;
+  if (typeof trajetEnAttente !== "undefined" && trajetEnAttente) return;
+  const select = document.getElementById("selectVille");
+  if (!select || ![...select.options].some(option => option.value === villePartagee)) return;
+  select.value = villePartagee;
+  void changerVille();
+});
+
     
     let numerosVisibles = false;
 let timerMasquageNumerosTP = null;
@@ -5035,21 +5067,33 @@ function basculerNumeros() {
         alert("Impossible de copier automatiquement. Numéro : " + numero);
     }
 }
-    // --- ANIMATION MENU COULISSANT & CARROUSEL ---
+    // --- MENU COULISSANT, FENÊTRES MODALES ET ACCESSIBILITÉ CLAVIER ---
+let focusRetourMenuTP = null;
+const focusRetourModalesTP = new Map();
+const selecteursFocusTP = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
 function ouvrirMenu() {
   const drawer = document.getElementById("sideDrawer");
+  if (!drawer) return;
+  focusRetourMenuTP = document.activeElement;
   drawer.classList.add("open");
   drawer.setAttribute("aria-hidden", "false");
   document.getElementById("menuOverlay").style.display = "block";
   document.body.style.overflow = "hidden";
+  requestAnimationFrame(() => drawer.querySelector(selecteursFocusTP)?.focus());
 }
 function fermerMenu() {
   const drawer = document.getElementById("sideDrawer");
   if (!drawer) return;
+  const etaitOuvert = drawer.classList.contains("open");
   drawer.classList.remove("open");
   drawer.setAttribute("aria-hidden", "true");
   document.getElementById("menuOverlay").style.display = "none";
-  document.body.style.overflow = "";
+  if (!document.querySelector(".modal-backdrop.is-open")) document.body.style.overflow = "";
+  if (etaitOuvert) {
+    const cible = focusRetourMenuTP && focusRetourMenuTP.isConnected ? focusRetourMenuTP : document.querySelector('.hamburger-btn');
+    focusRetourMenuTP = null;
+    cible?.focus({preventScroll:true});
+  }
 }
 function choisirVilleMenu(v) {
   document.getElementById("selectVille").value = v;
@@ -5060,8 +5104,10 @@ function choisirVilleMenu(v) {
 function ouvrirModal(id, section) {
   const modal = document.getElementById(id);
   if (!modal) return;
+  focusRetourModalesTP.set(id, document.activeElement);
   modal.classList.add("is-open");
   document.body.style.overflow = "hidden";
+  requestAnimationFrame(() => modal.querySelector(selecteursFocusTP)?.focus());
   if (id === "legalModal" && section) {
     const cible = section === "terms" ? "conditionsUtilisation" : section === "privacy" ? "politiqueConfidentialite" : "";
     if (cible) setTimeout(() => document.getElementById(cible)?.scrollIntoView({block:"start"}), 50);
@@ -5072,13 +5118,27 @@ function fermerModal(id) {
   const modal = document.getElementById(id);
   if (modal) modal.classList.remove("is-open");
   if (!document.querySelector(".modal-backdrop.is-open") && !document.getElementById("sideDrawer").classList.contains("open")) document.body.style.overflow = "";
+  const cible = focusRetourModalesTP.get(id);
+  focusRetourModalesTP.delete(id);
+  if (cible && cible.isConnected) cible.focus({preventScroll:true});
 }
 function fermerModalSiFond(event,id) { if (event.target.id === id) fermerModal(id); }
 document.addEventListener("keydown", event => {
+  const modalesOuvertes = [...document.querySelectorAll(".modal-backdrop.is-open")];
+  const modal = modalesOuvertes[modalesOuvertes.length - 1];
   if (event.key === "Escape") {
-    document.querySelectorAll(".modal-backdrop.is-open").forEach(modal => fermerModal(modal.id));
+    if (modal) { event.preventDefault(); fermerModal(modal.id); return; }
     fermerMenu();
+    return;
   }
+  if (event.key !== "Tab") return;
+  const zone = modal || (document.getElementById("sideDrawer")?.classList.contains("open") ? document.getElementById("sideDrawer") : null);
+  if (!zone) return;
+  const elements = [...zone.querySelectorAll(selecteursFocusTP)].filter(el => el.getClientRects().length && !el.closest('[hidden]'));
+  if (!elements.length) { event.preventDefault(); zone.querySelector('.modal-window')?.focus(); return; }
+  const premier = elements[0], dernier = elements[elements.length - 1];
+  if (event.shiftKey && (document.activeElement === premier || !zone.contains(document.activeElement))) { event.preventDefault(); dernier.focus(); }
+  else if (!event.shiftKey && (document.activeElement === dernier || !zone.contains(document.activeElement))) { event.preventDefault(); premier.focus(); }
 });
 
 // Espace membre TransPrix : l'authentification réelle est fournie par le module Firebase.
@@ -5212,18 +5272,24 @@ window.addEventListener("pageshow", () => {
     const select = document.getElementById("selectVille");
     if (!select) return;
     const memorisee = lireVilleActiveTP();
-    if ([...select.options].some(o => o.value === memorisee)) {
-        villeActive = memorisee;
+    if (![...select.options].some(o => o.value === memorisee)) return;
+    // Ne pas changer villeActive avant changerVille() : cette fonction doit
+    // détecter le changement pour vider les anciens lieux/résultats puis charger
+    // la nouvelle base, même lorsque sa configuration n'est pas encore en mémoire.
+    if (memorisee !== villeActive) {
         select.value = memorisee;
-        document.getElementById("titreApp").innerText = "🇨🇲 TransPrix " + select.selectedOptions[0].textContent;
-        if (memoireVilles[memorisee]) {
-            appliquerVilleDepuisMemoire(memorisee);
-            const cfg = villesConfig[memorisee];
-            const statut = document.getElementById("statutChargement");
-            if (cfg && statut && (!statut.textContent || statut.textContent.includes("Initialisation"))) {
-                statut.textContent = "🟢 " + cfg.nom + " : " + listeQuartiers.length + " lieux prêts";
-                statut.style.color = "#2ecc71";
-            }
+        void changerVille();
+        return;
+    }
+    select.value = memorisee;
+    document.getElementById("titreApp").innerText = "🇨🇲 TransPrix " + select.selectedOptions[0].textContent;
+    if (memoireVilles[memorisee]) {
+        appliquerVilleDepuisMemoire(memorisee);
+        const cfg = villesConfig[memorisee];
+        const statut = document.getElementById("statutChargement");
+        if (cfg && statut && (!statut.textContent || statut.textContent.includes("Initialisation"))) {
+            statut.textContent = "🟢 " + cfg.nom + " : " + listeQuartiers.length + " lieux prêts";
+            statut.style.color = "#2ecc71";
         }
     }
 });
@@ -5272,28 +5338,25 @@ setInterval(() => {
 (async function recupererTrajetDepuisVilles() {
   const CLE = "transprix_trajet_villes";
   let trajet;
+  let brutInitial;
 
   try {
-    const brut = localStorage.getItem(CLE);
-    if (!brut) return;
-    trajet = JSON.parse(brut);
+    brutInitial = localStorage.getItem(CLE);
+    if (!brutInitial) return;
+    trajet = JSON.parse(brutInitial);
   } catch (erreur) {
     console.error("Trajet TransPrix illisible :", erreur);
     return;
   }
 
-  if (!trajet || !trajet.pret) return;
+  if (!trajet || typeof trajet !== "object") return;
 
-  const ville = trajet.departVille;
-  const depart = trajet.departNom;
-  const arrivee = trajet.arriveeNom;
+  const ville = trajet.departVille || trajet.arriveeVille;
+  const depart = String(trajet.departNom || trajet.depart || "").trim();
+  const arrivee = String(trajet.arriveeNom || trajet.arrivee || "").trim();
 
-  if (
-    !ville ||
-    !depart ||
-    !arrivee ||
-    ville !== trajet.arriveeVille
-  ) return;
+  if (!ville || (!depart && !arrivee) ||
+      (trajet.departVille && trajet.arriveeVille && ville !== trajet.arriveeVille)) return;
 
   const selectVille = document.getElementById("selectVille");
   const champDepart = document.getElementById("searchDepart");
@@ -5312,25 +5375,30 @@ setInterval(() => {
     // Charger la bonne base de données avant de remplir les champs.
     await changerVille();
 
-    if (villeActive !== ville) return;
+    // changerVille() intercepte ses propres erreurs : vérifier explicitement
+    // que la base locale de la ville est réellement prête avant de consommer
+    // le transfert (sinon le trajet doit rester récupérable au prochain essai).
+    if (villeActive !== ville || !villesConfig[ville] || !memoireVilles[ville]) return;
 
     champDepart.value = depart;
     champArrivee.value = arrivee;
     actualiserBoutonsFicheTP();
 
-    // Petit signal visuel : les deux champs ont été récupérés.
-    [champDepart, champArrivee].forEach(champ => {
+    // Signaler uniquement les champs réellement récupérés, y compris un trajet partiel.
+    [champDepart, champArrivee].filter(champ => champ.value.trim()).forEach(champ => {
       champ.style.outline = "2px solid #27ae60";
       champ.style.backgroundColor = "#eafaf1";
-
-      setTimeout(() => {
-        champ.style.outline = "";
-        champ.style.backgroundColor = "";
-      }, 2500);
+      setTimeout(() => { champ.style.outline = ""; champ.style.backgroundColor = ""; }, 2500);
     });
 
-    // Le trajet n'est supprimé qu'après récupération réussie.
-    localStorage.removeItem(CLE);
+    // Ne jamais supprimer un transfert plus récent écrit pendant le chargement.
+    // On ne consomme que la version exacte que cette page vient de récupérer.
+    if (localStorage.getItem(CLE) === brutInitial) {
+      localStorage.removeItem(CLE);
+      trajetEnAttente = false;
+    } else {
+      trajetEnAttente = true;
+    }
 
   } catch (erreur) {
     console.error("Impossible de récupérer le trajet :", erreur);
@@ -5340,7 +5408,7 @@ setInterval(() => {
 </script>
     <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import { getAuth, signInAnonymously, sendSignInLinkToEmail, fetchSignInMethodsForEmail, isSignInWithEmailLink, signInWithEmailLink, EmailAuthProvider, linkWithCredential, signOut, onAuthStateChanged, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getAuth, signInAnonymously, sendSignInLinkToEmail, getAdditionalUserInfo, isSignInWithEmailLink, signInWithEmailLink, EmailAuthProvider, linkWithCredential, signOut, onAuthStateChanged, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import { getDatabase, ref, runTransaction, onValue, onDisconnect, set, get, update, push, remove } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
 
 const firebaseConfig = {
@@ -5356,6 +5424,10 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getDatabase(app);
+// Établir la persistance locale avant tout écouteur d’authentification.
+// Cela évite qu’un premier état transitoire soit traité avant la restauration
+// de la session partagée avec la SPA.
+await setPersistence(auth, browserLocalPersistence);
         const boutonLikeTP = document.getElementById("btnLikeTransPrix");
 const compteurLikeTP = document.getElementById("transPrixLikeCount");
 let arreterEcouteLikesTP = null;
@@ -5503,6 +5575,9 @@ async function arreterPresence() {
 }
 async function demarrerPresence(uid) {
     await arreterPresence();
+    // Un changement de compte peut survenir pendant le nettoyage asynchrone.
+    // Ne jamais démarrer la présence d'un UID qui n'est déjà plus actif.
+    if (!uid || auth.currentUser?.uid !== uid) return;
     const connectedRef = ref(db, ".info/connected");
     const rootPresenceRef = ref(db, "presence");
 
@@ -5522,6 +5597,7 @@ async function demarrerPresence(uid) {
     });
 
     presenceStop = onValue(connectedRef, async snapshot => {
+        if (auth.currentUser?.uid !== uid) return;
         presenceConnected = snapshot.val() === true;
         const generation = ++presenceGeneration;
 
@@ -5563,9 +5639,19 @@ async function compterVisiteUneFois() {
     try {
         const derniere = Number(localStorage.getItem(SESSION_VISIT_KEY) || 0);
         compter = !derniere || maintenant - derniere >= VISIT_GAP_MS;
-        if (compter) localStorage.setItem(SESSION_VISIT_KEY, String(maintenant));
     } catch (_) { compter = true; }
-    if (compter) await runTransaction(ref(db, "stats/totalVisits"), valeur => (Number(valeur) || 0) + 1);
+
+    if (compter) {
+        try {
+            await runTransaction(ref(db, "stats/totalVisits"), valeur => (Number(valeur) || 0) + 1);
+            try { localStorage.setItem(SESSION_VISIT_KEY, String(maintenant)); } catch (_) {}
+        } catch (erreur) {
+            // Une panne du compteur ne doit jamais empêcher la présence ni l'authentification.
+            console.error("Impossible d'incrémenter le total des visites :", erreur);
+        }
+    }
+
+    // L'écouteur doit être installé même si la transaction d'incrémentation échoue.
     onValue(ref(db, "stats/totalVisits"), snapshot => afficherNombre(totalVisitsEl, snapshot.val()), erreur => {
         console.error("Lecture du total des visites refusée ou indisponible :", erreur);
         if (totalVisitsEl) totalVisitsEl.textContent = "—";
@@ -5579,32 +5665,18 @@ async function attendreEtatAuth() {
 async function finaliserLienEmail() {
     if (!isSignInWithEmailLink(auth, window.location.href)) return false;
 
-    let email = localStorage.getItem(PENDING_EMAIL_KEY);
-    if (!email) email = window.prompt(traduireTexteTP("Confirmez votre adresse e-mail pour terminer la connexion :"));
-    if (!email) return true;
-
-    email = String(email).trim().toLowerCase();
-
-    const action = localStorage.getItem(PENDING_ACTION_KEY) || "login";
-    const pendingProfile = JSON.parse(localStorage.getItem(PENDING_PROFILE_KEY) || "null");
-
     try {
+        let email = localStorage.getItem(PENDING_EMAIL_KEY);
+        if (!email) email = window.prompt(traduireTexteTP("Confirmez votre adresse e-mail pour terminer la connexion :"));
+        if (!email) return true;
+
+        email = String(email).trim().toLowerCase();
+        const action = localStorage.getItem(PENDING_ACTION_KEY) || "login";
+        let pendingProfile = null;
+        try { pendingProfile = JSON.parse(localStorage.getItem(PENDING_PROFILE_KEY) || "null"); }
+        catch (erreurProfil) { console.warn("Profil d'inscription en attente illisible :", erreurProfil); }
+
         const userAvant = await attendreEtatAuth();
-        const methodes = await fetchSignInMethodsForEmail(auth, email);
-        const compteExiste = methodes.length > 0;
-
-        if (action === "login" && !compteExiste) {
-            const erreur = new Error("Compte introuvable");
-            erreur.code = "transprix/account-not-found";
-            throw erreur;
-        }
-
-        if (action === "register" && compteExiste) {
-            const erreur = new Error("Compte déjà existant");
-            erreur.code = "transprix/account-already-exists";
-            throw erreur;
-        }
-
         let resultat;
 
         if (action === "register") {
@@ -5621,6 +5693,15 @@ async function finaliserLienEmail() {
             }
 
             resultat = await signInWithEmailLink(auth, email, window.location.href);
+            // Firebase peut créer un compte lors d'une connexion par lien.
+            // Ne pas transformer une demande de connexion en inscription implicite.
+            if (getAdditionalUserInfo(resultat)?.isNewUser) {
+                try { await resultat.user.delete(); }
+                finally { if (auth.currentUser) await signOut(auth); }
+                const erreur = new Error("Compte introuvable");
+                erreur.code = "transprix/account-not-found";
+                throw erreur;
+            }
             if (userAvant?.isAnonymous && resultat.user && userAvant.uid !== resultat.user.uid) {
                 try {
                     await migrerLikeAnonymeVersCompte(userAvant.uid, resultat.user.uid);
@@ -5650,21 +5731,6 @@ async function finaliserLienEmail() {
 }
 async function envoyerLien(email, action, profil) {
     email = String(email || "").trim().toLowerCase();
-
-    const methodes = await fetchSignInMethodsForEmail(auth, email);
-    const compteExiste = methodes.length > 0;
-
-    if (action === "login" && !compteExiste) {
-        const erreur = new Error("Compte introuvable");
-        erreur.code = "transprix/account-not-found";
-        throw erreur;
-    }
-
-    if (action === "register" && compteExiste) {
-        const erreur = new Error("Compte déjà existant");
-        erreur.code = "transprix/account-already-exists";
-        throw erreur;
-    }
 
     await setPersistence(auth, browserLocalPersistence);
 
@@ -5696,7 +5762,6 @@ window.transPrixAuth = {
   messageErreur: afficherErreurCompte
 };
 
-await setPersistence(auth, browserLocalPersistence);
 await finaliserLienEmail();
 onAuthStateChanged(auth, async user => {
     try {
@@ -5728,29 +5793,36 @@ onAuthStateChanged(auth, async user => {
 
 <script>
 (function() {
-    function installerBoutonsEffacement() {
-        const champs = document.querySelectorAll(
-            'input:not([type="hidden"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="image"]), textarea, form select'
-        );
+    const selecteurChamps = [
+        'input:not([type="hidden"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="image"]):not([type="range"]):not([type="color"]):not([disabled]):not([readonly])',
+        'textarea:not([disabled]):not([readonly])',
+        'form select:not([disabled])'
+    ].join(',');
+
+    function installerBoutonsEffacement(racine) {
+        if (!racine) return;
+        const champs = [];
+        if (racine.nodeType === Node.ELEMENT_NODE && racine.matches(selecteurChamps)) {
+            champs.push(racine);
+        }
+        if (racine.querySelectorAll) {
+            champs.push(...racine.querySelectorAll(selecteurChamps));
+        }
 
         champs.forEach(function(champ) {
             if (champ.dataset.effacementInstalle === "oui") return;
-
-            // Ne pas modifier le sélecteur de ville principale.
             if (champ.id === "selectVille") return;
 
-            // Pour les listes, il faut une option vide.
+            // Pour les listes, il faut une option vide afin de permettre un vrai effacement.
             if (champ.tagName === "SELECT" &&
-                !Array.from(champ.options).some(option => option.value === "")) {
-                return;
-            }
-
-            champ.dataset.effacementInstalle = "oui";
+                !Array.from(champ.options).some(option => option.value === "")) return;
 
             const parent = champ.parentElement;
+            if (!parent || parent.tagName === "LABEL") return;
+
+            champ.dataset.effacementInstalle = "oui";
             const wrapper = document.createElement("div");
             wrapper.className = "champ-effacable";
-
             parent.insertBefore(wrapper, champ);
             wrapper.appendChild(champ);
 
@@ -5766,8 +5838,7 @@ onAuthStateChanged(auth, async user => {
                 const rempli = champ.tagName === "SELECT"
                     ? champ.value !== ""
                     : champ.value.length > 0;
-
-                bouton.classList.toggle("visible", rempli);
+                bouton.classList.toggle("visible", rempli && !champ.disabled && !champ.readOnly);
             }
 
             champ.addEventListener("input", actualiserBouton);
@@ -5778,24 +5849,18 @@ onAuthStateChanged(auth, async user => {
                 if (champ.id === "searchDepart") reinitialiserFicheLieu("Depart");
                 if (champ.id === "searchArrivee") reinitialiserFicheLieu("Arrivee");
 
-                champ.dispatchEvent(
-                    new Event("input", { bubbles: true })
-                );
-
-                champ.dispatchEvent(
-                    new Event("change", { bubbles: true })
-                );
+                champ.dispatchEvent(new Event("input", { bubbles: true }));
+                champ.dispatchEvent(new Event("change", { bubbles: true }));
 
                 if (champ.id === "searchDepart") {
                     const liste = document.getElementById("optionsDepart");
                     if (liste) liste.style.display = "none";
                 }
-
                 if (champ.id === "searchArrivee") {
                     const liste = document.getElementById("optionsArrivee");
                     if (liste) liste.style.display = "none";
-                }
 
+                }
                 champ.focus();
                 actualiserBouton();
             });
@@ -5804,13 +5869,24 @@ onAuthStateChanged(auth, async user => {
         });
     }
 
+    function demarrer() {
+        installerBoutonsEffacement(document);
+        // Les formulaires et champs créés plus tard (modales, résultats, etc.)
+        // reçoivent eux aussi leur bouton, sans réinstaller les champs existants.
+        const observateur = new MutationObserver(mutations => {
+            mutations.forEach(mutation => {
+                mutation.addedNodes.forEach(noeud => {
+                    if (noeud.nodeType === Node.ELEMENT_NODE) installerBoutonsEffacement(noeud);
+                });
+            });
+        });
+        if (document.body) observateur.observe(document.body, { childList: true, subtree: true });
+    }
+
     if (document.readyState === "loading") {
-        document.addEventListener(
-            "DOMContentLoaded",
-            installerBoutonsEffacement
-        );
+        document.addEventListener("DOMContentLoaded", demarrer, { once: true });
     } else {
-        installerBoutonsEffacement();
+        demarrer();
     }
 })();
 </script>    
@@ -5932,12 +6008,14 @@ onAuthStateChanged(auth, async user => {
   }
 
   input.addEventListener('input',()=>{
+    // Invalider immédiatement les recherches précédentes, même pendant le délai de saisie.
+    ++searchToken;
     clear.style.display=input.value?'grid':'none';
     clearTimeout(debounceTimer);
     debounceTimer=setTimeout(()=>runSearch(input.value),220);
   });
-  clear.addEventListener('click',()=>{input.value='';clear.style.display='none';panel.classList.remove('open');input.setAttribute('aria-expanded','false');input.focus();});
-  document.addEventListener('click',event=>{if(!event.target.closest('#globalSearchRegion')){panel.classList.remove('open');input.setAttribute('aria-expanded','false');}});
+  clear.addEventListener('click',()=>{++searchToken;clearTimeout(debounceTimer);input.value='';clear.style.display='none';panel.classList.remove('open');input.setAttribute('aria-expanded','false');input.focus();});
+  document.addEventListener('click',event=>{if(!event.target.closest('#globalSearchRegion')){++searchToken;clearTimeout(debounceTimer);panel.classList.remove('open');input.setAttribute('aria-expanded','false');}});
   panel.addEventListener('click',async event=>{
     const button=event.target.closest('.global-search-item');if(!button)return;
     const city=button.dataset.city;const kind=button.dataset.kind;
@@ -5953,6 +6031,9 @@ onAuthStateChanged(auth, async user => {
     panel.classList.remove('open');
     const select=document.getElementById('selectVille');
     if(select&&select.value!==city){select.value=city;await changerVille();}
+    if(!select||villeActive!==city||!villesConfig[city]||!memoireVilles[city]){
+      panel.classList.add('open');panel.innerHTML='<div class="global-search-status">'+(langueActive==='en'?'City data could not be loaded. Please retry.':'Les données de la ville ne sont pas chargées. Réessayez.')+'</div>';return;
+    }
     const departActuel=document.getElementById('searchDepart');
     const arriveeActuelle=document.getElementById('searchArrivee');
     if(departActuel.value && arriveeActuelle.value){
@@ -5975,8 +6056,34 @@ onAuthStateChanged(auth, async user => {
 })();
 </script>
 
-<script src="app/js/bridge.js"></script>
-<script src="app/js/transition.js"></script>
-  <script src="pwa-update.js"></script>
+
+<script>
+(function(){
+ const b=document.getElementById('ouvrirCarteTrajetTP'),d=document.getElementById('searchDepart'),a=document.getElementById('searchArrivee'),c=document.getElementById('selectVille');
+ function place(field){
+  const name=trouverLieuBasePourFicheTP(field===d?'Depart':'Arrivee');
+  const point=name&&getLieuxActifs(villeActive)[normaliser(name)];
+  if(!point||point.lat==null||point.lon==null||String(point.lat).trim()===''||String(point.lon).trim()===''||!Number.isFinite(Number(point.lat))||!Number.isFinite(Number(point.lon))||Math.abs(Number(point.lat))>90||Math.abs(Number(point.lon))>180)return null;
+  return {name,lat:Number(point.lat),lon:Number(point.lon),category:point.category||'',subcategory:point.subcategory||''};
+ }
+ function update(){
+  const p=place(d),q=place(a),ok=!!(p&&q&&c.value===villeActive&&normaliser(p.name)!==normaliser(q.name));
+  b.disabled=!ok;b.setAttribute('aria-disabled',String(!ok));
+  const en=langueActive==='en';b.title=en?'Show journey on map':'Afficher le trajet sur la carte';b.setAttribute('aria-label',b.title);
+ }
+ ['input','change'].forEach(ev=>document.getElementById('simulateurLieuxTP').addEventListener(ev,update));
+ c.addEventListener('change',update);document.addEventListener('click',()=>setTimeout(update,0));
+ b.addEventListener('click',()=>{
+  update();if(b.disabled)return;
+  const departure=place(d),arrival=place(a);
+  // Le transfert explicite est prioritaire sur un ancien brouillon de la SPA.
+  const handoff={version:2,city:c.value,depart:departure.name,arrivee:arrival.name,departure,arrival,updatedAt:Date.now()};
+  try{localStorage.setItem('transprix_map_handoff_v1',JSON.stringify(handoff));}catch{
+   alert(langueActive==='en'?'Unable to transfer the journey: browser storage is unavailable.':'Transfert impossible : le stockage du navigateur est indisponible.');return;
+  }
+  location.href='app/index.html#/map';
+ });update();
+})();
+</script>
 </body>
 </html>

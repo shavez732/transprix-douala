@@ -1,4 +1,6 @@
-const CACHE_NAME = 'transprix-douala-v114';
+// Cache Storage est partagé par origine : isoler chaque déploiement par scope.
+const CACHE_PREFIX = 'transprix-douala-' + encodeURIComponent(new URL(self.registration.scope).pathname) + '-';
+const CACHE_NAME = CACHE_PREFIX + 'v181';
 
 // Ces ressources conditionnent l'ouverture et les fonctions principales des deux interfaces.
 // Une nouvelle version ne doit pas s'activer si l'une d'elles manque : l'ancienne
@@ -6,22 +8,20 @@ const CACHE_NAME = 'transprix-douala-v114';
 const CORE_ASSETS = [
   'index.html',
   'launch.html',
+  'manifest.json',
   'villes.html',
   'app/index.html',
   'app/css/app.css',
   'app/js/main.js',
-  'app/js/account.js',
-  'app/js/bridge.js',
-  'app/js/contributions.js',
   'app/js/data.js',
+  'app/js/account.js',
+  'app/js/contributions.js',
   'app/js/engine.js',
   'app/js/help.js',
   'app/js/i18n.js',
   'app/js/legal.js',
   'app/js/map.js',
-  'app/js/transition.js',
   'app/js/version-links.js',
-  'pwa-update.js',
   'sw.js',
   'douala.js',
   'yaounde.js',
@@ -62,6 +62,13 @@ const ASSETS = [
   'images/ngaoundere.jpg',
   'images/maroua.jpg',
   'cameroon-regions.png'
+];
+
+// Leaflet est nécessaire à la carte ; conserver aussi ses deux ressources CDN
+// après une première installation en ligne. Les tuiles restent fournies par OSM.
+const LEAFLET_ASSETS = [
+  'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js',
+  'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'
 ];
 
 const APP_SCOPE = new URL('./', self.location.href).pathname;
@@ -110,6 +117,14 @@ self.addEventListener('install', (event) => {
       await runPool(CORE_ASSETS, true);
       // Les ressources de confort restent en best-effort.
       await runPool(ASSETS.filter(asset => !CORE_ASSETS.includes(asset)), false);
+      // Une panne du CDN ne doit pas empêcher la mise à jour du reste du site.
+      await Promise.all(LEAFLET_ASSETS.map(async url => {
+        try {
+          const response = await fetch(new Request(url, {mode:'cors', cache:'reload'}));
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          await cache.put(url, response);
+        } catch (error) { console.warn('Leaflet non disponible hors ligne :', url, error); }
+      }));
     } catch (error) {
       // Ne jamais activer un cache incomplet : l'ancienne version reste utilisable.
       try { await caches.delete(CACHE_NAME); } catch (cleanupError) {
@@ -127,7 +142,7 @@ self.addEventListener('activate', (event) => {
     try {
       const keys = await caches.keys();
       await Promise.all(keys.filter(key =>
-        key.startsWith('transprix-douala-') && key !== CACHE_NAME
+        key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME
       ).map(key => caches.delete(key)));
     } catch (error) { console.warn('Nettoyage du cache impossible :', error); }
     await self.clients.claim();
@@ -158,28 +173,46 @@ self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
+  if (LEAFLET_ASSETS.includes(url.href)) {
+    event.respondWith((async () => {
+      const cached = await readCached(request);
+      if (cached) return cached;
+      const response = await fetch(request);
+      if (response.ok) await storeCached(request, response);
+      return response;
+    })());
+    return;
+  }
   if (url.origin !== self.location.origin || !url.pathname.startsWith(APP_SCOPE)) return;
 
   if (request.mode === 'navigate') {
+    // Comparer les chemins relatifs au scope : le dépôt peut lui-même être
+    // hébergé dans un répertoire nommé « app ». Ne pas servir l'accueil pour
+    // une page inconnue, ni enregistrer une réponse quelconque comme index.
+    const scope = new URL(self.registration.scope);
+    const relativePath = url.pathname.slice(scope.pathname.length);
+    const pages = {
+      '': 'index.html',
+      'index.html': 'index.html',
+      'launch.html': 'launch.html',
+      'app/': 'app/index.html',
+      'app/index.html': 'app/index.html',
+      'villes.html': 'villes.html'
+    };
+    const page = Object.prototype.hasOwnProperty.call(pages, relativePath) ? pages[relativePath] : null;
+    if (!page) return;
     event.respondWith((async () => {
-      const cached = await readCached(request, { ignoreSearch: true });
+      const canonical = new URL(page, scope);
+      const cached = await readCached(canonical);
       if (cached) return cached;
       try {
         const response = await fetch(request);
-        if (response && response.ok) {
-          await storeCached(request, response);
-          if (url.pathname.endsWith('/')) {
-            const pageName = url.pathname.includes('/app/') ? 'app/index.html' : 'index.html';
-            await storeCached(new URL(pageName, self.registration.scope), response);
-          }
+        if (response && response.ok && !response.redirected) {
+          await storeCached(canonical, response);
         }
         return response;
       } catch (error) {
-        const isApp = url.pathname.includes('/app/');
-        const fallbackUrl = new URL(isApp ? 'app/index.html' : 'index.html', self.registration.scope);
-        // Une navigation SPA ne doit pas basculer vers le site classique hors ligne.
-        const fallback = await readCached(fallbackUrl);
-        return fallback || new Response('TransPrix : page indisponible hors connexion.', {
+        return new Response('TransPrix : page indisponible hors connexion.', {
           status: 503, headers: {'Content-Type':'text/plain; charset=utf-8'}
         });
       }
