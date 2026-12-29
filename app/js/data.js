@@ -46,7 +46,7 @@ export async function loadCity(def){
     // dans la rubrique lieux et ses catégories sont exposées à l'explorateur.
     // Cela évite d'ajouter silencieusement des clés de config que le classique
     // ne présente pas, et conserve sa déduplication par nom normalisé.
-    const response=await fetch("../"+def.file,{cache:"force-cache"});
+    const response=await fetch("../"+def.file,{cache:"no-cache"});
     if(!response.ok)throw new Error(tr("Lecture impossible : ","Unable to read: ")+def.file);
     const parsed=parseCityFile(await response.text(),cfg);
     const places=parsed.filter(p=>Number.isFinite(p.lat)&&Number.isFinite(p.lon)&&
