@@ -508,3 +508,10 @@ html.spa-menu-open .spa-menu-shade{touch-action:none;overscroll-behavior:none}
 .trip-preview{max-height:85vh;max-height:85dvh}
 @media (pointer:coarse){.view input:not([type=checkbox]):not([type=radio]),.view select,.view textarea,.trip-preview input,.top-search input{font-size:16px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Suggestions de la carte : liste défilante, utilisable au clavier. */
+#mapResults{max-height: min(48vh, 420px); overflow-y:auto; overscroll-behavior:contain;}
+#mapResults .map-result:focus-visible{outline:2px solid var(--blue);outline-offset:2px;}
+
+/* Le panneau est piloté par l’explorateur ; les règles flex/grid ne doivent pas annuler hidden. */
+.city-filter-panel[hidden]{display:none!important}
