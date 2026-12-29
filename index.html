@@ -311,22 +311,27 @@
 .champ-effacable > select {
     width: 100%;
     box-sizing: border-box;
-    padding-right: 42px !important;
+    /* Aucun espace réservé à la croix tant que le champ est vide. */
+}
+.champ-effacable:has(> .btn-effacer-champ.visible) > input,
+.champ-effacable:has(> .btn-effacer-champ.visible) > textarea,
+.champ-effacable:has(> .btn-effacer-champ.visible) > select {
+    padding-right: 40px !important;
 }
 
 .champ-effacable > .btn-effacer-champ {
     position: absolute;
     top: 50%;
-    right: 7px;
+    right: 4px;
     transform: translateY(-50%);
-    width: 27px;
-    height: 27px;
-    min-width: 27px;
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
     padding: 0;
     margin: 0;
-    border: 1px solid #d9dee3;
+    border: 0;
     border-radius: 50%;
-    background: #f1f3f5;
+    background: transparent;
     color: #526273;
     font-size: 18px;
     font-weight: 600;
@@ -337,14 +342,23 @@
     cursor: pointer;
     z-index: 5;
 }
+.champ-effacable:has(> textarea) > .btn-effacer-champ {
+    top: 6px;
+    transform: none;
+}
+
+.champ-effacable > input[type="search"]::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+}
 
 .champ-effacable > .btn-effacer-champ.visible {
     display: flex;
 }
 
 .champ-effacable > .btn-effacer-champ:hover {
-    background: #e2e7eb;
-    color: #c0392b;
+    background: #eef3f7;
+    color: #526273;
 }
        
 
@@ -1198,6 +1212,98 @@ body{padding-left:max(15px,env(safe-area-inset-left,0px));padding-right:max(15px
 @media (pointer:coarse){input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px}}
 @media (max-width:620px){.modal-window{max-height:100vh;max-height:100dvh;padding-bottom:env(safe-area-inset-bottom,0px)}}
 </style>
+
+<style id="tp-restauration-visuelle-simulateur">
+/* Largeur du simulateur : les champs utilisent toute la largeur disponible. */
+.container > #simulateurLieuxTP {
+  position:relative;
+  min-width:0;
+  width:100%;
+  box-sizing:border-box;
+  padding:0;
+}
+#simulateurLieuxTP .search-container {
+  width:100%;
+  box-sizing:border-box;
+}
+#simulateurLieuxTP .search-container > input {
+  width:100%;
+  box-sizing:border-box;
+}
+#simulateurLieuxTP .fiche-actions {
+  flex-wrap:wrap;
+}
+#ouvrirCarteTrajetTP {
+  position:absolute;
+  right:0;
+  bottom:0;
+  top:auto;
+  transform:none;
+  width:42px;
+  height:42px;
+  min-width:42px;
+  min-height:42px;
+  margin:0;
+  padding:8px;
+  border:0;
+  border-radius:50%;
+  background:#bd3038;
+  color:white;
+  display:grid;
+  place-items:center;
+  box-sizing:border-box;
+  cursor:pointer;
+  z-index:2;
+}
+#ouvrirCarteTrajetTP:disabled {opacity:.35;cursor:not-allowed}
+#ouvrirCarteTrajetTP:focus-visible {outline:3px solid #1769aa;outline-offset:3px}
+@media(min-width:980px) {
+  .container > #simulateurLieuxTP {grid-column:1}
+}
+/* Recherche générale : champ sans masque ni espace réservé à une croix vide. */
+#globalSearchRegion .nav-search-shell {position:relative;box-sizing:border-box;gap:9px;overflow:visible;}
+#globalSearchRegion #globalSearch {
+  appearance:none;-webkit-appearance:none;display:block;flex:1 1 auto;
+  width:100%;min-width:0;height:auto;margin:0;padding:9px 0;
+  border:0;border-radius:0;outline:none;background:transparent;box-shadow:none;
+  color:#263d52;opacity:1;mask:none;-webkit-mask:none;
+}
+#globalSearchRegion #globalSearch::placeholder {color:#8292a1;opacity:1;}
+#globalSearchRegion #globalSearchClear {
+  display:none;position:static;transform:none;flex:0 0 27px;
+  width:27px;height:27px;min-width:27px;padding:0;margin:0;
+  border:1px solid #d9dee3;border-radius:50%;background:#f1f3f5;color:#526273;
+  font-size:18px;font-weight:600;line-height:1;align-items:center;justify-content:center;
+}
+#globalSearchRegion #globalSearchClear svg {display:block;width:12px;height:12px;}
+</style>
+
+<style id="tp-ajustement-visuel-final">
+/* Même largeur extérieure que le modèle : marges mobiles de 8 px. */
+@media(max-width:620px){body{padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px));}}
+#simulateurLieuxTP .fiche-actions:has(#ouvrirCarteTrajetTP){align-items:center;justify-content:space-between;gap:6px;margin:3px 0 6px;}
+#ouvrirCarteTrajetTP{position:static;flex:0 0 30px;width:30px;height:30px;min-width:30px;min-height:30px;padding:5px;margin:0 0 0 auto;transform:none;align-self:center;}
+#ouvrirCarteTrajetTP svg{width:18px;height:18px;display:block;}
+</style>
+<style id="tp-recherche-champ-standard">
+/* Recherche : reprendre l'enveloppe visuelle d'origine, sans double champ. */
+#globalSearchRegion .nav-search-shell{display:flex;align-items:center;gap:9px;min-height:42px;padding:0 13px;border:1px solid #dce5ed;border-radius:24px;background:#fff;box-shadow:0 2px 8px rgba(23,63,98,.055)}
+#globalSearchRegion .nav-search-shell:focus-within{border-color:#4d83aa;box-shadow:0 0 0 3px rgba(45,112,160,.10)}
+#globalSearchRegion #globalSearch{appearance:none;-webkit-appearance:none;flex:1 1 0;display:block;width:100%;min-width:0;margin:0;padding:9px 0;border:0;border-radius:0;outline:none;background:transparent;color:#263d52;font:inherit;font-size:13px;box-shadow:none;opacity:1;mask:none;-webkit-mask:none}
+#globalSearchRegion #globalSearch::placeholder{color:#8292a1;opacity:1}
+#globalSearchRegion #globalSearchClear{display:none;flex:0 0 27px;width:27px;height:27px;min-width:27px;margin:0;padding:0;border:1px solid #d9dee3;border-radius:50%;background:#f1f3f5;color:#526273;font-size:18px;font-weight:600;line-height:1;align-items:center;justify-content:center}
+#globalSearchRegion #globalSearchClear.visible{display:flex}
+@media(min-width:760px){#globalSearchRegion .nav-search-shell{min-height:44px;padding:0 16px}#globalSearchRegion #globalSearch{font-size:14px}}
+@media(pointer:coarse){#globalSearchRegion #globalSearch{font-size:16px}}
+</style>
+<style id="tp-global-search-clear-fix">
+/* La recherche générale possède son propre bouton : ne pas lui ajouter celui des formulaires. */
+#globalSearchRegion #globalSearchClear {display:none!important; position:static!important; transform:none!important; flex:0 0 28px!important; width:28px!important; min-width:28px!important; height:28px!important; margin:0!important; padding:0!important; border:0!important; border-radius:50%!important; background:transparent!important; color:#526273!important; align-items:center!important; justify-content:center!important; cursor:pointer;}
+#globalSearchRegion #globalSearchClear.visible {display:flex!important;}
+#globalSearchRegion #globalSearchClear svg {display:block!important; width:12px!important; height:12px!important; pointer-events:none;}
+#globalSearchRegion #globalSearch {appearance:none!important; -webkit-appearance:none!important;}
+#globalSearchRegion #globalSearch::-webkit-search-cancel-button {display:none!important; -webkit-appearance:none!important;}
+</style>
 </head>
 <body>
 <!-- BARRE SUPÉRIEURE -->
@@ -1224,8 +1330,8 @@ body{padding-left:max(15px,env(safe-area-inset-left,0px));padding-right:max(15px
 <div class="nav-search" id="globalSearchRegion">
   <div class="nav-search-shell">
     <span class="nav-search-icon" aria-hidden="true">⌕</span>
-    <input id="globalSearch" type="search" autocomplete="off" spellcheck="false" placeholder="Rechercher un lieu, une ville, une catégorie…" aria-label="Recherche générale TransPrix" aria-controls="globalSearchResults" aria-expanded="false">
-    <button type="button" id="globalSearchClear" aria-label="Effacer la recherche">×</button>
+    <input id="globalSearch" type="text" autocomplete="off" spellcheck="false" placeholder="Rechercher un lieu, une ville, une catégorie…" aria-label="Recherche générale TransPrix" aria-controls="globalSearchResults" aria-expanded="false">
+    <button type="button" id="globalSearchClear" aria-label="Effacer la recherche"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
   </div>
   <div id="globalSearchResults" class="global-search-results" role="listbox" aria-label="Résultats de recherche"></div>
 </div>
@@ -1350,7 +1456,7 @@ body{padding-left:max(15px,env(safe-area-inset-left,0px));padding-right:max(15px
 </div>
 <div class="container">
     <h1 id="titreApp">🇨🇲 TransPrix Douala</h1>
-    <a class="tp-new-interface" data-tp-version="spa" href="app/index.html#/home" style="display:inline-block;font-size:.9rem;margin:0 0 12px;color:#145fa4">▦ Nouvelle interface</a>
+
     <div class="city-bar">
         <label for="selectVille">🏙️ Ville active :</label>
                 <select id="selectVille" onchange="changerVille()">
@@ -1368,7 +1474,7 @@ body{padding-left:max(15px,env(safe-area-inset-left,0px));padding-right:max(15px
     </div>
     <div id="statutChargement">🔄 Initialisation...</div>
     <button id="btnPWAInstall" class="btn-pwa">📲 Installer l'application sur mon écran</button>
-    <div id="simulateurLieuxTP" style="position:relative;padding-right:50px">
+    <div id="simulateurLieuxTP">
     <label for="searchDepart">📍 Lieu de Départ :</label>
     <div class="search-container">
         <input type="text" id="searchDepart"
@@ -1387,8 +1493,8 @@ body{padding-left:max(15px,env(safe-area-inset-left,0px));padding-right:max(15px
     autocomplete="off">
         <div id="optionsArrivee" class="options-list"></div>
     </div>
-    <div class="fiche-actions"><button type="button" id="ficheArriveeBtn" class="fiche-action" disabled onclick="ouvrirFicheLieu('Arrivee')">↗ Voir la fiche de la destination</button></div>
-    <button type="button" id="ouvrirCarteTrajetTP" disabled title="Afficher le trajet dans la carte" aria-label="Afficher le trajet dans la carte" style="position:absolute;right:0;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;background:#bd3038;color:white;display:grid;place-items:center;padding:8px;border:0;cursor:pointer" aria-disabled="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 2a8 8 0 0 0-8 8c0 6 8 13 8 13s8-7 8-13a8 8 0 0 0-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg></button>
+    <div class="fiche-actions"><button type="button" id="ficheArriveeBtn" class="fiche-action" disabled onclick="ouvrirFicheLieu('Arrivee')">↗ Voir la fiche de la destination</button><button type="button" id="ouvrirCarteTrajetTP" disabled title="Afficher le trajet dans la carte" aria-label="Afficher le trajet dans la carte"  aria-disabled="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 2a8 8 0 0 0-8 8c0 6 8 13 8 13s8-7 8-13a8 8 0 0 0-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg></button></div>
+
     </div>
     <button onclick="calculerPrix()">Afficher les Tarifs</button>
     <div id="resultatBox" class="result-box">
@@ -5551,6 +5657,28 @@ let currentPresenceRef = null;
 let presenceConnected = false;
 let presenceGeneration = 0;
 let firstAuthResolved = false;
+// Les anciennes connexions sans signal récent ne sont plus comptées.
+const PRESENCE_TTL_MS = 90000;
+const PRESENCE_HEARTBEAT_MS = 30000;
+let presenceHeartbeat = null, presenceRefresh = null, presenceOffsetStop = null;
+let presenceServerOffset = 0, dernierSnapshotPresence = null;
+function afficherPresenceRecente() {
+    if (!presenceConnected || dernierSnapshotPresence === null) return;
+    const maintenant = Date.now() + presenceServerOffset;
+    const actifs = Object.values(dernierSnapshotPresence).filter(connexions =>
+        connexions && typeof connexions === "object" && Object.values(connexions).some(c =>
+            c && typeof c.lastSeen === "number" && maintenant - c.lastSeen < PRESENCE_TTL_MS && maintenant - c.lastSeen >= -5000
+        )
+    ).length;
+    afficherNombre(onlineCountEl, actifs);
+}
+function arreterMinuteriesPresence() {
+    if (presenceHeartbeat) clearInterval(presenceHeartbeat);
+    if (presenceRefresh) clearInterval(presenceRefresh);
+    if (presenceOffsetStop) presenceOffsetStop();
+    presenceHeartbeat = presenceRefresh = presenceOffsetStop = null;
+    dernierSnapshotPresence = null;
+}
 
 function afficherNombre(element, value) {
     if (element) element.textContent = Number(value || 0).toLocaleString("fr-FR");
@@ -5599,6 +5727,7 @@ async function enregistrerProfil(uid, donnees) {
 }
 async function arreterPresence() {
     presenceGeneration++;
+    arreterMinuteriesPresence();
     presenceConnected = false;
     if (presenceStop) { presenceStop(); presenceStop = null; }
     if (presenceListenerStop) { presenceListenerStop(); presenceListenerStop = null; }
@@ -5621,21 +5750,24 @@ async function demarrerPresence(uid) {
             if (onlineCountEl) onlineCountEl.textContent = "—";
             return;
         }
-        const visiteurs = snapshot.val() || {};
-        const actifs = Object.values(visiteurs).filter(connexions =>
-            connexions && typeof connexions === "object" && Object.keys(connexions).length > 0
-        ).length;
-        afficherNombre(onlineCountEl, actifs);
+        dernierSnapshotPresence = snapshot.val() || {};
+        afficherPresenceRecente();
     }, erreur => {
         console.error("Lecture des visiteurs en ligne refusée ou indisponible :", erreur);
         if (onlineCountEl) onlineCountEl.textContent = "—";
     });
 
+    presenceOffsetStop = onValue(ref(db, ".info/serverTimeOffset"), snapshot => {
+        presenceServerOffset = Number(snapshot.val()) || 0;
+        afficherPresenceRecente();
+    });
+    presenceRefresh = setInterval(afficherPresenceRecente, 5000);
     presenceStop = onValue(connectedRef, async snapshot => {
         if (auth.currentUser?.uid !== uid) return;
         presenceConnected = snapshot.val() === true;
         const generation = ++presenceGeneration;
 
+        if (presenceHeartbeat) { clearInterval(presenceHeartbeat); presenceHeartbeat = null; }
         if (!presenceConnected) {
             currentPresenceRef = null;
             if (onlineCountEl) onlineCountEl.textContent = "—";
@@ -5649,13 +5781,18 @@ async function demarrerPresence(uid) {
             await onDisconnect(connectionRef).remove();
             if (generation !== presenceGeneration || !presenceConnected) return;
 
-            await set(connectionRef, {connectedAt:Date.now()});
+            await set(connectionRef, {connectedAt:Date.now() + presenceServerOffset, lastSeen:Date.now() + presenceServerOffset});
             if (generation !== presenceGeneration || !presenceConnected) {
                 try { await remove(connectionRef); } catch (_) {}
                 return;
             }
 
             currentPresenceRef = connectionRef;
+            presenceHeartbeat = setInterval(() => {
+                if (!presenceConnected || generation !== presenceGeneration || auth.currentUser?.uid !== uid) return;
+                update(connectionRef, {lastSeen:Date.now() + presenceServerOffset}).catch(erreur =>
+                    console.warn("Signal de présence refusé ou indisponible :", erreur));
+            }, PRESENCE_HEARTBEAT_MS);
         } catch (erreur) {
             if (generation === presenceGeneration) {
                 console.error("Impossible d'enregistrer la présence TransPrix :", erreur);
@@ -5846,7 +5983,7 @@ onAuthStateChanged(auth, async user => {
 
         champs.forEach(function(champ) {
             if (champ.dataset.effacementInstalle === "oui") return;
-            if (champ.id === "selectVille") return;
+            if (champ.id === "selectVille" || champ.id === "globalSearch") return;
 
             // Pour les listes, il faut une option vide afin de permettre un vrai effacement.
             if (champ.tagName === "SELECT" &&
@@ -5931,8 +6068,14 @@ onAuthStateChanged(auth, async user => {
 (() => {
   const input = document.getElementById("globalSearch");
   const panel = document.getElementById("globalSearchResults");
+  if (!input || !panel) return;
   const clear = document.getElementById("globalSearchClear");
-  if (!input || !panel || !clear) return;
+  function updateClear() { if(clear) clear.classList.toggle('visible', input.value.length > 0); }
+  input.addEventListener('input', updateClear);
+  if(clear) clear.addEventListener('click', () => {
+    input.value = ''; input.dispatchEvent(new Event('input', {bubbles:true})); input.focus();
+  });
+  updateClear();
 
   const cityNames = {
     douala:"Douala", yaounde:"Yaoundé", bafoussam:"Bafoussam", garoua:"Garoua",
@@ -6045,11 +6188,9 @@ onAuthStateChanged(auth, async user => {
   input.addEventListener('input',()=>{
     // Invalider immédiatement les recherches précédentes, même pendant le délai de saisie.
     ++searchToken;
-    clear.style.display=input.value?'grid':'none';
     clearTimeout(debounceTimer);
     debounceTimer=setTimeout(()=>runSearch(input.value),220);
   });
-  clear.addEventListener('click',()=>{++searchToken;clearTimeout(debounceTimer);input.value='';clear.style.display='none';panel.classList.remove('open');input.setAttribute('aria-expanded','false');input.focus();});
   document.addEventListener('click',event=>{if(!event.target.closest('#globalSearchRegion')){++searchToken;clearTimeout(debounceTimer);panel.classList.remove('open');input.setAttribute('aria-expanded','false');}});
   panel.addEventListener('click',async event=>{
     const button=event.target.closest('.global-search-item');if(!button)return;
@@ -6084,7 +6225,7 @@ onAuthStateChanged(auth, async user => {
     const fiche=document.getElementById(target==='Depart'?'ficheDepartBtn':'ficheArriveeBtn');if(fiche)fiche.disabled=false;
     if(typeof actualiserBoutonsFicheTP==='function')actualiserBoutonsFicheTP();
     field.dispatchEvent(new Event('change',{bubbles:true}));
-    input.value='';clear.style.display='none';
+    input.value='';updateClear();
     if(typeof actualiserPanneauTrajet==='function')actualiserPanneauTrajet(true);
     if(typeof ouvrirPanneauTrajet==='function')ouvrirPanneauTrajet();
   });
