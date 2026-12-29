@@ -1063,7 +1063,52 @@ dismissPwaToast?.addEventListener("click",()=>{
 });
 refreshPwaInstallButton(false);
 if(isAppleMobile&&!isPwaInstalled())setTimeout(()=>refreshPwaInstallButton(true),900);
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("../sw.js",{updateViaCache:"none"}).then(()=>requestCacheVersion()).catch(err=>console.warn("Service Worker non enregistré",err)));navigator.serviceWorker.addEventListener("controllerchange",requestCacheVersion);}
+
+if ("serviceWorker" in navigator) {
+  let swRegistration = null;
+  let lastSwUpdateCheck = 0;
+
+  const checkSwUpdate = () => {
+    if (!swRegistration || navigator.onLine === false) return;
+
+    const now = Date.now();
+
+    // Éviter les vérifications répétées.
+    if (now - lastSwUpdateCheck < 60000) return;
+
+    lastSwUpdateCheck = now;
+
+    swRegistration.update().catch(error => {
+      console.warn("Vérification de mise à jour du Service Worker impossible", error);
+    });
+  };
+
+  window.addEventListener("load", () => {
+    navigator.serviceWorker
+      .register("../sw.js", { updateViaCache: "none" })
+      .then(registration => {
+        swRegistration = registration;
+        requestCacheVersion();
+      })
+      .catch(error => {
+        console.warn("Service Worker non enregistré", error);
+      });
+  });
+
+  // Vérifier à nouveau lorsque la connexion revient.
+  window.addEventListener("online", checkSwUpdate);
+
+  // Vérifier lorsqu'on revient sur l'application.
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) checkSwUpdate();
+  });
+
+  navigator.serviceWorker.addEventListener(
+    "controllerchange",
+    requestCacheVersion
+  );
+}
+
 if(!location.hash)location.replace(resumeView());else render();
 
 // État réseau discret : le navigateur signale le réseau, pas la disponibilité de chaque service distant.
