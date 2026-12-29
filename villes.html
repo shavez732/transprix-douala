@@ -678,6 +678,18 @@ footer {
 @media(max-width:520px){header .tp-version-link{padding:5px;font-size:11px}header:has(.tp-version-link){gap:5px;flex-wrap:wrap}}
 </style>
 <script defer src="app/js/version-links.js"></script>
+<style>
+.brand-home{display:flex;align-items:center;gap:7px;color:inherit;text-decoration:none}
+.brand-home img{width:30px;height:30px;object-fit:contain;flex:none}
+.brand-home:focus-visible{outline:2px solid white;outline-offset:3px}
+@media(max-width:480px){.brand-home{gap:4px}.brand-home img{width:23px;height:23px}}
+.field-search-sticky .ville-search-wrap{position:relative}
+.ville-search-wrap input{width:100%;box-sizing:border-box}
+.ville-search-wrap.has-value input{padding-right:36px}
+.ville-search-wrap input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.ville-search-clear{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:28px;height:28px;border:0;border-radius:50%;background:transparent;color:#526273;font-size:18px;cursor:pointer;display:none;align-items:center;justify-content:center}
+.ville-search-wrap.has-value .ville-search-clear{display:flex}
+</style>
 </head>
 
 <body>
@@ -697,10 +709,10 @@ footer {
       onclick="try{const precedente=new URL(document.referrer);if(precedente.origin===location.origin&&(precedente.pathname.endsWith('/index.html')||precedente.pathname.endsWith('/'))){history.back();return false;}}catch(e){}">⌂</a>
   </nav>
 
-  <div class="brand">
-    🇨🇲 TransPrix Cameroun
-    <small>Explorer les villes et les lieux</small>
-  </div>
+  <a class="brand brand-home" href="index.html" aria-label="Accueil TransPrix">
+    <img src="images/logo-transprix.png" alt="" width="30" height="30">
+    <span>TransPrix Cameroun<small>Explorer les villes et les lieux</small></span>
+  </a>
 
   <button id="btnLangueVilles" class="lang-toggle-villes"
     type="button" aria-label="Passer en anglais">EN</button>
@@ -757,8 +769,11 @@ footer {
 
 <div class="field field-search-sticky" id="searchSticky">
   <label for="searchInput">RECHERCHER UN LIEU OU UNE CATÉGORIE</label>
-  <input id="searchInput" type="search"
+  <div class="ville-search-wrap" id="villeSearchWrap">
+  <input id="searchInput" type="search" autocomplete="off"
     placeholder="Ex. : hôpital, école, marché, quartier…">
+  <button class="ville-search-clear" id="villeSearchClear" type="button" aria-label="Effacer la recherche">×</button>
+  </div>
 </div>
 
 <section class="trajet-panel is-collapsed" id="trajetPanel" aria-label="Préparation du trajet">
@@ -1590,6 +1605,7 @@ async function restaurerVue(vue) {
     await loadCity(vue.city,false);
 
     $("searchInput").value = vue.query || "";
+    actualiserEffacementRechercheVille();
 
     if (vue.view === "categories") {
       showCategories(false);
@@ -1748,6 +1764,13 @@ function parseCityFile(rawText,config) {
   }
 
   const classifications = config.classificationEntreprises || {};
+  // Index des classifications : une seule normalisation par nom, au lieu
+  // de parcourir toutes les classifications pour chaque lieu.
+  const classificationIndex = new Map();
+  for (const [name, value] of Object.entries(classifications)) {
+    const key = normalize(name);
+    if (!classificationIndex.has(key)) classificationIndex.set(key, value);
+  }
   const result = [];
   const seen = new Set();
 
@@ -1758,8 +1781,8 @@ function parseCityFile(rawText,config) {
       if (seen.has(key)) continue;
       seen.add(key);
 
-      const classified = Object.entries(classifications)
-        .find(([name]) => normalize(name) === key);
+      const classified = classificationIndex.has(key)
+        ? [null, classificationIndex.get(key)] : null;
 
       if (classified && classified[1] &&
           classified[1].categorie &&
@@ -1931,6 +1954,7 @@ async function loadCity(city,enregistrer = true) {
     state.allPlaces = cached.places;
     $("totalCount").textContent = cached.places.length.toLocaleString(langueVilles === "en" ? "en-US" : "fr-FR") + (langueVilles === "en" ? " places" : " lieux");
     $("searchInput").value = "";
+    actualiserEffacementRechercheVille();
     showCategories(false);
     if (enregistrer) enregistrerNavigation();
     return;
@@ -1946,6 +1970,8 @@ async function loadCity(city,enregistrer = true) {
   cityLoadPromises["data:" + city] = (async () => {
     try {
       const [config,rawText] = await Promise.all([loadCityScript(city),obtenirTexteVille(city)]);
+      // Laisser le navigateur afficher le chargement avant le traitement.
+      await new Promise(resolve => setTimeout(resolve, 0));
       const places = parseCityFile(rawText,config);
       const categories = buildCategories(places);
       cityParsedCache[city] = {places,categories};
@@ -1954,6 +1980,7 @@ async function loadCity(city,enregistrer = true) {
       state.allPlaces = places;
       $("totalCount").textContent = places.length.toLocaleString(langueVilles === "en" ? "en-US" : "fr-FR") + (langueVilles === "en" ? " places" : " lieux");
       $("searchInput").value = "";
+    actualiserEffacementRechercheVille();
       showCategories(false);
       if (enregistrer) enregistrerNavigation();
     } catch(error) {
@@ -2575,7 +2602,23 @@ $("citySelect").addEventListener("change",event => {
 });
 
 
-$("searchInput").addEventListener("input",searchPlaces);
+let villeSearchTimer;
+function actualiserEffacementRechercheVille() {
+  $("villeSearchWrap").classList.toggle("has-value", !!$("searchInput").value);
+}
+$("searchInput").addEventListener("input",() => {
+  actualiserEffacementRechercheVille();
+  clearTimeout(villeSearchTimer);
+  villeSearchTimer = setTimeout(() => searchPlaces(), 150);
+});
+$("villeSearchClear").addEventListener("click",() => {
+  clearTimeout(villeSearchTimer);
+  $("searchInput").value = "";
+    actualiserEffacementRechercheVille();
+  actualiserEffacementRechercheVille();
+  searchPlaces();
+  $("searchInput").focus();
+});
 
 /* BOUTON FRANÇAIS / ANGLAIS */
 $("btnLangueVilles").addEventListener(
@@ -2602,6 +2645,7 @@ let navigationExplorateur = 0;
     const champRecherche = $("searchInput");
     if (champRecherche) {
       champRecherche.value = rechercheDemandee;
+      actualiserEffacementRechercheVille();
       searchPlaces();
     }
   }
