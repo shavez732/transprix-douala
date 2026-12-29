@@ -18,7 +18,7 @@ var configDouala = {
     classificationEntreprises: {
         "Atlantic Bilingual Collège": {"categorie":"Éducation, recherche et formation","sousCategorie":"Enseignement secondaire"},
         "Colbex College Bilingue de L'exactitude": {"categorie":"Éducation, recherche et formation","sousCategorie":"Enseignement secondaire"},
-        "Collège": {"categorie":"Éducation, recherche et formation","sousCategorie":"Enseignement secondaire"},
+        "Collège (Carrefour Grand Canyon)": {"categorie":"Éducation, recherche et formation","sousCategorie":"Enseignement secondaire"},
         "Collège Alfred Saker": {"categorie":"Éducation, recherche et formation","sousCategorie":"Enseignement secondaire"},
         "Collége André Malraux": {"categorie":"Éducation, recherche et formation","sousCategorie":"Enseignement secondaire"},
         "College Bilingue de l'unité": {"categorie":"Éducation, recherche et formation","sousCategorie":"Enseignement secondaire"},
@@ -194,7 +194,7 @@ var configDouala = {
         "Université de Douala campus principal": {"categorie":"Éducation, recherche et formation","sousCategorie":"Enseignement supérieur et universités"},
         "Université de DOUALA Écoles Doctorales": {"categorie":"Éducation, recherche et formation","sousCategorie":"Enseignement supérieur et universités"},
         "African Bilingual School": {"categorie":"Éducation, recherche et formation","sousCategorie":"Enseignement préscolaire et primaire"},
-        "asassa": {"categorie":"Éducation, recherche et formation","sousCategorie":"Enseignement préscolaire et primaire"},
+        "Asassa (Yassa Bakoko)": {"categorie":"Éducation, recherche et formation","sousCategorie":"Enseignement préscolaire et primaire"},
         "Auto eécole Flaubert Legrand Ndokoti": {"categorie":"Éducation, recherche et formation","sousCategorie":"Enseignement préscolaire et primaire"},
         "Auto-Ecole Pilote": { "categorie": "Éducation, recherche et formation", "sousCategorie": "Auto-écoles et formation à la conduite" },
         "Auto-école Planète": { "categorie": "Éducation, recherche et formation", "sousCategorie": "Auto-écoles et formation à la conduite" },
@@ -216,7 +216,7 @@ var configDouala = {
         "CES de Bomono-Bomono": {"categorie":"Éducation, recherche et formation","sousCategorie":"Enseignement préscolaire et primaire"},
         "CES de Mambanda": {"categorie":"Éducation, recherche et formation","sousCategorie":"Enseignement préscolaire et primaire"},
         "CFPD": {"categorie":"Éducation, recherche et formation","sousCategorie":"Enseignement préscolaire et primaire"},
-        "Charité": {"categorie":"Éducation, recherche et formation","sousCategorie":"Enseignement préscolaire et primaire"},
+        "Charité (Bépanda)": {"categorie":"Éducation, recherche et formation","sousCategorie":"Enseignement préscolaire et primaire"},
         "Christ the king Bilingual school": {"categorie":"Éducation, recherche et formation","sousCategorie":"Enseignement préscolaire et primaire"},
         "Christina Bilingual Primary school": {"categorie":"Éducation, recherche et formation","sousCategorie":"Enseignement préscolaire et primaire"},
         "Complex bilingue": {"categorie":"Éducation, recherche et formation","sousCategorie":"Enseignement préscolaire et primaire"},
@@ -225,7 +225,7 @@ var configDouala = {
         "Complexe Scolaire de la Liberté": {"categorie":"Éducation, recherche et formation","sousCategorie":"Enseignement préscolaire et primaire"},
         "Complexe Scolaire INFA": {"categorie":"Éducation, recherche et formation","sousCategorie":"Enseignement préscolaire et primaire"},
         "Complexe Scolaire les Bassons": {"categorie":"Éducation, recherche et formation","sousCategorie":"Enseignement préscolaire et primaire"},
-        "crêche": {"categorie":"Éducation, recherche et formation","sousCategorie":"Enseignement préscolaire et primaire"},
+        "Crèche (secteur Makepe – près de Cworth Energy)": {"categorie":"Éducation, recherche et formation","sousCategorie":"Enseignement préscolaire et primaire"},
         "Crêche Cocotchou": {"categorie":"Éducation, recherche et formation","sousCategorie":"Enseignement préscolaire et primaire"},
         "Crèche et Maternelle": {"categorie":"Éducation, recherche et formation","sousCategorie":"Enseignement préscolaire et primaire"},
         "Crêche Gifted Kids": {"categorie":"Éducation, recherche et formation","sousCategorie":"Enseignement préscolaire et primaire"},
@@ -290,7 +290,7 @@ var configDouala = {
         "École Normale d'Instituteurs de l'Enseignement Technique de Douala": { "categorie": "Éducation, recherche et formation", "sousCategorie": "Formation des enseignants et écoles normales" },
         "École Petit Joss": {"categorie":"Éducation, recherche et formation","sousCategorie":"Enseignement préscolaire et primaire"},
         "École Populaire Bilingue YOYONG": {"categorie":"Éducation, recherche et formation","sousCategorie":"Enseignement préscolaire et primaire"},
-        "École primaire bilingue": {"categorie":"Éducation, recherche et formation","sousCategorie":"Enseignement préscolaire et primaire"},
+        "École primaire bilingue (Mambanda)": {"categorie":"Éducation, recherche et formation","sousCategorie":"Enseignement préscolaire et primaire"},
         "École Primaire Bilingue La Gloire": {"categorie":"Éducation, recherche et formation","sousCategorie":"Enseignement préscolaire et primaire"},
         "École primaire bilingue petit Rousseau": {"categorie":"Éducation, recherche et formation","sousCategorie":"Enseignement préscolaire et primaire"},
         "École Primaire Catholique": {"categorie":"Éducation, recherche et formation","sousCategorie":"Enseignement préscolaire et primaire"},
@@ -405,7 +405,7 @@ var configDouala = {
         "EPMB Cornerstone": {"categorie":"Éducation, recherche et formation","sousCategorie":"Enseignement préscolaire et primaire"},
         "ESG ISTA": {"categorie":"Éducation, recherche et formation","sousCategorie":"Enseignement préscolaire et primaire"},
         "ESIAC": {"categorie":"Éducation, recherche et formation","sousCategorie":"Enseignement préscolaire et primaire"},
-        "Excellence": {"categorie":"Éducation, recherche et formation","sousCategorie":"Enseignement préscolaire et primaire"},
+        "Excellence (Ndobo)": {"categorie":"Éducation, recherche et formation","sousCategorie":"Enseignement préscolaire et primaire"},
         "Fondation Olivia GS Maternelle et Primaire Bilingue": {"categorie":"Éducation, recherche et formation","sousCategorie":"Enseignement préscolaire et primaire"},
         "Fondation Pierre Marie DJOKO": {"categorie":"Éducation, recherche et formation","sousCategorie":"Enseignement préscolaire et primaire"},
         "Fraternité Modern Bilingual NDS": {"categorie":"Éducation, recherche et formation","sousCategorie":"Enseignement préscolaire et primaire"},
@@ -526,14 +526,14 @@ var configDouala = {
         "Valle Bilingual Nursery and Primary School": {"categorie":"Éducation, recherche et formation","sousCategorie":"Enseignement préscolaire et primaire"},
         "Youpwe Bilingual School": {"categorie":"Éducation, recherche et formation","sousCategorie":"Enseignement préscolaire et primaire"},
         "Ad Lucem Hospital Logbessou": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Africa Pharmacy": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Africa Pharmacy (Bonaberi)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Alpha Clinical Health Centre Mambanda": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Cabinet Biomédical Adonaï": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Cabinet Biomédical Adonaï (Yassa)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Cabinet de Soins Médicaux": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Cabinet de Soins Médicaux l'Expérience": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Cabinet Dentaire": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Cabinet Dentaire (Akwa)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Cabinet medical chinois": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Cabinet Médical Chinois Accupunture-Massage": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Cabinet Médical Chinois Accupunture-Massage (Bonaberi)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Camaco CNC": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Centre cabinet de soins Elim": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Centre de District de Bangais": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
@@ -546,7 +546,7 @@ var configDouala = {
         "Centre de Sante de Yassa": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Centre de Santé Espoir de Ndobo": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Centre de Santé et Maternité Sainte Thérèse": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Centre de Sante Gromes garage": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Centre de Sante Gromes garage (Bonaberi)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Centre de sante integre (Chantier)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Centre de Santé Intégré Bonago": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Centre de Santé Intégré de Bekoko": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
@@ -584,27 +584,27 @@ var configDouala = {
         "CERAD": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Chinecam": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Clinic C2T": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Clinique Arc-en-ciel": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Clinique Chendjou Joseph": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Clinique Arc-en-ciel (Logpom)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Clinique Chendjou Joseph (Bali)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Clinique Chrisma": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Clinique de Chirurgie": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Clinique De Gaulle": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Clinique de l'Aéroport": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Clinique de Chirurgie (Deido)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Clinique De Gaulle (Bonapriso)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Clinique de l'Aéroport (Bonapriso)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Clinique de la source": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Clinique de Tchoumba Julienne": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Clinique des Cités": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Clinique des Rameaux": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Clinique l'Oliveraie": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Clinique la Bassée": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Clinique la Bassée (Bonamoussadi)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Clinique La Régénérescence": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Clinique Le Berceau": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Clinique Louis Pasteur": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Clinique Médicale": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Clinique Necker": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Clinique Picardie": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Clinique Saint François": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Clinique Saint Nicolas": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Clinique Saint Thomas": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Clinique Le Berceau (Akwa)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Clinique Louis Pasteur (Cité des Palmiers)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Clinique Médicale (Bonapriso)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Clinique Necker (Bonamoussadi)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Clinique Picardie (Makepe)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Clinique Saint François (Makepe)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Clinique Saint Nicolas (Makepe)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Clinique Saint Thomas (Bonaberi)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "CMA Sodiko": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Deido Pharmacy": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Diet santé": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
@@ -625,17 +625,17 @@ var configDouala = {
         "Hôpital Catholique Notre Dame de l'Amour": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Hôpital de Bonamoussadi": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Hôpital de cardiologie": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Hôpital de District de Bonassama": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Hôpital de District de Bonassama (Bonaberi)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Hôpital de District de Deido": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Hôpital De District de la Cité des palmiers": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Hôpital de District de Logbaba": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Hôpital de District de New Bell": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Hôpital de District de Nylon": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Hôpital des soeurs": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Hôpital des soeurs (Ndogpassi)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Hôpital Général de Douala": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Hôpital Gynéco-Obstétrique et Pédiatrique de Douala": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Hôpital Laquintinie": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Hôpital Militaire": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Hôpital Laquintinie (Akwa)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Hôpital Militaire (Bonanjo)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Hôpital Protestant Bonaberi CEBEC": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Hôpital Protestant Cité SIC": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Hôpital Santa Héléna": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
@@ -659,68 +659,68 @@ var configDouala = {
         "Phamacie de l'Horizon": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Pharmacie Akwa-Nord": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Pharmacie Axiale": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Pharmacie Bell": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Pharmacie Bell (Bali)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "PHARMACIE CARREFOUR PK11": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Pharmacie Carrefour Z": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Pharmacie de Bonambappe": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Pharmacie Carrefour Z (Ndogbong)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Pharmacie de Bonambappe (Bonaberi)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Pharmacie de Bonapriso": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Pharmacie de Côte": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Pharmacie de Douala": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Pharmacie de Côte (Bali)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Pharmacie de Douala (Akwa)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Pharmacie de Grace": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Pharmacie de l'Harmonie": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Pharmacie De La Charité": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Pharmacie de la Garde": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Pharmacie de la Jouvence": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Pharmacie de la Jouvence (Akwa)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Pharmacie de La République PK14": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Pharmacie de la Rive": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Pharmacie de la trinite": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Pharmacie de la trinite (Akwa)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Pharmacie de Logbaba": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Pharmacie de Logpom": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Pharmacie de Ndobo": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Pharmacie de Palmier": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Pharmacie de Palmier (Bonanjo)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Pharmacie de Rocher": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Pharmacie de salen": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Pharmacie de salen (Bonamoussadi)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Pharmacie de Yassa": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Pharmacie des Hopitaux": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Pharmacie du Boulevard": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Pharmacie du Pont": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Pharmacie Gabriel": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Pharmacie Joss": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Pharmacie KD": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Pharmacie des Hopitaux (Akwa)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Pharmacie du Boulevard (Yassa)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Pharmacie du Pont (Bonaberi)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Pharmacie Gabriel (Bepanda)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Pharmacie Joss (Bonanjo)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Pharmacie KD (Deido)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Pharmacie Kotto": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Pharmacie La Concorde": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Pharmacie La Coupole": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Pharmacie la patience": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Pharmacie La Shekinah": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Pharmacie la Vita": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Pharmacie Lamarine": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Pharmacie Les Merveilles": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Pharmacie Lilias": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Pharmacie La Concorde (Akwa)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Pharmacie La Coupole (Deido)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Pharmacie la patience (Makepe)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Pharmacie La Shekinah (Ndogpassi)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Pharmacie la Vita (Logbaba)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Pharmacie Lamarine (Deido)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Pharmacie Les Merveilles (Ndokoti)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Pharmacie Lilias (Bepanda)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Pharmacie Makepe": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Pharmacie Mondial": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Pharmacie notre dame des victoire": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Pharmacie Nouvelle": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Pharmacie notre dame des victoire (Logpom)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Pharmacie Nouvelle (Akwa)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Pharmacie Olympique": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Pharmacie PK8": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Pharmacie Royale": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Pharmacie Shell": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Pharmacie Royale (Bonapriso)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Pharmacie Shell (Ndogpassi)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Pharmacie Sipen": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Pharmacie St Pierre": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Pharmacy Cosmos Sante": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Pharmacy de Ndog-passi axe-lourd": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Pharmacy de Ndog-passi axe-lourd (Ndogpassi)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Pharmacy ESSEC": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Pharmacy Gabriel": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Pharmacy Gabriel (Bepanda)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Pharmacy la Vita Nyalla": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Pharmacy Sante pour tous": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Pharmarcie de la cité des palmiers": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Plateforme de Diagnostic Médical de Douala": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Polyclinique": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Polyclinique (Bonaberi)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Polyclinique Bonanjo": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "polyclinique Chrisma": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "polyclinique Chrisma (Ndogpassi)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Polyclinique Daah Njiabi": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Polyclinique de Poitiers": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Polyclinique Idimed": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
-        "Polyclinique Soppo Priso": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Polyclinique de Poitiers (Akwa)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Polyclinique Idimed (Bonapriso)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
+        "Polyclinique Soppo Priso (Bonapriso)": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Presbyterian Health Center": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Saint Ange": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
         "Saint Padre Pio Hospital": {"categorie":"Santé et action sanitaire","sousCategorie":"Soins, services médicaux et santé spécialisée"},
@@ -733,13 +733,13 @@ var configDouala = {
         "Alimentation de la Pirogue": {"categorie":"Commerce et distribution","sousCategorie":"Marchés et commerce de gros"},
         "Alimentation Pako": {"categorie":"Commerce et distribution","sousCategorie":"Marchés et commerce de gros"},
         "BAO": {"categorie":"Commerce et distribution","sousCategorie":"Marchés et commerce de gros"},
-        "Barack": {"categorie":"Commerce et distribution","sousCategorie":"Marchés et commerce de gros"},
+        "Barack (Nylon)": {"categorie":"Commerce et distribution","sousCategorie":"Marchés et commerce de gros"},
         "Biscuit line Mboppi": { "categorie": "Commerce et distribution", "sousCategorie": "Boulangeries et pâtisseries" },
         "Bonus": {"categorie":"Commerce et distribution","sousCategorie":"Marchés et commerce de gros"},
         "Brioche Dorée": { "categorie": "Commerce et distribution", "sousCategorie": "Boulangeries et pâtisseries" },
         "Brocante": {"categorie":"Commerce et distribution","sousCategorie":"Marchés et commerce de gros"},
         "Carrefour Casino": { "categorie": "Commerce et distribution", "sousCategorie": "Supermarchés et grande distribution" },
-        "Carrefour Market Ancien Dalip": { "categorie": "Commerce et distribution", "sousCategorie": "Supermarchés et grande distribution" },
+        "Carrefour Market Ancien Dalip (Akwa)": { "categorie": "Commerce et distribution", "sousCategorie": "Supermarchés et grande distribution" },
         "Carrefour Market Logpom": { "categorie": "Commerce et distribution", "sousCategorie": "Supermarchés et grande distribution" },
         "Casino": { "categorie": "Commerce et distribution", "sousCategorie": "Supermarchés et grande distribution" },
         "Centre commercial Chinois": { "categorie": "Commerce et distribution", "sousCategorie": "Centres commerciaux et équipements professionnels" },
@@ -749,7 +749,7 @@ var configDouala = {
         "China Mall pk13": { "categorie": "Commerce et distribution", "sousCategorie": "Centres commerciaux et équipements professionnels" },
         "COAF": {"categorie":"Commerce et distribution","sousCategorie":"Marchés et commerce de gros"},
         "Complexe Santa Lucia": { "categorie": "Commerce et distribution", "sousCategorie": "Supermarchés et grande distribution" },
-        "Das market": {"categorie":"Commerce et distribution","sousCategorie":"Marchés et commerce de gros"},
+        "Das market (Bepanda)": {"categorie":"Commerce et distribution","sousCategorie":"Marchés et commerce de gros"},
         "Délices": {"categorie":"Commerce et distribution","sousCategorie":"Marchés et commerce de gros"},
         "Divkaran": {"categorie":"Commerce et distribution","sousCategorie":"Marchés et commerce de gros"},
         "Domino": {"categorie":"Commerce et distribution","sousCategorie":"Marchés et commerce de gros"},
@@ -759,12 +759,12 @@ var configDouala = {
         "Ets Progrès Plus": {"categorie":"Commerce et distribution","sousCategorie":"Marchés et commerce de gros"},
         "FABRIQUE DE PAIN": { "categorie": "Commerce et distribution", "sousCategorie": "Boulangeries et pâtisseries" },
         "Fleur de Sel": {"categorie":"Commerce et distribution","sousCategorie":"Marchés et commerce de gros"},
-        "FOKOU SARL": { "categorie": "Commerce et distribution", "sousCategorie": "Vente de matériaux de construction et quincaillerie" },
-        "Fruit Cam SARL": {"categorie":"Commerce et distribution","sousCategorie":"Marchés et commerce de gros"},
+        "FOKOU SARL (Akwa)": { "categorie": "Commerce et distribution", "sousCategorie": "Vente de matériaux de construction et quincaillerie" },
+        "Fruit Cam SARL (Akwa)": {"categorie":"Commerce et distribution","sousCategorie":"Marchés et commerce de gros"},
         "Garmin Store": { "categorie": "Commerce et distribution", "sousCategorie": "Vente de matériel électronique et de navigation" },
         "Grand Mall Douala": { "categorie": "Commerce et distribution", "sousCategorie": "Centres commerciaux et équipements professionnels" },
-        "Groupe Référence SARL": {"categorie":"Commerce et distribution","sousCategorie":"Marchés et commerce de gros"},
-        "Guichet Unique des opérations du Commerce Extérieur": { "categorie": "Administration, institutions et organismes publics", "sousCategorie": "Services publics du commerce extérieur et des douanes" },
+        "Groupe Référence SARL (Ndokoti)": {"categorie":"Commerce et distribution","sousCategorie":"Marchés et commerce de gros"},
+        "Guichet Unique des opérations du Commerce Extérieur (Bonanjo)": { "categorie": "Administration, institutions et organismes publics", "sousCategorie": "Services publics du commerce extérieur et des douanes" },
         "Home Center": { "categorie": "Commerce et distribution", "sousCategorie": "Vente de meubles et équipements de la maison" },
         "Kadji Square": { "categorie": "Commerce et distribution", "sousCategorie": "Centres commerciaux et équipements professionnels" },
         "L'Atrium": { "categorie": "Commerce et distribution", "sousCategorie": "Centres commerciaux et équipements professionnels" },
@@ -772,7 +772,7 @@ var configDouala = {
         "Le Bazar de Babenga": {"categorie":"Commerce et distribution","sousCategorie":"Marchés et commerce de gros"},
         "Leader Price": { "categorie": "Commerce et distribution", "sousCategorie": "Supermarchés et grande distribution" },
         "LES DELICES": {"categorie":"Commerce et distribution","sousCategorie":"Marchés et commerce de gros"},
-        "Magasin": {"categorie":"Commerce et distribution","sousCategorie":"Marchés et commerce de gros"},
+        "Magasin (Bwadibo)": {"categorie":"Commerce et distribution","sousCategorie":"Marchés et commerce de gros"},
         "Magasin Abandonne": {"categorie":"Commerce et distribution","sousCategorie":"Marchés et commerce de gros"},
         "marché ancien 3 eme level 0": {"categorie":"Commerce et distribution","sousCategorie":"Marchés et commerce de gros"},
         "Marché Central de Douala": {"categorie":"Commerce et distribution","sousCategorie":"Marchés et commerce de gros"},
@@ -800,7 +800,7 @@ var configDouala = {
         "Moulin de France": { "categorie": "Commerce et distribution", "sousCategorie": "Boulangeries et pâtisseries" },
         "MULTI-SERVICES SARL": {"categorie":"Commerce et distribution","sousCategorie":"Marchés et commerce de gros"},
         "Niki Gros": {"categorie":"Commerce et distribution","sousCategorie":"Marchés et commerce de gros"},
-        "Orange": { "categorie": "Télécommunications et numérique", "sousCategorie": "Téléphonie mobile et réseaux de télécommunications" },
+        "Orange (près du Consulat du Nigeria)": { "categorie": "Télécommunications et numérique", "sousCategorie": "Téléphonie mobile et réseaux de télécommunications" },
         "Petit Marché": {"categorie":"Commerce et distribution","sousCategorie":"Marchés et commerce de gros"},
         "Petit Marché Akwa Nord": {"categorie":"Commerce et distribution","sousCategorie":"Marchés et commerce de gros"},
         "Petit marché Logbaba": {"categorie":"Commerce et distribution","sousCategorie":"Marchés et commerce de gros"},
@@ -810,9 +810,9 @@ var configDouala = {
         "Shopping": {"categorie":"Commerce et distribution","sousCategorie":"Marchés et commerce de gros"},
         "Sipal": {"categorie":"Commerce et distribution","sousCategorie":"Marchés et commerce de gros"},
         "Spar": { "categorie": "Commerce et distribution", "sousCategorie": "Supermarchés et grande distribution" },
-        "Supermarché": {"categorie":"Commerce et distribution","sousCategorie":"Marchés et commerce de gros"},
-        "Supermarché KADO": { "categorie": "Commerce et distribution", "sousCategorie": "Supermarchés et grande distribution" },
-        "Supermarché Le Bouquet F.P.": { "categorie": "Commerce et distribution", "sousCategorie": "Supermarchés et grande distribution" },
+        "Supermarché (Cité SIC – Carrefour BP Cité)": {"categorie":"Commerce et distribution","sousCategorie":"Marchés et commerce de gros"},
+        "Supermarché KADO (Bonapriso)": { "categorie": "Commerce et distribution", "sousCategorie": "Supermarchés et grande distribution" },
+        "Supermarché Le Bouquet F.P. (Ndokoti)": { "categorie": "Commerce et distribution", "sousCategorie": "Supermarchés et grande distribution" },
         "Total": { "categorie": "Commerce et distribution", "sousCategorie": "Commerce de proximité et magasins spécialisés" },
         "TOTAL Grand MALL": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
         "Touristique Express": { "categorie": "Transport, voyages et logistique", "sousCategorie": "Transport interurbain et agences de voyages" },
@@ -826,8 +826,8 @@ var configDouala = {
         "Boulangerie d'Akwa": { "categorie": "Commerce et distribution", "sousCategorie": "Boulangeries et pâtisseries" },
         "boulangerie jeska": { "categorie": "Commerce et distribution", "sousCategorie": "Boulangeries et pâtisseries" },
         "Boulangerie Lycee": { "categorie": "Commerce et distribution", "sousCategorie": "Boulangeries et pâtisseries" },
-        "Boulangerie Mado": { "categorie": "Commerce et distribution", "sousCategorie": "Boulangeries et pâtisseries" },
-        "Boulangerie Meno": { "categorie": "Commerce et distribution", "sousCategorie": "Boulangeries et pâtisseries" },
+        "Boulangerie Mado (Bepanda)": { "categorie": "Commerce et distribution", "sousCategorie": "Boulangeries et pâtisseries" },
+        "Boulangerie Meno (Deido)": { "categorie": "Commerce et distribution", "sousCategorie": "Boulangeries et pâtisseries" },
         "Boulangerie Ndogpassi 3": { "categorie": "Commerce et distribution", "sousCategorie": "Boulangeries et pâtisseries" },
         "Boulangerie Pâtisserie de Malangue": { "categorie": "Commerce et distribution", "sousCategorie": "Boulangeries et pâtisseries" },
         "Boulangerie Patisserie Exclusive Mambanda": { "categorie": "Commerce et distribution", "sousCategorie": "Boulangeries et pâtisseries" },
@@ -835,15 +835,15 @@ var configDouala = {
         "Boulangerie Rico": { "categorie": "Commerce et distribution", "sousCategorie": "Boulangeries et pâtisseries" },
         "Boulangerie Saker Akwa": { "categorie": "Commerce et distribution", "sousCategorie": "Boulangeries et pâtisseries" },
         "Boulangerie Saker PK 10": { "categorie": "Commerce et distribution", "sousCategorie": "Boulangeries et pâtisseries" },
-        "Boulangerie St Joseph": { "categorie": "Commerce et distribution", "sousCategorie": "Boulangeries et pâtisseries" },
-        "Boulangerie Zepol": { "categorie": "Commerce et distribution", "sousCategorie": "Boulangeries et pâtisseries" },
+        "Boulangerie St Joseph (Ndogpassi)": { "categorie": "Commerce et distribution", "sousCategorie": "Boulangeries et pâtisseries" },
+        "Boulangerie Zepol (Akwa)": { "categorie": "Commerce et distribution", "sousCategorie": "Boulangeries et pâtisseries" },
         "Douala Square": {"categorie":"Commerce et distribution","sousCategorie":"Supermarchés et grande distribution"},
         "GLACIER DOUCEUR BIO": {"categorie":"Commerce et distribution","sousCategorie":"Supermarchés et grande distribution"},
         "Sorepco": {"categorie":"Commerce et distribution","sousCategorie":"Supermarchés et grande distribution"},
         "Sorepco S.A - agence de Ndoppassi 3": {"categorie":"Commerce et distribution","sousCategorie":"Supermarchés et grande distribution"},
         "street beignets": {"categorie":"Commerce et distribution","sousCategorie":"Supermarchés et grande distribution"},
         "Afrigaz": {"categorie":"Énergie, eau et environnement","sousCategorie":"Distribution de carburants et stations-service"},
-        "agence ENEO": {"categorie":"Énergie, eau et environnement","sousCategorie":"Distribution de carburants et stations-service"},
+        "agence ENEO (Bonamoussadi)": {"categorie":"Énergie, eau et environnement","sousCategorie":"Distribution de carburants et stations-service"},
         "Alpha oil": {"categorie":"Énergie, eau et environnement","sousCategorie":"Distribution de carburants et stations-service"},
         "AMT Oil Base": {"categorie":"Énergie, eau et environnement","sousCategorie":"Distribution de carburants et stations-service"},
         "Bloc Sonel": {"categorie":"Énergie, eau et environnement","sousCategorie":"Distribution de carburants et stations-service"},
@@ -876,7 +876,7 @@ var configDouala = {
         "Unité de production de gaz naturel de Ndogpassi": {"categorie":"Énergie, eau et environnement","sousCategorie":"Distribution de carburants et stations-service"},
         "Water tower Bonabéri": {"categorie":"Énergie, eau et environnement","sousCategorie":"Distribution de carburants et stations-service"},
         "Aéroport international de Douala": {"categorie":"Transport, voyages et logistique","sousCategorie":"Transport, gares et mobilité"},
-        "Agence de voyage Papa Ngassi": {"categorie":"Transport, voyages et logistique","sousCategorie":"Transport, gares et mobilité"},
+        "Agence de voyage Papa Ngassi (Deido)": {"categorie":"Transport, voyages et logistique","sousCategorie":"Transport, gares et mobilité"},
         "Ancien Aéroport": {"categorie":"Transport, voyages et logistique","sousCategorie":"Transport, gares et mobilité"},
         "Autoroute de l'Aviation": {"categorie":"Transport, voyages et logistique","sousCategorie":"Transport, gares et mobilité"},
         "Avenir Voyage": {"categorie":"Transport, voyages et logistique","sousCategorie":"Transport, gares et mobilité"},
@@ -912,8 +912,8 @@ var configDouala = {
         "General Voyages": {"categorie":"Transport, voyages et logistique","sousCategorie":"Transport, gares et mobilité"},
         "Global Cargo": {"categorie":"Transport, voyages et logistique","sousCategorie":"Transport, gares et mobilité"},
         "Global voyage": {"categorie":"Transport, voyages et logistique","sousCategorie":"Transport, gares et mobilité"},
-        "Hotel Le Sportif": { "categorie": "Tourisme, hôtellerie et restauration", "sousCategorie": "Hôtels et établissements d’hébergement" },
-        "Hotel Porte Maillot": { "categorie": "Tourisme, hôtellerie et restauration", "sousCategorie": "Hôtels et établissements d’hébergement" },
+        "Hotel Le Sportif (Bonapriso)": { "categorie": "Tourisme, hôtellerie et restauration", "sousCategorie": "Hôtels et établissements d’hébergement" },
+        "Hotel Porte Maillot (Ndogpassi)": { "categorie": "Tourisme, hôtellerie et restauration", "sousCategorie": "Hôtels et établissements d’hébergement" },
         "Hotel Sportif Bassa VIP": { "categorie": "Tourisme, hôtellerie et restauration", "sousCategorie": "Hôtels et établissements d’hébergement" },
         "Hunter Sgare": {"categorie":"Transport, voyages et logistique","sousCategorie":"Transport, gares et mobilité"},
         "JM Travels": {"categorie":"Transport, voyages et logistique","sousCategorie":"Transport, gares et mobilité"},
@@ -949,10 +949,10 @@ var configDouala = {
         "Transcam Voyage": {"categorie":"Transport, voyages et logistique","sousCategorie":"Transport, gares et mobilité"},
         "Transporteurs Kousseri": {"categorie":"Transport, voyages et logistique","sousCategorie":"Transport, gares et mobilité"},
         "Trésor Voyages": {"categorie":"Transport, voyages et logistique","sousCategorie":"Transport, gares et mobilité"},
-        "True Church of God": { "categorie": "Religion et lieux de culte", "sousCategorie": "Églises chrétiennes et lieux de culte locaux" },
+        "True Church of God (Logbessou)": { "categorie": "Religion et lieux de culte", "sousCategorie": "Églises chrétiennes et lieux de culte locaux" },
         "Y.M Transit": {"categorie":"Transport, voyages et logistique","sousCategorie":"Transport, gares et mobilité"},
         "Affaires Maritimes": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Administrations et services publics"},
-        "Agence DHL": { "categorie": "Transport, voyages et logistique", "sousCategorie": "Messagerie, fret express et livraison" },
+        "Agence DHL (Bonamoussadi)": { "categorie": "Transport, voyages et logistique", "sousCategorie": "Messagerie, fret express et livraison" },
         "Ancienne Chefferie Bomono-ba-Mbengue 1": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Administrations et services publics"},
         "Bar Ambassade Tshu fong": { "categorie": "Tourisme, hôtellerie et restauration", "sousCategorie": "Bars, lounges et vie nocturne" },
         "Bet X Building": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Administrations et services publics"},
@@ -965,7 +965,7 @@ var configDouala = {
         "centre état civil": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Administrations et services publics"},
         "Centre Spécial d'État Civil d'Akwa Nord": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Administrations et services publics"},
         "Chambre d'Agriculture": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Administrations et services publics"},
-        "Chambre de Commerce": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Administrations et services publics"},
+        "Chambre de Commerce (Bonanjo)": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Administrations et services publics"},
         "Chefferie de Babenga": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Administrations et services publics"},
         "Chefferie de Bekoko": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Administrations et services publics"},
         "Chefferie de Biendende": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Administrations et services publics"},
@@ -1046,9 +1046,9 @@ var configDouala = {
         "Batoula": { "categorie": "Industrie, BTP et artisanat", "sousCategorie": "Fabrication de produits plastiques, emballages et articles de literie" },
         "Belgocam": { "categorie": "Industrie, BTP et artisanat", "sousCategorie": "Fabrication et distribution d’aliments et intrants d’élevage" },
         "Blessing": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
-        "Bocom Direction Générale": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
+        "Bocom Direction Générale (Akwa)": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
         "Bocom Mambanda": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
-        "bocom Missoké": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
+        "bocom Missoké (Makepe)": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
         "Brasserie Guinness": { "categorie": "Industrie, BTP et artisanat", "sousCategorie": "Industrie agroalimentaire et boissons" },
         "CAFCO SARL": {"categorie":"Industrie, BTP et artisanat","sousCategorie":"Industrie, production et ateliers"},
         "CAMACO": { "categorie": "Transport, voyages et logistique", "sousCategorie": "Stockage et entreposage de produits agricoles et de cacao" },
@@ -1093,11 +1093,11 @@ var configDouala = {
         "G.M.C": {"categorie":"Industrie, BTP et artisanat","sousCategorie":"Industrie, production et ateliers"},
         "Garanti Express": { "categorie": "Transport, voyages et logistique", "sousCategorie": "Transport interurbain et agences de voyages" },
         "GÉNÉRAL EXPRESS": { "categorie": "Transport, voyages et logistique", "sousCategorie": "Transport interurbain et agences de voyages" },
-        "Home-Ateliers": { "categorie": "Industrie, BTP et artisanat", "sousCategorie": "Ateliers de fabrication et artisanat" },
+        "Home-Ateliers (Bali)": { "categorie": "Industrie, BTP et artisanat", "sousCategorie": "Ateliers de fabrication et artisanat" },
         "Hydrac S.A.": {"categorie":"Industrie, BTP et artisanat","sousCategorie":"Industrie, production et ateliers"},
         "Hysacam": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Collecte des déchets, assainissement et propreté urbaine" },
         "IBC": {"categorie":"Industrie, BTP et artisanat","sousCategorie":"Industrie, production et ateliers"},
-        "Imprimerie Graphic SARL": { "categorie": "Industrie, BTP et artisanat", "sousCategorie": "Imprimerie et arts graphiques" },
+        "Imprimerie Graphic SARL (Akwa)": { "categorie": "Industrie, BTP et artisanat", "sousCategorie": "Imprimerie et arts graphiques" },
         "Imprimerie Indigo": { "categorie": "Industrie, BTP et artisanat", "sousCategorie": "Imprimerie et arts graphiques" },
         "ISAS (Industrial Solutions & Automation Services)": { "categorie": "Industrie, BTP et artisanat", "sousCategorie": "Automatisation et maintenance des installations industrielles" },
         "Javina": { "categorie": "Industrie, BTP et artisanat", "sousCategorie": "Industrie agroalimentaire et boissons" },
@@ -1165,15 +1165,15 @@ var configDouala = {
         "Source du Pays": { "categorie": "Industrie, BTP et artisanat", "sousCategorie": "Industrie des eaux, boissons et produits alimentaires" },
         "Starmedium": {"categorie":"Industrie, BTP et artisanat","sousCategorie":"Industrie, production et ateliers"},
         "STATION BLESSING YAPAKI": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
-        "Station Neptune": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
+        "Station Neptune (Kotto)": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
         "Stihl CAMCI": { "categorie": "Commerce et distribution", "sousCategorie": "Vente d’outillage et d’équipements professionnels" },
         "Sumoca": { "categorie": "Commerce et distribution", "sousCategorie": "Vente de véhicules et équipements automobiles" },
         "TOTAL Beedi": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
-        "TOTAL Besseke": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
+        "TOTAL Besseke (Bonanjo)": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
         "TOTAL Bessengué": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
         "TOTAL Bojongo": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
-        "TOTAL Bonalembé": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
-        "TOTAL Bonamoudourou": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
+        "TOTAL Bonalembé (Akwa)": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
+        "TOTAL Bonamoudourou (Deido)": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
         "TOTAL Bonamoussadi 1": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
         "TOTAL Bonamoussadi 2": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
         "TOTAL Bonateki 2": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
@@ -1182,25 +1182,25 @@ var configDouala = {
         "Total Energies": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
         "Total Indépendance": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
         "TOTAL Independence": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
-        "TOTAL Jomat": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
+        "TOTAL Jomat (Akwa)": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
         "TOTAL Kassalafam": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
-        "Total Koch": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
-        "TOTAL Laquintinie": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
+        "Total Koch (Akwa)": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
+        "TOTAL Laquintinie (Akwa)": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
         "TOTAL Logbaba": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
         "TOTAL MAGZI Dla": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
-        "TOTAL Manga Bell": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
-        "TOTAL Mbanga Bakoko": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
+        "TOTAL Manga Bell (Bali)": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
+        "TOTAL Mbanga Bakoko (Yassa)": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
         "Total Ndokoti": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
-        "TOTAL Neuilly 2": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
+        "TOTAL Neuilly 2 (Bonanjo)": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
         "TOTAL Ngodi": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
-        "TOTAL Njo Njo": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
+        "TOTAL Njo Njo (Bali)": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
         "Total Njoh Njoh": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
         "Total Palmiers": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
         "Total PK12": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
-        "TOTAL Président": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
+        "TOTAL Président (Akwa)": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
         "TOTAL Réunification": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
-        "TOTAL Wouri 1": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
-        "TOTAL Wouri 2": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
+        "TOTAL Wouri 1 (Deido)": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
+        "TOTAL Wouri 2 (Deido)": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
         "TPM S.A": { "categorie": "Transport, voyages et logistique", "sousCategorie": "Services de transport et logistique" },
         "Tractafric Motors": { "categorie": "Commerce et distribution", "sousCategorie": "Vente de véhicules automobiles et pièces détachées" },
         "Tradex Ndokoti": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
@@ -1239,91 +1239,91 @@ var configDouala = {
         "Serena Palace": { "categorie": "Tourisme, hôtellerie et restauration", "sousCategorie": "Hôtels et établissements d’hébergement" },
         "Wouri": {"categorie":"Énergie, eau et environnement","sousCategorie":"Cours d’eau et plans d’eau"},
         "Adamaoua Hotel": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "Akena City Hotel": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "Akena City Hotel (Akwa)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "Auberge Welcome": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "Authentica Hotel": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "Beauséjour Mirabel": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "Best Western Plus": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "Canovas Prestige": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "Capitol Hôtel": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "Casyan Hotel": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "Cela hôtel": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "Capitol Hôtel (Bepanda)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "Casyan Hotel (Bonaberi)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "Cela hôtel (Bepanda)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "Denver Plaza": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "DK Hotel": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "DK Hotel (Bonaberi)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "Dream Palace Hotel": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "Emilia Hôtel": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "Eva Hotel pk8": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "Fali Concorde Hôtel": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "Faya Hotel": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "Gasland Hotel": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "Hila hôtel": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "Hotel Amities": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "Faya Hotel (Akwa)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "Gasland Hotel (Logpom)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "Hila hôtel (Akwa)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "Hotel Amities (Bepanda)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "Hotel Augusta": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "Hôtel Barcelone": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "Hôtel Beau Rivage": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "Hôtel Beau Rivage (Bonanjo)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "hotel belavie": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "Hotel Bijoux": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "Hôtel Bonambappe": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "Hotel Campagne": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "Hôtel Carington": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "Hotel Bijoux (Bonamoussadi)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "Hôtel Bonambappe (Bonaberi)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "Hotel Campagne (Makepe)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "Hôtel Carington (Madagascar)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "Hotel Clichy Atlantic": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "Hôtel de France": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "Hôtel de France (Bonamoussadi)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "Hotel Déborah": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "Hôtel DORIS": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "Hôtel DORIS (Akwa)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "Hotel du Plateau": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "Hôtel du Rail": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "Hôtel du Rail (Bonaberi)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "Hotel Ellisam": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "Hotel Joanes": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "Hotel Jonavi": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "Hôtel Kampa": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "Hotel KDV": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "Hôtel Krystal Palace": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "Hôtel la Cachette": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "Hotel La Côte": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "Hotel KDV (Bonaberi)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "Hôtel Krystal Palace (Akwa)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "Hôtel la Cachette (Logbessou)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "Hotel La Côte (Akwa)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "Hôtel La Falaise Bonapriso": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "Hotel Le Bien": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "Hôtel le Boa": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "Hôtel le Ghope": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "Hotel le Ndé": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "Hôtel le Ghope (Bonamoussadi)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "Hotel le Ndé (Akwa)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "Hôtel le Select": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "Hotel Le Sentier": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "Hôtel Le Temps": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "Hôtel l’Oubangui": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "Hôtel Madiba": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "Hotel Maillot": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "Hôtel Le Temps (Bepanda)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "Hôtel l’Oubangui (Akwa)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "Hôtel Madiba (Akwa Nord)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "Hotel Maillot (Ndogpassi)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "Hôtel MAJOR": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "Hotel Man": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "Hôtel Manengole": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "Hotel Maxim's de Paris": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "Hotel Man (Akwa)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "Hôtel Manengole (Madagascar)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "Hotel Maxim's de Paris (Deido)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "Hotel Mbanya": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "Hotel Nanfan's": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "Hotel Nanfang’s": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "Hotel Neupateng": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "Hotel Ngoute": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "Hotel Pacific": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "Hôtel Peninsula Plaza": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "Hôtel Piano": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "hôtel président": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "Hotel Prince de Galles": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "Hotel Royal": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "Hotel saint James": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "Hôtel Santa Barbara": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "Hotel Nanfan's (Bonamoussadi)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "Hotel Nanfang’s (Bonamoussadi)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "Hotel Neupateng (Madagascar)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "Hotel Ngoute (Bonaberi)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "Hotel Pacific (Deido)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "Hôtel Peninsula Plaza (Bonamoussadi)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "Hôtel Piano (Akwa)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "hôtel président (Cité des Palmiers)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "Hotel Prince de Galles (Akwa)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "Hotel Royal (Bonaberi)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "Hotel saint James (Bonamoussadi)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "Hôtel Santa Barbara (Bonamoussadi)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "Hotel Sawa": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "Hotel Sial": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "Hotel Sky": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "Hotel Tchero": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "Hotel Yangs": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "Hotels la Falaise": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "Hotel Sial (Makepe)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "Hotel Sky (Bonapriso)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "Hotel Tchero (Bonanjo)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "Hotel Yangs (Bonamoussadi)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "Hotels la Falaise (Bonanjo)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "Ibis": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "Jet Hôtel": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "K Hotel": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "kremlin hôtel": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "K Hotel (Bonanjo)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "kremlin hôtel (Bonamoussadi)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "Le Château": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "Le Lido": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "Le Mogapole": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "Le Plessis Trévise": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "Lewat Hotel": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "Liberté Hotel": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "Liberté Hotel (Bonaberi)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "Lively Hotel": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "Mambanda City": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "Manengouba": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
@@ -1335,16 +1335,16 @@ var configDouala = {
         "Motel Kemat": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "Motel Lina Palace": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "Motel Neupateng Plus": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "Noubou Hôtel": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "ONOMO Hotel Douala": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "Noubou Hôtel (Akwa)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "ONOMO Hotel Douala (Bonanjo)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "Opium Paradise": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "Pente Hotel": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "Planet Hotel": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "Planet Hotel (Akwa)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "Procure - Centre d'accueil missionnaire": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "Pullmann Douala Rabingha": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "Résidence La Falaise": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "Résidence La Falaise (Akwa)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "Residence La Reine": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "Résidence Maria Coretti": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "Résidence Maria Coretti (Bonamoussadi)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "Royal Oaks residence": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "Ruccotel": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "Safana": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
@@ -1352,7 +1352,7 @@ var configDouala = {
         "Seamen's Mission": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "Serena Hotel": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "Somatel": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
-        "Star Land Hotel": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
+        "Star Land Hotel (Bonapriso)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "Twin Motel Kansas City Ndogpassi 3": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "Vallée des Princes": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
         "Vallée des Rois": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Hôtels et établissements d’hébergement"},
@@ -1368,12 +1368,12 @@ var configDouala = {
         "Complexe la CHALICE": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
         "Cyber Cafe Computer Age": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
         "Cyber Cafe Koumba": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
-        "Davina snack bar": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
+        "Davina snack bar (Bonamoussadi)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
         "Divine la Grace": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
         "Dubai snack": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
         "Eden Food": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
         "Friend Foods": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
-        "GMAIA Restaurant": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
+        "GMAIA Restaurant (Bonaberi)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
         "Greed&Garden": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
         "Holywood Bar restaurant Garage": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
         "Internet Cafe": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
@@ -1395,15 +1395,15 @@ var configDouala = {
         "Le Golf Snack Bar": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
         "Le Grilladin": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
         "Le Keurtis": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
-        "Le Kevazingo Snack Bar": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
-        "Le Mozart Snack bar": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
+        "Le Kevazingo Snack Bar (Yassa)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
+        "Le Mozart Snack bar (Yassa)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
         "Le Ndomba": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
         "Le Palais": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
         "Le Paqubot": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
         "Le Paquebot": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
         "Le Pekin Plus": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
         "le Pouc'Key": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
-        "Le Speed Snack Bar": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
+        "Le Speed Snack Bar (Bonaberi)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
         "Le Spoon": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
         "Le Tournebroche": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
         "Les Merveilles Plus": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
@@ -1418,34 +1418,34 @@ var configDouala = {
         "Mediterranée": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
         "Monogram": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
         "New foods": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
-        "Nors Seafood Restaurant": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
+        "Nors Seafood Restaurant (Makepe)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
         "O'GoodFood": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
         "OK Foods": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
         "Okinawa": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
         "O’porc": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
         "Paul": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
         "Pizza Hut": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
-        "Planete Njeka Snack Bar": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
+        "Planete Njeka Snack Bar (Yassa)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
         "Poisson braisé Laquintini": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
         "Réfectoire Ucac-Icam": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
-        "Restaurant de Rue": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
-        "Restaurant LAURA": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
+        "Restaurant de Rue (Akwa)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
+        "Restaurant LAURA (Makepe)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
         "Restaurant Moderne": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
         "Restaurant queen delice": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
-        "restaurant toton samy": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
+        "restaurant toton samy (Deido)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
         "Safari": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
         "Saga Africa": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
-        "Salle de fête": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
+        "Salle de fête (Bonamoussadi)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
         "SERVICE PLUS": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
-        "Snack bar la différence": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
+        "Snack bar la différence (Cité des Palmiers)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
         "Snack Bar Yassa": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
         "Socafer": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
         "T-Point Café": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
         "Tchop et Yamo": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
         "Tchop Space": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
-        "Thai restaurant": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
+        "Thai restaurant (Bonapriso)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
         "The Mouth Garden": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
-        "The Sky Lounge and Restaurant": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
+        "The Sky Lounge and Restaurant (Akwa)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
         "TonTon Samy": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
         "Tourne dos madame GABANE": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
         "White House": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Restaurants et restauration"},
@@ -1453,8 +1453,8 @@ var configDouala = {
         "Bebop": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Bars, lounges et vie nocturne"},
         "Bottle Dance Bar": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Bars, lounges et vie nocturne"},
         "Complexe Casyan": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Bars, lounges et vie nocturne"},
-        "Douala Bar": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Bars, lounges et vie nocturne"},
-        "Equinox Bar": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Bars, lounges et vie nocturne"},
+        "Douala Bar (Akwa)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Bars, lounges et vie nocturne"},
+        "Equinox Bar (Akwa)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Bars, lounges et vie nocturne"},
         "Escale Bar": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Bars, lounges et vie nocturne"},
         "Hong Kong City": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Bars, lounges et vie nocturne"},
         "Ibiza Club": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Bars, lounges et vie nocturne"},
@@ -1466,7 +1466,7 @@ var configDouala = {
         "New Eldorado vip bar": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Bars, lounges et vie nocturne"},
         "OPIUM LOUNGE": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Bars, lounges et vie nocturne"},
         "Rendez-Vous Bar Dancing": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Bars, lounges et vie nocturne"},
-        "Rocks Bar": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Bars, lounges et vie nocturne"},
+        "Rocks Bar (Bonapriso)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Bars, lounges et vie nocturne"},
         "SUN CITY": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Bars, lounges et vie nocturne"},
         "Therapy Lounge": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Bars, lounges et vie nocturne"},
         "ZION LUV": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Bars, lounges et vie nocturne"},
@@ -1479,10 +1479,10 @@ var configDouala = {
         "Musée Maritime": {"categorie":"Médias, culture et communication","sousCategorie":"Culture, cinéma et bibliothèques"},
         "Omnisport Cine Plaza": {"categorie":"Médias, culture et communication","sousCategorie":"Culture, cinéma et bibliothèques"},
         "Palais de la Culture Sawa": {"categorie":"Médias, culture et communication","sousCategorie":"Culture, cinéma et bibliothèques"},
-        "Salle des Fête": {"categorie":"Médias, culture et communication","sousCategorie":"Culture, cinéma et bibliothèques"},
-        "Salle des Fêtes d'Akwa": {"categorie":"Médias, culture et communication","sousCategorie":"Culture, cinéma et bibliothèques"},
-        "Ancien Hôpital Général": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Patrimoine et sites touristiques"},
-        "Ancien hôpital général de Douala": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Patrimoine et sites touristiques"},
+        "Salle des fêtes (Bekoko)": {"categorie":"Médias, culture et communication","sousCategorie":"Culture, cinéma et bibliothèques"},
+        "Salle des Fêtes d'Akwa – Salle de réception": {"categorie":"Médias, culture et communication","sousCategorie":"Culture, cinéma et bibliothèques"},
+        "Ancien Hôpital Général (Bonanjo)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Patrimoine et sites touristiques"},
+        "Ancien hôpital général de Douala (Bonanjo)": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Patrimoine et sites touristiques"},
         "Ancien Palais des Rois Bell": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Patrimoine et sites touristiques"},
         "Ancien Siège Woermann Linie": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Patrimoine et sites touristiques"},
         "la Nouvelle Liberté": {"categorie":"Tourisme, hôtellerie et restauration","sousCategorie":"Patrimoine et sites touristiques"},
@@ -1505,10 +1505,10 @@ var configDouala = {
         "Cimetière Logbessou": {"categorie":"Services funéraires et lieux de mémoire","sousCategorie":"Services funéraires et cimetières"},
         "Cimetière Municipal": {"categorie":"Services funéraires et lieux de mémoire","sousCategorie":"Services funéraires et cimetières"},
         "ESSANGUI Hélène": {"categorie":"Services funéraires et lieux de mémoire","sousCategorie":"Services funéraires et cimetières"},
-        "\"EPC, Eglise Presbyterienne du Cameroun\"": { "categorie": "Religion et lieux de culte", "sousCategorie": "Églises presbytériennes et réformées" },
+        "\"EPC, Eglise Presbyterienne du Cameroun\" (Kotto)": { "categorie": "Religion et lieux de culte", "sousCategorie": "Églises presbytériennes et réformées" },
         "Baptist Church Ndobo": {"categorie":"Religion et lieux de culte","sousCategorie":"Églises, paroisses et communautés religieuses"},
         "Baptist Church Ndogpassi 3": {"categorie":"Religion et lieux de culte","sousCategorie":"Églises, paroisses et communautés religieuses"},
-        "Carrefour Deux Eglises": {"categorie":"Religion et lieux de culte","sousCategorie":"Églises, paroisses et communautés religieuses"},
+        "Carrefour Deux Eglises (Akwa)": {"categorie":"Religion et lieux de culte","sousCategorie":"Églises, paroisses et communautés religieuses"},
         "Cathédrale St. Pierre et St. Paul": {"categorie":"Religion et lieux de culte","sousCategorie":"Églises, paroisses et communautés religieuses"},
         "Catholic Church Mambanda": {"categorie":"Religion et lieux de culte","sousCategorie":"Églises, paroisses et communautés religieuses"},
         "Catholic Church Sodiko": {"categorie":"Religion et lieux de culte","sousCategorie":"Églises, paroisses et communautés religieuses"},
@@ -1522,7 +1522,7 @@ var configDouala = {
         "Eglise Catholique de Yato": {"categorie":"Religion et lieux de culte","sousCategorie":"Églises, paroisses et communautés religieuses"},
         "Église catholique ngwele": { "categorie": "Religion et lieux de culte", "sousCategorie": "Églises catholiques et paroisses" },
         "Eglise Catholique Pk 11": {"categorie":"Religion et lieux de culte","sousCategorie":"Églises, paroisses et communautés religieuses"},
-        "Eglise de Bonalembé": { "categorie": "Religion et lieux de culte", "sousCategorie": "Églises chrétiennes et lieux de culte locaux" },
+        "Eglise de Bonalembé (Akwa)": { "categorie": "Religion et lieux de culte", "sousCategorie": "Églises chrétiennes et lieux de culte locaux" },
         "Église de washington": { "categorie": "Religion et lieux de culte", "sousCategorie": "Églises chrétiennes et lieux de culte locaux" },
         "Eglise évangélique de Deido": {"categorie":"Religion et lieux de culte","sousCategorie":"Églises, paroisses et communautés religieuses"},
         "Église Évangélique de Makepe": {"categorie":"Religion et lieux de culte","sousCategorie":"Églises, paroisses et communautés religieuses"},
@@ -1531,7 +1531,7 @@ var configDouala = {
         "Église Nyalla judce": {"categorie":"Religion et lieux de culte","sousCategorie":"Églises, paroisses et communautés religieuses"},
         "Eglise Presbyterienne du Cameroon PK 8": {"categorie":"Religion et lieux de culte","sousCategorie":"Églises, paroisses et communautés religieuses"},
         "Église Presbytérienne Ndobo": {"categorie":"Religion et lieux de culte","sousCategorie":"Églises, paroisses et communautés religieuses"},
-        "Église Saint-Constantin et Sainte-Hélène": {"categorie":"Religion et lieux de culte","sousCategorie":"Églises, paroisses et communautés religieuses"},
+        "Église Saint-Constantin et Sainte-Hélène (Akwa)": {"categorie":"Religion et lieux de culte","sousCategorie":"Églises, paroisses et communautés religieuses"},
         "EPC Paroisse Manogla pk 10": {"categorie":"Religion et lieux de culte","sousCategorie":"Églises, paroisses et communautés religieuses"},
         "Full Gospel Mission Church de Mabanda St Richard qautier": {"categorie":"Religion et lieux de culte","sousCategorie":"Églises, paroisses et communautés religieuses"},
         "Mission Catholique de Bomono-ba-Jedou": {"categorie":"Religion et lieux de culte","sousCategorie":"Églises, paroisses et communautés religieuses"},
@@ -1622,53 +1622,53 @@ var configDouala = {
         "Bwadibo": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "Bwapé": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "Camp Yabassi": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
-        "Carrefour": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
-        "Carrefour 3 Baham": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
-        "Carrefour Alhadji": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
-        "Carrefour Alphonse": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
-        "Carrefour Amacam": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
-        "Carrefour Andem": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
-        "Carrefour Baobab": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
-        "Carrefour Basson": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
+        "Carrefour (Logpom)": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
+        "Carrefour 3 Baham (Bepanda)": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
+        "Carrefour Alhadji (Mambanda)": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
+        "Carrefour Alphonse (Ndogpassi)": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
+        "Carrefour Amacam (Akwa)": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
+        "Carrefour Andem (Logpom)": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
+        "Carrefour Baobab (Bonangang)": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
+        "Carrefour Basson (Logpom)": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "Carrefour Block 7": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
-        "Carrefour bon blanc": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
+        "Carrefour bon blanc (Ndogpassi)": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "Carrefour Bonabassem": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "Carrefour BP Cité": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
-        "Carrefour Casmando": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
+        "Carrefour Casmando (Bepanda)": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "Carrefour CCC": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "Carrefour Chicago": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "Carrefour Chico": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
-        "Carrefour de Garage": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
-        "Carrefour de l'Air": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
+        "Carrefour de Garage (Bonaberi)": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
+        "Carrefour de l'Air (Bonapriso)": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "Carrefour Deido Plage": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "Carrefour Dernier Poteau": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "Carrefour des ruelles": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "Carrefour Espoir": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
-        "Carrefour Eto'o": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
+        "Carrefour Eto'o (Bonamoussadi)": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "Carrefour Etoo": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
-        "Carrefour Express": { "categorie": "Commerce et distribution", "sousCategorie": "Commerce de proximité et magasins spécialisés" },
+        "Carrefour Express (Logpom)": { "categorie": "Commerce et distribution", "sousCategorie": "Commerce de proximité et magasins spécialisés" },
         "Carrefour Fraternité": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "Carrefour Garden logbaba": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "Carrefour grand towoh": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "carrefour haute tension": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
-        "Carrefour KM": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
+        "Carrefour KM (Bonamoussadi)": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "Carrefour La Manne": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "Carrefour Lycée de Makepe": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
-        "Carrefour Menoserie": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
+        "Carrefour Menoserie (Logpom)": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "Carrefour Ndokoti": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "Carrefour Nelson Mandela": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
-        "Carrefour Ngann Yonn": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
+        "Carrefour Ngann Yonn (Logpom)": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "Carrefour Nyalla Rail": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
-        "Carrefour Patrick Boma": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
-        "Carrefour Safari": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
-        "Carrefour Saint Nicolas": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
+        "Carrefour Patrick Boma (Makepe)": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
+        "Carrefour Safari (Bepanda)": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
+        "Carrefour Saint Nicolas (Ndogpassi)": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "Carrefour Sodiko": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
-        "Carrefour Soudanaise": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
-        "Carrefour Tiff": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
-        "Carrefour Tonnerre": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
+        "Carrefour Soudanaise (Akwa)": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
+        "Carrefour Tiff (Akwa)": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
+        "Carrefour Tonnerre (Bepanda)": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "Carrefour Tunnel Logbaba": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "Carrefour Yassa": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
-        "Carrefour Yoro Joss": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
+        "Carrefour Yoro Joss (Bonamoussadi)": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "CCA Akwa": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "CEGET Bilingue de Bonaberi": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "Centrale Thermique de Yassa": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
@@ -1683,7 +1683,7 @@ var configDouala = {
         "Clavio Akwa": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "Club Nautique Marina 2000": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "CNPS BONABERI": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
-        "COGENI Agence Village": { "categorie": "Services professionnels et conseil", "sousCategorie": "Bureaux d’entreprise et agences de services" },
+        "COGENI Agence Village (Ndogpassi)": { "categorie": "Services professionnels et conseil", "sousCategorie": "Bureaux d’entreprise et agences de services" },
         "Congo": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "Dahomey": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "Deido Palace": { "categorie": "Tourisme, hôtellerie et restauration", "sousCategorie": "Hôtels et établissements d’hébergement" },
@@ -1710,7 +1710,7 @@ var configDouala = {
         "Grand Hangar": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "Île Djebale": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "Île Manoka": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
-        "Immeuble CHOUPO": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
+        "Immeuble CHOUPO (Bonapriso)": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "Japoma": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "Kambo": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "Kengué": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
@@ -1796,7 +1796,7 @@ var configDouala = {
         "Prince Akwa": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "Quatre étages": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "Résidence A3 Maire de Dibombari": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
-        "Résidences CHOUPO": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
+        "Résidences CHOUPO (Akwa)": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "Rhône Poulenc Maképé": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "Roi Akwa": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "Rond Point 4": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
@@ -1808,11 +1808,11 @@ var configDouala = {
         "Rondpoint Bépanda Ambiance": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "Rondpoint Bépanda An 2000": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "Rondpoint Bon Fils": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
-        "Rondpoint Boulangerie de la Paix": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
+        "Rondpoint Boulangerie de la Paix (Bepanda)": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "Rondpoint Dakar": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "Rondpoint Le Pauvre": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "Rondpoint Lycée Bépanda": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
-        "Rondpoint OK Pressing": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
+        "Rondpoint OK Pressing (Bepanda)": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "Rondpoint Sans Kalicon": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "Sainte Monique de Maképe": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "Saker Bali": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
@@ -1828,7 +1828,7 @@ var configDouala = {
         "Tongo-Bassa": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "Total Akwa": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
         "TOTAL Bepanda Yoyong": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
-        "TOTAL Carrefour Z": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
+        "TOTAL Carrefour Z (Ndogbong)": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
         "TOTAL Logpom": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
         "TOTAL Maképé": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
         "TOTAL Ndogpassi": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et stations-service" },
@@ -1839,7 +1839,7 @@ var configDouala = {
         "UAT compagnie Bonaberie": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "UBA Akwa": { "categorie": "Banque, finance et assurance", "sousCategorie": "Banques commerciales et établissements de crédit" },
         "Vallée Bessengué": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
-        "Village": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
+        "Point « Village » (New Town Aéroport III – Non Glacé)": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "Village 3": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "Village 4": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "Village 5": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
@@ -1856,9 +1856,9 @@ var configDouala = {
         "Youpwe": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "Zusa Bassa": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Quartiers et repères territoriaux"},
         "General Leclerc": {"categorie":"Commerce et distribution","sousCategorie":"Centres commerciaux et équipements professionnels"},
-        "Hôtel de ville Douala IV": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Administrations et services publics"},
+        "Hôtel de ville Douala IV (Bonaberi)": {"categorie":"Administration, institutions et organismes publics","sousCategorie":"Administrations et services publics"},
         "lotophone": {"categorie":"Télécommunications et numérique","sousCategorie":"Opérateurs télécoms, téléphonie et accès internet"},
-        "Arène": {"categorie":"Loisirs, sport et espaces verts","sousCategorie":"Parcs et équipements de loisirs"},
+        "Arène (Bonamoussadi – secteur Salle de fête Arena)": {"categorie":"Loisirs, sport et espaces verts","sousCategorie":"Parcs et équipements de loisirs"},
         "Avenir Futur Pros": {"categorie":"Loisirs, sport et espaces verts","sousCategorie":"Parcs et équipements de loisirs"},
         "Bowling Lounge": {"categorie":"Loisirs, sport et espaces verts","sousCategorie":"Parcs et équipements de loisirs"},
         "chez papa martin": {"categorie":"Loisirs, sport et espaces verts","sousCategorie":"Parcs et équipements de loisirs"},
@@ -1867,7 +1867,7 @@ var configDouala = {
         "Douala Bercy": {"categorie":"Loisirs, sport et espaces verts","sousCategorie":"Parcs et équipements de loisirs"},
         "Edea Park": {"categorie":"Loisirs, sport et espaces verts","sousCategorie":"Parcs et équipements de loisirs"},
         "Express Union Stade Omnisport": { "categorie": "Banque, finance et assurance", "sousCategorie": "Microfinance et coopératives d’épargne et de crédit" },
-        "Gymnase": {"categorie":"Loisirs, sport et espaces verts","sousCategorie":"Parcs et équipements de loisirs"},
+        "Gymnase (secteur Lycée Dominique Savio)": {"categorie":"Loisirs, sport et espaces verts","sousCategorie":"Parcs et équipements de loisirs"},
         "Kadji Sports Academy": {"categorie":"Loisirs, sport et espaces verts","sousCategorie":"Parcs et équipements de loisirs"},
         "Manège": {"categorie":"Loisirs, sport et espaces verts","sousCategorie":"Parcs et équipements de loisirs"},
         "Parc de Bonaloka": {"categorie":"Loisirs, sport et espaces verts","sousCategorie":"Parcs et équipements de loisirs"},
@@ -1895,7 +1895,7 @@ var configDouala = {
         "Stade Municipal de NGODI": {"categorie":"Loisirs, sport et espaces verts","sousCategorie":"Parcs et équipements de loisirs"},
         "Stade Pierre Dominique": {"categorie":"Loisirs, sport et espaces verts","sousCategorie":"Parcs et équipements de loisirs"},
         "Stade Sonel": {"categorie":"Loisirs, sport et espaces verts","sousCategorie":"Parcs et équipements de loisirs"},
-        "Tennis": {"categorie":"Loisirs, sport et espaces verts","sousCategorie":"Parcs et équipements de loisirs"},
+        "Terrain de tennis (secteur New Land Park)": {"categorie":"Loisirs, sport et espaces verts","sousCategorie":"Parcs et équipements de loisirs"},
         "terrain de Basket Ucac-Icam": {"categorie":"Loisirs, sport et espaces verts","sousCategorie":"Parcs et équipements de loisirs"},
         "Terrain de football": {"categorie":"Loisirs, sport et espaces verts","sousCategorie":"Parcs et équipements de loisirs"},
         "Terrain de football Ucac-Icam": {"categorie":"Loisirs, sport et espaces verts","sousCategorie":"Parcs et équipements de loisirs"},
@@ -1956,7 +1956,7 @@ var configDouala = {
         "Direction Générale CNCC": { "categorie": "Administration, institutions et organismes publics", "sousCategorie": "Promotion du commerce extérieur et du transport maritime" },
         "ENTREE CPRFO FOUNDATION NGOWI EMMANUEL": { "categorie": "Services professionnels et conseil", "sousCategorie": "Fondations et organisations à but non lucratif" },
         "ENTREE IMEUBLE LEADER": { "categorie": "Services professionnels et conseil", "sousCategorie": "Gestion immobilière et immeubles de bureaux" },
-        "EPITECH SARL": { "categorie": "Télécommunications et numérique", "sousCategorie": "Services informatiques et solutions numériques" },
+        "EPITECH SARL (Makepe)": { "categorie": "Télécommunications et numérique", "sousCategorie": "Services informatiques et solutions numériques" },
         "Ernst & Young": { "categorie": "Services professionnels et conseil", "sousCategorie": "Audit, expertise comptable et conseil fiscal" },
         "ERTC": { "categorie": "Services professionnels et conseil", "sousCategorie": "Formation professionnelle et conseil technique" },
         "FNC consulting": { "categorie": "Services professionnels et conseil", "sousCategorie": "Conseil en gestion et stratégie d’entreprise" },
@@ -1978,7 +1978,7 @@ var configDouala = {
         "Ozana Express": { "categorie": "Transport, voyages et logistique", "sousCategorie": "Transport express et services de livraison" },
         "Peuple Uni pour la Rénovation Sociale PURS": { "categorie": "Administration, institutions et organismes publics", "sousCategorie": "Partis politiques et organisations civiques" },
         "PLATEAUX JOSS": { "categorie": "Loisirs, sport et espaces verts", "sousCategorie": "Discothèques et établissements de nuit" },
-        "QUANTUM A&A SARL": { "categorie": "Services professionnels et conseil", "sousCategorie": "Audit, expertise comptable et conseil fiscal" },
+        "QUANTUM A&A SARL (Akwa)": { "categorie": "Services professionnels et conseil", "sousCategorie": "Audit, expertise comptable et conseil fiscal" },
         "Quifeurou": { "categorie": "Commerce et distribution", "sousCategorie": "Vente de matériaux de construction et quincaillerie" },
         "Radio Solution": { "categorie": "Médias, culture et communication", "sousCategorie": "Radio et diffusion audiovisuelle" },
         "SACACAR": { "categorie": "Commerce et distribution", "sousCategorie": "Commerce et distribution de véhicules et équipements automobiles" },
@@ -1987,14 +1987,14 @@ var configDouala = {
         "SCDP Cameroon": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Stockage et distribution de produits pétroliers" },
         "SEBC": { "categorie": "Industrie, BTP et artisanat", "sousCategorie": "Exploitation forestière et transformation du bois" },
         "SIMS INTERNATIONAL": { "categorie": "Transport, voyages et logistique", "sousCategorie": "Transit, consignation et services maritimes" },
-        "Société Financière Internationale (SFI)": { "categorie": "Banque, finance et assurance", "sousCategorie": "Financement du développement et investissements internationaux" },
+        "Société Financière Internationale (SFI) (Bonanjo)": { "categorie": "Banque, finance et assurance", "sousCategorie": "Financement du développement et investissements internationaux" },
         "Societé Quiffeurou ndokoti": { "categorie": "Commerce et distribution", "sousCategorie": "Vente de matériaux de construction et quincaillerie" },
         "SOCINT Sarl": { "categorie": "Commerce et distribution", "sousCategorie": "Commerce général et distribution de marchandises" },
         "Sonam": { "categorie": "Banque, finance et assurance", "sousCategorie": "Assurance et courtage" },
         "STIcomm": { "categorie": "Télécommunications et numérique", "sousCategorie": "Installation et maintenance des réseaux de télécommunications" },
         "Studio photo vidéo": { "categorie": "Médias, culture et communication", "sousCategorie": "Photographie et production audiovisuelle" },
         "TMP": { "categorie": "Commerce et distribution", "sousCategorie": "Vente de fournitures électriques et équipements solaires" },
-        "TRADEX S.A.": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et produits pétroliers" },
+        "TRADEX S.A. (Akwa)": { "categorie": "Énergie, eau et environnement", "sousCategorie": "Distribution de carburants et produits pétroliers" },
         "Worldwide Express Services": { "categorie": "Transport, voyages et logistique", "sousCategorie": "Messagerie, fret express et livraison" },
         "YOOMEE": { "categorie": "Télécommunications et numérique", "sousCategorie": "Fournisseurs d’accès Internet et services numériques" },
         "1sssz": { "categorie": "Banque, finance et assurance", "sousCategorie": "Services bancaires et financiers de proximité" },
@@ -2003,21 +2003,21 @@ var configDouala = {
         "ACEP Cameroun S.A": { "categorie": "Banque, finance et assurance", "sousCategorie": "Microfinance et coopératives d’épargne et de crédit" },
         "Advans Cameroon Akwa": { "categorie": "Banque, finance et assurance", "sousCategorie": "Microfinance et coopératives d’épargne et de crédit" },
         "AFG Bank (Agence de Yassa)": { "categorie": "Banque, finance et assurance", "sousCategorie": "Banques commerciales et établissements de crédit" },
-        "AFG BANK (agence siège)": { "categorie": "Banque, finance et assurance", "sousCategorie": "Banques commerciales et établissements de crédit" },
-        "Africa Golden Bank": { "categorie": "Banque, finance et assurance", "sousCategorie": "Banques commerciales et établissements de crédit" },
+        "AFG BANK (agence siège) (Akwa)": { "categorie": "Banque, finance et assurance", "sousCategorie": "Banques commerciales et établissements de crédit" },
+        "Africa Golden Bank (Bonanjo)": { "categorie": "Banque, finance et assurance", "sousCategorie": "Banques commerciales et établissements de crédit" },
         "Afriland First Bank Akwa Millenium": { "categorie": "Banque, finance et assurance", "sousCategorie": "Banques commerciales et établissements de crédit" },
         "Afriland First Bank Ndokoti": { "categorie": "Banque, finance et assurance", "sousCategorie": "Banques commerciales et établissements de crédit" },
         "Agence Bgfi Logpom": { "categorie": "Banque, finance et assurance", "sousCategorie": "Banques commerciales et établissements de crédit" },
         "Assurance building": { "categorie": "Banque, finance et assurance", "sousCategorie": "Assurance et courtage" },
         "Atlantique Epargne": { "categorie": "Banque, finance et assurance", "sousCategorie": "Banques commerciales et établissements de crédit" },
-        "Banque Atlantique": { "categorie": "Banque, finance et assurance", "sousCategorie": "Banques commerciales et établissements de crédit" },
+        "Banque Atlantique (Bonamoussadi)": { "categorie": "Banque, finance et assurance", "sousCategorie": "Banques commerciales et établissements de crédit" },
         "Banque Atlantique agence de Bonanjo": { "categorie": "Banque, finance et assurance", "sousCategorie": "Banques commerciales et établissements de crédit" },
-        "Banque Camerounaise des Petites et Moyennes Entreprises": { "categorie": "Banque, finance et assurance", "sousCategorie": "Banques commerciales et établissements de crédit" },
+        "Banque Camerounaise des Petites et Moyennes Entreprises (Akwa)": { "categorie": "Banque, finance et assurance", "sousCategorie": "Banques commerciales et établissements de crédit" },
         "BEAC": { "categorie": "Banque, finance et assurance", "sousCategorie": "Banque centrale et politique monétaire" },
         "BGFI": { "categorie": "Banque, finance et assurance", "sousCategorie": "Banques commerciales et établissements de crédit" },
-        "BGFI BANK": { "categorie": "Banque, finance et assurance", "sousCategorie": "Banques commerciales et établissements de crédit" },
-        "BGFI Bank Direction Générale": { "categorie": "Banque, finance et assurance", "sousCategorie": "Banques commerciales et établissements de crédit" },
-        "BGFI Banque": { "categorie": "Banque, finance et assurance", "sousCategorie": "Banques commerciales et établissements de crédit" },
+        "BGFI BANK (Bonanjo)": { "categorie": "Banque, finance et assurance", "sousCategorie": "Banques commerciales et établissements de crédit" },
+        "BGFI Bank Direction Générale (Bonanjo)": { "categorie": "Banque, finance et assurance", "sousCategorie": "Banques commerciales et établissements de crédit" },
+        "BGFI Banque (Bonapriso)": { "categorie": "Banque, finance et assurance", "sousCategorie": "Banques commerciales et établissements de crédit" },
         "BICEC Akwa": { "categorie": "Banque, finance et assurance", "sousCategorie": "Banques commerciales et établissements de crédit" },
         "BICEC Bali": { "categorie": "Banque, finance et assurance", "sousCategorie": "Banques commerciales et établissements de crédit" },
         "BICEC Direction Générale": { "categorie": "Banque, finance et assurance", "sousCategorie": "Banques commerciales et établissements de crédit" },
@@ -2027,15 +2027,15 @@ var configDouala = {
         "CCA Babacam": { "categorie": "Banque, finance et assurance", "sousCategorie": "Microfinance et coopératives d’épargne et de crédit" },
         "CCA BANK BONANJO": { "categorie": "Banque, finance et assurance", "sousCategorie": "Microfinance et coopératives d’épargne et de crédit" },
         "CCA Direction secteur Littoral": { "categorie": "Banque, finance et assurance", "sousCategorie": "Microfinance et coopératives d’épargne et de crédit" },
-        "CCC Bank": { "categorie": "Banque, finance et assurance", "sousCategorie": "Microfinance et coopératives d’épargne et de crédit" },
+        "CCC Bank (Bonaberi)": { "categorie": "Banque, finance et assurance", "sousCategorie": "Microfinance et coopératives d’épargne et de crédit" },
         "CCF": { "categorie": "Banque, finance et assurance", "sousCategorie": "Microfinance et coopératives d’épargne et de crédit" },
         "CCPC Finance": { "categorie": "Banque, finance et assurance", "sousCategorie": "Microfinance et coopératives d’épargne et de crédit" },
         "CEC-PROM Dla COOP-CA": { "categorie": "Banque, finance et assurance", "sousCategorie": "Microfinance et coopératives d’épargne et de crédit" },
         "Comeci": { "categorie": "Banque, finance et assurance", "sousCategorie": "Microfinance et coopératives d’épargne et de crédit" },
-        "COMECI Bank": { "categorie": "Banque, finance et assurance", "sousCategorie": "Microfinance et coopératives d’épargne et de crédit" },
+        "COMECI Bank (Ndogpassi)": { "categorie": "Banque, finance et assurance", "sousCategorie": "Microfinance et coopératives d’épargne et de crédit" },
         "COMECI PK 14": { "categorie": "Banque, finance et assurance", "sousCategorie": "Microfinance et coopératives d’épargne et de crédit" },
         "Comeci S.A.": { "categorie": "Banque, finance et assurance", "sousCategorie": "Microfinance et coopératives d’épargne et de crédit" },
-        "Community Credit Company": { "categorie": "Banque, finance et assurance", "sousCategorie": "Microfinance et coopératives d’épargne et de crédit" },
+        "Community Credit Company (Akwa)": { "categorie": "Banque, finance et assurance", "sousCategorie": "Microfinance et coopératives d’épargne et de crédit" },
         "Crédit Foncier": { "categorie": "Banque, finance et assurance", "sousCategorie": "Crédit immobilier et financement du logement" },
         "Douala Stock Exchange": { "categorie": "Banque, finance et assurance", "sousCategorie": "Marchés financiers et bourse" },
         "Emi Money Nyalla": { "categorie": "Banque, finance et assurance", "sousCategorie": "Transfert d’argent et paiement mobile" },
@@ -2060,22 +2060,22 @@ var configDouala = {
         "Financial House S.A.": { "categorie": "Banque, finance et assurance", "sousCategorie": "Services financiers et investissement" },
         "First Trust": { "categorie": "Banque, finance et assurance", "sousCategorie": "Banques commerciales et établissements de crédit" },
         "First Trust Bank Ndokoti": { "categorie": "Banque, finance et assurance", "sousCategorie": "Banques commerciales et établissements de crédit" },
-        "General Bank of Cameroon": { "categorie": "Banque, finance et assurance", "sousCategorie": "Banques commerciales et établissements de crédit" },
+        "General Bank of Cameroon (Bonanjo)": { "categorie": "Banque, finance et assurance", "sousCategorie": "Banques commerciales et établissements de crédit" },
         "General Bank of Cameroon Akwa": { "categorie": "Banque, finance et assurance", "sousCategorie": "Banques commerciales et établissements de crédit" },
         "Immeuble EB-Accion Bank": { "categorie": "Banque, finance et assurance", "sousCategorie": "Banques commerciales et établissements de crédit" },
         "mobile money": { "categorie": "Banque, finance et assurance", "sousCategorie": "Transfert d’argent et paiement mobile" },
         "MTN Mobile Money point": { "categorie": "Banque, finance et assurance", "sousCategorie": "Transfert d’argent et paiement mobile" },
         "MUFFA CAMEROUN": { "categorie": "Banque, finance et assurance", "sousCategorie": "Microfinance et coopératives d’épargne et de crédit" },
-        "NFC Bank": { "categorie": "Banque, finance et assurance", "sousCategorie": "Banques commerciales et établissements de crédit" },
+        "NFC Bank (Bonamoussadi)": { "categorie": "Banque, finance et assurance", "sousCategorie": "Banques commerciales et établissements de crédit" },
         "NFS": { "categorie": "Banque, finance et assurance", "sousCategorie": "Microfinance et coopératives d’épargne et de crédit" },
         "Ntamccul": { "categorie": "Banque, finance et assurance", "sousCategorie": "Microfinance et coopératives d’épargne et de crédit" },
         "RECE FINANCES": { "categorie": "Banque, finance et assurance", "sousCategorie": "Microfinance et coopératives d’épargne et de crédit" },
         "Samaritan Insurance Ndokoti": { "categorie": "Banque, finance et assurance", "sousCategorie": "Assurance et courtage" },
-        "Société Générale Denver": { "categorie": "Banque, finance et assurance", "sousCategorie": "Banques commerciales et établissements de crédit" },
+        "Société Générale Cameroun – Agence Denver (Bonamoussadi)": { "categorie": "Banque, finance et assurance", "sousCategorie": "Banques commerciales et établissements de crédit" },
         "Société Générale du Cameroun": { "categorie": "Banque, finance et assurance", "sousCategorie": "Banques commerciales et établissements de crédit" },
         "Standard Chartered": { "categorie": "Banque, finance et assurance", "sousCategorie": "Banques commerciales et établissements de crédit" },
-        "UBC Bank": { "categorie": "Banque, finance et assurance", "sousCategorie": "Banques commerciales et établissements de crédit" },
-        "Union Bank of Cameroon Plc": { "categorie": "Banque, finance et assurance", "sousCategorie": "Banques commerciales et établissements de crédit" },
+        "UBC Bank (Ndokoti)": { "categorie": "Banque, finance et assurance", "sousCategorie": "Banques commerciales et établissements de crédit" },
+        "Union Bank of Cameroon Plc (Ndogpassi)": { "categorie": "Banque, finance et assurance", "sousCategorie": "Banques commerciales et établissements de crédit" },
         "United crédit": { "categorie": "Banque, finance et assurance", "sousCategorie": "Microfinance et coopératives d’épargne et de crédit" },
         "WAFACASH BONABERI": { "categorie": "Banque, finance et assurance", "sousCategorie": "Transfert d’argent et paiement mobile" },
         "Westem Union Cité Cicam": { "categorie": "Banque, finance et assurance", "sousCategorie": "Transfert d’argent et paiement mobile" },
@@ -2086,7 +2086,7 @@ var configDouala = {
         // --- COLLÈGES (119 lieux) ---
         "Atlantic Bilingual Collège": { lat: 4.0712718, lon: 9.6505769 }, // OSM way/301575879
         "Colbex College Bilingue de L'exactitude": { lat: 4.1007416, lon: 9.6506526 }, // OSM node/4443408464
-        "Collège": { lat: 4.0377725, lon: 9.7229913 }, // OSM node/3074852450
+        "Collège (Carrefour Grand Canyon)": { lat: 4.0377725, lon: 9.7229913 }, // OSM node/3074852450
         "Collège Alfred Saker": { lat: 4.0659826, lon: 9.7072788 }, // OSM way/457307814
         "Collége André Malraux": { lat: 4.0525119, lon: 9.7344386 }, // OSM node/3074852451
         "College Bilingue de l'unité": { lat: 4.0849555, lon: 9.6547806 }, // OSM node/4468113301
@@ -2123,7 +2123,6 @@ var configDouala = {
         "Collège Évangélique": { lat: 4.0327108, lon: 9.7165277 }, // OSM node/3074852449
         "Collège EYENGA NKONGO": { lat: 4.0717219, lon: 9.7122621 }, // OSM node/3074851797
         "Collège Fanon et Cesar": { lat: 3.9949610, lon: 9.7706290 }, // OSM node/3074851800
-        "College Fosto Daniel d'Oyack": { lat: 4.0220221, lon: 9.7462202 }, // OSM way/753058630
         "Collège Fotso Daniel": { lat: 4.0218462, lon: 9.7459771 }, // OSM node/3074851799
         "Collège Henri Dumont": { lat: 4.0213055, lon: 9.7729761 }, // OSM node/3074851801
         "Collége Herphil": { lat: 4.0058153, lon: 9.7734055 }, // OSM way/889380725
@@ -2167,7 +2166,6 @@ var configDouala = {
         "Collège Saint Joseph Bassa": { lat: 4.0510162, lon: 9.7744286 }, // OSM node/3074851832
         "Collège Saint Michel": { lat: 4.0383093, lon: 9.7266516 }, // OSM way/301197653
         "Collège St. Laurent Ndogpassi III": { lat: 4.0126289, lon: 9.7545468 }, // OSM node/3074852433
-        "Collège Ste. Marthe": { lat: 4.0269864, lon: 9.7289870 }, // OSM node/3074852435
         "Collège Tcheuffa Fils": { lat: 4.0888324, lon: 9.6560634 }, // OSM way/303079503
         "Copkoto Collège": { lat: 4.0029500, lon: 9.7431258 }, // OSM node/3074851770
         "Divine International College of Wisdom": { lat: 4.0608107, lon: 9.7227816 }, // OSM way/299769315
@@ -2255,7 +2253,6 @@ var configDouala = {
         "Institut Supérieur de Technologie et de Management": { lat: 4.0874312, lon: 9.6734389 }, // OSM way/303080395
         "Institut Supérieur des Technologies et du Design Industriel": { lat: 4.0834652, lon: 9.7805939 }, // OSM way/454357954
         "Institut Supérieur Evangélique des Technologies Appliquées et de Gestion": { lat: 3.9980584, lon: 9.8004786 }, // OSM way/606742367
-        "ISTM Institut Supérieur de Technologie et de Management": { lat: 4.0878351, lon: 9.6733593 }, // OSM node/3073807353
         "JFN Hightech University Institute": { lat: 4.0751300, lon: 9.7359695 }, // OSM node/12742097793
         "Saint Louis University Institute": { lat: 4.0094547, lon: 9.7420817 }, // OSM node/13256662445
         "Université Catholique Saint Jérome": { lat: 4.0421838, lon: 9.6918240 }, // OSM way/299545472
@@ -2265,7 +2262,7 @@ var configDouala = {
         "Université de DOUALA Écoles Doctorales": { lat: 4.0585681, lon: 9.7016532 }, // OSM node/3074852834
 // --- ÉCOLES PRIMAIRES ET SECONDAIRES (332 lieux) ---
         "African Bilingual School": { lat: 4.1172256, lon: 9.5776128 }, // OSM way/368957127
-        "asassa": { lat: 3.9903299, lon: 9.8047441 }, // OSM node/9967147618
+        "Asassa (Yassa Bakoko)": { lat: 3.9903299, lon: 9.8047441 }, // OSM node/9967147618
         "Auto eécole Flaubert Legrand Ndokoti": { lat: 4.0457459, lon: 9.734457 },
         "Auto-Ecole Pilote": { lat: 3.9997605, lon: 9.8030899 },
         "Auto-école Planète": { lat: 4.0733566, lon: 9.6777321 },
@@ -2287,7 +2284,7 @@ var configDouala = {
         "CES de Bomono-Bomono": { lat: 4.1551773, lon: 9.6152110 }, // OSM way/368958036
         "CES de Mambanda": { lat: 4.0611874, lon: 9.6649908 }, // OSM way/303165417
         "CFPD": { lat: 4.0770699, lon: 9.7533302 }, // OSM node/3074851769
-        "Charité": { lat: 4.0534069, lon: 9.7209836 }, // OSM node/3074851778
+        "Charité (Bépanda)": { lat: 4.0534069, lon: 9.7209836 }, // OSM node/3074851778
         "Christ the king Bilingual school": { lat: 4.0640312, lon: 9.6546922 }, // OSM node/4468111253
         "Christina Bilingual Primary school": { lat: 4.0903048, lon: 9.6535026 }, // OSM node/4706138390
         "Complex bilingue": { lat: 4.0836765, lon: 9.6531916 }, // OSM node/4444144974
@@ -2296,7 +2293,7 @@ var configDouala = {
         "Complexe Scolaire de la Liberté": { lat: 4.0338203, lon: 9.7459033 }, // OSM node/3074852455
         "Complexe Scolaire INFA": { lat: 4.0381176, lon: 9.7569462 }, // OSM way/457975139
         "Complexe Scolaire les Bassons": { lat: 4.0769491, lon: 9.7739472 }, // OSM node/3074852456
-        "crêche": { lat: 4.0867841, lon: 9.7512411 }, // OSM node/4382170124
+        "Crèche (secteur Makepe – près de Cworth Energy)": { lat: 4.0867841, lon: 9.7512411 }, // OSM node/4382170124
         "Crêche Cocotchou": { lat: 4.0881205, lon: 9.7679968 }, // OSM way/300385825
         "Crèche et Maternelle": { lat: 4.0299977, lon: 9.6961841 }, // OSM node/3074852459
         "Crêche Gifted Kids": { lat: 4.0861732, lon: 9.7506631 }, // OSM way/300193649
@@ -2314,7 +2311,6 @@ var configDouala = {
         "ECOLE BILINGUE DU SOLEIL": { lat: 4.0792501, lon: 9.7896737 }, // OSM way/300470178
         "Ecole bilingue la Persévérance Plus": { lat: 4.0140906, lon: 9.7479578 }, // OSM node/3424944544
         "École Bilingue la Pouponnière d&apos;AKWA": { lat: 4.0435656, lon: 9.7123391 }, // OSM node/3074852840
-        "École Bilingue la Pouponnière d'AKWA": { lat: 4.0435656, lon: 9.7123391 }, // OSM node/3074974224
         "École bilingue la sagesse": { lat: 4.1020698, lon: 9.6461286 }, // OSM node/4472439395
         "École Bilingue Le Grand Monde": { lat: 4.0668768, lon: 9.7608266 }, // OSM node/3074852837
         "École bilingue martin luther king": { lat: 4.0754308, lon: 9.7281250 }, // OSM node/4397257005
@@ -2361,7 +2357,7 @@ var configDouala = {
         "École Normale d'Instituteurs de l'Enseignement Technique de Douala": { lat: 3.9835659, lon: 9.7806886 }, // OSM way/855780552
         "École Petit Joss": { lat: 4.0360730, lon: 9.6837723 }, // OSM node/3074852881
         "École Populaire Bilingue YOYONG": { lat: 4.0662530, lon: 9.7297932 }, // OSM node/3074852882
-        "École primaire bilingue": { lat: 4.0723942, lon: 9.6626277 }, // OSM node/4444144988
+        "École primaire bilingue (Mambanda)": { lat: 4.0723942, lon: 9.6626277 }, // OSM node/4444144988
         "École Primaire Bilingue La Gloire": { lat: 4.0002630, lon: 9.7523030 }, // OSM node/3074852883
         "École primaire bilingue petit Rousseau": { lat: 4.0793116, lon: 9.6630512 }, // OSM way/298436008
         "École Primaire Catholique": { lat: 4.0746631, lon: 9.6735476 }, // OSM way/303175537
@@ -2421,7 +2417,6 @@ var configDouala = {
         "École Publique de JAPOMA": { lat: 4.0316609, lon: 9.7991759 }, // OSM node/3074852934
         "École Publique de la Cité SIC": { lat: 4.0509772, lon: 9.7301566 }, // OSM node/3074852945
         "École Publique de Logbessou": { lat: 4.0820269, lon: 9.7824054 }, // OSM way/301380525
-        "École Publique de Ndogbong": { lat: 4.0515466, lon: 9.7477415 }, // OSM node/3074852967
         "École Publique de Ndogmbe": { lat: 4.0372195, lon: 9.7617743 }, // OSM way/457975140
         "École Publique de Ndogpassi III": { lat: 4.0019693, lon: 9.7565534 }, // OSM way/449434195
         "École Publique de Ndogpassi IIIB": { lat: 4.0041234, lon: 9.7463490 }, // OSM node/3074852937
@@ -2476,7 +2471,7 @@ var configDouala = {
         "EPMB Cornerstone": { lat: 4.0547308, lon: 9.7752020 }, // OSM node/3074852488
         "ESG ISTA": { lat: 4.0418164, lon: 9.7540229 }, // OSM way/374542439
         "ESIAC": { lat: 4.0448427, lon: 9.7537857 }, // OSM node/3074852493
-        "Excellence": { lat: 4.1031077, lon: 9.6457739 }, // OSM way/298313616
+        "Excellence (Ndobo)": { lat: 4.1031077, lon: 9.6457739 }, // OSM way/298313616
         "Fondation Olivia GS Maternelle et Primaire Bilingue": { lat: 4.0196536, lon: 9.7701691 }, // OSM node/3074852500
         "Fondation Pierre Marie DJOKO": { lat: 4.0432499, lon: 9.7549413 }, // OSM node/3074852501
         "Fraternité Modern Bilingual NDS": { lat: 4.0642686, lon: 9.7293100 }, // OSM node/3074852502
@@ -2598,14 +2593,14 @@ var configDouala = {
         "Youpwe Bilingual School": { lat: 4.0127141, lon: 9.6995834 }, // OSM node/13067902836
 // --- HÔPITAUX, CLINIQUES ET SERVICES DE SANTÉ (204 lieux) ---
         "Ad Lucem Hospital Logbessou": { lat: 4.0831988, lon: 9.7837990 }, // OSM way/300482904
-        "Africa Pharmacy": { lat: 4.0945104, lon: 9.6474628 }, // OSM node/4740242725
+        "Africa Pharmacy (Bonaberi)": { lat: 4.0945104, lon: 9.6474628 }, // OSM node/4740242725
         "Alpha Clinical Health Centre Mambanda": { lat: 4.0720996, lon: 9.6669754 }, // OSM way/299452907
-        "Cabinet Biomédical Adonaï": { lat: 4.0185928, lon: 9.7975505 }, // OSM node/8934346417
+        "Cabinet Biomédical Adonaï (Yassa)": { lat: 4.0185928, lon: 9.7975505 }, // OSM node/8934346417
         "Cabinet de Soins Médicaux": { lat: 4.0374154, lon: 9.7186813 }, // OSM node/3255758369
         "Cabinet de Soins Médicaux l'Expérience": { lat: 4.0790550, lon: 9.7901585 }, // OSM way/300477822
-        "Cabinet Dentaire": { lat: 4.0536537, lon: 9.7046385 }, // OSM node/3255758362
+        "Cabinet Dentaire (Akwa)": { lat: 4.0536537, lon: 9.7046385 }, // OSM node/3255758362
         "Cabinet medical chinois": { lat: 4.0719372, lon: 9.6635683 }, // OSM node/4444144982
-        "Cabinet Médical Chinois Accupunture-Massage": { lat: 4.0730936, lon: 9.6778316 }, // OSM node/7713399388
+        "Cabinet Médical Chinois Accupunture-Massage (Bonaberi)": { lat: 4.0730936, lon: 9.6778316 }, // OSM node/7713399388
         "Camaco CNC": { lat: 4.1131172, lon: 9.5946239 }, // OSM way/409831626
         "Centre cabinet de soins Elim": { lat: 4.0494800, lon: 9.7746232 }, // OSM way/300428274
         "Centre de District de Bangais": { lat: 4.0947880, lon: 9.7650331 }, // OSM node/4389097656
@@ -2618,7 +2613,7 @@ var configDouala = {
         "Centre de Sante de Yassa": { lat: 4.0018199, lon: 9.8047147 }, // OSM node/4447691233
         "Centre de Santé Espoir de Ndobo": { lat: 4.1014522, lon: 9.6348128 }, // OSM way/298310937
         "Centre de Santé et Maternité Sainte Thérèse": { lat: 4.0562057, lon: 9.7741382 }, // OSM node/3255758389
-        "Centre de Sante Gromes garage": { lat: 4.0715583, lon: 9.6742121 }, // OSM way/299463789
+        "Centre de Sante Gromes garage (Bonaberi)": { lat: 4.0715583, lon: 9.6742121 }, // OSM way/299463789
         "Centre de sante integre (Chantier)": { lat: 4.1348003, lon: 9.5887166 }, // OSM way/368960675
         "Centre de Santé Intégré Bonago": { lat: 4.0384293, lon: 9.6835271 }, // OSM node/3255758386
         "Centre de Santé Intégré de Bekoko": { lat: 4.1149653, lon: 9.5794516 }, // OSM way/363342470
@@ -2656,27 +2651,27 @@ var configDouala = {
         "CERAD": { lat: 4.0631475, lon: 9.7143187 }, // OSM node/4465138988
         "Chinecam": { lat: 4.0335625, lon: 9.7091708 }, // OSM node/3255758399
         "Clinic C2T": { lat: 4.0204292, lon: 9.7031042 }, // OSM node/9343810518
-        "Clinique Arc-en-ciel": { lat: 4.0894192, lon: 9.7670392 }, // OSM node/3255758400
-        "Clinique Chendjou Joseph": { lat: 4.0393096, lon: 9.6941169 }, // OSM way/456257317
+        "Clinique Arc-en-ciel (Logpom)": { lat: 4.0894192, lon: 9.7670392 }, // OSM node/3255758400
+        "Clinique Chendjou Joseph (Bali)": { lat: 4.0393096, lon: 9.6941169 }, // OSM way/456257317
         "Clinique Chrisma": { lat: 4.0138932, lon: 9.7332650 }, // OSM node/6547725185
-        "Clinique de Chirurgie": { lat: 4.0675581, lon: 9.7105796 }, // OSM way/299694794
-        "Clinique De Gaulle": { lat: 4.0251237, lon: 9.7051473 }, // OSM way/299607595
-        "Clinique de l'Aéroport": { lat: 4.0200319, lon: 9.7051270 }, // OSM node/3255758405
+        "Clinique de Chirurgie (Deido)": { lat: 4.0675581, lon: 9.7105796 }, // OSM way/299694794
+        "Clinique De Gaulle (Bonapriso)": { lat: 4.0251237, lon: 9.7051473 }, // OSM way/299607595
+        "Clinique de l'Aéroport (Bonapriso)": { lat: 4.0200319, lon: 9.7051270 }, // OSM node/3255758405
         "Clinique de la source": { lat: 4.0706064, lon: 9.7184145 }, // OSM node/8148524320
         "Clinique de Tchoumba Julienne": { lat: 4.0964999, lon: 9.6693765 }, // OSM node/3255758404
         "Clinique des Cités": { lat: 4.0856681, lon: 9.7561984 }, // OSM way/450618875
         "Clinique des Rameaux": { lat: 4.0874058, lon: 9.6648434 }, // OSM node/3255758408
         "Clinique l'Oliveraie": { lat: 4.0589034, lon: 9.7038143 }, // OSM node/3255758409
-        "Clinique la Bassée": { lat: 4.0970582, lon: 9.7413984 }, // OSM way/300095441
+        "Clinique la Bassée (Bonamoussadi)": { lat: 4.0970582, lon: 9.7413984 }, // OSM way/300095441
         "Clinique La Régénérescence": { lat: 4.0468130, lon: 9.7315818 }, // OSM way/299875191
-        "Clinique Le Berceau": { lat: 4.0574540, lon: 9.7010624 }, // OSM way/299608800
-        "Clinique Louis Pasteur": { lat: 4.0551566, lon: 9.7621568 }, // OSM node/3255758401
-        "Clinique Médicale": { lat: 4.0254893, lon: 9.7038399 }, // OSM node/3255758402
-        "Clinique Necker": { lat: 4.0921817, lon: 9.7448922 }, // OSM node/13943215801
-        "Clinique Picardie": { lat: 4.0831098, lon: 9.7567474 }, // OSM way/300319100
-        "Clinique Saint François": { lat: 4.0844137, lon: 9.7522241 }, // OSM way/300246788
-        "Clinique Saint Nicolas": { lat: 4.0853330, lon: 9.7548565 }, // OSM way/300245219
-        "Clinique Saint Thomas": { lat: 4.0736954, lon: 9.6733086 }, // OSM node/3255758403
+        "Clinique Le Berceau (Akwa)": { lat: 4.0574540, lon: 9.7010624 }, // OSM way/299608800
+        "Clinique Louis Pasteur (Cité des Palmiers)": { lat: 4.0551566, lon: 9.7621568 }, // OSM node/3255758401
+        "Clinique Médicale (Bonapriso)": { lat: 4.0254893, lon: 9.7038399 }, // OSM node/3255758402
+        "Clinique Necker (Bonamoussadi)": { lat: 4.0921817, lon: 9.7448922 }, // OSM node/13943215801
+        "Clinique Picardie (Makepe)": { lat: 4.0831098, lon: 9.7567474 }, // OSM way/300319100
+        "Clinique Saint François (Makepe)": { lat: 4.0844137, lon: 9.7522241 }, // OSM way/300246788
+        "Clinique Saint Nicolas (Makepe)": { lat: 4.0853330, lon: 9.7548565 }, // OSM way/300245219
+        "Clinique Saint Thomas (Bonaberi)": { lat: 4.0736954, lon: 9.6733086 }, // OSM node/3255758403
         "CMA Sodiko": { lat: 4.0978515, lon: 9.6555256 }, // OSM way/298381262
         "Deido Pharmacy": { lat: 4.0608221, lon: 9.7130340 }, // OSM node/4402478172
         "Diet santé": { lat: 4.0404960, lon: 9.6942367 }, // OSM node/4620585791
@@ -2697,17 +2692,17 @@ var configDouala = {
         "Hôpital Catholique Notre Dame de l'Amour": { lat: 4.0786052, lon: 9.7677888 }, // OSM way/319166312
         "Hôpital de Bonamoussadi": { lat: 4.0833421, lon: 9.7252839 }, // OSM way/299831196
         "Hôpital de cardiologie": { lat: 4.1204546, lon: 9.5923715 }, // OSM way/368960274
-        "Hôpital de District de Bonassama": { lat: 4.0718497, lon: 9.6858318 }, // OSM way/454385526
+        "Hôpital de District de Bonassama (Bonaberi)": { lat: 4.0718497, lon: 9.6858318 }, // OSM way/454385526
         "Hôpital de District de Deido": { lat: 4.0646092, lon: 9.7139113 }, // OSM way/299700922
         "Hôpital De District de la Cité des palmiers": { lat: 4.0519060, lon: 9.7619992 }, // OSM way/300373245
         "Hôpital de District de Logbaba": { lat: 4.0358140, lon: 9.7541755 }, // OSM way/319166315
         "Hôpital de District de New Bell": { lat: 4.0292826, lon: 9.7112203 }, // OSM way/299700904
         "Hôpital de District de Nylon": { lat: 4.0310389, lon: 9.7315948 }, // OSM way/319166316
-        "Hôpital des soeurs": { lat: 4.0023275, lon: 9.7631335 }, // OSM way/300370962
+        "Hôpital des soeurs (Ndogpassi)": { lat: 4.0023275, lon: 9.7631335 }, // OSM way/300370962
         "Hôpital Général de Douala": { lat: 4.0647935, lon: 9.7584833 }, // OSM way/455175975
         "Hôpital Gynéco-Obstétrique et Pédiatrique de Douala": { lat: 3.9894601, lon: 9.7972578 }, // OSM way/375109987
-        "Hôpital Laquintinie": { lat: 4.0482010, lon: 9.7031028 }, // OSM node/6239332350
-        "Hôpital Militaire": { lat: 4.0338218, lon: 9.6851314 }, // OSM way/299547547
+        "Hôpital Laquintinie (Akwa)": { lat: 4.0482010, lon: 9.7031028 }, // OSM node/6239332350
+        "Hôpital Militaire (Bonanjo)": { lat: 4.0338218, lon: 9.6851314 }, // OSM way/299547547
         "Hôpital Protestant Bonaberi CEBEC": { lat: 4.0939026, lon: 9.6530354 }, // OSM way/409973322
         "Hôpital Protestant Cité SIC": { lat: 4.0487119, lon: 9.7276385 }, // OSM node/3255758418
         "Hôpital Santa Héléna": { lat: 4.0574641, lon: 9.7821869 }, // OSM way/300428201
@@ -2731,68 +2726,68 @@ var configDouala = {
         "Phamacie de l'Horizon": { lat: 4.0660691, lon: 9.7293575 }, // OSM way/442604623
         "Pharmacie Akwa-Nord": { lat: 4.0733526, lon: 9.7168246 }, // OSM way/456090655
         "Pharmacie Axiale": { lat: 4.0707651, lon: 9.7187070 }, // OSM way/299769716
-        "Pharmacie Bell": { lat: 4.0358998, lon: 9.6941275 }, // OSM node/967892138
+        "Pharmacie Bell (Bali)": { lat: 4.0358998, lon: 9.6941275 }, // OSM node/967892138
         "PHARMACIE CARREFOUR PK11": { lat: 4.0510887, lon: 9.7767535 }, // OSM way/410034588
-        "Pharmacie Carrefour Z": { lat: 4.0545973, lon: 9.7495663 }, // OSM node/6681130985
-        "Pharmacie de Bonambappe": { lat: 4.0738794, lon: 9.6760028 }, // OSM node/7713430785
+        "Pharmacie Carrefour Z (Ndogbong)": { lat: 4.0545973, lon: 9.7495663 }, // OSM node/6681130985
+        "Pharmacie de Bonambappe (Bonaberi)": { lat: 4.0738794, lon: 9.6760028 }, // OSM node/7713430785
         "Pharmacie de Bonapriso": { lat: 4.0245088, lon: 9.6987122 }, // OSM node/8118627917
-        "Pharmacie de Côte": { lat: 4.0404472, lon: 9.6934536 }, // OSM node/4525298987
-        "Pharmacie de Douala": { lat: 4.0458593, lon: 9.6992217 }, // OSM node/6633200985
+        "Pharmacie de Côte (Bali)": { lat: 4.0404472, lon: 9.6934536 }, // OSM node/4525298987
+        "Pharmacie de Douala (Akwa)": { lat: 4.0458593, lon: 9.6992217 }, // OSM node/6633200985
         "Pharmacie de Grace": { lat: 4.0725379, lon: 9.6685079 }, // OSM node/4442370288
         "Pharmacie de l'Harmonie": { lat: 4.0828583, lon: 9.7200695 }, // OSM way/457299351
         "Pharmacie De La Charité": { lat: 4.0423039, lon: 9.7154682 }, // OSM node/13760089522
         "Pharmacie de la Garde": { lat: 4.0622453, lon: 9.7861281 }, // OSM node/14062516114
-        "Pharmacie de la Jouvence": { lat: 4.0507694, lon: 9.6982090 }, // OSM node/4543647557
+        "Pharmacie de la Jouvence (Akwa)": { lat: 4.0507694, lon: 9.6982090 }, // OSM node/4543647557
         "Pharmacie de La République PK14": { lat: 4.0782897, lon: 9.7934699 }, // OSM way/300477787
         "Pharmacie de la Rive": { lat: 4.0678133, lon: 9.7126033 }, // OSM node/4340980389
-        "Pharmacie de la trinite": { lat: 4.0543108, lon: 9.7005790 }, // OSM node/6641237786
+        "Pharmacie de la trinite (Akwa)": { lat: 4.0543108, lon: 9.7005790 }, // OSM node/6641237786
         "Pharmacie de Logbaba": { lat: 4.0322434, lon: 9.7667239 }, // OSM node/13059458386
         "Pharmacie de Logpom": { lat: 4.0827900, lon: 9.7705000 }, // OSM node/13206776830
         "Pharmacie de Ndobo": { lat: 4.0943965, lon: 9.6430018 }, // OSM way/409970886
-        "Pharmacie de Palmier": { lat: 4.0447129, lon: 9.6866806 }, // OSM node/4402748924
+        "Pharmacie de Palmier (Bonanjo)": { lat: 4.0447129, lon: 9.6866806 }, // OSM node/4402748924
         "Pharmacie de Rocher": { lat: 4.0486982, lon: 9.7408878 }, // OSM way/300103488
-        "Pharmacie de salen": { lat: 4.0984116, lon: 9.7369068 }, // OSM way/300008634
+        "Pharmacie de salen (Bonamoussadi)": { lat: 4.0984116, lon: 9.7369068 }, // OSM way/300008634
         "Pharmacie de Yassa": { lat: 3.9996216, lon: 9.8027194 }, // OSM node/12737638244
-        "Pharmacie des Hopitaux": { lat: 4.0486785, lon: 9.7011281 }, // OSM way/457419049
-        "Pharmacie du Boulevard": { lat: 4.0229747, lon: 9.7938086 }, // OSM node/4447581354
-        "Pharmacie du Pont": { lat: 4.0708559, lon: 9.6828074 }, // OSM node/7713315091
-        "Pharmacie Gabriel": { lat: 4.0594944, lon: 9.7244152 }, // OSM way/299821220
-        "Pharmacie Joss": { lat: 4.0421376, lon: 9.6870513 }, // OSM node/1217636098
-        "Pharmacie KD": { lat: 4.0668533, lon: 9.7091293 }, // OSM node/4393873409
+        "Pharmacie des Hopitaux (Akwa)": { lat: 4.0486785, lon: 9.7011281 }, // OSM way/457419049
+        "Pharmacie du Boulevard (Yassa)": { lat: 4.0229747, lon: 9.7938086 }, // OSM node/4447581354
+        "Pharmacie du Pont (Bonaberi)": { lat: 4.0708559, lon: 9.6828074 }, // OSM node/7713315091
+        "Pharmacie Gabriel (Bepanda)": { lat: 4.0594944, lon: 9.7244152 }, // OSM way/299821220
+        "Pharmacie Joss (Bonanjo)": { lat: 4.0421376, lon: 9.6870513 }, // OSM node/1217636098
+        "Pharmacie KD (Deido)": { lat: 4.0668533, lon: 9.7091293 }, // OSM node/4393873409
         "Pharmacie Kotto": { lat: 4.0917918, lon: 9.7496647 }, // OSM way/300204108
-        "Pharmacie La Concorde": { lat: 4.0550517, lon: 9.6989115 }, // OSM way/455843766
-        "Pharmacie La Coupole": { lat: 4.0636394, lon: 9.7144100 }, // OSM node/4402478176
-        "Pharmacie la patience": { lat: 4.0811236, lon: 9.7471699 }, // OSM node/4382447689
-        "Pharmacie La Shekinah": { lat: 4.0022331, lon: 9.7619248 }, // OSM way/300367521
-        "Pharmacie la Vita": { lat: 4.0361231, lon: 9.7627081 }, // OSM node/4414657921
-        "Pharmacie Lamarine": { lat: 4.0634896, lon: 9.7060059 }, // OSM node/4355986394
-        "Pharmacie Les Merveilles": { lat: 4.0414660, lon: 9.7453275 }, // OSM node/4414699603
-        "Pharmacie Lilias": { lat: 4.0698331, lon: 9.7261406 }, // OSM node/4402711544
+        "Pharmacie La Concorde (Akwa)": { lat: 4.0550517, lon: 9.6989115 }, // OSM way/455843766
+        "Pharmacie La Coupole (Deido)": { lat: 4.0636394, lon: 9.7144100 }, // OSM node/4402478176
+        "Pharmacie la patience (Makepe)": { lat: 4.0811236, lon: 9.7471699 }, // OSM node/4382447689
+        "Pharmacie La Shekinah (Ndogpassi)": { lat: 4.0022331, lon: 9.7619248 }, // OSM way/300367521
+        "Pharmacie la Vita (Logbaba)": { lat: 4.0361231, lon: 9.7627081 }, // OSM node/4414657921
+        "Pharmacie Lamarine (Deido)": { lat: 4.0634896, lon: 9.7060059 }, // OSM node/4355986394
+        "Pharmacie Les Merveilles (Ndokoti)": { lat: 4.0414660, lon: 9.7453275 }, // OSM node/4414699603
+        "Pharmacie Lilias (Bepanda)": { lat: 4.0698331, lon: 9.7261406 }, // OSM node/4402711544
         "Pharmacie Makepe": { lat: 4.0848383, lon: 9.7552636 }, // OSM node/4475378856
         "Pharmacie Mondial": { lat: 4.0579721, lon: 9.7103307 }, // OSM way/457396216
-        "Pharmacie notre dame des victoire": { lat: 4.0869821, lon: 9.7650562 }, // OSM node/4386655701
-        "Pharmacie Nouvelle": { lat: 4.0483093, lon: 9.6944746 }, // OSM node/4523355882
+        "Pharmacie notre dame des victoire (Logpom)": { lat: 4.0869821, lon: 9.7650562 }, // OSM node/4386655701
+        "Pharmacie Nouvelle (Akwa)": { lat: 4.0483093, lon: 9.6944746 }, // OSM node/4523355882
         "Pharmacie Olympique": { lat: 4.0599154, lon: 9.7022587 }, // OSM way/410257559
         "Pharmacie PK8": { lat: 4.0462689, lon: 9.7536397 }, // OSM node/4464016533
-        "Pharmacie Royale": { lat: 4.0272689, lon: 9.7039800 }, // OSM node/12750491972
-        "Pharmacie Shell": { lat: 4.0087858, lon: 9.7421991 }, // OSM node/13311229538
+        "Pharmacie Royale (Bonapriso)": { lat: 4.0272689, lon: 9.7039800 }, // OSM node/12750491972
+        "Pharmacie Shell (Ndogpassi)": { lat: 4.0087858, lon: 9.7421991 }, // OSM node/13311229538
         "Pharmacie Sipen": { lat: 4.0326219, lon: 9.7253427 }, // OSM node/13311222570
         "Pharmacie St Pierre": { lat: 4.0145345, lon: 9.7286746 }, // OSM node/13424594989
         "Pharmacy Cosmos Sante": { lat: 4.0461071, lon: 9.7322225 }, // OSM way/299887223
-        "Pharmacy de Ndog-passi axe-lourd": { lat: 4.0048605, lon: 9.7549902 }, // OSM node/4413468071
+        "Pharmacy de Ndog-passi axe-lourd (Ndogpassi)": { lat: 4.0048605, lon: 9.7549902 }, // OSM node/4413468071
         "Pharmacy ESSEC": { lat: 4.0532982, lon: 9.7359075 }, // OSM node/4418786088
-        "Pharmacy Gabriel": { lat: 4.0597963, lon: 9.7248179 }, // OSM node/4419001712
+        "Pharmacy Gabriel (Bepanda)": { lat: 4.0597963, lon: 9.7248179 }, // OSM node/4419001712
         "Pharmacy la Vita Nyalla": { lat: 4.0337102, lon: 9.7835023 }, // OSM node/4415137600
         "Pharmacy Sante pour tous": { lat: 4.0520481, lon: 9.7194109 }, // OSM node/4419001723
         "Pharmarcie de la cité des palmiers": { lat: 4.0528334, lon: 9.7616632 }, // OSM node/5807235206
         "Plateforme de Diagnostic Médical de Douala": { lat: 4.0825605, lon: 9.7266139 }, // OSM node/5178318476
-        "Polyclinique": { lat: 4.0899185, lon: 9.6601090 }, // OSM way/455148248
+        "Polyclinique (Bonaberi)": { lat: 4.0899185, lon: 9.6601090 }, // OSM way/455148248
         "Polyclinique Bonanjo": { lat: 4.0390662, lon: 9.6875692 }, // OSM node/3255758427
-        "polyclinique Chrisma": { lat: 3.9987403, lon: 9.7655980 }, // OSM node/9708931917
+        "polyclinique Chrisma (Ndogpassi)": { lat: 3.9987403, lon: 9.7655980 }, // OSM node/9708931917
         "Polyclinique Daah Njiabi": { lat: 4.0565042, lon: 9.7086292 }, // OSM way/299704251
-        "Polyclinique de Poitiers": { lat: 4.0464647, lon: 9.6992475 }, // OSM node/4524631890
-        "Polyclinique Idimed": { lat: 4.0278133, lon: 9.7037793 }, // OSM node/3255758428
-        "Polyclinique Soppo Priso": { lat: 4.0291522, lon: 9.6953591 }, // OSM node/3255758429
+        "Polyclinique de Poitiers (Akwa)": { lat: 4.0464647, lon: 9.6992475 }, // OSM node/4524631890
+        "Polyclinique Idimed (Bonapriso)": { lat: 4.0278133, lon: 9.7037793 }, // OSM node/3255758428
+        "Polyclinique Soppo Priso (Bonapriso)": { lat: 4.0291522, lon: 9.6953591 }, // OSM node/3255758429
         "Presbyterian Health Center": { lat: 4.0700114, lon: 9.7216093 }, // OSM node/3255758430
         "Saint Ange": { lat: 4.0243575, lon: 9.6981701 }, // OSM node/6004672985
         "Saint Padre Pio Hospital": { lat: 4.0757699, lon: 9.7176932 }, // OSM way/456089133
@@ -2806,13 +2801,13 @@ var configDouala = {
         "Alimentation de la Pirogue": { lat: 4.1151761, lon: 9.5772534 },
         "Alimentation Pako": { lat: 4.1001253, lon: 9.7503584 },
         "BAO": { lat: 4.0898767, lon: 9.7397594 }, // OSM node/12753135524
-        "Barack": { lat: 4.0370087, lon: 9.7257172 },
+        "Barack (Nylon)": { lat: 4.0370087, lon: 9.7257172 },
         "Biscuit line Mboppi": { lat: 4.0467496, lon: 9.7150465 },
         "Bonus": { lat: 4.0443004, lon: 9.7430116 },
         "Brioche Dorée": { lat: 4.0962371, lon: 9.7358002 },
         "Brocante": { lat: 4.0877735, lon: 9.6639514 }, // OSM node/4449200637
         "Carrefour Casino": { lat: 4.0335372, lon: 9.7190464 }, // OSM node/732151944
-        "Carrefour Market Ancien Dalip": { lat: 4.0457696, lon: 9.6980339 }, // OSM way/456185279
+        "Carrefour Market Ancien Dalip (Akwa)": { lat: 4.0457696, lon: 9.6980339 }, // OSM way/456185279
         "Carrefour Market Logpom": { lat: 4.0861180, lon: 9.7671557 }, // OSM node/11290665469
         "Casino": { lat: 4.0234911, lon: 9.6976064 }, // OSM way/457509220
         "Centre commercial Chinois": { lat: 4.0516617, lon: 9.6960085 }, // OSM node/4527191480
@@ -2822,7 +2817,7 @@ var configDouala = {
         "China Mall pk13": { lat: 4.0730011, lon: 9.7929899 }, // OSM node/11290668669
         "COAF": { lat: 4.0602507, lon: 9.7126076 },
         "Complexe Santa Lucia": { lat: 4.0498891, lon: 9.733371 },
-        "Das market": { lat: 4.0683681, lon: 9.7221214 },
+        "Das market (Bepanda)": { lat: 4.0683681, lon: 9.7221214 },
         "Délices": { lat: 4.0513028, lon: 9.6956510 }, // OSM node/2608216906
         "Divkaran": { lat: 4.0470912, lon: 9.6959717 }, // OSM node/4523625593
         "Domino": { lat: 4.0864642, lon: 9.7626657 }, // OSM node/11290658470
@@ -2832,12 +2827,11 @@ var configDouala = {
         "Ets Progrès Plus": { lat: 4.0429376, lon: 9.7138036 }, // OSM node/13760089517
         "FABRIQUE DE PAIN": { lat: 4.0932854, lon: 9.6405623 },
         "Fleur de Sel": { lat: 4.0287846, lon: 9.6969981 },
-        "FOKOU SARL": { lat: 4.0598785, lon: 9.6995633 }, // OSM way/410257551
-        "Fruit Cam SARL": { lat: 4.0528434, lon: 9.6953190 }, // OSM way/299547780
+        "FOKOU SARL (Akwa)": { lat: 4.0598785, lon: 9.6995633 }, // OSM way/410257551
+        "Fruit Cam SARL (Akwa)": { lat: 4.0528434, lon: 9.6953190 }, // OSM way/299547780
         "Garmin Store": { lat: 4.0422101, lon: 9.6948382 }, // OSM node/3257362343
-        "Grand Mall Douala": { lat: 4.0230104, lon: 9.7196863 }, // OSM node/13250348974
-        "Groupe Référence SARL": { lat: 4.0414329, lon: 9.7408557 }, // OSM way/300106378
-        "Guichet Unique des opérations du Commerce Extérieur": { lat: 4.0451132, lon: 9.6853192 },
+        "Groupe Référence SARL (Ndokoti)": { lat: 4.0414329, lon: 9.7408557 }, // OSM way/300106378
+        "Guichet Unique des opérations du Commerce Extérieur (Bonanjo)": { lat: 4.0451132, lon: 9.6853192 },
         "Home Center": { lat: 4.0928462, lon: 9.7461335 }, // OSM node/14031657936
         "Kadji Square": { lat: 4.0351268, lon: 9.6940930 }, // OSM way/394925790
         "L'Atrium": { lat: 4.0470549, lon: 9.6897307 }, // OSM way/394955879
@@ -2845,7 +2839,7 @@ var configDouala = {
         "Le Bazar de Babenga": { lat: 4.1127577, lon: 9.5765786 },
         "Leader Price": { lat: 4.0553845, lon: 9.6949942 }, // OSM node/2608217061
         "LES DELICES": { lat: 4.0530367, lon: 9.6950379 },
-        "Magasin": { lat: 4.0963704, lon: 9.5840592 }, // OSM way/369132558
+        "Magasin (Bwadibo)": { lat: 4.0963704, lon: 9.5840592 }, // OSM way/369132558
         "Magasin Abandonne": { lat: 4.1028308, lon: 9.5737829 }, // OSM way/369132557
         "marché ancien 3 eme level 0": { lat: 4.040983, lon: 9.701491 },
         "Marché Central de Douala": { lat: 4.0358140, lon: 9.7055830 }, // OSM way/230105347
@@ -2873,7 +2867,7 @@ var configDouala = {
         "Moulin de France": { lat: 4.0490689, lon: 9.6944263 },
         "MULTI-SERVICES SARL": { lat: 4.0826203, lon: 9.7456059 },
         "Niki Gros": { lat: 4.0469030, lon: 9.6991173 }, // OSM node/4535708988
-        "Orange": { lat: 4.055875, lon: 9.6988768 },
+        "Orange (près du Consulat du Nigeria)": { lat: 4.055875, lon: 9.6988768 },
         "Petit Marché": { lat: 4.0539550, lon: 9.7360512 }, // OSM way/299932012
         "Petit Marché Akwa Nord": { lat: 4.0825175, lon: 9.7188840 }, // OSM node/4393873431
         "Petit marché Logbaba": { lat: 4.0372655, lon: 9.7588885 }, // OSM node/4540317364
@@ -2883,9 +2877,9 @@ var configDouala = {
         "Shopping": { lat: 4.0875574, lon: 9.6638765 }, // OSM way/298435556
         "Sipal": { lat: 4.0490351, lon: 9.6955368 }, // OSM node/8786796420
         "Spar": { lat: 4.0472423, lon: 9.6897444 }, // OSM node/3978403580
-        "Supermarché": { lat: 4.0471816, lon: 9.7297791 }, // OSM way/299876060
-        "Supermarché KADO": { lat: 4.0262634, lon: 9.7005849 }, // OSM node/9083918817
-        "Supermarché Le Bouquet F.P.": { lat: 4.0441472, lon: 9.7440436 }, // OSM node/4510782405
+        "Supermarché (Cité SIC – Carrefour BP Cité)": { lat: 4.0471816, lon: 9.7297791 }, // OSM way/299876060
+        "Supermarché KADO (Bonapriso)": { lat: 4.0262634, lon: 9.7005849 }, // OSM node/9083918817
+        "Supermarché Le Bouquet F.P. (Ndokoti)": { lat: 4.0441472, lon: 9.7440436 }, // OSM node/4510782405
         "TOTAL Grand MALL": { lat: 4.0249662, lon: 9.7203478 }, // OSM node/9151890917
         "Touristique Express": { lat: 4.0339417, lon: 9.7399531 }, // OSM node/14452105380
         "Vita Shop": { lat: 4.0678118, lon: 9.7108955 }, // OSM node/4393873412
@@ -2899,8 +2893,8 @@ var configDouala = {
         "Boulangerie d'Akwa": { lat: 4.0428146, lon: 9.7082416 },
         "boulangerie jeska": { lat: 4.087705, lon: 9.6462121 },
         "Boulangerie Lycee": { lat: 4.0850705, lon: 9.6670782 },
-        "Boulangerie Mado": { lat: 4.0583294, lon: 9.7274538 },
-        "Boulangerie Meno": { lat: 4.0636057, lon: 9.7072156 },
+        "Boulangerie Mado (Bepanda)": { lat: 4.0583294, lon: 9.7274538 },
+        "Boulangerie Meno (Deido)": { lat: 4.0636057, lon: 9.7072156 },
         "Boulangerie Ndogpassi 3": { lat: 3.9987391, lon: 9.7647887 },
         "Boulangerie Pâtisserie de Malangue": { lat: 4.0652002, lon: 9.7609194 },
         "Boulangerie Patisserie Exclusive Mambanda": { lat: 4.0712292, lon: 9.668571 },
@@ -2908,8 +2902,8 @@ var configDouala = {
         "Boulangerie Rico": { lat: 4.0711381, lon: 9.6688615 },
         "Boulangerie Saker Akwa": { lat: 4.0476881, lon: 9.7002531 },
         "Boulangerie Saker PK 10": { lat: 4.0484975, lon: 9.7717039 },
-        "Boulangerie St Joseph": { lat: 3.99997, lon: 9.7645631 },
-        "Boulangerie Zepol": { lat: 4.0546369, lon: 9.6978848 },
+        "Boulangerie St Joseph (Ndogpassi)": { lat: 3.99997, lon: 9.7645631 },
+        "Boulangerie Zepol (Akwa)": { lat: 4.0546369, lon: 9.6978848 },
         "Douala Square": { lat: 4.0029008, lon: 9.7622248 },
         "GLACIER DOUCEUR BIO": { lat: 4.0538593, lon: 9.6937328 },
         "Sorepco": { lat: 4.0506538, lon: 9.7020702 },
@@ -2917,7 +2911,7 @@ var configDouala = {
         "street beignets": { lat: 4.0421123, lon: 9.6946394 },
 // --- STATIONS-SERVICE ET ÉNERGIE (33 lieux) ---
         "Afrigaz": { lat: 4.0860991, lon: 9.6660779 }, // OSM node/4449200634
-        "agence ENEO": { lat: 4.0890738, lon: 9.741281 },
+        "agence ENEO (Bonamoussadi)": { lat: 4.0890738, lon: 9.741281 },
         "Alpha oil": { lat: 4.0607990, lon: 9.7847000 }, // OSM node/4413360078
         "AMT Oil Base": { lat: 4.0137200, lon: 9.6723423 }, // OSM way/230085970
         "Bloc Sonel": { lat: 4.0877517, lon: 9.7470551 },
@@ -2951,7 +2945,7 @@ var configDouala = {
         "Water tower Bonabéri": { lat: 4.0960528, lon: 9.654858 },
 // --- TRANSPORT ET GARES (76 lieux) ---
         "Aéroport international de Douala": { lat: 4.0129554, lon: 9.7216091 }, // OSM way/274896463
-        "Agence de voyage Papa Ngassi": { lat: 4.0641058, lon: 9.7168163 },
+        "Agence de voyage Papa Ngassi (Deido)": { lat: 4.0641058, lon: 9.7168163 },
         "Ancien Aéroport": { lat: 4.0147686, lon: 9.7076900 }, // OSM node/957643674
         "Autoroute de l'Aviation": { lat: 4.0200490, lon: 9.7184318 }, // OSM way/97685782
         "Avenir Voyage": { lat: 4.0569862, lon: 9.709004 },
@@ -2987,8 +2981,8 @@ var configDouala = {
         "General Voyages": { lat: 4.0951584, lon: 9.6501222 },
         "Global Cargo": { lat: 4.0376169, lon: 9.7109063 }, // OSM node/4781209821
         "Global voyage": { lat: 4.0701161, lon: 9.7257005 },
-        "Hotel Le Sportif": { lat: 4.0211581, lon: 9.7026992 }, // OSM way/299616388
-        "Hotel Porte Maillot": { lat: 3.9999355, lon: 9.7648606 }, // OSM node/4298953600
+        "Hotel Le Sportif (Bonapriso)": { lat: 4.0211581, lon: 9.7026992 }, // OSM way/299616388
+        "Hotel Porte Maillot (Ndogpassi)": { lat: 3.9999355, lon: 9.7648606 }, // OSM node/4298953600
         "Hotel Sportif Bassa VIP": { lat: 4.0378934, lon: 9.7499700 }, // OSM way/410049696
         "Hunter Sgare": { lat: 4.0106422, lon: 9.7313205 }, // OSM way/299875587
         "JM Travels": { lat: 4.0494102, lon: 9.6968773 },
@@ -3016,12 +3010,12 @@ var configDouala = {
         "Transcam Voyage": { lat: 4.042204, lon: 9.7089188 },
         "Transporteurs Kousseri": { lat: 4.0389023, lon: 9.7030989 }, // OSM node/6640575285
         "Trésor Voyages": { lat: 4.0728966, lon: 9.7250137 }, // OSM node/4464961876
-        "True Church of God": { lat: 4.0826269, lon: 9.7843135 }, // OSM way/300468579
+        "True Church of God (Logbessou)": { lat: 4.0826269, lon: 9.7843135 }, // OSM way/300468579
         "Y.M Transit": { lat: 4.0463781, lon: 9.699356 },
 // --- ADMINISTRATIONS ET DIPLOMATIE (71 lieux) ---
-        "Hôtel de ville Douala IV": { lat: 4.0701733, lon: 9.6844972 }, // OSM way/299537305
+        "Hôtel de ville Douala IV (Bonaberi)": { lat: 4.0701733, lon: 9.6844972 }, // OSM way/299537305
         "Affaires Maritimes": { lat: 4.0422698, lon: 9.6855745 }, // OSM way/299547704
-        "Agence DHL": { lat: 4.0951050, lon: 9.7411523 }, // OSM node/4332529897
+        "Agence DHL (Bonamoussadi)": { lat: 4.0951050, lon: 9.7411523 }, // OSM node/4332529897
         "Ancienne Chefferie Bomono-ba-Mbengue 1": { lat: 4.1381511, lon: 9.5914673 }, // OSM way/363306897
         "Bar Ambassade Tshu fong": { lat: 4.0725500, lon: 9.6552414 }, // OSM way/298373419
         "Bet X Building": { lat: 4.0592630, lon: 9.7241862 }, // OSM node/4419001716
@@ -3034,7 +3028,7 @@ var configDouala = {
         "centre état civil": { lat: 4.0783635, lon: 9.7321416 }, // OSM node/4397256994
         "Centre Spécial d'État Civil d'Akwa Nord": { lat: 4.0782647, lon: 9.7181483 }, // OSM way/299768100
         "Chambre d'Agriculture": { lat: 4.0381308, lon: 9.6869816 }, // OSM way/299539439
-        "Chambre de Commerce": { lat: 4.0450273, lon: 9.6859885 }, // OSM way/299546736
+        "Chambre de Commerce (Bonanjo)": { lat: 4.0450273, lon: 9.6859885 }, // OSM way/299546736
         "Chefferie de Babenga": { lat: 4.1131754, lon: 9.5764200 }, // OSM way/368949542
         "Chefferie de Bekoko": { lat: 4.1183491, lon: 9.5761715 }, // OSM way/363342660
         "Chefferie de Biendende": { lat: 4.1559345, lon: 9.6406793 }, // OSM way/363166906
@@ -3146,9 +3140,9 @@ var configDouala = {
         "Batoula": { lat: 4.1028456, lon: 9.6231713 }, // OSM way/409954391
         "Belgocam": { lat: 4.0947681, lon: 9.6404532 }, // OSM way/456108802
         "Blessing": { lat: 3.9968505, lon: 9.8275824 }, // OSM node/4163605093
-        "Bocom Direction Générale": { lat: 4.0493380, lon: 9.7012923 }, // OSM way/410237698
+        "Bocom Direction Générale (Akwa)": { lat: 4.0493380, lon: 9.7012923 }, // OSM way/410237698
         "Bocom Mambanda": { lat: 4.0710980, lon: 9.6669647 }, // OSM way/299465027
-        "bocom Missoké": { lat: 4.0648740, lon: 9.7424371 }, // OSM node/5079686621
+        "bocom Missoké (Makepe)": { lat: 4.0648740, lon: 9.7424371 }, // OSM node/5079686621
         "Brasserie Guinness": { lat: 4.0486476, lon: 9.7428145 }, // OSM way/454535985
         "CAFCO SARL": { lat: 4.0924913, lon: 9.6214353 }, // OSM way/364139619
         "CAMACO": { lat: 4.1127040, lon: 9.5941471 }, // OSM way/369132546
@@ -3193,11 +3187,11 @@ var configDouala = {
         "G.M.C": { lat: 4.0894710, lon: 9.5876437 }, // OSM way/366303936
         "Garanti Express": { lat: 4.0434225, lon: 9.7061738 }, // OSM node/4563751090
         "GÉNÉRAL EXPRESS": { lat: 4.0706674, lon: 9.7261552 },
-        "Home-Ateliers": { lat: 4.0363276, lon: 9.6946299 }, // OSM node/3074852639
+        "Home-Ateliers (Bali)": { lat: 4.0363276, lon: 9.6946299 }, // OSM node/3074852639
         "Hydrac S.A.": { lat: 4.0293245, lon: 9.7225329 }, // OSM way/410218696
         "Hysacam": { lat: 4.0377449, lon: 9.7416752 }, // OSM way/410215672
         "IBC": { lat: 4.0662536, lon: 9.6881197 }, // OSM way/409992789
-        "Imprimerie Graphic SARL": { lat: 4.0479624, lon: 9.7004344 }, // OSM way/410237700
+        "Imprimerie Graphic SARL (Akwa)": { lat: 4.0479624, lon: 9.7004344 }, // OSM way/410237700
         "Imprimerie Indigo": { lat: 4.0439784, lon: 9.6964937 }, // OSM way/410232054
         "ISAS (Industrial Solutions & Automation Services)": { lat: 4.0727156, lon: 9.6744726 },
         "Javina": { lat: 4.0995808, lon: 9.6339974 }, // OSM way/298325040
@@ -3265,15 +3259,15 @@ var configDouala = {
         "Source du Pays": { lat: 4.0671756, lon: 9.6868405 }, // OSM way/299551815
         "Starmedium": { lat: 4.1033864, lon: 9.6268545 }, // OSM way/298329016
         "STATION BLESSING YAPAKI": { lat: 4.1279586, lon: 9.5889155 }, // OSM way/369119639
-        "Station Neptune": { lat: 4.0969057, lon: 9.7534095 }, // OSM node/4198317990
+        "Station Neptune (Kotto)": { lat: 4.0969057, lon: 9.7534095 }, // OSM node/4198317990
         "Stihl CAMCI": { lat: 4.0574979, lon: 9.7012635 }, // OSM way/410261527
         "Sumoca": { lat: 4.0380022, lon: 9.7407513 }, // OSM way/300095088
         "TOTAL Beedi": { lat: 4.0611157, lon: 9.7653680 }, // OSM node/9152250617
-        "TOTAL Besseke": { lat: 4.0477520, lon: 9.6899852 }, // OSM node/4356068292
+        "TOTAL Besseke (Bonanjo)": { lat: 4.0477520, lon: 9.6899852 }, // OSM node/4356068292
         "TOTAL Bessengué": { lat: 4.0568302, lon: 9.7088375 }, // OSM node/3056587789
         "TOTAL Bojongo": { lat: 4.0994153, lon: 9.6363047 }, // OSM node/9152372518
-        "TOTAL Bonalembé": { lat: 4.0434796, lon: 9.7107351 }, // OSM node/3056587784
-        "TOTAL Bonamoudourou": { lat: 4.0595749, lon: 9.7114202 }, // OSM node/9152190717
+        "TOTAL Bonalembé (Akwa)": { lat: 4.0434796, lon: 9.7107351 }, // OSM node/3056587784
+        "TOTAL Bonamoudourou (Deido)": { lat: 4.0595749, lon: 9.7114202 }, // OSM node/9152190717
         "TOTAL Bonamoussadi 1": { lat: 4.0864022, lon: 9.7345574 }, // OSM node/2993795424
         "TOTAL Bonamoussadi 2": { lat: 4.0842621, lon: 9.7325975 }, // OSM node/4394643454
         "TOTAL Bonateki 2": { lat: 4.0705969, lon: 9.7141088 }, // OSM node/4393873414
@@ -3281,26 +3275,23 @@ var configDouala = {
         "TOTAL Cité SIC": { lat: 4.0475914, lon: 9.7282210 }, // OSM node/9152236818
         "Total Energies": { lat: 4.0035305, lon: 9.8531582 }, // OSM node/4163644189
         "Total Indépendance": { lat: 4.0277051, lon: 9.7064829 }, // OSM way/299611429
-        "TOTAL Independence": { lat: 4.0276968, lon: 9.7064831 }, // OSM node/9151967617
-        "TOTAL Jomat": { lat: 4.0427373, lon: 9.7065176 }, // OSM node/3056587783
+        "TOTAL Jomat (Akwa)": { lat: 4.0427373, lon: 9.7065176 }, // OSM node/3056587783
         "TOTAL Kassalafam": { lat: 4.0364567, lon: 9.7114226 }, // OSM node/9152109117
-        "Total Koch": { lat: 4.0535750, lon: 9.7044520 }, // OSM way/301594386
-        "TOTAL Laquintinie": { lat: 4.0494728, lon: 9.7042089 }, // OSM node/3056587786
+        "Total Koch (Akwa)": { lat: 4.0535750, lon: 9.7044520 }, // OSM way/301594386
+        "TOTAL Laquintinie (Akwa)": { lat: 4.0494728, lon: 9.7042089 }, // OSM node/3056587786
         "TOTAL Logbaba": { lat: 4.0372883, lon: 9.7608426 }, // OSM node/4414657919
         "TOTAL MAGZI Dla": { lat: 4.0389107, lon: 9.7415026 }, // OSM node/9152236817
-        "TOTAL Manga Bell": { lat: 4.0366100, lon: 9.7013101 }, // OSM node/3056587781
-        "TOTAL Mbanga Bakoko": { lat: 4.0175835, lon: 9.7962153 }, // OSM node/9151331617
+        "TOTAL Manga Bell (Bali)": { lat: 4.0366100, lon: 9.7013101 }, // OSM node/3056587781
+        "TOTAL Mbanga Bakoko (Yassa)": { lat: 4.0175835, lon: 9.7962153 }, // OSM node/9151331617
         "Total Ndokoti": { lat: 4.0412483, lon: 9.7455508 }, // OSM node/4414699604
-        "TOTAL Neuilly 2": { lat: 4.0279807, lon: 9.6886937 }, // OSM node/9152033717
+        "TOTAL Neuilly 2 (Bonanjo)": { lat: 4.0279807, lon: 9.6886937 }, // OSM node/9152033717
         "TOTAL Ngodi": { lat: 4.0430855, lon: 9.7099050 }, // OSM node/9152077517
-        "TOTAL Njo Njo": { lat: 4.0359295, lon: 9.6947405 }, // OSM node/9152033817
-        "Total Njoh Njoh": { lat: 4.0359349, lon: 9.6947418 }, // OSM way/301594392
-        "Total Palmiers": { lat: 4.0480597, lon: 9.7616696 }, // OSM way/301594383
+        "TOTAL Njo Njo (Bali)": { lat: 4.0359295, lon: 9.6947405 }, // OSM node/9152033817
         "Total PK12": { lat: 4.0646273, lon: 9.7875077 }, // OSM way/410018980
-        "TOTAL Président": { lat: 4.0456781, lon: 9.6987054 }, // OSM node/9152077518
+        "TOTAL Président (Akwa)": { lat: 4.0456781, lon: 9.6987054 }, // OSM node/9152077518
         "TOTAL Réunification": { lat: 4.0543558, lon: 9.7150694 }, // OSM node/9152157617
-        "TOTAL Wouri 1": { lat: 4.0637430, lon: 9.7068610 }, // OSM node/9152162218
-        "TOTAL Wouri 2": { lat: 4.0634722, lon: 9.7064056 }, // OSM node/4355986395
+        "TOTAL Wouri 1 (Deido)": { lat: 4.0637430, lon: 9.7068610 }, // OSM node/9152162218
+        "TOTAL Wouri 2 (Deido)": { lat: 4.0634722, lon: 9.7064056 }, // OSM node/4355986395
         "TPM S.A": { lat: 4.0598887, lon: 9.7840323 }, // OSM way/59069052
         "Tractafric Motors": { lat: 4.0543007, lon: 9.6963632 }, // OSM way/410239594
         "Tradex Ndokoti": { lat: 4.0441370, lon: 9.7431688 }, // OSM way/410212772
@@ -3341,91 +3332,91 @@ var configDouala = {
         "Wouri": { lat: 4.0691400, lon: 9.6550637 }, // OSM way/1162839797
 // --- HÔTELS ET HÉBERGEMENT (118 lieux) ---
         "Adamaoua Hotel": { lat: 4.0422720, lon: 9.6983610 }, // OSM way/299613530
-        "Akena City Hotel": { lat: 4.0503831, lon: 9.7016774 }, // OSM way/456201212
+        "Akena City Hotel (Akwa)": { lat: 4.0503831, lon: 9.7016774 }, // OSM way/456201212
         "Auberge Welcome": { lat: 4.0533012, lon: 9.7673046 }, // OSM node/1885503049
         "Authentica Hotel": { lat: 4.1056619, lon: 9.6195103 }, // OSM way/363336781
         "Beauséjour Mirabel": { lat: 4.0507699, lon: 9.6933375 }, // OSM relation/3982268
         "Best Western Plus": { lat: 4.0191495, lon: 9.7196266 },
         "Canovas Prestige": { lat: 4.0500812, lon: 9.7334576 }, // OSM way/299931558
-        "Capitol Hôtel": { lat: 4.0603615, lon: 9.7233429 }, // OSM way/299770492
-        "Casyan Hotel": { lat: 4.0910952, lon: 9.6578457 }, // OSM way/455148247
-        "Cela hôtel": { lat: 4.0686332, lon: 9.7266054 }, // OSM node/6459051285
+        "Capitol Hôtel (Bepanda)": { lat: 4.0603615, lon: 9.7233429 }, // OSM way/299770492
+        "Casyan Hotel (Bonaberi)": { lat: 4.0910952, lon: 9.6578457 }, // OSM way/455148247
+        "Cela hôtel (Bepanda)": { lat: 4.0686332, lon: 9.7266054 }, // OSM node/6459051285
         "Denver Plaza": { lat: 4.0882925, lon: 9.7359035 }, // OSM way/299930064
-        "DK Hotel": { lat: 4.0760451, lon: 9.6732349 }, // OSM node/4749623121
+        "DK Hotel (Bonaberi)": { lat: 4.0760451, lon: 9.6732349 }, // OSM node/4749623121
         "Dream Palace Hotel": { lat: 4.0533178, lon: 9.7366704 }, // OSM node/4419001730
         "Emilia Hôtel": { lat: 4.0110781, lon: 9.7321906 }, // OSM way/449437626
         "Eva Hotel pk8": { lat: 4.0465529, lon: 9.7546586 }, // OSM way/300257330
         "Fali Concorde Hôtel": { lat: 4.0785916, lon: 9.7935417 }, // OSM node/12118856202
-        "Faya Hotel": { lat: 4.0427526, lon: 9.7024621 },
-        "Gasland Hotel": { lat: 4.0828263, lon: 9.7742802 }, // OSM node/4389097686
-        "Hila hôtel": { lat: 4.0437368, lon: 9.7078657 }, // OSM node/6534453787
-        "Hotel Amities": { lat: 4.0680427, lon: 9.7252198 }, // OSM node/6300268085
+        "Faya Hotel (Akwa)": { lat: 4.0427526, lon: 9.7024621 },
+        "Gasland Hotel (Logpom)": { lat: 4.0828263, lon: 9.7742802 }, // OSM node/4389097686
+        "Hila hôtel (Akwa)": { lat: 4.0437368, lon: 9.7078657 }, // OSM node/6534453787
+        "Hotel Amities (Bepanda)": { lat: 4.0680427, lon: 9.7252198 }, // OSM node/6300268085
         "Hotel Augusta": { lat: 4.0920673, lon: 9.6414693 }, // OSM way/409970611
         "Hôtel Barcelone": { lat: 4.0325328, lon: 9.7252478 }, // OSM node/5994652585
-        "Hôtel Beau Rivage": { lat: 4.0410161, lon: 9.6895775 }, // OSM way/299551904
+        "Hôtel Beau Rivage (Bonanjo)": { lat: 4.0410161, lon: 9.6895775 }, // OSM way/299551904
         "hotel belavie": { lat: 4.0483319, lon: 9.7196686 }, // OSM way/299769363
-        "Hotel Bijoux": { lat: 4.0919808, lon: 9.7462234 }, // OSM node/4333925426
-        "Hôtel Bonambappe": { lat: 4.0757927, lon: 9.6735841 }, // OSM node/7713479687
-        "Hotel Campagne": { lat: 4.0833874, lon: 9.7501454 }, // OSM way/300206611
-        "Hôtel Carington": { lat: 4.0277264, lon: 9.7354331 }, // OSM way/299931574
+        "Hotel Bijoux (Bonamoussadi)": { lat: 4.0919808, lon: 9.7462234 }, // OSM node/4333925426
+        "Hôtel Bonambappe (Bonaberi)": { lat: 4.0757927, lon: 9.6735841 }, // OSM node/7713479687
+        "Hotel Campagne (Makepe)": { lat: 4.0833874, lon: 9.7501454 }, // OSM way/300206611
+        "Hôtel Carington (Madagascar)": { lat: 4.0277264, lon: 9.7354331 }, // OSM way/299931574
         "Hotel Clichy Atlantic": { lat: 4.0833020, lon: 9.7460714 }, // OSM way/410037014
-        "Hôtel de France": { lat: 4.0847831, lon: 9.7436567 }, // OSM way/300096909
+        "Hôtel de France (Bonamoussadi)": { lat: 4.0847831, lon: 9.7436567 }, // OSM way/300096909
         "Hotel Déborah": { lat: 4.0694245, lon: 9.7200881 }, // OSM node/8148288220
-        "Hôtel DORIS": { lat: 4.0456245, lon: 9.6995998 }, // OSM node/6633202285
+        "Hôtel DORIS (Akwa)": { lat: 4.0456245, lon: 9.6995998 }, // OSM node/6633202285
         "Hotel du Plateau": { lat: 4.0349287, lon: 9.7351067 }, // OSM way/454412798
-        "Hôtel du Rail": { lat: 4.0949233, lon: 9.6457491 }, // OSM way/456102680
+        "Hôtel du Rail (Bonaberi)": { lat: 4.0949233, lon: 9.6457491 }, // OSM way/456102680
         "Hotel Ellisam": { lat: 4.0424590, lon: 9.7148303 }, // OSM node/13760089520
         "Hotel Joanes": { lat: 4.0821231, lon: 9.7297342 }, // OSM node/4394643451
         "Hotel Jonavi": { lat: 4.0423023, lon: 9.7153800 }, // OSM node/13760089521
         "Hôtel Kampa": { lat: 4.0095693, lon: 9.7321661 }, // OSM way/299875491
-        "Hotel KDV": { lat: 4.0795369, lon: 9.6669137 }, // OSM way/299453581
-        "Hôtel Krystal Palace": { lat: 4.0571427, lon: 9.6994240 }, // OSM node/9151105517
-        "Hôtel la Cachette": { lat: 4.0810300, lon: 9.7847812 }, // OSM node/5922372585
-        "Hotel La Côte": { lat: 4.0458302, lon: 9.7090328 }, // OSM way/299694954
+        "Hotel KDV (Bonaberi)": { lat: 4.0795369, lon: 9.6669137 }, // OSM way/299453581
+        "Hôtel Krystal Palace (Akwa)": { lat: 4.0571427, lon: 9.6994240 }, // OSM node/9151105517
+        "Hôtel la Cachette (Logbessou)": { lat: 4.0810300, lon: 9.7847812 }, // OSM node/5922372585
+        "Hotel La Côte (Akwa)": { lat: 4.0458302, lon: 9.7090328 }, // OSM way/299694954
         "Hôtel La Falaise Bonapriso": { lat: 4.0281564, lon: 9.6985767 }, // OSM node/9151148017
         "Hotel Le Bien": { lat: 4.0962157, lon: 9.6384636 }, // OSM way/409961541
         "Hôtel le Boa": { lat: 4.0854881, lon: 9.7235339 }, // OSM node/4394643443
-        "Hôtel le Ghope": { lat: 4.0997891, lon: 9.7382803 }, // OSM node/4332399881
-        "Hotel le Ndé": { lat: 4.0587442, lon: 9.7008563 }, // OSM way/299607096
+        "Hôtel le Ghope (Bonamoussadi)": { lat: 4.0997891, lon: 9.7382803 }, // OSM node/4332399881
+        "Hotel le Ndé (Akwa)": { lat: 4.0587442, lon: 9.7008563 }, // OSM way/299607096
         "Hôtel le Select": { lat: 4.0563862, lon: 9.7358761 }, // OSM node/6685468787
         "Hotel Le Sentier": { lat: 4.0938557, lon: 9.6428530 }, // OSM way/298313881
-        "Hôtel Le Temps": { lat: 4.0706245, lon: 9.7238797 }, // OSM way/299830131
-        "Hôtel l’Oubangui": { lat: 4.0500847, lon: 9.6978535 }, // OSM node/7929530785
-        "Hôtel Madiba": { lat: 4.0751700, lon: 9.7174802 }, // OSM way/299776513
-        "Hotel Maillot": { lat: 4.0016747, lon: 9.7610480 }, // OSM node/4413468077
+        "Hôtel Le Temps (Bepanda)": { lat: 4.0706245, lon: 9.7238797 }, // OSM way/299830131
+        "Hôtel l’Oubangui (Akwa)": { lat: 4.0500847, lon: 9.6978535 }, // OSM node/7929530785
+        "Hôtel Madiba (Akwa Nord)": { lat: 4.0751700, lon: 9.7174802 }, // OSM way/299776513
+        "Hotel Maillot (Ndogpassi)": { lat: 4.0016747, lon: 9.7610480 }, // OSM node/4413468077
         "Hôtel MAJOR": { lat: 4.1261180, lon: 9.5886443 }, // OSM way/369083360
-        "Hotel Man": { lat: 4.0498310, lon: 9.7019765 }, // OSM node/4535709013
-        "Hôtel Manengole": { lat: 4.0227160, lon: 9.7361119 }, // OSM way/299931911
-        "Hotel Maxim's de Paris": { lat: 4.0636475, lon: 9.7051074 }, // OSM way/299608863
+        "Hotel Man (Akwa)": { lat: 4.0498310, lon: 9.7019765 }, // OSM node/4535709013
+        "Hôtel Manengole (Madagascar)": { lat: 4.0227160, lon: 9.7361119 }, // OSM way/299931911
+        "Hotel Maxim's de Paris (Deido)": { lat: 4.0636475, lon: 9.7051074 }, // OSM way/299608863
         "Hotel Mbanya": { lat: 4.0834532, lon: 9.7276273 }, // OSM way/299833271
-        "Hotel Nanfan's": { lat: 4.0921476, lon: 9.7466139 }, // OSM node/4333925427
-        "Hotel Nanfang’s": { lat: 4.0910736, lon: 9.7467647 }, // OSM node/6695921885
-        "Hotel Neupateng": { lat: 4.0249571, lon: 9.7346384 }, // OSM relation/3988595
-        "Hotel Ngoute": { lat: 4.0942057, lon: 9.6462879 }, // OSM way/298313638
-        "Hotel Pacific": { lat: 4.0633226, lon: 9.7055384 }, // OSM way/299614853
-        "Hôtel Peninsula Plaza": { lat: 4.0841235, lon: 9.7352313 }, // OSM way/299931092
-        "Hôtel Piano": { lat: 4.0575142, lon: 9.6990603 }, // OSM node/3074852640
-        "hôtel président": { lat: 4.0564269, lon: 9.7653939 }, // OSM node/14129316401
-        "Hotel Prince de Galles": { lat: 4.0544656, lon: 9.6953268 }, // OSM node/2608216926
-        "Hotel Royal": { lat: 4.0796811, lon: 9.6708971 }, // OSM way/409980632
-        "Hotel saint James": { lat: 4.0900583, lon: 9.7424927 }, // OSM node/6154795288
-        "Hôtel Santa Barbara": { lat: 4.0837964, lon: 9.7399514 }, // OSM way/300025079
+        "Hotel Nanfan's (Bonamoussadi)": { lat: 4.0921476, lon: 9.7466139 }, // OSM node/4333925427
+        "Hotel Nanfang’s (Bonamoussadi)": { lat: 4.0910736, lon: 9.7467647 }, // OSM node/6695921885
+        "Hotel Neupateng (Madagascar)": { lat: 4.0249571, lon: 9.7346384 }, // OSM relation/3988595
+        "Hotel Ngoute (Bonaberi)": { lat: 4.0942057, lon: 9.6462879 }, // OSM way/298313638
+        "Hotel Pacific (Deido)": { lat: 4.0633226, lon: 9.7055384 }, // OSM way/299614853
+        "Hôtel Peninsula Plaza (Bonamoussadi)": { lat: 4.0841235, lon: 9.7352313 }, // OSM way/299931092
+        "Hôtel Piano (Akwa)": { lat: 4.0575142, lon: 9.6990603 }, // OSM node/3074852640
+        "hôtel président (Cité des Palmiers)": { lat: 4.0564269, lon: 9.7653939 }, // OSM node/14129316401
+        "Hotel Prince de Galles (Akwa)": { lat: 4.0544656, lon: 9.6953268 }, // OSM node/2608216926
+        "Hotel Royal (Bonaberi)": { lat: 4.0796811, lon: 9.6708971 }, // OSM way/409980632
+        "Hotel saint James (Bonamoussadi)": { lat: 4.0900583, lon: 9.7424927 }, // OSM node/6154795288
+        "Hôtel Santa Barbara (Bonamoussadi)": { lat: 4.0837964, lon: 9.7399514 }, // OSM way/300025079
         "Hotel Sawa": { lat: 4.0340055, lon: 9.6836981 }, // OSM way/301118742
-        "Hotel Sial": { lat: 4.0855813, lon: 9.7546176 }, // OSM way/300249395
-        "Hotel Sky": { lat: 4.0199895, lon: 9.6991951 }, // OSM relation/3983271
-        "Hotel Tchero": { lat: 4.0338066, lon: 9.6884022 }, // OSM node/4310405390
-        "Hotel Yangs": { lat: 4.0985058, lon: 9.7359036 }, // OSM way/299931949
-        "Hotels la Falaise": { lat: 4.0456072, lon: 9.6869587 }, // OSM node/6521004185
+        "Hotel Sial (Makepe)": { lat: 4.0855813, lon: 9.7546176 }, // OSM way/300249395
+        "Hotel Sky (Bonapriso)": { lat: 4.0199895, lon: 9.6991951 }, // OSM relation/3983271
+        "Hotel Tchero (Bonanjo)": { lat: 4.0338066, lon: 9.6884022 }, // OSM node/4310405390
+        "Hotel Yangs (Bonamoussadi)": { lat: 4.0985058, lon: 9.7359036 }, // OSM way/299931949
+        "Hotels la Falaise (Bonanjo)": { lat: 4.0456072, lon: 9.6869587 }, // OSM node/6521004185
         "Ibis": { lat: 4.0392409, lon: 9.6875931 }, // OSM way/299539844
         "Jet Hôtel": { lat: 4.0102830, lon: 9.7327248 }, // OSM way/299937284
-        "K Hotel": { lat: 4.0423691, lon: 9.6885172 },
-        "kremlin hôtel": { lat: 4.0993901, lon: 9.7369844 }, // OSM node/4332399879
+        "K Hotel (Bonanjo)": { lat: 4.0423691, lon: 9.6885172 },
+        "kremlin hôtel (Bonamoussadi)": { lat: 4.0993901, lon: 9.7369844 }, // OSM node/4332399879
         "Le Château": { lat: 4.0344836, lon: 9.7252423 }, // OSM node/13913338971
         "Le Lido": { lat: 4.0485084, lon: 9.6930277 }, // OSM way/299550544
         "Le Mogapole": { lat: 4.1096354, lon: 9.6218835 }, // OSM way/363349393
         "Le Plessis Trévise": { lat: 4.0878233, lon: 9.7575089 }, // OSM node/9992410617
         "Lewat Hotel": { lat: 4.0575222, lon: 9.7089965 },
-        "Liberté Hotel": { lat: 4.0742955, lon: 9.6780873 }, // OSM way/299539569
+        "Liberté Hotel (Bonaberi)": { lat: 4.0742955, lon: 9.6780873 }, // OSM way/299539569
         "Lively Hotel": { lat: 4.0830794, lon: 9.7453102 }, // OSM node/3053355291
         "Mambanda City": { lat: 4.0711800, lon: 9.6656245 }, // OSM way/298440060
         "Manengouba": { lat: 4.0655441, lon: 9.7118549 }, // OSM node/7847553587
@@ -3437,16 +3428,16 @@ var configDouala = {
         "Motel Kemat": { lat: 4.0363363, lon: 9.7254555 }, // OSM node/13326870621
         "Motel Lina Palace": { lat: 3.9974872, lon: 9.7667367 }, // OSM way/300398086
         "Motel Neupateng Plus": { lat: 4.0168150, lon: 9.7336456 }, // OSM way/409820628
-        "Noubou Hôtel": { lat: 4.044552, lon: 9.7064791 },
-        "ONOMO Hotel Douala": { lat: 4.0351821, lon: 9.6874276 },
+        "Noubou Hôtel (Akwa)": { lat: 4.044552, lon: 9.7064791 },
+        "ONOMO Hotel Douala (Bonanjo)": { lat: 4.0351821, lon: 9.6874276 },
         "Opium Paradise": { lat: 4.0428287, lon: 9.7137085 }, // OSM node/13760089515
         "Pente Hotel": { lat: 4.0951887, lon: 9.6527276 }, // OSM way/298378653
-        "Planet Hotel": { lat: 4.0531526, lon: 9.6951374 }, // OSM node/2120512794
+        "Planet Hotel (Akwa)": { lat: 4.0531526, lon: 9.6951374 }, // OSM node/2120512794
         "Procure - Centre d'accueil missionnaire": { lat: 4.0545945, lon: 9.6970137 }, // OSM node/10215220426
         "Pullmann Douala Rabingha": { lat: 4.0352920, lon: 9.6830092 }, // OSM way/299548310
-        "Résidence La Falaise": { lat: 4.0470894, lon: 9.6935361 }, // OSM way/299551334
+        "Résidence La Falaise (Akwa)": { lat: 4.0470894, lon: 9.6935361 }, // OSM way/299551334
         "Residence La Reine": { lat: 4.0765937, lon: 9.7467524 }, // OSM node/4895885523
-        "Résidence Maria Coretti": { lat: 4.0871545, lon: 9.7438247 }, // OSM node/4333925421
+        "Résidence Maria Coretti (Bonamoussadi)": { lat: 4.0871545, lon: 9.7438247 }, // OSM node/4333925421
         "Royal Oaks residence": { lat: 4.0857876, lon: 9.7577820 }, // OSM node/4909359126
         "Ruccotel": { lat: 4.0475685, lon: 9.7692418 }, // OSM node/4413468300
         "Safana": { lat: 4.0159749, lon: 9.7276581 }, // OSM way/409822011
@@ -3454,7 +3445,7 @@ var configDouala = {
         "Seamen's Mission": { lat: 4.0483533, lon: 9.6917120 }, // OSM way/213148935
         "Serena Hotel": { lat: 4.0851698, lon: 9.7244146 }, // OSM node/4394643447
         "Somatel": { lat: 4.0417846, lon: 9.6927692 },
-        "Star Land Hotel": { lat: 4.0254408, lon: 9.6940725 }, // OSM way/410002563
+        "Star Land Hotel (Bonapriso)": { lat: 4.0254408, lon: 9.6940725 }, // OSM way/410002563
         "Twin Motel Kansas City Ndogpassi 3": { lat: 3.9974597, lon: 9.7656522 }, // OSM node/4446073909
         "Vallée des Princes": { lat: 4.0551358, lon: 9.7076272 }, // OSM way/299705922
         "Vallée des Rois": { lat: 4.0860389, lon: 9.7620532 }, // OSM way/410036071
@@ -3471,12 +3462,12 @@ var configDouala = {
         "Complexe la CHALICE": { lat: 4.0922171, lon: 9.5819050 }, // OSM way/363948214
         "Cyber Cafe Computer Age": { lat: 4.0711338, lon: 9.6662951 }, // OSM way/299464565
         "Cyber Cafe Koumba": { lat: 4.0710642, lon: 9.6696340 }, // OSM node/4444155062
-        "Davina snack bar": { lat: 4.0882506, lon: 9.7467034 }, // OSM node/6695869385
+        "Davina snack bar (Bonamoussadi)": { lat: 4.0882506, lon: 9.7467034 }, // OSM node/6695869385
         "Divine la Grace": { lat: 4.0853365, lon: 9.6667166 }, // OSM way/299455309
         "Dubai snack": { lat: 4.0862754, lon: 9.6654754 }, // OSM node/4449200635
         "Eden Food": { lat: 4.0484549, lon: 9.6997091 }, // OSM node/11262837307
         "Friend Foods": { lat: 4.0929306, lon: 9.7413185 }, // OSM node/8554803217
-        "GMAIA Restaurant": { lat: 4.0824962, lon: 9.6681016 }, // OSM node/8520165117
+        "GMAIA Restaurant (Bonaberi)": { lat: 4.0824962, lon: 9.6681016 }, // OSM node/8520165117
         "Greed&Garden": { lat: 4.0044516, lon: 9.8102706 }, // OSM node/8397798817
         "Holywood Bar restaurant Garage": { lat: 4.0712001, lon: 9.6729524 }, // OSM node/4444155070
         "Internet Cafe": { lat: 4.0872850, lon: 9.6649933 }, // OSM node/4449200636
@@ -3498,15 +3489,15 @@ var configDouala = {
         "Le Golf Snack Bar": { lat: 4.0476104, lon: 9.7686441 }, // OSM node/4413468298
         "Le Grilladin": { lat: 4.0211161, lon: 9.7009871 },
         "Le Keurtis": { lat: 4.0274556, lon: 9.6989838 }, // OSM node/4052923948
-        "Le Kevazingo Snack Bar": { lat: 4.0049948, lon: 9.8028416 }, // OSM node/4447691251
-        "Le Mozart Snack bar": { lat: 4.0017557, lon: 9.8044893 }, // OSM node/4447691232
+        "Le Kevazingo Snack Bar (Yassa)": { lat: 4.0049948, lon: 9.8028416 }, // OSM node/4447691251
+        "Le Mozart Snack bar (Yassa)": { lat: 4.0017557, lon: 9.8044893 }, // OSM node/4447691232
         "Le Ndomba": { lat: 4.0853837, lon: 9.7746875 }, // OSM node/14011057507
         "Le Palais": { lat: 4.0433187, lon: 9.6871406 }, // OSM node/4405423045
         "Le Paqubot": { lat: 4.0247025, lon: 9.6682633 }, // OSM node/4609614102
         "Le Paquebot": { lat: 4.0235182, lon: 9.6687228 }, // OSM node/4611959289
         "Le Pekin Plus": { lat: 4.0267395, lon: 9.6999826 }, // OSM way/410002562
         "le Pouc'Key": { lat: 4.0828679, lon: 9.7463115 }, // OSM node/1110840457
-        "Le Speed Snack Bar": { lat: 4.0953854, lon: 9.6473103 }, // OSM way/298311135
+        "Le Speed Snack Bar (Bonaberi)": { lat: 4.0953854, lon: 9.6473103 }, // OSM way/298311135
         "Le Spoon": { lat: 4.0471675, lon: 9.6936603 }, // OSM node/4527096454
         "Le Tournebroche": { lat: 4.0500764, lon: 9.6953218 }, // OSM node/4523351560
         "Les Merveilles Plus": { lat: 4.0274835, lon: 9.7034407 }, // OSM node/12750500827
@@ -3521,34 +3512,34 @@ var configDouala = {
         "Mediterranée": { lat: 4.0498279, lon: 9.6946710 }, // OSM node/1128280098
         "Monogram": { lat: 4.0154485, lon: 9.7277605 }, // OSM node/13252620806
         "New foods": { lat: 4.0657641, lon: 9.6817270 }, // OSM way/299551893
-        "Nors Seafood Restaurant": { lat: 4.0882652, lon: 9.7519453 }, // OSM node/12855549739
+        "Nors Seafood Restaurant (Makepe)": { lat: 4.0882652, lon: 9.7519453 }, // OSM node/12855549739
         "O'GoodFood": { lat: 4.0368186, lon: 9.6907659 }, // OSM node/13205154914
         "OK Foods": { lat: 4.0879439, lon: 9.6642264 }, // OSM way/298436137
         "Okinawa": { lat: 4.0252267, lon: 9.6954138 }, // OSM way/299538637
         "O’porc": { lat: 4.0922515, lon: 9.7470890 }, // OSM node/8397613517
         "Paul": { lat: 4.0425929, lon: 9.6874511 },
         "Pizza Hut": { lat: 4.0955646, lon: 9.7365701 },
-        "Planete Njeka Snack Bar": { lat: 4.0074529, lon: 9.8010702 }, // OSM node/4447691262
+        "Planete Njeka Snack Bar (Yassa)": { lat: 4.0074529, lon: 9.8010702 }, // OSM node/4447691262
         "Poisson braisé Laquintini": { lat: 4.0478982, lon: 9.7005530 }, // OSM node/8119349517
         "Réfectoire Ucac-Icam": { lat: 3.9705357, lon: 9.7916181 }, // OSM way/855780466
-        "Restaurant de Rue": { lat: 4.0485102, lon: 9.7009067 }, // OSM node/4356028296
-        "Restaurant LAURA": { lat: 4.0656770, lon: 9.7423217 }, // OSM node/4778493230
+        "Restaurant de Rue (Akwa)": { lat: 4.0485102, lon: 9.7009067 }, // OSM node/4356028296
+        "Restaurant LAURA (Makepe)": { lat: 4.0656770, lon: 9.7423217 }, // OSM node/4778493230
         "Restaurant Moderne": { lat: 4.0471498, lon: 9.7285741 }, // OSM way/299827045
         "Restaurant queen delice": { lat: 3.9688310, lon: 9.7903033 }, // OSM node/7132268630
-        "restaurant toton samy": { lat: 4.0677120, lon: 9.7102164 }, // OSM node/4393873411
+        "restaurant toton samy (Deido)": { lat: 4.0677120, lon: 9.7102164 }, // OSM node/4393873411
         "Safari": { lat: 4.0442181, lon: 9.6872803 }, // OSM way/299544766
         "Saga Africa": { lat: 4.051136, lon: 9.6955559 },
-        "Salle de fête": { lat: 4.0867614, lon: 9.7348627 }, // OSM node/12752425437
+        "Salle de fête (Bonamoussadi)": { lat: 4.0867614, lon: 9.7348627 }, // OSM node/12752425437
         "SERVICE PLUS": { lat: 4.0538016, lon: 9.7015753 }, // OSM way/435924961
-        "Snack bar la différence": { lat: 4.0535979, lon: 9.7647752 }, // OSM node/10727081960
+        "Snack bar la différence (Cité des Palmiers)": { lat: 4.0535979, lon: 9.7647752 }, // OSM node/10727081960
         "Snack Bar Yassa": { lat: 4.0079796, lon: 9.8013640 }, // OSM node/4447691261
         "Socafer": { lat: 4.0458030, lon: 9.7249074 }, // OSM way/410048062
         "T-Point Café": { lat: 4.0137014, lon: 9.7173177 }, // OSM node/13956377193
         "Tchop et Yamo": { lat: 4.0909569, lon: 9.7413269 },
         "Tchop Space": { lat: 4.0896321, lon: 9.7371223 }, // OSM node/12752670764
-        "Thai restaurant": { lat: 4.0231756, lon: 9.6981110 }, // OSM node/4620216989
+        "Thai restaurant (Bonapriso)": { lat: 4.0231756, lon: 9.6981110 }, // OSM node/4620216989
         "The Mouth Garden": { lat: 4.0812010, lon: 9.6694593 }, // OSM node/10805378505
-        "The Sky Lounge and Restaurant": { lat: 4.0495113, lon: 9.6950244 }, // OSM node/11415711247
+        "The Sky Lounge and Restaurant (Akwa)": { lat: 4.0495113, lon: 9.6950244 }, // OSM node/11415711247
         "TonTon Samy": { lat: 4.0690578, lon: 9.7087255 }, // OSM node/1110849962
         "Tourne dos madame GABANE": { lat: 4.0435917, lon: 9.6853937 }, // OSM node/5269281524
         "White House": { lat: 4.0238291, lon: 9.7009732 }, // OSM node/10697304605
@@ -3557,8 +3548,8 @@ var configDouala = {
         "Bebop": { lat: 4.0253399, lon: 9.6981646 }, // OSM node/5030523723
         "Bottle Dance Bar": { lat: 4.0798276, lon: 9.6587232 }, // OSM node/4440834574
         "Complexe Casyan": { lat: 4.0740206, lon: 9.6764760 }, // OSM node/7713399886
-        "Douala Bar": { lat: 4.0473669, lon: 9.6997670 }, // OSM node/4535780623
-        "Equinox Bar": { lat: 4.0504056, lon: 9.7001123 }, // OSM node/7264640619
+        "Douala Bar (Akwa)": { lat: 4.0473669, lon: 9.6997670 }, // OSM node/4535780623
+        "Equinox Bar (Akwa)": { lat: 4.0504056, lon: 9.7001123 }, // OSM node/7264640619
         "Escale Bar": { lat: 4.1034909, lon: 9.6364982 }, // OSM way/298329331
         "Hong Kong City": { lat: 4.0767370, lon: 9.6642487 }, // OSM node/4441800318
         "Ibiza Club": { lat: 4.0535466, lon: 9.6979894 }, // OSM node/4524060076
@@ -3570,7 +3561,7 @@ var configDouala = {
         "New Eldorado vip bar": { lat: 4.1125019, lon: 9.6451559 }, // OSM node/4437403983
         "OPIUM LOUNGE": { lat: 4.0922837, lon: 9.7414417 },
         "Rendez-Vous Bar Dancing": { lat: 4.1025841, lon: 9.6367947 }, // OSM way/298323912
-        "Rocks Bar": { lat: 4.0245024, lon: 9.7017140 }, // OSM node/4259597176
+        "Rocks Bar (Bonapriso)": { lat: 4.0245024, lon: 9.7017140 }, // OSM node/4259597176
         "SUN CITY": { lat: 4.0738794, lon: 9.6837805 },
         "Therapy Lounge": { lat: 4.0245017, lon: 9.7046577 }, // OSM way/299616975
         "ZION LUV": { lat: 4.050267, lon: 9.6972159 },
@@ -3584,11 +3575,11 @@ var configDouala = {
         "Musée Maritime": { lat: 4.0386218, lon: 9.6844456 }, // OSM way/322262590
         "Omnisport Cine Plaza": { lat: 4.0586161, lon: 9.7231140 }, // OSM way/299774304
         "Palais de la Culture Sawa": { lat: 4.0447500, lon: 9.6909943 }, // OSM way/1244876522
-        "Salle des Fête": { lat: 4.1163164, lon: 9.5773412 },
-        "Salle des Fêtes d'Akwa": { lat: 4.0505954, lon: 9.703036 },
+        "Salle des fêtes (Bekoko)": { lat: 4.1163164, lon: 9.5773412 },
+        "Salle des Fêtes d'Akwa – Salle de réception": { lat: 4.0505954, lon: 9.703036 },
 // --- PATRIMOINE ET SITES TOURISTIQUES (8 lieux) ---
-        "Ancien Hôpital Général": { lat: 4.0400435, lon: 9.6847592 }, // OSM way/299539855
-        "Ancien hôpital général de Douala": { lat: 4.0407355, lon: 9.6844407 },
+        "Ancien Hôpital Général (Bonanjo)": { lat: 4.0400435, lon: 9.6847592 }, // OSM way/299539855
+        "Ancien hôpital général de Douala (Bonanjo)": { lat: 4.0407355, lon: 9.6844407 },
         "Ancien Palais des Rois Bell": { lat: 4.0433941, lon: 9.6871429 }, // OSM way/294261724
         "Ancien Siège Woermann Linie": { lat: 4.0453579, lon: 9.6862640 }, // OSM way/299538892
         "la Nouvelle Liberté": { lat: 4.0641991, lon: 9.7068508 }, // OSM node/2061315571
@@ -3613,10 +3604,10 @@ var configDouala = {
         "Cimetière Municipal": { lat: 4.0436146, lon: 9.69327 },
         "ESSANGUI Hélène": { lat: 4.0931279, lon: 9.7598601 },
 // --- LIEUX DE CULTE (50 lieux) ---
-        "\"EPC, Eglise Presbyterienne du Cameroun\"": { lat: 4.0921766, lon: 9.7596488 }, // OSM way/300372643
+        "\"EPC, Eglise Presbyterienne du Cameroun\" (Kotto)": { lat: 4.0921766, lon: 9.7596488 }, // OSM way/300372643
         "Baptist Church Ndobo": { lat: 4.101431, lon: 9.6342787 },
         "Baptist Church Ndogpassi 3": { lat: 3.9985288, lon: 9.7657969 },
-        "Carrefour Deux Eglises": { lat: 4.0429040, lon: 9.7062184 }, // OSM node/4524773841
+        "Carrefour Deux Eglises (Akwa)": { lat: 4.0429040, lon: 9.7062184 }, // OSM node/4524773841
         "Cathédrale St. Pierre et St. Paul": { lat: 4.0442451, lon: 9.6926376 }, // OSM way/212641141
         "Catholic Church Mambanda": { lat: 4.0679836, lon: 9.6578011 },
         "Catholic Church Sodiko": { lat: 4.0964202, lon: 9.6556876 },
@@ -3630,7 +3621,7 @@ var configDouala = {
         "Eglise Catholique de Yato": { lat: 4.1513398, lon: 9.5583725 },
         "Église catholique ngwele": { lat: 4.0875285, lon: 9.6472339 },
         "Eglise Catholique Pk 11": { lat: 4.0535107, lon: 9.7785844 },
-        "Eglise de Bonalembé": { lat: 4.0525911, lon: 9.6973146 },
+        "Eglise de Bonalembé (Akwa)": { lat: 4.0525911, lon: 9.6973146 },
         "Église de washington": { lat: 4.0824999, lon: 9.6516158 }, // OSM node/4444144972
         "Eglise évangélique de Deido": { lat: 4.0652637, lon: 9.7074926 },
         "Église Évangélique de Makepe": { lat: 4.0841317, lon: 9.7553325 },
@@ -3639,7 +3630,7 @@ var configDouala = {
         "Église Nyalla judce": { lat: 4.026384, lon: 9.7900196 },
         "Eglise Presbyterienne du Cameroon PK 8": { lat: 4.0465491, lon: 9.7588316 },
         "Église Presbytérienne Ndobo": { lat: 4.105052, lon: 9.634703 },
-        "Église Saint-Constantin et Sainte-Hélène": { lat: 4.0432339, lon: 9.7069134 }, // OSM way/299613443
+        "Église Saint-Constantin et Sainte-Hélène (Akwa)": { lat: 4.0432339, lon: 9.7069134 }, // OSM way/299613443
         "EPC Paroisse Manogla pk 10": { lat: 4.0506503, lon: 9.7752818 },
         "Full Gospel Mission Church de Mabanda St Richard qautier": { lat: 4.072151, lon: 9.6552616 },
         "Mission Catholique de Bomono-ba-Jedou": { lat: 4.1575074, lon: 9.6111513 },
@@ -3740,56 +3731,54 @@ var configDouala = {
         "Bwadibo": { lat: 4.0925155, lon: 9.5825891 },
         "Bwapé": { lat: 4.0270124, lon: 9.6223231 },
         "Camp Yabassi": { lat: 4.0431861, lon: 9.7092426 }, // OSM node/923991889
-        "Carrefour": { lat: 4.0858148, lon: 9.7675417 }, // OSM node/12753176017
-        "Carrefour 3 Baham": { lat: 4.0698676, lon: 9.7267781 }, // OSM node/732145546
-        "Carrefour Alhadji": { lat: 4.0687563, lon: 9.6563890 }, // OSM node/4440835989
-        "Carrefour Alphonse": { lat: 4.0004064, lon: 9.7644208 }, // OSM node/4446073899
-        "Carrefour Amacam": { lat: 4.0525611, lon: 9.6953681 }, // OSM node/4475338356
-        "Carrefour Andem": { lat: 4.0869015, lon: 9.7654453 }, // OSM node/4475338357
-        "Carrefour Baobab": { lat: 4.1038996, lon: 9.7429496 }, // OSM node/6683412087
-        "Carrefour Basson": { lat: 4.0807626, lon: 9.7716482 }, // OSM node/4535658529
+        "Carrefour (Logpom)": { lat: 4.0858148, lon: 9.7675417 }, // OSM node/12753176017
+        "Carrefour 3 Baham (Bepanda)": { lat: 4.0698676, lon: 9.7267781 }, // OSM node/732145546
+        "Carrefour Alhadji (Mambanda)": { lat: 4.0687563, lon: 9.6563890 }, // OSM node/4440835989
+        "Carrefour Alphonse (Ndogpassi)": { lat: 4.0004064, lon: 9.7644208 }, // OSM node/4446073899
+        "Carrefour Amacam (Akwa)": { lat: 4.0525611, lon: 9.6953681 }, // OSM node/4475338356
+        "Carrefour Andem (Logpom)": { lat: 4.0869015, lon: 9.7654453 }, // OSM node/4475338357
+        "Carrefour Baobab (Bonangang)": { lat: 4.1038996, lon: 9.7429496 }, // OSM node/6683412087
+        "Carrefour Basson (Logpom)": { lat: 4.0807626, lon: 9.7716482 }, // OSM node/4535658529
         "Carrefour Block 7": { lat: 4.0775048, lon: 9.6596847 }, // OSM node/732131648
-        "Carrefour bon blanc": { lat: 4.0231887, lon: 9.7647238 }, // OSM node/10968017905
+        "Carrefour bon blanc (Ndogpassi)": { lat: 4.0231887, lon: 9.7647238 }, // OSM node/10968017905
         "Carrefour Bonabassem": { lat: 4.0710983, lon: 9.7187862 }, // OSM node/732123988
         "Carrefour BP Cité": { lat: 4.0473693, lon: 9.7284280 }, // OSM node/732152205
-        "Carrefour Casmando": { lat: 4.0698297, lon: 9.7293801 }, // OSM node/732123979
+        "Carrefour Casmando (Bepanda)": { lat: 4.0698297, lon: 9.7293801 }, // OSM node/732123979
         "Carrefour CCC": { lat: 4.0335557, lon: 9.7402439 }, // OSM node/4475442047
         "Carrefour Chicago": { lat: 4.0031962, lon: 9.7705780 }, // OSM node/732148859
         "Carrefour Chico": { lat: 4.0704557, lon: 9.6532568 }, // OSM node/4440835283
-        "Carrefour de Garage": { lat: 4.0718958, lon: 9.6747529 }, // OSM node/4444155071
-        "Carrefour de l'Air": { lat: 4.0198627, lon: 9.7011758 }, // OSM node/4536692524
+        "Carrefour de Garage (Bonaberi)": { lat: 4.0718958, lon: 9.6747529 }, // OSM node/4444155071
+        "Carrefour de l'Air (Bonapriso)": { lat: 4.0198627, lon: 9.7011758 }, // OSM node/4536692524
         "Carrefour Deido Plage": { lat: 4.0688502, lon: 9.7119326 }, // OSM node/732118162
         "Carrefour Dernier Poteau": { lat: 4.0379173, lon: 9.7204324 }, // OSM node/4510498738
         "Carrefour des ruelles": { lat: 4.0652754, lon: 9.7209836 }, // OSM node/7017133446
         "Carrefour Espoir": { lat: 4.0230257, lon: 9.7469408 }, // OSM node/7036458747
-        "Carrefour Eto'o": { lat: 4.0870560, lon: 9.7438087 }, // OSM node/4475338358
-        "Carrefour Etoo": { lat: 4.0870735, lon: 9.7440198 }, // OSM node/6715387486
-        "Carrefour Express": { lat: 4.0827223, lon: 9.7655549 }, // OSM node/732144599
+        "Carrefour Eto'o (Bonamoussadi)": { lat: 4.0870560, lon: 9.7438087 }, // OSM node/4475338358
+        "Carrefour Express (Logpom)": { lat: 4.0827223, lon: 9.7655549 }, // OSM node/732144599
         "Carrefour Fraternité": { lat: 4.0647772, lon: 9.7293484 }, // OSM node/4402797212
         "Carrefour Garden logbaba": { lat: 4.0341274, lon: 9.7644680 }, // OSM node/4414657922
         "Carrefour grand towoh": { lat: 4.1139168, lon: 9.6312480 }, // OSM node/4472464059
         "carrefour haute tension": { lat: 4.0570887, lon: 9.7684782 }, // OSM node/14129315502
-        "Carrefour KM": { lat: 4.0995735, lon: 9.7410248 }, // OSM node/4332399882
+        "Carrefour KM (Bonamoussadi)": { lat: 4.0995735, lon: 9.7410248 }, // OSM node/4332399882
         "Carrefour La Manne": { lat: 4.0488517, lon: 9.6903877 }, // OSM node/3048151562
         "Carrefour Lycée de Makepe": { lat: 4.0826317, lon: 9.7570327 }, // OSM node/732138735
-        "Carrefour Menoserie": { lat: 4.0854609, lon: 9.7684108 }, // OSM node/4475338359
+        "Carrefour Menoserie (Logpom)": { lat: 4.0854609, lon: 9.7684108 }, // OSM node/4475338359
         "Carrefour Ndokoti": { lat: 4.0437742, lon: 9.7431494 }, // OSM node/732151028
         "Carrefour Nelson Mandela": { lat: 4.0118142, lon: 9.7322941 }, // OSM node/3872384676
-        "Carrefour Ngann Yonn": { lat: 4.0863360, lon: 9.7694872 }, // OSM node/732122660
+        "Carrefour Ngann Yonn (Logpom)": { lat: 4.0863360, lon: 9.7694872 }, // OSM node/732122660
         "Carrefour Nyalla Rail": { lat: 4.0346692, lon: 9.7786977 }, // OSM node/732132267
-        "Carrefour Patrick Boma": { lat: 4.0785777, lon: 9.7454278 }, // OSM node/4475338360
-        "Carrefour Safari": { lat: 4.0769011, lon: 9.7306438 }, // OSM node/4397257003
-        "Carrefour Saint Nicolas": { lat: 4.0203234, lon: 9.7614781 }, // OSM node/13915099035
+        "Carrefour Patrick Boma (Makepe)": { lat: 4.0785777, lon: 9.7454278 }, // OSM node/4475338360
+        "Carrefour Safari (Bepanda)": { lat: 4.0769011, lon: 9.7306438 }, // OSM node/4397257003
+        "Carrefour Saint Nicolas (Ndogpassi)": { lat: 4.0203234, lon: 9.7614781 }, // OSM node/13915099035
         "Carrefour Sodiko": { lat: 4.0900536, lon: 9.6609726 }, // OSM way/587509969
-        "Carrefour Soudanaise": { lat: 4.0480479, lon: 9.6942565 }, // OSM node/4523351570
-        "Carrefour Tiff": { lat: 4.0445701, lon: 9.6975318 }, // OSM node/4524645711
-        "Carrefour Tonnerre": { lat: 4.0721007, lon: 9.7268416 }, // OSM node/732127935
+        "Carrefour Soudanaise (Akwa)": { lat: 4.0480479, lon: 9.6942565 }, // OSM node/4523351570
+        "Carrefour Tiff (Akwa)": { lat: 4.0445701, lon: 9.6975318 }, // OSM node/4524645711
+        "Carrefour Tonnerre (Bepanda)": { lat: 4.0721007, lon: 9.7268416 }, // OSM node/732127935
         "Carrefour Tunnel Logbaba": { lat: 4.0357113, lon: 9.7519975 }, // OSM node/732119045
         "Carrefour Yassa": { lat: 4.0006054, lon: 9.8053236 }, // OSM node/4475125966
-        "Carrefour Yoro Joss": { lat: 4.0968511, lon: 9.7410348 }, // OSM node/4475338362
+        "Carrefour Yoro Joss (Bonamoussadi)": { lat: 4.0968511, lon: 9.7410348 }, // OSM node/4475338362
         "CCA Akwa": { lat: 4.0438809, lon: 9.7021780 }, // OSM node/4524691147
         "CEGET Bilingue de Bonaberi": { lat: 4.0817097, lon: 9.6678925 }, // OSM way/303219315
-        "Centrale Thermique de Yassa": { lat: 3.9963032, lon: 9.8194085 }, // OSM node/9972534217
         "Centrale thermique de Yassa-Dibamba": { lat: 3.9962809, lon: 9.8197187 }, // OSM way/454407399
         "Centre de l'Artisanat Feminin d'AKWA CARFEM": { lat: 4.0501675, lon: 9.7042167 }, // OSM node/3074851777
         "Centre Multifonction de Bepanda": { lat: 4.0578945, lon: 9.7221364 }, // OSM node/4419001719
@@ -3801,7 +3790,7 @@ var configDouala = {
         "Clavio Akwa": { lat: 4.0510234, lon: 9.6971761 },
         "Club Nautique Marina 2000": { lat: 4.0065209, lon: 9.7016367 }, // OSM node/3048201789
         "CNPS BONABERI": { lat: 4.0775729, lon: 9.6724889 }, // OSM node/7713485885
-        "COGENI Agence Village": { lat: 4.0054009, lon: 9.7542687 },
+        "COGENI Agence Village (Ndogpassi)": { lat: 4.0054009, lon: 9.7542687 },
         "Congo": { lat: 4.0373892, lon: 9.7053201 }, // OSM node/923991902
         "Dahomey": { lat: 3.8676952, lon: 9.621917 },
         "Deido Palace": { lat: 4.0613468, lon: 9.7064838 }, // OSM way/299615930
@@ -3828,7 +3817,7 @@ var configDouala = {
         "Grand Hangar": { lat: 4.0802347, lon: 9.6626969 }, // OSM node/732131207
         "Île Djebale": { lat: 4.1100726, lon: 9.7079824 },
         "Île Manoka": { lat: 3.8062822, lon: 9.6454364 },
-        "Immeuble CHOUPO": { lat: 4.0264395, lon: 9.6994616 },
+        "Immeuble CHOUPO (Bonapriso)": { lat: 4.0264395, lon: 9.6994616 },
         "Japoma": { lat: 4.032334, lon: 9.8226875 },
         "Kambo": { lat: 4.0236763, lon: 9.7941289 }, // OSM node/923991892
         "Kengué": { lat: 4.1626032, lon: 9.6292232 }, // OSM way/379226286
@@ -3914,7 +3903,7 @@ var configDouala = {
         "Prince Akwa": { lat: 4.0481290, lon: 9.7005683 }, // OSM node/4191970523
         "Quatre étages": { lat: 4.0932069, lon: 9.6584668 }, // OSM node/4367345390
         "Résidence A3 Maire de Dibombari": { lat: 4.1597575, lon: 9.6176506 },
-        "Résidences CHOUPO": { lat: 4.05155, lon: 9.701647 },
+        "Résidences CHOUPO (Akwa)": { lat: 4.05155, lon: 9.701647 },
         "Rhône Poulenc Maképé": { lat: 4.0846865, lon: 9.7552894 }, // OSM node/2993809802
         "Roi Akwa": { lat: 4.0468204, lon: 9.7003437 }, // OSM node/4191970781
         "Rond Point 4": { lat: 4.0605870, lon: 9.7032085 }, // OSM node/3048151567
@@ -3926,11 +3915,11 @@ var configDouala = {
         "Rondpoint Bépanda Ambiance": { lat: 4.0623683, lon: 9.7298948 }, // OSM node/4402797211
         "Rondpoint Bépanda An 2000": { lat: 4.0658704, lon: 9.7235112 }, // OSM node/4402797203
         "Rondpoint Bon Fils": { lat: 4.0598634, lon: 9.7251192 }, // OSM node/4463474933
-        "Rondpoint Boulangerie de la Paix": { lat: 4.0666653, lon: 9.7292587 }, // OSM node/4402797214
+        "Rondpoint Boulangerie de la Paix (Bepanda)": { lat: 4.0666653, lon: 9.7292587 }, // OSM node/4402797214
         "Rondpoint Dakar": { lat: 4.0253489, lon: 9.7351710 }, // OSM node/3075654044
         "Rondpoint Le Pauvre": { lat: 4.0667726, lon: 9.7242414 }, // OSM node/4402797206
         "Rondpoint Lycée Bépanda": { lat: 4.0703526, lon: 9.7243810 }, // OSM node/4402797227
-        "Rondpoint OK Pressing": { lat: 4.0667738, lon: 9.7259241 }, // OSM node/4402797220
+        "Rondpoint OK Pressing (Bepanda)": { lat: 4.0667738, lon: 9.7259241 }, // OSM node/4402797220
         "Rondpoint Sans Kalicon": { lat: 4.0666983, lon: 9.7279551 }, // OSM node/4402797219
         "Sainte Monique de Maképe": { lat: 4.0825083, lon: 9.7541168 },
         "Saker Bali": { lat: 4.0360656, lon: 9.6950751 },
@@ -3946,18 +3935,17 @@ var configDouala = {
         "Tongo-Bassa": { lat: 4.0841384, lon: 9.7268707 }, // OSM way/301519432
         "Total Akwa": { lat: 4.0555383, lon: 9.6992138 }, // OSM way/410261528
         "TOTAL Bepanda Yoyong": { lat: 4.0659100, lon: 9.7317752 }, // OSM node/9152203217
-        "TOTAL Carrefour Z": { lat: 4.0547778, lon: 9.7493386 }, // OSM node/3056587787
+        "TOTAL Carrefour Z (Ndogbong)": { lat: 4.0547778, lon: 9.7493386 }, // OSM node/3056587787
         "TOTAL Logpom": { lat: 4.0833768, lon: 9.7703447 }, // OSM node/9152250618
         "TOTAL Maképé": { lat: 4.0770060, lon: 9.7510823 }, // OSM node/4382170114
         "TOTAL Ndogpassi": { lat: 4.0101406, lon: 9.7489035 }, // OSM node/9151331717
-        "TOTAL PK 12": { lat: 4.0646222, lon: 9.7875065 }, // OSM node/9152250717
         "Tourne dos Bonanjo": { lat: 4.0409312, lon: 9.6861820 }, // OSM node/6521096085
         "Tradex MAKEPE": { lat: 4.0838946, lon: 9.7453835 }, // OSM way/450716050
         "Tradex Yassa": { lat: 4.0008474, lon: 9.8049658 }, // OSM node/4413468079
         "UAT compagnie Bonaberie": { lat: 4.0849554, lon: 9.6607576 },
         "UBA Akwa": { lat: 4.0480674, lon: 9.6946849 }, // OSM node/6937118986
         "Vallée Bessengué": { lat: 4.0526728, lon: 9.7052693 }, // OSM node/732126683
-        "Village": { lat: 4.0117740, lon: 9.7294207 }, // OSM node/1315048700
+        "Point « Village » (New Town Aéroport III – Non Glacé)": { lat: 4.0117740, lon: 9.7294207 }, // OSM node/1315048700
         "Village 3": { lat: 3.8598977, lon: 9.8682335 },
         "Village 4": { lat: 3.7812286, lon: 9.8773817 },
         "Village 5": { lat: 3.8563168, lon: 9.8542207 },
@@ -3977,7 +3965,7 @@ var configDouala = {
         "General Leclerc": { lat: 4.0431095, lon: 9.6854235 }, // OSM node/4191970521
         "lotophone": { lat: 4.0455038, lon: 9.6954921 }, // OSM node/5162744521
 // --- PARCS ET ÉQUIPEMENTS DE LOISIRS (41 lieux) ---
-        "Arène": { lat: 4.0944454, lon: 9.7360855 },
+        "Arène (Bonamoussadi – secteur Salle de fête Arena)": { lat: 4.0944454, lon: 9.7360855 },
         "Avenir Futur Pros": { lat: 4.0520522, lon: 9.7655796 },
         "Bowling Lounge": { lat: 4.01717, lon: 9.7020998 },
         "chez papa martin": { lat: 4.0639540, lon: 9.7233090 }, // OSM node/9845637459
@@ -3986,7 +3974,7 @@ var configDouala = {
         "Douala Bercy": { lat: 4.050233, lon: 9.6974096 },
         "Edea Park": { lat: 4.0361604, lon: 9.7253966 }, // OSM node/8354115018
         "Express Union Stade Omnisport": { lat: 4.0574921, lon: 9.7221927 }, // OSM node/4419001718
-        "Gymnase": { lat: 4.0344093, lon: 9.6906482 }, // OSM way/457736132
+        "Gymnase (secteur Lycée Dominique Savio)": { lat: 4.0344093, lon: 9.6906482 }, // OSM way/457736132
         "Kadji Sports Academy": { lat: 4.1361751, lon: 9.5528994 }, // OSM way/369297612
         "Manège": { lat: 4.0600491, lon: 9.7030885 }, // OSM node/6633294458
         "Parc de Bonaloka": { lat: 4.0278876, lon: 9.7247830 }, // OSM way/1147673420
@@ -4014,7 +4002,7 @@ var configDouala = {
         "Stade Municipal de NGODI": { lat: 4.0463979, lon: 9.7050994 },
         "Stade Pierre Dominique": { lat: 4.0521623, lon: 9.7702824 },
         "Stade Sonel": { lat: 4.0101145, lon: 9.768047 },
-        "Tennis": { lat: 4.0267833, lon: 9.6910669 },
+        "Terrain de tennis (secteur New Land Park)": { lat: 4.0267833, lon: 9.6910669 },
         "terrain de Basket Ucac-Icam": { lat: 3.9693079, lon: 9.7915382 },
         "Terrain de football": { lat: 4.1360441, lon: 9.5923341 },
         "Terrain de football Ucac-Icam": { lat: 3.9691386, lon: 9.7919633 },
@@ -4038,7 +4026,6 @@ var configDouala = {
         "Commissariat du 8eme": { lat: 4.0281153, lon: 9.7355045 }, // OSM way/299940362
         "Commissariat du 9éme": { lat: 4.0654406, lon: 9.7144122 }, // OSM way/299701895
         "Gendamerie": { lat: 4.0671142, lon: 9.7029592 }, // OSM node/4476966001
-        "Gendarmerie": { lat: 4.0703982, lon: 9.6869396 }, // OSM way/299550827
         "Gendarmerie de Bépanda": { lat: 4.0703730, lon: 9.7241353 }, // OSM node/8148524220
         "Gendarmerie de bonaberie": { lat: 4.0752413, lon: 9.6748077 }, // OSM way/299451898
         "Gendarmerie Nationale Bojongo": { lat: 4.0981077, lon: 9.6243308 }, // OSM way/448338086
@@ -4086,7 +4073,7 @@ var configDouala = {
         "Direction Générale CNCC": { lat: 4.0444351, lon: 9.6851379 },
         "ENTREE CPRFO FOUNDATION NGOWI EMMANUEL": { lat: 4.0791829, lon: 9.7908540 }, // OSM node/4394185965
         "ENTREE IMEUBLE LEADER": { lat: 4.0737248, lon: 9.7925967 }, // OSM node/4394185985
-        "EPITECH SARL": { lat: 4.0841492, lon: 9.7495978 },
+        "EPITECH SARL (Makepe)": { lat: 4.0841492, lon: 9.7495978 },
         "Ernst & Young": { lat: 4.0551586, lon: 9.6990636 },
         "ERTC": { lat: 4.0528393, lon: 9.699772 },
         "FNC consulting": { lat: 4.1327976, lon: 9.8242599 },
@@ -4101,14 +4088,13 @@ var configDouala = {
         "Maison blanche": { lat: 4.0686087, lon: 9.7224019 },
         "MDC Matelas": { lat: 4.0950632, lon: 9.7311441 },
         "MITCAM S.A": { lat: 4.0604242, lon: 9.6998271 },
-        "MTN": { lat: 4.0560613, lon: 9.6999118 }, // OSM way/299611468
         "MTN Cameroun": { lat: 4.0208855, lon: 9.7364597 }, // OSM way/300011685
         "MyMedia Prime TV": { lat: 4.1011193, lon: 9.7514698 },
         "Orca": { lat: 4.0206857, lon: 9.6941025 },
         "Ozana Express": { lat: 4.0354945, lon: 9.7634119 },
         "Peuple Uni pour la Rénovation Sociale PURS": { lat: 4.0764802, lon: 9.6729043 },
         "PLATEAUX JOSS": { lat: 4.0462322, lon: 9.6868480 }, // OSM way/299550206
-        "QUANTUM A&A SARL": { lat: 4.0485662, lon: 9.700961 },
+        "QUANTUM A&A SARL (Akwa)": { lat: 4.0485662, lon: 9.700961 },
         "Quifeurou": { lat: 4.0201134, lon: 9.7223801 },
         "Radio Solution": { lat: 4.0536766, lon: 9.7056539 }, // OSM node/4402478168
         "SACACAR": { lat: 4.0398097, lon: 9.7352614 },
@@ -4117,14 +4103,14 @@ var configDouala = {
         "SCDP Cameroon": { lat: 4.0482783, lon: 9.7179626 },
         "SEBC": { lat: 4.037399, lon: 9.6888095 },
         "SIMS INTERNATIONAL": { lat: 4.0555741, lon: 9.7038031 },
-        "Société Financière Internationale (SFI)": { lat: 4.0382572, lon: 9.6881033 },
+        "Société Financière Internationale (SFI) (Bonanjo)": { lat: 4.0382572, lon: 9.6881033 },
         "Societé Quiffeurou ndokoti": { lat: 4.0438535, lon: 9.7416939 },
         "SOCINT Sarl": { lat: 4.044535, lon: 9.7367148 },
         "Sonam": { lat: 4.0464144, lon: 9.6934779 },
         "STIcomm": { lat: 4.0190825, lon: 9.701501 },
         "Studio photo vidéo": { lat: 4.0814892, lon: 9.6507131 },
         "TMP": { lat: 4.0602897, lon: 9.7836852 },
-        "TRADEX S.A.": { lat: 4.0523202, lon: 9.6953981 },
+        "TRADEX S.A. (Akwa)": { lat: 4.0523202, lon: 9.6953981 },
         "Worldwide Express Services": { lat: 4.0383756, lon: 9.6874948 },
         "YOOMEE": { lat: 4.0431855, lon: 9.6890277 }, // OSM way/299537166
 // --- ENTREPRISES, SIÈGES ET ORGANISMES — BANQUES ET SERVICES FINANCIERS (84 lieux) ---
@@ -4134,21 +4120,21 @@ var configDouala = {
         "ACEP Cameroun S.A": { lat: 4.0102482, lon: 9.7346777 },
         "Advans Cameroon Akwa": { lat: 4.0504136, lon: 9.7020039 },
         "AFG Bank (Agence de Yassa)": { lat: 3.9992089, lon: 9.8032362 },
-        "AFG BANK (agence siège)": { lat: 4.0517857, lon: 9.696633 },
-        "Africa Golden Bank": { lat: 4.0426693, lon: 9.6895964 },
+        "AFG BANK (agence siège) (Akwa)": { lat: 4.0517857, lon: 9.696633 },
+        "Africa Golden Bank (Bonanjo)": { lat: 4.0426693, lon: 9.6895964 },
         "Afriland First Bank Akwa Millenium": { lat: 4.0455337, lon: 9.6995546 }, // OSM way/410237695
         "Afriland First Bank Ndokoti": { lat: 4.0435764, lon: 9.7427221 }, // OSM way/300109303
         "Agence Bgfi Logpom": { lat: 4.0864063, lon: 9.7625653 }, // OSM node/11290658469
         "Assurance building": { lat: 4.0592897, lon: 9.7258913 }, // OSM node/4419001709
         "Atlantique Epargne": { lat: 4.0712197, lon: 9.6825772 },
-        "Banque Atlantique": { lat: 4.0868698, lon: 9.735682 },
+        "Banque Atlantique (Bonamoussadi)": { lat: 4.0868698, lon: 9.735682 },
         "Banque Atlantique agence de Bonanjo": { lat: 4.0432125, lon: 9.6893614 },
-        "Banque Camerounaise des Petites et Moyennes Entreprises": { lat: 4.047518, lon: 9.6937463 },
+        "Banque Camerounaise des Petites et Moyennes Entreprises (Akwa)": { lat: 4.047518, lon: 9.6937463 },
         "BEAC": { lat: 4.0399737, lon: 9.6868542 },
         "BGFI": { lat: 4.0464156, lon: 9.6934331 }, // OSM node/13153101299
-        "BGFI BANK": { lat: 4.0359466, lon: 9.6873631 }, // OSM node/7038513185
-        "BGFI Bank Direction Générale": { lat: 4.0355146, lon: 9.6868824 }, // OSM way/299537822
-        "BGFI Banque": { lat: 4.0232834, lon: 9.7011278 }, // OSM way/776478544
+        "BGFI BANK (Bonanjo)": { lat: 4.0359466, lon: 9.6873631 }, // OSM node/7038513185
+        "BGFI Bank Direction Générale (Bonanjo)": { lat: 4.0355146, lon: 9.6868824 }, // OSM way/299537822
+        "BGFI Banque (Bonapriso)": { lat: 4.0232834, lon: 9.7011278 }, // OSM way/776478544
         "BICEC Akwa": { lat: 4.0552509, lon: 9.6989966 }, // OSM node/4522319943
         "BICEC Bali": { lat: 4.0363593, lon: 9.6935734 }, // OSM node/4525298988
         "BICEC Direction Générale": { lat: 4.0379160, lon: 9.6875499 }, // OSM way/410223392
@@ -4158,15 +4144,15 @@ var configDouala = {
         "CCA Babacam": { lat: 4.0469272, lon: 9.6970808 }, // OSM way/299610225
         "CCA BANK BONANJO": { lat: 4.0445481, lon: 9.6869566 }, // OSM node/7791072493
         "CCA Direction secteur Littoral": { lat: 4.0481108, lon: 9.6937617 }, // OSM node/4523351569
-        "CCC Bank": { lat: 4.0936302, lon: 9.6578046 },
+        "CCC Bank (Bonaberi)": { lat: 4.0936302, lon: 9.6578046 },
         "CCF": { lat: 4.0538372, lon: 9.7049566 },
         "CCPC Finance": { lat: 4.0549285, lon: 9.6987764 },
         "CEC-PROM Dla COOP-CA": { lat: 4.0561175, lon: 9.7036356 },
         "Comeci": { lat: 4.0450168, lon: 9.6981374 },
-        "COMECI Bank": { lat: 4.0087225, lon: 9.7433783 },
+        "COMECI Bank (Ndogpassi)": { lat: 4.0087225, lon: 9.7433783 },
         "COMECI PK 14": { lat: 4.0790398, lon: 9.7932018 },
         "Comeci S.A.": { lat: 4.0249411, lon: 9.7353745 },
-        "Community Credit Company": { lat: 4.0523451, lon: 9.7041102 },
+        "Community Credit Company (Akwa)": { lat: 4.0523451, lon: 9.7041102 },
         "Crédit Foncier": { lat: 4.0436359, lon: 9.6847741 },
         "Douala Stock Exchange": { lat: 4.0539802, lon: 9.6983166 },
         "Emi Money Nyalla": { lat: 4.033426, lon: 9.7852723 },
@@ -4191,62 +4177,50 @@ var configDouala = {
         "Financial House S.A.": { lat: 4.0494294, lon: 9.6950776 },
         "First Trust": { lat: 4.0635121, lon: 9.7071941 },
         "First Trust Bank Ndokoti": { lat: 4.0448949, lon: 9.7439703 },
-        "General Bank of Cameroon": { lat: 4.0424072, lon: 9.6879562 },
+        "General Bank of Cameroon (Bonanjo)": { lat: 4.0424072, lon: 9.6879562 },
         "General Bank of Cameroon Akwa": { lat: 4.0521832, lon: 9.6968915 },
         "Immeuble EB-Accion Bank": { lat: 4.0086899, lon: 9.7487371 },
         "mobile money": { lat: 4.0322352, lon: 9.7891380 }, // OSM node/4447581365
         "MTN Mobile Money point": { lat: 4.0442885, lon: 9.7450635 },
         "MUFFA CAMEROUN": { lat: 4.0723814, lon: 9.6793548 },
-        "NFC Bank": { lat: 4.0885701, lon: 9.7360697 },
+        "NFC Bank (Bonamoussadi)": { lat: 4.0885701, lon: 9.7360697 },
         "NFS": { lat: 4.0412146, lon: 9.6868367 },
         "Ntamccul": { lat: 4.0429696, lon: 9.713194 },
         "RECE FINANCES": { lat: 4.0449741, lon: 9.6865082 }, // OSM way/299537375
         "Samaritan Insurance Ndokoti": { lat: 4.0453376, lon: 9.7373451 },
-        "Société Générale Denver": { lat: 4.0942326, lon: 9.7364743 }, // OSM way/456135973
+        "Société Générale Cameroun – Agence Denver (Bonamoussadi)": { lat: 4.0942326, lon: 9.7364743 }, // OSM way/456135973
         "Société Générale du Cameroun": { lat: 4.0375891, lon: 9.7236939 }, // OSM node/13171687245
         "Standard Chartered": { lat: 4.0520678, lon: 9.6963313 }, // OSM node/4523557426
-        "UBC Bank": { lat: 4.043751, lon: 9.7424936 },
-        "Union Bank of Cameroon Plc": { lat: 4.0087353, lon: 9.7433339 }, // OSM node/13256665302
+        "UBC Bank (Ndokoti)": { lat: 4.043751, lon: 9.7424936 },
+        "Union Bank of Cameroon Plc (Ndogpassi)": { lat: 4.0087353, lon: 9.7433339 }, // OSM node/13256665302
         "United crédit": { lat: 4.0463811, lon: 9.7158949 },
         "WAFACASH BONABERI": { lat: 4.072855, lon: 9.6788899 },
         "Westem Union Cité Cicam": { lat: 4.0521535, lon: 9.7377314 },
         "Western Union": { lat: 4.0614233, lon: 9.7130109 },
         "western Union 1": { lat: 4.0842953, lon: 9.7947233 }, // OSM node/11350139870
 
-        // Lieux Google Map à dédoublonner et à vérifier
-        "hopital general de douala": { lat: 4.0644011, lon: 9.7588071 }, // hôpital
+        // Lieux Google Maps intégrés après dédoublonnage
         "centre hospitalier hôtel dieu de douala": { lat: 4.0989984, lon: 9.7751271 }, // hôpital
-        "hôpital laquintinie, douala": { lat: 4.0477364, lon: 9.7020435 }, // hôpital
-        "hôpital de district de la cité des palmiers": { lat: 4.0520816, lon: 9.7618914 }, // hôpital
+        "hôpital laquintinie, douala (Akwa)": { lat: 4.0477364, lon: 9.7020435 }, // hôpital
         "hôpital le béni, douala": { lat: 4.0168165, lon: 9.7270732 }, // hôpital
         "hôpital de district de deido": { lat: 4.0648826, lon: 9.7143093 }, // hôpital
         "douala clinic": { lat: 4.0788125, lon: 9.7575625 }, // hôpital
         "hôpital gynéco-obstétrique et pédiatrique de douala (hgoped)": { lat: 3.9899244, lon: 9.7973776 }, // hôpital
-        "hôpital catholique st paul de douala": { lat: 4.0510564, lon: 9.7678687 }, // hôpital
-        "hopital de district de bonassama": { lat: 4.0719766, lon: 9.6857377 }, // hôpital
-        "centre médical d'arrondissement de bonamoussadi, douala": { lat: 4.0917365, lon: 9.7404784 }, // hôpital
-        "mboppi baptist hospital": { lat: 4.0411957, lon: 9.7162274 }, // hôpital
-        "hôpital général": { lat: 4.0644011, lon: 9.7588071 }, // hôpital
-        "hôpital de district de newbell": { lat: 4.029208, lon: 9.7112159 }, // hôpital
-        "military hospital douala": { lat: 4.0510564, lon: 9.7678687 }, // hôpital
         "château médical de douala": { lat: 4.0761182, lon: 9.7924861 }, // hôpital
         "garnison douala": { lat: 4.0338347, lon: 9.6853609 }, // hôpital
-        "clinique de l'aéroport, douala": { lat: 4.0200828, lon: 9.7051683 }, // hôpital
         "centre hospitalier panafricain - gsa/cnps": { lat: 4.0246265, lon: 9.6913443 }, // hôpital
-        "hôpital santa helena pk11": { lat: 4.0574114, lon: 9.7821247 }, // hôpital
         "ad lucem bonamoussadi": { lat: 4.0833535, lon: 9.7254315 }, // hôpital
-        "hôpital de district de logbaba": { lat: 4.0359335, lon: 9.7543789 }, // hôpital
         "hôpital privé zabèlè": { lat: 4.0147225, lon: 9.8082392 }, // hôpital
-        "polyclinique bordeaux douala": { lat: 4.0352493, lon: 9.6955202 }, // hôpital
+        "polyclinique bordeaux douala (Bali)": { lat: 4.0352493, lon: 9.6955202 }, // hôpital
         "hopital catholique deo gratias": { lat: 4.0492206, lon: 9.7802148 }, // hôpital
         "centre medical saint luc": { lat: 4.064177, lon: 9.7075172 }, // hôpital
-        "clinique du gros chêne, douala": { lat: 4.0502209, lon: 9.6998669 }, // hôpital
+        "clinique du gros chêne, douala (Akwa)": { lat: 4.0502209, lon: 9.6998669 }, // hôpital
         "clinique la providence": { lat: 4.0915169, lon: 9.7505522 }, // hôpital
         "centre polyvalent de soins medico-social de boko douala cameroun": { lat: 3.9930282, lon: 9.7629371 }, // hôpital
         "cih medical center": { lat: 4.0838054, lon: 9.7726259 }, // hôpital
         "hôpital saint john": { lat: 3.9729375, lon: 9.7957656 }, // hôpital
         "hôpital des soeurs": { lat: 4.041358, lon: 9.7606944 }, // hôpital
-        "ministerr de la sante publique hopital laquintinie": { lat: 4.048428, lon: 9.7021265 }, // hôpital
+        "ministerr de la sante publique hopital laquintinie (Akwa)": { lat: 4.048428, lon: 9.7021265 }, // hôpital
         "hospital district of bangue": { lat: 4.1055864, lon: 9.7531014 }, // hôpital
         "medical foundation ad-lucem (bali)": { lat: 4.0360865, lon: 9.6994998 }, // hôpital
         "centre médical cœur et vie de douala": { lat: 4.0075165, lon: 9.8035085 }, // hôpital
@@ -4255,110 +4229,89 @@ var configDouala = {
         "hôpital deo gracia": { lat: 3.9904399, lon: 9.7739669 }, // hôpital
         "centre cardiovasculaire de douala": { lat: 4.0185366, lon: 9.7053054 }, // hôpital
         "hôpital de district de japoma": { lat: 4.0327841, lon: 9.8052918 }, // hôpital
-        "43 surgery department general hospital douala": { lat: 4.0086837, lon: 9.7680829 }, // hôpital
-        "a4 surgery department general hospital douala": { lat: 4.0086837, lon: 9.7680829 }, // hôpital
         "hopital les merveilles de logbessou": { lat: 4.0731828, lon: 9.780958 }, // hôpital
         "hopital notre dame de la misericorde": { lat: 4.0191134, lon: 9.7773796 }, // hôpital
-        "hôpital militaire de région n°2": { lat: 4.0324136, lon: 9.6851154 }, // hôpital
+        "hôpital militaire de région n°2 (Bonanjo)": { lat: 4.0324136, lon: 9.6851154 }, // hôpital
         "hôpital des sœurs": { lat: 4.0786242, lon: 9.7677574 }, // hôpital
         "hopital catholique st. jean de dieu yassa": { lat: 3.9940631, lon: 9.8146518 }, // hôpital
         "centre des maladies respiratoires du cameroun": { lat: 4.0280748, lon: 9.6895988 }, // hôpital
-        "hôpital des merveilles": { lat: 4.0945282, lon: 9.7699599 }, // hôpital
-        "hopital st elie": { lat: 4.0849511, lon: 9.7342552 }, // hôpital
+        "hopital st elie (Bonamoussadi)": { lat: 4.0849511, lon: 9.7342552 }, // hôpital
         "centre gynécologie de douala": { lat: 4.0312463, lon: 9.7052005 }, // hôpital
         "centre de santé et maternité ''bon berger''": { lat: 4.0088983, lon: 9.7652565 }, // hôpital
         "presbyterian health complex/eye clinic": { lat: 4.0698991, lon: 9.7214993 }, // hôpital
         "clinique marie-jeanne kotto douala": { lat: 4.0980624, lon: 9.753387 }, // hôpital
         "hôpital padre pio": { lat: 4.075776, lon: 9.717584 }, // hôpital
-        "clinique bel air": { lat: 4.0264059, lon: 9.7031442 }, // hôpital
-        "accueil hôpital laquintini de douala": { lat: 4.0474974, lon: 9.7021275 }, // hôpital
+        "clinique bel air (Bonapriso)": { lat: 4.0264059, lon: 9.7031442 }, // hôpital
         "rue mandessi bell bali douala": { lat: 4.0363391, lon: 9.6968498 }, // hôpital
         "cma de kotto": { lat: 4.0929962, lon: 9.760731 }, // hôpital
         "hôpital catholique st jean de dieu boko": { lat: 3.9979575, lon: 9.7668243 }, // hôpital
         "clinique universitaire de douala": { lat: 3.9885032, lon: 9.7997908 }, // hôpital
-        "centre de sante": { lat: 4.0437272, lon: 9.7091406 }, // hôpital
-        "hôpital - ,douala 4": { lat: 4.0510564, lon: 9.7678687 }, // hôpital
-        "centre médico-sociale les merveilles du salvateur": { lat: 4.0510564, lon: 9.7678687 }, // hôpital
+        "Centre de santé (Camp Yabassi)": { lat: 4.0437272, lon: 9.7091406 }, // hôpital
         "hôpital la conception": { lat: 4.0523289, lon: 9.7723898 }, // hôpital
-        "minor surgery": { lat: 4.051056, lon: 9.767869 }, // hôpital
         "morgue de l’hôpital general de douala": { lat: 4.0643395, lon: 9.7587238 }, // hôpital
-        "hôpital de district de nylon": { lat: 4.0307013, lon: 9.7313434 }, // hôpital
         "darka douala": { lat: 4.0322579, lon: 9.7100567 }, // hôpital
-        "hospital de bali": { lat: 4.0363536, lon: 9.6992588 }, // hôpital
-        "hôpital d'etat yatchika": { lat: 3.9984582, lon: 9.8043165 }, // hôpital
+        "hôpital d'etat yatchika (Yassa)": { lat: 3.9984582, lon: 9.8043165 }, // hôpital
         "hopital bethesda cbc malangue-douala": { lat: 4.0694332, lon: 9.7555014 }, // hôpital
         "centre medical la life de bepanda odlca annexe": { lat: 4.0699713, lon: 9.7282638 }, // hôpital
         "hôpital catholique joseph kuiya lajoie": { lat: 4.0330727, lon: 9.7708744 }, // hôpital
         "hôpital avenir": { lat: 4.0976201, lon: 9.7916944 }, // hôpital
-        "clinique docteur boum, douala": { lat: 4.047852, lon: 9.7008081 }, // clinique
-        "clinique de gaulle, douala": { lat: 4.0250593, lon: 9.7051415 }, // clinique
-        "clinique les béatitudes": { lat: 4.0058681, lon: 9.7980428 }, // clinique
+        "clinique docteur boum, douala (Akwa)": { lat: 4.047852, lon: 9.7008081 }, // clinique
+        "clinique les béatitudes (Yassa)": { lat: 4.0058681, lon: 9.7980428 }, // clinique
         "clinique des merveilles": { lat: 4.0467415, lon: 9.751029 }, // clinique
-        "polyclinique de poitiers, douala": { lat: 4.0602328, lon: 9.7098706 }, // clinique
-        "clinique du soleil": { lat: 4.0875505, lon: 9.7621962 }, // clinique
-        "clinique de l'esperance": { lat: 4.0494383, lon: 9.7605968 }, // clinique
+        "polyclinique de poitiers, douala (Deido)": { lat: 4.0602328, lon: 9.7098706 }, // clinique
+        "clinique du soleil (Logpom)": { lat: 4.0875505, lon: 9.7621962 }, // clinique
+        "clinique de l'esperance (Cité des Palmiers)": { lat: 4.0494383, lon: 9.7605968 }, // clinique
         "polyclinique merveilles des conquêtes": { lat: 4.0687328, lon: 9.7559387 }, // clinique
-        "clinique la citadelle": { lat: 4.0932072, lon: 9.7486228 }, // clinique
-        "clinique louis pasteur": { lat: 4.0550437, lon: 9.7622269 }, // clinique
+        "clinique la citadelle (Bonamoussadi)": { lat: 4.0932072, lon: 9.7486228 }, // clinique
         "clinique la bienveillance": { lat: 4.0307524, lon: 9.7307347 }, // clinique
         "polyclinique bonanjo, douala": { lat: 4.0371389, lon: 9.689524 }, // clinique
-        "clinique médicale de l'océan": { lat: 4.059892, lon: 9.7384797 }, // clinique
-        "clinique medical odyssée": { lat: 4.025579, lon: 9.7038922 }, // clinique
-        "clinique annexe muna, douala": { lat: 4.0371025, lon: 9.6895304 }, // clinique
+        "clinique médicale de l'océan (Makepe)": { lat: 4.059892, lon: 9.7384797 }, // clinique
+        "clinique annexe muna, douala (Bonanjo)": { lat: 4.0371025, lon: 9.6895304 }, // clinique
         "clinique de bonamoussadi": { lat: 4.0893428, lon: 9.7494104 }, // clinique
-        "clinique martin luther king, douala": { lat: 4.0726683, lon: 9.7269401 }, // clinique
-        "clinique le cèdre": { lat: 4.0828689, lon: 9.7704596 }, // clinique
-        "centre médical saint ange": { lat: 4.024251, lon: 9.6980877 }, // clinique
+        "clinique martin luther king, douala (Bepanda)": { lat: 4.0726683, lon: 9.7269401 }, // clinique
+        "clinique le cèdre (Logpom)": { lat: 4.0828689, lon: 9.7704596 }, // clinique
         "global health clinic": { lat: 4.0758497, lon: 9.7520758 }, // clinique
-        "clinique des cites": { lat: 4.0852667, lon: 9.756027 }, // clinique
-        "clinique de l'université, douala": { lat: 4.0546138, lon: 9.7332165 }, // clinique
         "polyclinique du rond point maétur bonamoussadi": { lat: 4.0845334, lon: 9.7341436 }, // clinique
-        "clinique le metropolitain": { lat: 4.0216875, lon: 9.7037414 }, // clinique
-        "clinique la source": { lat: 4.0704348, lon: 9.7182786 }, // clinique
+        "clinique le metropolitain (Bonapriso)": { lat: 4.0216875, lon: 9.7037414 }, // clinique
         "clinique saint andré de douala (ndogpassi 1)": { lat: 4.0213122, lon: 9.7693922 }, // clinique
         "clinic du stade": { lat: 4.0148548, lon: 9.8187388 }, // clinique
         "polyclinique de la gare": { lat: 4.0562997, lon: 9.7105623 }, // clinique
-        "je memorial clinique": { lat: 4.0473278, lon: 9.711424 }, // clinique
         "clinique vitaliac santé sarl": { lat: 4.0518343, lon: 9.7165058 }, // clinique
-        "clinique elisa": { lat: 4.0869399, lon: 9.742233 }, // clinique
+        "clinique elisa (Bonamoussadi)": { lat: 4.0869399, lon: 9.742233 }, // clinique
         "clinique du boulevard, bonateki": { lat: 4.0708033, lon: 9.7143979 }, // clinique
-        "clinique soins pour tous": { lat: 4.065717, lon: 9.7373564 }, // clinique
-        "polyclinique st philippe": { lat: 4.0824344, lon: 9.6700233 }, // clinique
+        "clinique soins pour tous (Makepe)": { lat: 4.065717, lon: 9.7373564 }, // clinique
+        "polyclinique st philippe (Bonaberi)": { lat: 4.0824344, lon: 9.6700233 }, // clinique
         "centre medical des roseaux.": { lat: 4.0533945, lon: 9.7014421 }, // clinique
-        "clinique eboumbou": { lat: 4.0855647, lon: 9.7401145 }, // clinique
-        "clinique c2t": { lat: 4.0204567, lon: 9.7031104 }, // clinique
+        "clinique eboumbou (Bonamoussadi)": { lat: 4.0855647, lon: 9.7401145 }, // clinique
         "ancienne clinique des nations, douala": { lat: 4.0487711, lon: 9.7348056 }, // clinique
         "clinique la grande île": { lat: 4.0515234, lon: 9.7191653 }, // clinique
-        "clinique medico-chirurgicale de l'unite": { lat: 4.0745025, lon: 9.7279161 }, // clinique
+        "clinique medico-chirurgicale de l'unite (Bepanda)": { lat: 4.0745025, lon: 9.7279161 }, // clinique
         "centre médical des urgences et réanimation": { lat: 4.029327, lon: 9.7025408 }, // clinique
         "polyclinique global medical": { lat: 4.0506497, lon: 9.7202593 }, // clinique
-        "clinique le suivi": { lat: 4.0224276, lon: 9.7361803 }, // clinique
+        "clinique le suivi (Madagascar)": { lat: 4.0224276, lon: 9.7361803 }, // clinique
         "clinique dassa, douala": { lat: 4.0858429, lon: 9.6727659 }, // clinique
         "clinique bethesda": { lat: 4.0490602, lon: 9.7377227 }, // clinique
-        "clinique bewell": { lat: 4.0828299, lon: 9.7656577 }, // clinique
-        "clinique sainte colette": { lat: 4.0426627, lon: 9.7006458 }, // clinique
+        "clinique bewell (Logpom)": { lat: 4.0828299, lon: 9.7656577 }, // clinique
+        "clinique sainte colette (Akwa)": { lat: 4.0426627, lon: 9.7006458 }, // clinique
         "centre medical saint jean de bonanjo douala": { lat: 4.0371047, lon: 9.6868529 }, // clinique
-        "clinique st joseph": { lat: 4.0959154, lon: 9.7407894 }, // clinique
+        "clinique st joseph (Bonamoussadi)": { lat: 4.0959154, lon: 9.7407894 }, // clinique
         "muna's clinic": { lat: 4.0393455, lon: 9.687486 }, // clinique
-        "clinique de koumassi": { lat: 4.0354059, lon: 9.6961936 }, // clinique
+        "clinique de koumassi (Bali)": { lat: 4.0354059, lon: 9.6961936 }, // clinique
         "clinique sainte monique douala lendi et douala denver": { lat: 4.1116856, lon: 9.7741279 }, // clinique
-        "clinique angelo. sarl": { lat: 4.0859275, lon: 9.7686418 }, // clinique
-        "plénitude clinique kouam samuel": { lat: 4.0360032, lon: 9.6940489 }, // clinique
-        "clinique médicale ergocare": { lat: 4.023635, lon: 9.7933049 }, // clinique
-        "clinique saint constant. douala-bonaberie": { lat: 4.090287, lon: 9.6610134 }, // clinique
+        "clinique angelo. sarl (Logpom)": { lat: 4.0859275, lon: 9.7686418 }, // clinique
+        "plénitude clinique kouam samuel (Bali)": { lat: 4.0360032, lon: 9.6940489 }, // clinique
+        "clinique médicale ergocare (Yassa)": { lat: 4.023635, lon: 9.7933049 }, // clinique
         "clinique des perles kotto": { lat: 4.0919864, lon: 9.7600715 }, // clinique
         "house of health medical complex": { lat: 4.0867426, lon: 9.7580604 }, // clinique
         "j & e memorial polyclinic": { lat: 4.0574654, lon: 9.7097981 }, // clinique
         "hyderabad polyclinic": { lat: 4.0240018, lon: 9.6993908 }, // clinique
         "clinique camnafaw de l'essec": { lat: 4.0558166, lon: 9.736784 }, // clinique
         "centre d'imagerie et de diagnostic médical st joseph": { lat: 4.0946019, lon: 9.7411593 }, // clinique
-        "polyclinique dr chendjou joseph": { lat: 4.0393798, lon: 9.6944308 }, // clinique
-        "clinique saint françois": { lat: 4.0842096, lon: 9.752171 }, // clinique
         "clinique sainte anne d'omer sarl": { lat: 4.0338086, lon: 9.6961861 }, // clinique
-        "clinique les merveilles": { lat: 4.0378356, lon: 9.6986985 }, // clinique
+        "clinique les merveilles (Bali)": { lat: 4.0378356, lon: 9.6986985 }, // clinique
         "centre médical la memoire": { lat: 4.0493619, lon: 9.7969749 }, // clinique
-        "clinique émeraude de douala": { lat: 4.0428344, lon: 9.6875071 }, // clinique
-        "clinique fuyuan, douala": { lat: 4.0362774, lon: 9.6921019 }, // clinique
+        "clinique émeraude de douala (Bonanjo)": { lat: 4.0428344, lon: 9.6875071 }, // clinique
+        "clinique fuyuan, douala (Bali)": { lat: 4.0362774, lon: 9.6921019 }, // clinique
         "centre de santé de l'avenir": { lat: 4.0125716, lon: 9.7495565 }, // centre de santé
         "centre de santé fondation santé et espoir pour tous": { lat: 4.0160611, lon: 9.759657 }, // centre de santé
         "city medical centre, douala": { lat: 4.0027228, lon: 9.7109373 }, // centre de santé
@@ -4393,7 +4346,6 @@ var configDouala = {
         "centre médical sainte anne": { lat: 4.0262838, lon: 9.7311173 }, // centre de santé
         "centre médical d'arrondissement de dibamba": { lat: 4.0687761, lon: 9.7675105 }, // centre de santé
         "centre medical sainte yvette": { lat: 4.0970361, lon: 9.7403123 }, // centre de santé
-        "centre médical de bessengue": { lat: 4.0587455, lon: 9.711037 }, // centre de santé
         "centre médical de la nation": { lat: 4.0185668, lon: 9.7354389 }, // centre de santé
         "centre médical les rois mages pk11": { lat: 4.0558443, lon: 9.7793409 }, // centre de santé
         "centre de santé la passerelle, douala cité des palmiers": { lat: 4.0513477, lon: 9.7638208 }, // centre de santé
@@ -4414,179 +4366,140 @@ var configDouala = {
         "centre de santé la main de dieu": { lat: 3.9778393, lon: 9.8169526 }, // centre de santé
         "centre médical la grace": { lat: 3.987868, lon: 9.8194671 }, // centre de santé
         "centre médical vitalis": { lat: 4.0297943, lon: 9.6881865 }, // centre de santé
-        "pharmacie de douala": { lat: 4.0457957, lon: 9.6952022 }, // pharmacie
-        "pharmacie du centre, douala": { lat: 4.054257, lon: 9.6981516 }, // pharmacie
-        "pharmacie de kotto, douala": { lat: 4.0922564, lon: 9.7494938 }, // pharmacie
-        "pharmacie du plateau": { lat: 4.0289016, lon: 9.6966734 }, // pharmacie
-        "pharmacie d'akwa nord, douala": { lat: 4.0732678, lon: 9.7168196 }, // pharmacie
-        "pharmacie gabriel sarl, douala": { lat: 4.0597735, lon: 9.72479 }, // pharmacie
-        "pharmacie de logpom, douala": { lat: 4.0828082, lon: 9.7704745 }, // pharmacie
-        "pharmacie jamot, douala": { lat: 4.051748, lon: 9.7030772 }, // pharmacie
-        "pharmacie de gaulle, douala": { lat: 4.0238249, lon: 9.6954986 }, // pharmacie
-        "pharmacie olympique ndokotti, douala": { lat: 4.0414221, lon: 9.742624 }, // pharmacie
-        "pharmacie shell": { lat: 4.0086836, lon: 9.742277 }, // pharmacie
-        "pharmacie mercy, douala": { lat: 4.0678655, lon: 9.7232488 }, // pharmacie
+        "pharmacie de douala (Akwa)": { lat: 4.0457957, lon: 9.6952022 }, // pharmacie
+        "pharmacie du centre, douala (Akwa)": { lat: 4.054257, lon: 9.6981516 }, // pharmacie
+        "pharmacie du plateau (Bonapriso)": { lat: 4.0289016, lon: 9.6966734 }, // pharmacie
+        "pharmacie gabriel sarl, douala (Bepanda)": { lat: 4.0597735, lon: 9.72479 }, // pharmacie
+        "pharmacie jamot, douala (Akwa)": { lat: 4.051748, lon: 9.7030772 }, // pharmacie
+        "pharmacie de gaulle, douala (Bonapriso)": { lat: 4.0238249, lon: 9.6954986 }, // pharmacie
+        "pharmacie olympique ndokotti, douala (Ndokoti)": { lat: 4.0414221, lon: 9.742624 }, // pharmacie
+        "pharmacie mercy, douala (Bepanda)": { lat: 4.0678655, lon: 9.7232488 }, // pharmacie
         "pharmacie du carrefour saint nicolas, ndogpassi 2": { lat: 4.0201022, lon: 9.7614816 }, // pharmacie
-        "pharmacie la bernadette": { lat: 4.0220826, lon: 9.7358467 }, // pharmacie
-        "pharmacie de la republique pk 14, douala": { lat: 4.0510564, lon: 9.7678687 }, // pharmacie
+        "pharmacie la bernadette (Madagascar)": { lat: 4.0220826, lon: 9.7358467 }, // pharmacie
         "pharmacie jumelle": { lat: 4.0196403, lon: 9.736118 }, // pharmacie
-        "pharmacie du boulevard": { lat: 4.0228778, lon: 9.7939908 }, // pharmacie
         "pharmacie charisma sarl douala cameroun": { lat: 4.0996875, lon: 9.7433125 }, // pharmacie
-        "pharmacie metropolitan": { lat: 4.0510564, lon: 9.7678687 }, // pharmacie
-        "pharmacie univers medicaments": { lat: 4.08039, lon: 9.7510686 }, // pharmacie
+        "pharmacie univers medicaments (Makepe)": { lat: 4.08039, lon: 9.7510686 }, // pharmacie
         "pharmacie riviera": { lat: 4.0235042, lon: 9.7198516 }, // pharmacie
-        "pharmacie de la côte, douala-bali": { lat: 4.0404392, lon: 9.6934546 }, // pharmacie
-        "pharmacie complete": { lat: 4.0598848, lon: 9.7510039 }, // pharmacie
-        "pharmacie angeli": { lat: 4.025304, lon: 9.7695854 }, // pharmacie
+        "pharmacie complete (Ndogbong)": { lat: 4.0598848, lon: 9.7510039 }, // pharmacie
+        "pharmacie angeli (Ndogpassi)": { lat: 4.025304, lon: 9.7695854 }, // pharmacie
         "pharmacie internationale carrefour pk 14, douala": { lat: 4.0798375, lon: 9.7940781 }, // pharmacie
-        "pharmacie st james, douala": { lat: 4.0427465, lon: 9.7065827 }, // pharmacie
+        "pharmacie st james, douala (Akwa)": { lat: 4.0427465, lon: 9.7065827 }, // pharmacie
         "pharmacie st. laurent, douala": { lat: 4.0393903, lon: 9.7015786 }, // pharmacie
         "pharmacy mondial ltd, douala": { lat: 4.0578797, lon: 9.7101831 }, // pharmacie
-        "pharmacie des hopitaux s.a.r.l., douala": { lat: 4.0488486, lon: 9.7012188 }, // pharmacie
-        "pharmacie cité des palmiers, douala": { lat: 4.0528878, lon: 9.7616482 }, // pharmacie
-        "pharmacie les sapeurs, douala": { lat: 4.045878, lon: 9.7052278 }, // pharmacie
+        "pharmacie les sapeurs, douala (Akwa)": { lat: 4.045878, lon: 9.7052278 }, // pharmacie
         "pharmacie de l'essec, douala": { lat: 4.0534379, lon: 9.7357196 }, // pharmacie
         "pharmacie du salut (barcelone), douala": { lat: 4.0327728, lon: 9.7253878 }, // pharmacie
-        "pharmacie de la rive deido": { lat: 4.0677732, lon: 9.7127127 }, // pharmacie
         "atlantic pharmacy": { lat: 4.0823886, lon: 9.6630699 }, // pharmacie
-        "pharmacie les glycines, douala": { lat: 4.0312274, lon: 9.7116559 }, // pharmacie
-        "pharmacie cosmos santé, douala": { lat: 4.04612, lon: 9.73222 }, // pharmacie
-        "pharmacie de l'aeroport, douala": { lat: 4.0370266, lon: 9.7240812 }, // pharmacie
-        "africa pharmacy douala": { lat: 4.0946123, lon: 9.6481372 }, // pharmacie
+        "pharmacie de l'aeroport, douala (Nylon)": { lat: 4.0370266, lon: 9.7240812 }, // pharmacie
+        "africa pharmacy douala (Bonaberi)": { lat: 4.0946123, lon: 9.6481372 }, // pharmacie
         "pharmacie sainte anne, douala": { lat: 4.0289709, lon: 9.7066301 }, // pharmacie
-        "afriland first bank pos - pharmacie de douala": { lat: 4.0456904, lon: 9.6995015 }, // pharmacie
-        "pharmacie du carrefour \"z\", douala": { lat: 4.0545617, lon: 9.7495035 }, // pharmacie
+        "afriland first bank pos - pharmacie de douala (Akwa)": { lat: 4.0456904, lon: 9.6995015 }, // pharmacie
         "pharmacie du rail, nkolounloun douala": { lat: 4.0377934, lon: 9.711909 }, // pharmacie
         "pharmacie de la mosquee, douala": { lat: 4.0372276, lon: 9.7031085 }, // pharmacie
-        "deido pharmacy, douala": { lat: 4.0608129, lon: 9.713015 }, // pharmacie
         "pharmacie mfupa": { lat: 4.0570026, lon: 9.7682934 }, // pharmacie
         "pharmacie sacre coeur, douala": { lat: 4.0660334, lon: 9.7598862 }, // pharmacie
         "pharmacie de l'harmonie, douala": { lat: 4.0835435, lon: 9.7206192 }, // pharmacie
         "pharmacie de la bourse, douala": { lat: 4.0633058, lon: 9.7185389 }, // pharmacie
-        "pharmacie de ndog-bong, douala": { lat: 4.051738, lon: 9.748258 }, // pharmacie
-        "pharmacie le fleuron, douala": { lat: 4.0900313, lon: 9.7413418 }, // pharmacie
+        "pharmacie de ndog-bong, douala (Ndogbong)": { lat: 4.051738, lon: 9.748258 }, // pharmacie
+        "pharmacie le fleuron, douala (Bonamoussadi)": { lat: 4.0900313, lon: 9.7413418 }, // pharmacie
         "pharmacie de la republique, douala": { lat: 4.0437558, lon: 9.6970733 }, // pharmacie
-        "pharmacie de koumassi, douala": { lat: 4.0360393, lon: 9.6962181 }, // pharmacie
-        "pharmacie de la trinité, douala": { lat: 4.0543395, lon: 9.7006357 }, // pharmacie
-        "votre pharmacie": { lat: 4.0918689, lon: 9.7371845 }, // pharmacie
+        "pharmacie de koumassi, douala (Bali)": { lat: 4.0360393, lon: 9.6962181 }, // pharmacie
+        "votre pharmacie (Bonamoussadi)": { lat: 4.0918689, lon: 9.7371845 }, // pharmacie
         "pharmacie du rocher": { lat: 4.0495287, lon: 9.7399827 }, // pharmacie
-        "pharmacie les vertus": { lat: 4.092208, lon: 9.7428041 }, // pharmacie
-        "pharmacie bertaud, douala": { lat: 4.0395921, lon: 9.7061808 }, // pharmacie
+        "pharmacie les vertus (Bonamoussadi)": { lat: 4.092208, lon: 9.7428041 }, // pharmacie
+        "pharmacie bertaud, douala (Akwa)": { lat: 4.0395921, lon: 9.7061808 }, // pharmacie
         "pharmacie santa rosa": { lat: 4.0601771, lon: 9.7663492 }, // pharmacie
         "pharmacie l'agora": { lat: 3.9953858, lon: 9.7820069 }, // pharmacie
-        "pharmacie des portiques, douala": { lat: 4.0475869, lon: 9.6956445 }, // pharmacie
-        "pharmacie de maképé, douala": { lat: 4.0848423, lon: 9.755203 }, // pharmacie
-        "pharmacie la patience": { lat: 4.0813648, lon: 9.7470462 }, // pharmacie
-        "pharmacie lilas, douala": { lat: 4.0698456, lon: 9.7258902 }, // pharmacie
-        "pharmacie saint nicolas, douala": { lat: 4.0383535, lon: 9.687543 }, // pharmacie
-        "pharmacie de la jouvence": { lat: 4.0507716, lon: 9.6982657 }, // pharmacie
+        "pharmacie des portiques, douala (Akwa)": { lat: 4.0475869, lon: 9.6956445 }, // pharmacie
+        "pharmacie saint nicolas, douala (Bonanjo)": { lat: 4.0383535, lon: 9.687543 }, // pharmacie
         "pharmacie de yassa": { lat: 3.9993435, lon: 9.8035832 }, // pharmacie
-        "pharmacie shammah": { lat: 4.0375892, lon: 9.7605884 }, // pharmacie
+        "pharmacie shammah (Logbaba)": { lat: 4.0375892, lon: 9.7605884 }, // pharmacie
         "pharmacie de nylon, douala": { lat: 4.0276352, lon: 9.7281307 }, // pharmacie
-        "pharmacie axiale, douala": { lat: 4.0708382, lon: 9.7187681 }, // pharmacie
-        "pharmacie waspito": { lat: 4.0730659, lon: 9.7245135 }, // pharmacie
+        "pharmacie waspito (Bepanda)": { lat: 4.0730659, lon: 9.7245135 }, // pharmacie
         "friendship pharmacy": { lat: 4.063796, lon: 9.7616084 }, // pharmacie
-        "pharmacie missoke": { lat: 4.0643967, lon: 9.7401275 }, // pharmacie
-        "pharmacie la shekinah": { lat: 4.0022381, lon: 9.7617932 }, // pharmacie
+        "pharmacie missoke (Makepe)": { lat: 4.0643967, lon: 9.7401275 }, // pharmacie
         "pharmacie de pk11, bassa": { lat: 4.0546132, lon: 9.7772587 }, // pharmacie
-        "pharmacie royale": { lat: 4.0273218, lon: 9.703866 }, // pharmacie
-        "pharmacie de la gare": { lat: 4.0576751, lon: 9.7121198 }, // pharmacie
+        "pharmacie de la gare (Deido)": { lat: 4.0576751, lon: 9.7121198 }, // pharmacie
         "louis pasteur labo": { lat: 4.0640006, lon: 9.7145717 }, // laboratoire d'analyses
         "pathcare diagnostics": { lat: 4.0679375, lon: 9.7128125 }, // laboratoire d'analyses
-        "uni-labo laboratoire d’analyse de biologie médicale": { lat: 4.0868806, lon: 9.7439527 }, // laboratoire d'analyses
+        "uni-labo laboratoire d’analyse de biologie médicale (Bonamoussadi)": { lat: 4.0868806, lon: 9.7439527 }, // laboratoire d'analyses
         "tx biomarker": { lat: 4.0506875, lon: 9.7023125 }, // laboratoire d'analyses
         "douala labo": { lat: 4.0483109, lon: 9.6960411 }, // laboratoire d'analyses
-        "laboratoire biomedicam": { lat: 4.0232987, lon: 9.6941878 }, // laboratoire d'analyses
+        "laboratoire biomedicam (Bonapriso)": { lat: 4.0232987, lon: 9.6941878 }, // laboratoire d'analyses
         "biopath labo": { lat: 4.0838544, lon: 9.7561789 }, // laboratoire d'analyses
         "kys centre d’analyse médicales": { lat: 4.0987609, lon: 9.7365895 }, // laboratoire d'analyses
         "laboratoire l’odyssey sarl (odylab)": { lat: 4.0677715, lon: 9.7525397 }, // laboratoire d'analyses
         "laboratoire d’analyse biomedicale kotto": { lat: 4.0966065, lon: 9.7513262 }, // laboratoire d'analyses
-        "laboratoire le clair de la plume": { lat: 4.0439854, lon: 9.744013 }, // laboratoire d'analyses
-        "laboratoire d'analyses médicales modernes m.j. sarl": { lat: 3.9919373, lon: 9.7928776 }, // laboratoire d'analyses
-        "laboratoire hyrus labo": { lat: 4.0603396, lon: 9.7124606 }, // laboratoire d'analyses
-        "laboratoire du rail": { lat: 4.0266574, lon: 9.7046647 }, // laboratoire d'analyses
-        "laboratoire bionov": { lat: 4.0509982, lon: 9.7617747 }, // laboratoire d'analyses
+        "laboratoire le clair de la plume (Ndokoti)": { lat: 4.0439854, lon: 9.744013 }, // laboratoire d'analyses
+        "laboratoire d'analyses médicales modernes m.j. sarl (Yassa)": { lat: 3.9919373, lon: 9.7928776 }, // laboratoire d'analyses
+        "laboratoire hyrus labo (Deido)": { lat: 4.0603396, lon: 9.7124606 }, // laboratoire d'analyses
+        "laboratoire du rail (Bonapriso)": { lat: 4.0266574, lon: 9.7046647 }, // laboratoire d'analyses
+        "laboratoire bionov (Cité des Palmiers)": { lat: 4.0509982, lon: 9.7617747 }, // laboratoire d'analyses
         "scientilabo": { lat: 4.0462932, lon: 9.6941606 }, // laboratoire d'analyses
-        "laboratoire sainte lucia d'analyses biomedicales": { lat: 4.0213245, lon: 9.7025634 }, // laboratoire d'analyses
+        "laboratoire sainte lucia d'analyses biomedicales (Bonapriso)": { lat: 4.0213245, lon: 9.7025634 }, // laboratoire d'analyses
         "reine labo": { lat: 4.0937157, lon: 9.7367832 }, // laboratoire d'analyses
-        "laboratoire bioscan.": { lat: 4.0196875, lon: 9.7024375 }, // laboratoire d'analyses
-        "kylaya labo sarl": { lat: 4.0348381, lon: 9.6961795 }, // laboratoire d'analyses
-        "laboratoire de montreal": { lat: 4.0424534, lon: 9.6883355 }, // laboratoire d'analyses
+        "laboratoire bioscan. (Bonapriso)": { lat: 4.0196875, lon: 9.7024375 }, // laboratoire d'analyses
+        "kylaya labo sarl (Bali)": { lat: 4.0348381, lon: 9.6961795 }, // laboratoire d'analyses
+        "laboratoire de montreal (Bonanjo)": { lat: 4.0424534, lon: 9.6883355 }, // laboratoire d'analyses
         "laboratoire populaire": { lat: 4.0493582, lon: 9.7475137 }, // laboratoire d'analyses
-        "evar labo": { lat: 4.0776927, lon: 9.6508559 }, // laboratoire d'analyses
         "cebiomed": { lat: 4.0441141, lon: 9.7441412 }, // laboratoire d'analyses
         "laboratoire qualitech sarl": { lat: 4.0783671, lon: 9.793232 }, // laboratoire d'analyses
         "labo la précision": { lat: 4.0682716, lon: 9.7223059 }, // laboratoire d'analyses
         "eden labo": { lat: 4.086488, lon: 9.7619881 }, // laboratoire d'analyses
         "biolex labo": { lat: 4.0661167, lon: 9.7112401 }, // laboratoire d'analyses
-        "innov laboratoire": { lat: 4.0907884, lon: 9.7411768 }, // laboratoire d'analyses
+        "innov laboratoire (Bonamoussadi)": { lat: 4.0907884, lon: 9.7411768 }, // laboratoire d'analyses
         "centre pasteur du cameroun, antenne de douala": { lat: 4.0378814, lon: 9.6969984 }, // laboratoire d'analyses
         "complexe d'analyses médicales dla bassa": { lat: 4.066836, lon: 9.7892891 }, // laboratoire d'analyses
         "medical center bonanjo sarl": { lat: 4.0407575, lon: 9.6878952 }, // laboratoire d'analyses
         "departement biologique": { lat: 4.0422566, lon: 9.6943533 }, // laboratoire d'analyses
-        "laboratoire curie": { lat: 4.0898125, lon: 9.7410625 }, // laboratoire d'analyses
-        "laboratoire zoufi": { lat: 4.0923526, lon: 9.7464253 }, // laboratoire d'analyses
+        "laboratoire curie (Bonamoussadi)": { lat: 4.0898125, lon: 9.7410625 }, // laboratoire d'analyses
+        "laboratoire zoufi (Bonamoussadi)": { lat: 4.0923526, lon: 9.7464253 }, // laboratoire d'analyses
         "ghsl douala": { lat: 4.0530744, lon: 9.6940302 }, // laboratoire d'analyses
         "laboratoire l'excellence, analyses biomédicales, bilan de santé": { lat: 4.0824625, lon: 9.7291719 }, // laboratoire d'analyses
         "2k labo": { lat: 3.9955401, lon: 9.8072387 }, // laboratoire d'analyses
         "mediplus": { lat: 4.0186575, lon: 9.6999736 }, // laboratoire d'analyses
-        "laboratoire de diagnostic medical": { lat: 4.0639084, lon: 9.7178639 }, // laboratoire d'analyses
-        "cabinet biomédical adonaï": { lat: 4.0185347, lon: 9.7976662 }, // laboratoire d'analyses
-        "medilab": { lat: 4.0510564, lon: 9.7678687 }, // laboratoire d'analyses
-        "laboratoire drouot": { lat: 4.0531406, lon: 9.7029552 }, // laboratoire d'analyses
-        "laboratoire de biologie médicale de nkolbon": { lat: 4.0510564, lon: 9.7678687 }, // laboratoire d'analyses
+        "laboratoire de diagnostic medical (Deido)": { lat: 4.0639084, lon: 9.7178639 }, // laboratoire d'analyses
+        "laboratoire drouot (Akwa)": { lat: 4.0531406, lon: 9.7029552 }, // laboratoire d'analyses
         "novasos digital labo": { lat: 4.0236371, lon: 9.6970911 }, // laboratoire d'analyses
         "aube labo": { lat: 4.0434088, lon: 9.6982784 }, // laboratoire d'analyses
         "laboratoire sainte anne": { lat: 4.0289969, lon: 9.7066018 }, // laboratoire d'analyses
         "biotex laboratoire": { lat: 4.0842265, lon: 9.7210369 }, // laboratoire d'analyses
         "litto labo": { lat: 4.0556504, lon: 9.7070564 }, // laboratoire d'analyses
-        "laboratoire biodiagnostics": { lat: 4.0593063, lon: 9.7103259 }, // laboratoire d'analyses
-        "social labo": { lat: 4.0510564, lon: 9.7678687 }, // laboratoire d'analyses
+        "laboratoire biodiagnostics (Deido)": { lat: 4.0593063, lon: 9.7103259 }, // laboratoire d'analyses
         "biolife laboratoire": { lat: 4.0569746, lon: 9.7682209 }, // laboratoire d'analyses
         "laboratoire médical kkp": { lat: 4.0993247, lon: 9.7439385 }, // laboratoire d'analyses
         "lobo pasteur international": { lat: 4.0236695, lon: 9.7930708 }, // laboratoire d'analyses
         "labo-mobile biomédical": { lat: 4.0679248, lon: 9.7127968 }, // laboratoire d'analyses
         "moriah laboratoire": { lat: 3.9953611, lon: 9.8075869 }, // laboratoire d'analyses
-        "dr jean pierre tagu (pharmacien biologiste)": { lat: 4.0403299, lon: 9.6944214 }, // laboratoire d'analyses
+        "dr jean pierre tagu (pharmacien biologiste) (Bali)": { lat: 4.0403299, lon: 9.6944214 }, // laboratoire d'analyses
         "mabou care labo": { lat: 4.0839792, lon: 9.7406572 }, // laboratoire d'analyses
         "mobilelabsa services": { lat: 4.009031, lon: 9.7484967 }, // laboratoire d'analyses
         "niva labo": { lat: 4.0492889, lon: 9.6971258 }, // laboratoire d'analyses
         "centre pasteur du cameroun, douala": { lat: 4.0278125, lon: 9.6986875 }, // laboratoire d'analyses
-        "douala, village": { lat: 3.9706853, lon: 9.8132651 }, // laboratoire d'analyses
-        "laboratoire divine services": { lat: 4.0058367, lon: 9.7565779 }, // laboratoire d'analyses
-        "saint-euge multi services cameroun": { lat: 4.0248022, lon: 9.7002936 }, // laboratoire d'analyses
+        "laboratoire divine services (Ndogpassi)": { lat: 4.0058367, lon: 9.7565779 }, // laboratoire d'analyses
         "emergence laboratoire": { lat: 4.0566464, lon: 9.7539057 }, // laboratoire d'analyses
         "laboratoire de biologie médical": { lat: 4.0776875, lon: 9.6508594 }, // laboratoire d'analyses
-        "kumtech diagnostics": { lat: 4.0681364, lon: 9.7107273 }, // laboratoire d'analyses
         "cedimed : centre de diagnostic et d’imagerie médicale de douala": { lat: 4.0598632, lon: 9.7123398 }, // laboratoire d'analyses
-        "les laboratoires carine mongoue": { lat: 4.0467212, lon: 9.6978262 }, // laboratoire d'analyses
+        "les laboratoires carine mongoue (Akwa)": { lat: 4.0467212, lon: 9.6978262 }, // laboratoire d'analyses
         "laboratoire paleologos": { lat: 4.0472531, lon: 9.7350143 }, // laboratoire d'analyses
         "toxicology institute for analysis and risk assessment": { lat: 4.082968, lon: 9.7698717 }, // laboratoire d'analyses
         "global voyages": { lat: 4.0703445, lon: 9.7247384 }, // agence de voyage
         "touristique voyage vip (ancien centrale voyage, douala": { lat: 4.0437849, lon: 9.7014542 }, // agence de voyage
         "ease travel": { lat: 4.0446242, lon: 9.6979298 }, // agence de voyage
         "finexs voyages - douala akwa": { lat: 4.0436508, lon: 9.702769 }, // agence de voyage
-        "princesse voyages": { lat: 4.0420847, lon: 9.7168171 }, // agence de voyage
         "united express": { lat: 4.0503652, lon: 9.6950727 }, // agence de voyage
-        "général express voyages mboppi": { lat: 4.0421325, lon: 9.7157578 }, // agence de voyage
-        "avenir voyages douala": { lat: 4.0570364, lon: 9.7090458 }, // agence de voyage
-        "allevoyage sarl": { lat: 4.0460338, lon: 9.6949985 }, // agence de voyage
-        "buca voyages": { lat: 4.0420407, lon: 9.7159323 }, // agence de voyage
+        "allevoyage sarl (Akwa)": { lat: 4.0460338, lon: 9.6949985 }, // agence de voyage
         "global bush travel & tourism agency – douala travel agency": { lat: 4.087151, lon: 9.7433642 }, // agence de voyage
         "planète voyages yassa douala cameroun": { lat: 4.0023319, lon: 9.8042829 }, // agence de voyage
         "overline voyages": { lat: 4.0415467, lon: 9.7297911 }, // agence de voyage
         "global travel and tourism": { lat: 4.0564137, lon: 9.7385233 }, // agence de voyage
-        "general express voyages, bonaberi": { lat: 4.0949714, lon: 9.6500279 }, // agence de voyage
-        "travel lines (agence douala)": { lat: 4.0498404, lon: 9.6947222 }, // agence de voyage
+        "travel lines (agence douala) (Akwa)": { lat: 4.0498404, lon: 9.6947222 }, // agence de voyage
         "touristique express sa ndogsimbi": { lat: 4.0408963, lon: 9.7335022 }, // agence de voyage
         "papa gassi voyage": { lat: 4.0647234, lon: 9.7169171 }, // agence de voyage
-        "general express voyages bepanda": { lat: 4.0706225, lon: 9.7261425 }, // agence de voyage
         "bellaire travels": { lat: 4.0375297, lon: 9.6957008 }, // agence de voyage
         "men travel douala": { lat: 4.0878746, lon: 9.7435805 }, // agence de voyage
         "noblesse voyage": { lat: 4.0253564, lon: 9.7340162 }, // agence de voyage
         "danay express": { lat: 4.0406457, lon: 9.7358801 }, // agence de voyage
-        "fly girl travel services": { lat: 4.0776926, lon: 9.6508559 }, // agence de voyage
-        "luxecam tours ltd": { lat: 4.0502822, lon: 9.6955661 }, // agence de voyage
         "camertour": { lat: 4.0211445, lon: 9.6996841 }, // agence de voyage
         "buca voyage": { lat: 4.0409426, lon: 9.7652401 }, // agence de voyage
         "tresor voyages village, douala": { lat: 4.0085204, lon: 9.7493199 }, // agence de voyage
@@ -4598,36 +4511,25 @@ var configDouala = {
         "asfar travel douala": { lat: 4.0432517, lon: 9.6886441 }, // agence de voyage
         "trésor voyage agence de bepanda-douala": { lat: 4.0762295, lon: 9.7291444 }, // agence de voyage
         "dempo travel & services, douala": { lat: 4.0469324, lon: 9.6959281 }, // agence de voyage
-        "omed voyage douala": { lat: 4.0528952, lon: 9.6997851 }, // agence de voyage
         "global travel & services": { lat: 4.0492174, lon: 9.7469191 }, // agence de voyage
-        "brussels airlines - agence douala": { lat: 4.0430163, lon: 9.6885206 }, // agence de voyage
         "butsis voyages": { lat: 4.0563424, lon: 9.7089931 }, // agence de voyage
         "cam trav international": { lat: 4.0716395, lon: 9.6773575 }, // agence de voyage
         "naak services cameroun": { lat: 4.0817476, lon: 9.7563286 }, // agence de voyage
         "destiny voyages": { lat: 4.0692496, lon: 9.7285662 }, // agence de voyage
-        "air france": { lat: 4.0414605, lon: 9.6887549 }, // agence de voyage
         "united express classique eco": { lat: 4.0451535, lon: 9.7027421 }, // agence de voyage
         "cerises express vip douala": { lat: 4.0515948, lon: 9.6959197 }, // agence de voyage
-        "touristique express s.a. vip agency": { lat: 4.0510564, lon: 9.7678687 }, // agence de voyage
         "beko express": { lat: 4.06389, lon: 9.7178212 }, // agence de voyage
-        "𝙂𝙇𝙊𝘽𝘼𝙇 𝙑𝙊𝙔𝘼𝙂𝙀𝙎 𝘿𝙊𝙐𝘼𝙇𝘼": { lat: 4.0531425, lon: 9.6995823 }, // agence de voyage
-        "universal business & tour": { lat: 4.0498185, lon: 9.69791 }, // agence de voyage
-        "𝐓𝐑𝐀𝐕𝐄𝐋 𝐋𝐈𝐍𝐄𝐒 - 𝐃𝐨𝐮𝐚𝐥𝐚": { lat: 4.0531425, lon: 9.6995823 }, // agence de voyage
         "touristique express": { lat: 4.0342122, lon: 9.7403254 }, // agence de voyage
         "nka travel": { lat: 4.0951954, lon: 9.735814 }, // agence de voyage
         "elta & hrg cameroon": { lat: 4.0535446, lon: 9.6981238 }, // agence de voyage
-        "menoua voyage sarl": { lat: 4.0666183, lon: 9.7262477 }, // agence de voyage
+        "menoua voyage sarl (Bepanda)": { lat: 4.0666183, lon: 9.7262477 }, // agence de voyage
         "miles travel douala": { lat: 4.0381259, lon: 9.6872987 }, // agence de voyage
         "bcd travel douala": { lat: 4.0277543, lon: 9.6987343 }, // agence de voyage
         "mawo voyage vip": { lat: 4.0731875, lon: 9.7159375 }, // agence de voyage
         "réal voyage express": { lat: 4.0693195, lon: 9.7269039 }, // agence de voyage
-        "maneh travels and tours": { lat: 4.0359037, lon: 9.7418046 }, // agence de voyage
         "the best voyage": { lat: 4.0040615, lon: 9.8034473 }, // agence de voyage
-        "transcam voyages": { lat: 4.0421957, lon: 9.7088976 }, // agence de voyage
         "karichma travel agency": { lat: 4.0256656, lon: 9.7146596 }, // agence de voyage
         "satguru travel": { lat: 4.0408125, lon: 9.6880625 }, // agence de voyage
-        "crystal canada travel": { lat: 4.0510564, lon: 9.7678687 }, // agence de voyage
-        "kenya airways": { lat: 4.0434838, lon: 9.6883236 }, // agence de voyage
         "sofitoul bonapriso": { lat: 4.0270993, lon: 9.6999266 }, // agence de voyage
         "global voyage (prestige + classique)": { lat: 4.0449241, lon: 9.698266 }, // agence de voyage
         "espace travel tours": { lat: 4.0361539, lon: 9.6863887 }, // agence de voyage
@@ -4646,9 +4548,7 @@ var configDouala = {
         "gare routière du rond point": { lat: 4.064837, lon: 9.705717 }, // gare routière
         "marche central de douala": { lat: 4.0366048, lon: 9.706028 }, // marché
         "marché dakar douala": { lat: 4.0275821, lon: 9.7341798 }, // marché
-        "marche central carrefour anatole douala": { lat: 4.0360562, lon: 9.7038825 }, // marché
         "marché artisanal": { lat: 4.0250564, lon: 9.6931822 }, // marché
-        "marché sandaga": { lat: 4.0614781, lon: 9.7024764 }, // marché
         "maché madagascar": { lat: 4.0266316, lon: 9.7346066 }, // marché
         "marche congo alain textile": { lat: 4.0369125, lon: 9.7057557 }, // marché
         "marche de fleur": { lat: 4.025256, lon: 9.6932278 }, // marché
@@ -4656,83 +4556,62 @@ var configDouala = {
         "marché double-balle": { lat: 4.0768325, lon: 9.7258193 }, // marché
         "ancien troisième": { lat: 4.040065, lon: 9.7012536 }, // marché
         "marche douala market": { lat: 4.0291046, lon: 9.7134402 }, // marché
-        "marche'": { lat: 4.0570515, lon: 9.7157604 }, // marché
         "marché dacat": { lat: 4.0438178, lon: 9.7408018 }, // marché
         "rond point marché central douala": { lat: 4.036709, lon: 9.705908 }, // marché
-        "marché pk 12 bassa": { lat: 4.0627182, lon: 9.7862005 }, // marché
-        "marché du rail": { lat: 4.0938774, lon: 9.6476712 }, // marché
         "boutique sur marché mboppi, douala": { lat: 4.0466171, lon: 9.7148645 }, // marché
         "marché cité-sic": { lat: 4.0490537, lon: 9.7303217 }, // marché
-        "mboppi market": { lat: 4.0510564, lon: 9.7678687 }, // marché
-        "carrefour market bonamoussadi": { lat: 4.0963278, lon: 9.7362972 }, // supermarché
-        "carrefour market akwa": { lat: 4.0455795, lon: 9.6980991 }, // supermarché
         "complexe santa lucia cité cicam": { lat: 4.051494, lon: 9.737673 }, // supermarché
         "santa lucia bonamoussadi": { lat: 4.092226, lon: 9.7464093 }, // supermarché
         "carrefour market bonaberi": { lat: 4.0918125, lon: 9.6590625 }, // supermarché
-        "supermarché sipal, douala": { lat: 4.0492732, lon: 9.6954251 }, // supermarché
-        "douala grand mall": { lat: 4.0230372, lon: 9.7194093 }, // supermarché
-        "carrefour logpom": { lat: 4.0861138, lon: 9.7670641 }, // supermarché
         "super u bali": { lat: 4.0350605, lon: 9.6941808 }, // supermarché
-        "spar akwa-atrium mall": { lat: 4.0471125, lon: 9.6898906 }, // supermarché
-        "spar": { lat: 4.0469622, lon: 9.689759 }, // supermarché
         "super u bonamoussadi": { lat: 4.0865763, lon: 9.7354126 }, // supermarché
-        "bao cash & carry": { lat: 4.0681364, lon: 9.7107273 }, // supermarché
         "supermarché kado bonapriso": { lat: 4.0311388, lon: 9.7037143 }, // supermarché
         "santa lucia akwa, camp yabassi": { lat: 4.0428067, lon: 9.7084263 }, // supermarché
         "mahima akwa": { lat: 4.0469487, lon: 9.6963192 }, // supermarché
-        "sesam'market": { lat: 4.0639806, lon: 9.714214 }, // supermarché
+        "sesam'market (Deido)": { lat: 4.0639806, lon: 9.714214 }, // supermarché
         "supermarché kado bonamoussadi": { lat: 4.0921561, lon: 9.7379023 }, // supermarché
-        "casino": { lat: 4.023559, lon: 9.6973872 }, // supermarché
         "santa lucia, akwa-nord": { lat: 4.0813686, lon: 9.7198517 }, // supermarché
         "goodies center , douala": { lat: 4.0210233, lon: 9.6997895 }, // supermarché
-        "supermarché flexi market": { lat: 4.0241595, lon: 9.7052576 }, // supermarché
+        "supermarché flexi market (Bonapriso)": { lat: 4.0241595, lon: 9.7052576 }, // supermarché
         "mahima super marche bonamoussadi": { lat: 4.094431, lon: 9.73659 }, // supermarché
         "supeco akwa dubaï": { lat: 4.0516574, lon: 9.6942775 }, // supermarché
         "christy supermarché": { lat: 4.0085164, lon: 9.7458749 }, // supermarché
         "bao saint michel": { lat: 4.0365854, lon: 9.7307113 }, // supermarché
-        "boulangerie zepol, douala": { lat: 4.0526638, lon: 9.6972622 }, // supermarché
         "bao cash and carry logbessou": { lat: 4.0795564, lon: 9.7890537 }, // supermarché
         "boulangerie pâtisserie royale, douala": { lat: 4.0480845, lon: 9.7293722 }, // supermarché
-        "supermarché sao": { lat: 4.0526506, lon: 9.699648 }, // supermarché
-        "citadelle market.": { lat: 4.0597955, lon: 9.7509356 }, // supermarché
-        "niki gros douala": { lat: 4.0468759, lon: 9.6991216 }, // supermarché
-        "boulangerie saker bali, douala": { lat: 4.0359674, lon: 9.6950842 }, // supermarché
+        "supermarché sao (Akwa)": { lat: 4.0526506, lon: 9.699648 }, // supermarché
+        "citadelle market. (Ndogbong)": { lat: 4.0597955, lon: 9.7509356 }, // supermarché
         "carrefour maçon bonamoussadi": { lat: 4.0864205, lon: 9.7411079 }, // supermarché
-        "supermarché mahima": { lat: 4.0468964, lon: 9.6967713 }, // supermarché
+        "supermarché mahima (Akwa)": { lat: 4.0468964, lon: 9.6967713 }, // supermarché
         "marche non glace": { lat: 4.0120375, lon: 9.7311482 }, // supermarché
         "spar bonaberi": { lat: 4.0820301, lon: 9.6642187 }, // supermarché
-        "jes market & complex": { lat: 4.083947, lon: 9.752023 }, // supermarché
+        "jes market & complex (Makepe)": { lat: 4.083947, lon: 9.752023 }, // supermarché
         "socopramac cash and carry": { lat: 4.0413807, lon: 9.6923842 }, // supermarché
-        "skt supermarché": { lat: 4.0498671, lon: 9.6942212 }, // supermarché
+        "skt supermarché (Akwa)": { lat: 4.0498671, lon: 9.6942212 }, // supermarché
         "santa lucia, bonaberi": { lat: 4.0876314, lon: 9.6646381 }, // supermarché
-        "anpiat supermarché": { lat: 4.0657023, lon: 9.7140993 }, // supermarché
+        "anpiat supermarché (Deido)": { lat: 4.0657023, lon: 9.7140993 }, // supermarché
         "domino marché, bepanda": { lat: 4.0593611, lon: 9.7247287 }, // supermarché
         "bao deido": { lat: 4.0671219, lon: 9.7127351 }, // supermarché
-        "ancien dalip": { lat: 4.0460174, lon: 9.6986636 }, // supermarché
-        "orca": { lat: 4.0203451, lon: 9.6938202 }, // supermarché
         "supermarché lola": { lat: 4.0081311, lon: 9.7970021 }, // supermarché
-        "marché mboppi": { lat: 4.051056, lon: 9.767869 }, // supermarché
         "boulangerie et superette santa lucia": { lat: 4.0794565, lon: 9.7940024 }, // supermarché
-        "supermarché great shop": { lat: 4.0572944, lon: 9.7218353 }, // supermarché
+        "supermarché great shop (Bepanda)": { lat: 4.0572944, lon: 9.7218353 }, // supermarché
         "saker ndokoti": { lat: 4.0379774, lon: 9.7416591 }, // supermarché
         "domino marché, bonapriso": { lat: 4.0234375, lon: 9.7008125 }, // supermarché
         "carrefour kotto maurivanas": { lat: 4.0946501, lon: 9.7653386 }, // supermarché
-        "weekend mart indian supermarket": { lat: 4.0498355, lon: 9.6967158 }, // supermarché
-        "o'market": { lat: 4.0774424, lon: 9.7436866 }, // supermarché
-        "michael'st supermarket": { lat: 4.0877607, lon: 9.7360799 }, // supermarché
+        "weekend mart indian supermarket (Akwa)": { lat: 4.0498355, lon: 9.6967158 }, // supermarché
+        "o'market (Makepe)": { lat: 4.0774424, lon: 9.7436866 }, // supermarché
+        "michael'st supermarket (Bonamoussadi)": { lat: 4.0877607, lon: 9.7360799 }, // supermarché
         "spar supermarket pk 14": { lat: 4.0748717, lon: 9.7933741 }, // supermarché
         "supermarché santa lucia akwa": { lat: 4.0503199, lon: 9.6975106 }, // supermarché
         "passy boutique": { lat: 4.0657985, lon: 9.7508553 }, // supermarché
-        "supermarché kado": { lat: 4.0578316, lon: 9.7018984 }, // supermarché
+        "supermarché kado (Akwa)": { lat: 4.0578316, lon: 9.7018984 }, // supermarché
         "spécial one kotto": { lat: 4.0950015, lon: 9.7650851 }, // supermarché
         "boutique chez sana ousmane, douala": { lat: 4.0770585, lon: 9.7988515 }, // supermarché
-        "supermarché das market": { lat: 4.0540715, lon: 9.7260728 }, // supermarché
         "domino marché, ndogbong": { lat: 4.0506728, lon: 9.7478031 }, // supermarché
         "express shop boulangerie superette": { lat: 4.0916206, lon: 9.7710681 }, // supermarché
         "supermarché sesam bali": { lat: 4.0426069, lon: 9.6950751 }, // supermarché
-        "kate supermarket": { lat: 4.0965013, lon: 9.7563888 }, // supermarché
-        "paloma boutique, douala": { lat: 4.0510564, lon: 9.7678687 }, // supermarché
-        "smart market": { lat: 4.0263781, lon: 9.6950197 }, // supermarché
+        "kate supermarket (Kotto)": { lat: 4.0965013, lon: 9.7563888 }, // supermarché
+        "smart market (Bonapriso)": { lat: 4.0263781, lon: 9.6950197 }, // supermarché
         "super marché divkaran": { lat: 4.045712, lon: 9.6949464 }, // supermarché
         "domino marché - ndogpassi": { lat: 4.0269761, lon: 9.7713644 }, // supermarché
         "carrefour chateau nyalla": { lat: 4.0330673, lon: 9.7888465 }, // supermarché
@@ -4741,196 +4620,143 @@ var configDouala = {
         "santa lucia akwa bercy": { lat: 4.0505893, lon: 9.6972323 }, // supermarché
         "le bouquet fp": { lat: 4.0440667, lon: 9.744341 }, // supermarché
         "écomarché cave du wouri": { lat: 4.0618146, lon: 9.7009081 }, // supermarché
-        "maison h": { lat: 4.0266412, lon: 9.7001286 }, // boulangerie
         "l’atelier francine lenteu": { lat: 4.0829928, lon: 9.7460995 }, // boulangerie
-        "boulangerie meno, douala": { lat: 4.0635934, lon: 9.7072205 }, // boulangerie
         "boulangerie pâtisserie le bouquet, douala": { lat: 4.0416225, lon: 9.7285022 }, // boulangerie
         "boulangerie saker makepe": { lat: 4.0843524, lon: 9.7556716 }, // boulangerie
-        "le moulin de france": { lat: 4.0490782, lon: 9.694471 }, // boulangerie
-        "boulangerie coaf": { lat: 4.0602922, lon: 9.7126648 }, // boulangerie
-        "boulangerie la baguette française, douala": { lat: 4.0805601, lon: 9.7716148 }, // boulangerie
-        "boulangerie saker pk10": { lat: 4.0484426, lon: 9.7718857 }, // boulangerie
+        "boulangerie la baguette française, douala (Logpom)": { lat: 4.0805601, lon: 9.7716148 }, // boulangerie
         "boulangerie saker beedi": { lat: 4.0633459, lon: 9.7622568 }, // boulangerie
-        "boulangerie pâtisserie st paul": { lat: 4.0620822, lon: 9.7380699 }, // boulangerie
+        "boulangerie pâtisserie st paul (Makepe)": { lat: 4.0620822, lon: 9.7380699 }, // boulangerie
         "feuille d’or": { lat: 4.0465193, lon: 9.7664821 }, // boulangerie
-        "boulangerie de la gare, douala": { lat: 4.0957595, lon: 9.6509682 }, // boulangerie
-        "boulangerie saker deïdo": { lat: 4.0660718, lon: 9.7139282 }, // boulangerie
-        "complexe boulangerie du rail": { lat: 4.0913344, lon: 9.659123 }, // boulangerie
-        "caramel pâtisserie traiteur": { lat: 4.0254925, lon: 9.6999471 }, // boulangerie
+        "boulangerie saker deïdo (Deido)": { lat: 4.0660718, lon: 9.7139282 }, // boulangerie
+        "complexe boulangerie du rail (Bonaberi)": { lat: 4.0913344, lon: 9.659123 }, // boulangerie
+        "caramel pâtisserie traiteur (Bonapriso)": { lat: 4.0254925, lon: 9.6999471 }, // boulangerie
         "felicity solar, douala": { lat: 4.0050774, lon: 9.7983993 }, // boulangerie
         "boulangerie malangue, douala": { lat: 4.0650485, lon: 9.7612007 }, // boulangerie
         "boulangerie parentale, douala": { lat: 4.0332924, lon: 9.7155353 }, // boulangerie
-        "boulangerie du lycée de bonaberi": { lat: 4.0848949, lon: 9.6670812 }, // boulangerie
-        "boulangerie priscillia": { lat: 4.0249928, lon: 9.735477 }, // boulangerie
-        "boulangerie la cachette, douala": { lat: 3.996107, lon: 9.7659458 }, // boulangerie
-        "complexe priscillia - glacier, boulangerie, pâtisserie": { lat: 4.0050569, lon: 9.7554986 }, // boulangerie
-        "belavie ndokoti": { lat: 4.045, lon: 9.7506217 }, // boulangerie
-        "boulangerie pâtisserie maison désir, douala": { lat: 4.0431708, lon: 9.706263 }, // boulangerie
-        "boulangerie saker": { lat: 4.0373137, lon: 9.7594885 }, // boulangerie
+        "boulangerie priscillia (Madagascar)": { lat: 4.0249928, lon: 9.735477 }, // boulangerie
+        "boulangerie la cachette, douala (Ndogpassi)": { lat: 3.996107, lon: 9.7659458 }, // boulangerie
+        "complexe priscillia - glacier, boulangerie, pâtisserie (Ndogpassi)": { lat: 4.0050569, lon: 9.7554986 }, // boulangerie
+        "boulangerie pâtisserie maison désir, douala (Akwa)": { lat: 4.0431708, lon: 9.706263 }, // boulangerie
+        "boulangerie saker (Logbaba)": { lat: 4.0373137, lon: 9.7594885 }, // boulangerie
         "solution house": { lat: 4.0181699, lon: 9.7957441 }, // boulangerie
         "boulangerie saker aéroport": { lat: 4.0142014, lon: 9.7282504 }, // boulangerie
         "cake doré": { lat: 4.0997203, lon: 9.7407998 }, // boulangerie
-        "la croissanterie by totalenergies bonapriso": { lat: 4.0253553, lon: 9.6973529 }, // boulangerie
         "patisserie steve olivier": { lat: 4.0063046, lon: 9.7466256 }, // boulangerie
         "la croissanterie": { lat: 4.002989, lon: 9.852836 }, // boulangerie
         "saker logbaba": { lat: 4.0372837, lon: 9.759984 }, // boulangerie
         "boulangerie pâtisserie les buissonets, douala": { lat: 4.036479, lon: 9.7084235 }, // boulangerie
         "daven bakery sas": { lat: 4.009925, lon: 9.7393821 }, // boulangerie
-        "boulangerie pâtisserie farid": { lat: 4.0922627, lon: 9.7570885 }, // boulangerie
-        "boulangerie patisserie exclusive, douala": { lat: 4.0711692, lon: 9.6684829 }, // boulangerie
+        "boulangerie pâtisserie farid (Kotto)": { lat: 4.0922627, lon: 9.7570885 }, // boulangerie
         "boulangerie pâtisserie madison, douala": { lat: 4.0150255, lon: 9.7293366 }, // boulangerie
-        "boulangerie hectare": { lat: 4.0096999, lon: 9.7002573 }, // boulangerie
         "royal grill equipements": { lat: 4.053174, lon: 9.6966578 }, // boulangerie
-        "boulangerie la grace": { lat: 4.0234271, lon: 9.7634534 }, // boulangerie
-        "boulangerie": { lat: 4.0495302, lon: 9.7736641 }, // boulangerie
+        "boulangerie la grace (Ndogpassi)": { lat: 4.0234271, lon: 9.7634534 }, // boulangerie
+        "Boulangerie (PK10 – Douala III)": { lat: 4.0495302, lon: 9.7736641 }, // boulangerie
         "boulangerie ramabi": { lat: 3.9891017, lon: 9.7853389 }, // boulangerie
         "les délices d'alix": { lat: 3.9790294, lon: 9.8071993 }, // boulangerie
         "le bien est bien": { lat: 4.0784966, lon: 9.7934271 }, // boulangerie
         "boulangerie pâtisserie la grâce": { lat: 4.032855, lon: 9.787835 }, // boulangerie
         "boulangerie pâtisserie porte de douala": { lat: 4.1043857, lon: 9.6175013 }, // boulangerie
         "oasis boulangerie superette": { lat: 4.0210951, lon: 9.8046461 }, // boulangerie
-        "carrefour boulangerie de la paix": { lat: 4.0665869, lon: 9.729188 }, // boulangerie
         "santa lucia dakar": { lat: 4.0251683, lon: 9.7360233 }, // boulangerie
         "boulangerie saker bonaberi": { lat: 4.0956676, lon: 9.6556574 }, // boulangerie
         "cyn's cakes & catering services douala": { lat: 4.0925437, lon: 9.648948 }, // boulangerie
         "boulangerie de la paix new-bell": { lat: 4.0342155, lon: 9.7117038 }, // boulangerie
-        "maison tchamadeu pâtisserie douala": { lat: 4.0515317, lon: 9.7637035 }, // boulangerie
-        "bepanda boulangerie la paix": { lat: 4.0510564, lon: 9.7678687 }, // boulangerie
-        "boulangerie pâtisserie vienoiserie le magnificat": { lat: 4.0934403, lon: 9.7638574 }, // boulangerie
-        "brioche dorée": { lat: 4.0963904, lon: 9.7362162 }, // boulangerie
+        "maison tchamadeu pâtisserie douala (Cité des Palmiers)": { lat: 4.0515317, lon: 9.7637035 }, // boulangerie
+        "boulangerie pâtisserie vienoiserie le magnificat (Kotto)": { lat: 4.0934403, lon: 9.7638574 }, // boulangerie
         "boulangerie fidas": { lat: 4.0084427, lon: 9.7466095 }, // boulangerie
-        "boulangerie st joseph": { lat: 4.0000326, lon: 9.7646588 }, // boulangerie
-        "complexe boulangerie patisserie sawa": { lat: 4.0759634, lon: 9.6734417 }, // boulangerie
+        "complexe boulangerie patisserie sawa (Bonaberi)": { lat: 4.0759634, lon: 9.6734417 }, // boulangerie
         "boulangerie du campus, douala": { lat: 4.0559461, lon: 9.7384596 }, // boulangerie
-        "anty dams tasty bites douala cameroon": { lat: 4.090287, lon: 9.6610134 }, // boulangerie
-        "boulangerie les délices": { lat: 4.0205253, lon: 9.7593824 }, // boulangerie
+        "boulangerie les délices (Ndogpassi)": { lat: 4.0205253, lon: 9.7593824 }, // boulangerie
         "boulangerie le grenier, bonanjo": { lat: 4.0422749, lon: 9.6871167 }, // boulangerie
-        "belavie boulangerie & patisserie": { lat: 4.0327958, lon: 9.6871586 }, // boulangerie
+        "belavie boulangerie & patisserie (Bonanjo)": { lat: 4.0327958, lon: 9.6871586 }, // boulangerie
         "boulangerie badem badem": { lat: 4.1020276, lon: 9.7549736 }, // boulangerie
-        "boulangerie pâtisserie lagrace": { lat: 4.0728207, lon: 9.7255098 }, // boulangerie
         "boulangerie pâtisserie des palmiers,douala,cité des palmiers": { lat: 4.0543312, lon: 9.7618289 }, // boulangerie
-        "ets b.g.c boulonnerie douala": { lat: 4.0473278, lon: 9.711424 }, // boulangerie
         "meno space": { lat: 4.0636318, lon: 9.7071931 }, // boulangerie
-        "tradex, ndokotti, douala": { lat: 4.044198, lon: 9.74326 }, // station service
-        "station tradex yassa": { lat: 4.0007466, lon: 9.8050189 }, // station service
         "neptune oil nyalla rail": { lat: 4.0349938, lon: 9.7786575 }, // station service
         "totalenergies ndogpassi 3": { lat: 4.0128332, lon: 9.7571324 }, // station service
         "tradex bonamoussadi, douala": { lat: 4.0897292, lon: 9.7363892 }, // station service
         "bocom yassa, douala": { lat: 4.0026295, lon: 9.8127007 }, // station service
-        "station bocom, dakar": { lat: 4.0254059, lon: 9.7372418 }, // station service
+        "station bocom, dakar (Madagascar)": { lat: 4.0254059, lon: 9.7372418 }, // station service
         "neptune oil logpom": { lat: 4.0870652, lon: 9.7654952 }, // station service
-        "bocom caza douala": { lat: 3.9931078, lon: 9.7934006 }, // station service
-        "station service": { lat: 4.0831471, lon: 9.7832058 }, // station service
-        "green oil dibamba": { lat: 4.0050699, lon: 9.8580985 }, // station service
-        "tradex, makepe": { lat: 4.0838022, lon: 9.7454021 }, // station service
+        "bocom caza douala (Yassa)": { lat: 3.9931078, lon: 9.7934006 }, // station service
+        "station service (Logbessou)": { lat: 4.0831471, lon: 9.7832058 }, // station service
         "ola energy universite": { lat: 4.049307, lon: 9.740322 }, // station service
         "blessing stade yassa, douala": { lat: 4.0007333, lon: 9.8183167 }, // station service
         "delta petroleum": { lat: 4.033538, lon: 9.7406673 }, // station service
         "ola energy bonamoussadi": { lat: 4.085108, lon: 9.733395 }, // station service
         "ola energy axe lourd 01": { lat: 4.018276, lon: 9.724283 }, // station service
-        "station bocom missoke": { lat: 4.0651311, lon: 9.742452 }, // station service
         "station ppsm adc, douala": { lat: 4.030269, lon: 9.72314 }, // station service
         "station service bocom kotto": { lat: 4.0926481, lon: 9.7622886 }, // station service
-        "station service mrs, kotto": { lat: 4.0510564, lon: 9.7678687 }, // station service
         "station service blessing est situé en plein village yassa bakoko et non au village yatchika bakoko": { lat: 3.9937722, lon: 9.8085049 }, // station service
         "neptune oil mbanga bakoko": { lat: 4.0080963, lon: 9.8009379 }, // station service
         "neptune oil ngodi bakoko": { lat: 3.9947243, lon: 9.7837195 }, // station service
         "ola energy brazzaville": { lat: 4.027861, lon: 9.728491 }, // station service
-        "totalenergies makepe": { lat: 4.076693, lon: 9.75098 }, // station service
-        "totalenergies cite sic": { lat: 4.047572, lon: 9.728335 }, // station service
-        "totalenergies aeroport douala": { lat: 4.01561, lon: 9.726689 }, // station service
-        "totalenergies bonamoussadi 1": { lat: 4.0862208, lon: 9.7343056 }, // station service
         "mrs, bali, douala": { lat: 4.0364416, lon: 9.6958674 }, // station service
         "ola energy nyalla": { lat: 4.033132, lon: 9.785717 }, // station service
         "totalenergies dibamba": { lat: 4.002775, lon: 9.853277 }, // station service
         "totalenergies beedi": { lat: 4.0608431, lon: 9.7657903 }, // station service
         "ola energy njo njo": { lat: 4.032196, lon: 9.695401 }, // station service
         "bocom brazzaville": { lat: 4.0299871, lon: 9.7243263 }, // station service
-        "totalenergies béssengue": { lat: 4.0568423, lon: 9.7088157 }, // station service
-        "station de services petrolex": { lat: 4.0020463, lon: 9.7599015 }, // station service
-        "tradex rhône poulenc, douala": { lat: 4.086283, lon: 9.7585218 }, // station service
-        "petrolex gas station": { lat: 4.0361767, lon: 9.69839 }, // station service
+        "station de services petrolex (Ndogpassi)": { lat: 4.0020463, lon: 9.7599015 }, // station service
+        "petrolex gas station (Bali)": { lat: 4.0361767, lon: 9.69839 }, // station service
         "ola energy pk 11 bassa": { lat: 4.056663, lon: 9.780838 }, // station service
-        "totalenergies njo njo": { lat: 4.03589, lon: 9.69471 }, // station service
         "totalenergies pk12": { lat: 4.064638, lon: 9.787493 }, // station service
-        "station service mrs , douala cité des palmiers": { lat: 4.0521496, lon: 9.7616087 }, // station service
         "tradex kotto, douala": { lat: 4.0927497, lon: 9.7521499 }, // station service
         "mrs akwa": { lat: 4.0492718, lon: 9.6948827 }, // station service
         "tradex village, douala": { lat: 3.9983257, lon: 9.767304 }, // station service
-        "totalenergies carrefour zachman": { lat: 4.054793, lon: 9.749336 }, // station service
+        "totalenergies carrefour zachman (Ndogbong)": { lat: 4.054793, lon: 9.749336 }, // station service
         "totalenergies magzi douala": { lat: 4.038879, lon: 9.741311 }, // station service
         "ola energy bonakouamouang": { lat: 4.053448, lon: 9.704939 }, // station service
-        "totalenergies president": { lat: 4.0457492, lon: 9.698786 }, // station service
-        "totalenergies cite des palmiers": { lat: 4.0480556, lon: 9.7616667 }, // station service
-        "totalenergies logpom": { lat: 4.083131, lon: 9.770267 }, // station service
         "mobile bonakouamouang": { lat: 4.0534499, lon: 9.7050275 }, // station service
         "station gulfin pk 14": { lat: 4.0744564, lon: 9.793075 }, // station service
-        "totalenergies bonamoussadi 2": { lat: 4.0840243, lon: 9.7324323 }, // station service
         "neptune oil logbessou": { lat: 4.0831428, lon: 9.7831737 }, // station service
         "neptune oil bonamoussadi 2": { lat: 4.0872117, lon: 9.7412182 }, // station service
         "totalenergies bepanda yoyong": { lat: 4.065312, lon: 9.7329985 }, // station service
-        "totalenergies logbaba": { lat: 4.037193, lon: 9.760836 }, // station service
-        "totalenergies grand mall": { lat: 4.024649, lon: 9.720224 }, // station service
-        "totalenergies neuilly 2": { lat: 4.02787, lon: 9.68887 }, // station service
-        "totalenergies wouri 1": { lat: 4.063749, lon: 9.706862 }, // station service
-        "totalenergies ndokoti": { lat: 4.041266, lon: 9.7455201 }, // station service
-        "mrs nkololoun, douala": { lat: 4.0367193, lon: 9.7139114 }, // station service
         "totalenergies akwa": { lat: 4.0556611, lon: 9.699242 }, // station service
         "totalenergies bonaberi 1": { lat: 4.0831239, lon: 9.6675962 }, // station service
-        "totalenergies mbanga bakoko": { lat: 4.017495, lon: 9.796125 }, // station service
         "totalenergies bepanda": { lat: 4.0610413, lon: 9.7225279 }, // station service
-        "totalenergies manu dibango": { lat: 4.0478314, lon: 9.6899852 }, // station service
-        "station services mrs,liberté 2": { lat: 4.048815, lon: 9.694794 }, // station service
+        "totalenergies manu dibango (Bonanjo)": { lat: 4.0478314, lon: 9.6899852 }, // station service
+        "station services mrs,liberté 2 (Akwa)": { lat: 4.048815, lon: 9.694794 }, // station service
         "blessing bepanda yonyong": { lat: 4.0665979, lon: 9.7280787 }, // station service
         "global petroleum pk16": { lat: 4.0911883, lon: 9.7980227 }, // station service
         "station gulfin bali": { lat: 4.0415395, lon: 9.6936653 }, // station service
         "mrs deido": { lat: 4.0643267, lon: 9.7142565 }, // station service
-        "totalenergies reunification": { lat: 4.05443, lon: 9.715197 }, // station service
         "afriland first bank mboppi": { lat: 4.04579, lon: 9.714947 }, // banque
         "banque atlantique akwa, douala": { lat: 4.0516518, lon: 9.6965142 }, // banque
         "bicec": { lat: 4.0405469, lon: 9.6874022 }, // banque
-        "cbc bank": { lat: 4.0410647, lon: 9.6868694 }, // banque
-        "standard chartered bank": { lat: 4.052163, lon: 9.6963907 }, // banque
+        "cbc bank (Bonanjo)": { lat: 4.0410647, lon: 9.6868694 }, // banque
         "bicec bessengue, douala": { lat: 4.059127, lon: 9.7109495 }, // banque
-        "bicec bank akwa, douala": { lat: 4.0552265, lon: 9.6990995 }, // banque
         "commercial bank cameroun": { lat: 4.0444572, lon: 9.7119268 }, // banque
         "afg bank cm - agence bonapriso": { lat: 4.0283805, lon: 9.6976179 }, // banque
         "nfc bank douala": { lat: 4.0902901, lon: 9.6619407 }, // banque
-        "banque atlantique plateau, douala": { lat: 4.0422205, lon: 9.6875891 }, // banque
-        "general bank of cameroon": { lat: 4.0426806, lon: 9.6876617 }, // banque
+        "banque atlantique plateau, douala (Bonanjo)": { lat: 4.0422205, lon: 9.6875891 }, // banque
         "banque atlantique ndogbong": { lat: 4.0494934, lon: 9.74747 }, // banque
-        "union bank of cameroon": { lat: 4.0921877, lon: 9.7385906 }, // banque
-        "scb cameroun groupe attijariwafa bank": { lat: 4.0422581, lon: 9.686581 }, // banque
+        "union bank of cameroon (Bonamoussadi)": { lat: 4.0921877, lon: 9.7385906 }, // banque
+        "scb cameroun groupe attijariwafa bank (Bonanjo)": { lat: 4.0422581, lon: 9.686581 }, // banque
         "banque atlantique mboppi, douala": { lat: 4.0462749, lon: 9.7126466 }, // banque
-        "afriland first bank pos - aes sonel agence de palmiers": { lat: 4.0505457, lon: 9.7615899 }, // banque
-        "banque atlantique joss, douala": { lat: 4.0430771, lon: 9.6893825 }, // banque
+        "afriland first bank pos - aes sonel agence de palmiers (Cité des Palmiers)": { lat: 4.0505457, lon: 9.7615899 }, // banque
+        "banque atlantique joss, douala (Bonanjo)": { lat: 4.0430771, lon: 9.6893825 }, // banque
         "afriland first bank - bassa ndokoti": { lat: 4.0445378, lon: 9.7385263 }, // banque
         "afriland first bank bonanjo": { lat: 4.0428786, lon: 9.6882174 }, // banque
-        "union bank of cameroon plc": { lat: 4.0544441, lon: 9.6984975 }, // banque
         "société générale akwa-liberté, douala": { lat: 4.0523083, lon: 9.6972201 }, // banque
-        "afriland first bank": { lat: 4.0535519, lon: 9.6982026 }, // banque
+        "afriland first bank (Akwa)": { lat: 4.0535519, lon: 9.6982026 }, // banque
         "scb bonamoussadi": { lat: 4.0922244, lon: 9.7382369 }, // banque
         "uba angence soudanaise": { lat: 4.0477695, lon: 9.6952773 }, // banque
         "first trust savings and loan": { lat: 4.048752, lon: 9.6965585 }, // banque
         "scb ndogbong, douala": { lat: 4.0488114, lon: 9.7471929 }, // banque
         "ccm douala": { lat: 4.0688477, lon: 9.720994 }, // banque
-        "banque atlantique bonamoussadi": { lat: 4.0868579, lon: 9.7356312 }, // banque
         "uba agence bonamoussadi": { lat: 4.0868907, lon: 9.7356623 }, // banque
         "ecobank agence principale akwa (dab)": { lat: 4.0501895, lon: 9.6949543 }, // banque
-        "afriland first bank pos - aes sonel agence de koumassi": { lat: 4.0360195, lon: 9.6918458 }, // banque
-        "afriland first bank dakar": { lat: 4.025129, lon: 9.7356452 }, // banque
-        "afriland first bank - millénium": { lat: 4.0456717, lon: 9.6994914 }, // banque
+        "afriland first bank pos - aes sonel agence de koumassi (Bali)": { lat: 4.0360195, lon: 9.6918458 }, // banque
+        "afriland first bank dakar (Madagascar)": { lat: 4.025129, lon: 9.7356452 }, // banque
         "ecobank bonamoussadi": { lat: 4.0880501, lon: 9.7357586 }, // banque
-        "africa golden bank, siège": { lat: 4.0427529, lon: 9.68986 }, // banque
         "cca-bank bonanjo": { lat: 4.0510587, lon: 9.76792 }, // banque
         "cca - bank bonamoussadi": { lat: 4.0867766, lon: 9.7412185 }, // banque
         "access bank akwa": { lat: 4.0520958, lon: 9.6968578 }, // banque
         "commercial bank cameroon - cbc deido": { lat: 4.0614202, lon: 9.7130309 }, // banque
-        "bgfi bank bonanjo": { lat: 4.0358754, lon: 9.6872357 }, // banque
-        "citibank cameroon": { lat: 4.0383349, lon: 9.6879968 }, // banque
-        "societe generale agence dalip, douala": { lat: 4.046298, lon: 9.6977108 }, // banque
-        "societe generale bonamoussadi": { lat: 4.0941436, lon: 9.7365667 }, // banque
-        "afriland first bank pos - restaurant l'ovalie": { lat: 4.0278953, lon: 9.6984584 }, // banque
+        "citibank cameroon (Bonanjo)": { lat: 4.0383349, lon: 9.6879968 }, // banque
+        "societe generale agence dalip, douala (Akwa)": { lat: 4.046298, lon: 9.6977108 }, // banque
+        "afriland first bank pos - restaurant l'ovalie (Bonapriso)": { lat: 4.0278953, lon: 9.6984584 }, // banque
         "united credit, akwa liberté": { lat: 4.0516724, lon: 9.696022 }, // banque
         "scb cameroun agence de bonapriso": { lat: 4.0230832, lon: 9.701194 }, // banque
         "scb": { lat: 4.0367002, lon: 9.7024547 }, // banque
@@ -4939,12 +4765,11 @@ var configDouala = {
         "advans cameroun, agence de douala akwa": { lat: 4.0502985, lon: 9.7019577 }, // banque
         "community credit company": { lat: 4.0592266, lon: 9.7022927 }, // banque
         "advans cameroun, agence de douala bonamoussadi": { lat: 4.0907015, lon: 9.7411768 }, // banque
-        "cca bank s.a. echangeur": { lat: 4.0433365, lon: 9.6899478 }, // banque
+        "cca bank s.a. echangeur (Bonanjo)": { lat: 4.0433365, lon: 9.6899478 }, // banque
         "afrikland first bank bangue": { lat: 4.1006357, lon: 9.7506318 }, // banque
         "ecobank bassa (ndokoti)": { lat: 4.0440338, lon: 9.740946 }, // banque
         "cca-bank ndokoti": { lat: 4.051056, lon: 9.7679361 }, // banque
         "scb akwa": { lat: 4.0525951, lon: 9.6973249 }, // banque
-        "banque camerounaise des petites et moyennes entreprises": { lat: 4.0473333, lon: 9.6941215 }, // banque
         "cca-bank marche central": { lat: 4.051056, lon: 9.7678985 }, // banque
         "afriland first bank bonapriso": { lat: 4.0225583, lon: 9.7015887 }, // banque
         "scb cameroun logpom": { lat: 4.0870318, lon: 9.7661691 }, // banque
@@ -4956,8 +4781,7 @@ var configDouala = {
         "avicenter douala (ex croos)": { lat: 4.053178, lon: 9.6976307 }, // banque
         "afrikland first bank makepe": { lat: 4.0857727, lon: 9.7567817 }, // banque
         "cca (crédit communautaire d'afrique) ndokoti": { lat: 4.0443222, lon: 9.7400917 }, // banque
-        "cca - bank akwa douche": { lat: 4.0438025, lon: 9.7022059 }, // banque
-        "banque atlantique": { lat: 4.0713957, lon: 9.6827462 }, // banque
+        "banque atlantique (Bonaberi)": { lat: 4.0713957, lon: 9.6827462 }, // banque
         "univers finance cameroun sa - ufc": { lat: 4.0522714, lon: 9.6965222 }, // banque
         "pleroma finance microfinance douala cameroun (agence ndokoti)": { lat: 4.0453199, lon: 9.737032 }, // microfinance
         "focep s.a.": { lat: 4.0554452, lon: 9.6986924 }, // microfinance
@@ -4966,13 +4790,11 @@ var configDouala = {
         "cresaf - crédit solidaire d'afrique": { lat: 4.0529024, lon: 9.7040987 }, // microfinance
         "mamoni finance": { lat: 4.0820808, lon: 9.7469334 }, // microfinance
         "finasddee credit line cameroon s.a": { lat: 4.0364866, lon: 9.6955145 }, // microfinance
-        "ccc plc (community credit company)": { lat: 4.0596916, lon: 9.7118176 }, // microfinance
         "sofina sa": { lat: 4.0479662, lon: 9.6969527 }, // microfinance
         "figec sa": { lat: 4.089781, lon: 9.7403266 }, // microfinance
         "fisol coop ca": { lat: 4.0665732, lon: 9.7263704 }, // microfinance
         "cepac-solidarite": { lat: 4.0453905, lon: 9.7051308 }, // microfinance
         "figec - agence de bali": { lat: 4.0360506, lon: 9.6954131 }, // microfinance
-        "cecic.sa": { lat: 4.0510564, lon: 9.7678687 }, // microfinance
         "mupeci bessengue, douala": { lat: 4.0587186, lon: 9.7112633 }, // microfinance
         "acep bonamoussadi": { lat: 4.0894413, lon: 9.7409423 }, // microfinance
         "cepi douala": { lat: 4.0415427, lon: 9.6870337 }, // microfinance
@@ -4983,7 +4805,6 @@ var configDouala = {
         "ecole de la microfinance richy, douala": { lat: 4.0501998, lon: 9.7017825 }, // microfinance
         "idev investissements et finance": { lat: 4.0606163, lon: 9.707957 }, // microfinance
         "dekap lah s.a (direction générale)": { lat: 4.0463854, lon: 9.6977308 }, // microfinance
-        "acep cameroun akwa": { lat: 4.0472505, lon: 9.6937669 }, // microfinance
         "la régionale": { lat: 4.0462167, lon: 9.6934292 }, // microfinance
         "sesame financial services": { lat: 4.0712773, lon: 9.7566626 }, // microfinance
         "conadie s.a": { lat: 4.0497486, lon: 9.6984756 }, // microfinance
@@ -4993,129 +4814,95 @@ var configDouala = {
         "cec cameroun": { lat: 4.0459297, lon: 9.6933689 }, // microfinance
         "mupeci bepanda": { lat: 4.0722818, lon: 9.7259993 }, // microfinance
         "advans cameroun, agence de ndokoti": { lat: 4.0436527, lon: 9.7426196 }, // microfinance
-        "yellow": { lat: 4.0424206, lon: 9.6876727 }, // microfinance
-        "savana islamic finance": { lat: 4.0537024, lon: 9.7005183 }, // microfinance
         "diool cameroon sas - siège social": { lat: 4.0232492, lon: 9.7011078 }, // microfinance
         "camccul doula": { lat: 4.0454862, lon: 9.7024391 }, // microfinance
-        "ste le grenier sarl": { lat: 4.0047831, lon: 9.8030682 }, // microfinance
+        "ste le grenier sarl (Yassa)": { lat: 4.0047831, lon: 9.8030682 }, // microfinance
         "cemi expert, création et développement des institutions financières": { lat: 4.0316749, lon: 9.732232 }, // microfinance
         "aziccul building": { lat: 4.0584877, lon: 9.7115159 }, // microfinance
         "brazza transactions": { lat: 4.041091, lon: 9.6876322 }, // microfinance
         "emex finance": { lat: 4.0720646, lon: 9.7276607 }, // microfinance
         "ecpc-liberté": { lat: 4.0510375, lon: 9.6959406 }, // microfinance
-        "feicom - agence régionale du littoral": { lat: 4.0313245, lon: 9.6948827 }, // microfinance
+        "feicom - agence régionale du littoral (Bonapriso)": { lat: 4.0313245, lon: 9.6948827 }, // microfinance
         "financia": { lat: 4.0440026, lon: 9.6878752 }, // microfinance
         "ccec": { lat: 4.0545459, lon: 9.6981231 }, // microfinance
         "maviance plc": { lat: 4.0414281, lon: 9.6870429 }, // microfinance
-        "ateliers pour une microfinance numérique": { lat: 4.0394288, lon: 9.6869906 }, // microfinance
         "ccpc akwa": { lat: 4.055176, lon: 9.6990539 }, // microfinance
-        "agence de crédit et d'epargne": { lat: 4.0461544, lon: 9.6950692 }, // microfinance
+        "agence de crédit et d'epargne (Akwa)": { lat: 4.0461544, lon: 9.6950692 }, // microfinance
         "gecefic": { lat: 4.0450598, lon: 9.7007238 }, // microfinance
         "socec-bt": { lat: 4.0554968, lon: 9.7032872 }, // microfinance
         "sender": { lat: 4.0535459, lon: 9.7373884 }, // microfinance
-        "acep-agence de new-bell": { lat: 4.0363956, lon: 9.7015002 }, // microfinance
+        "acep-agence de new-bell (Bali)": { lat: 4.0363956, lon: 9.7015002 }, // microfinance
         "le grenier, douala": { lat: 4.0525588, lon: 9.697206 }, // microfinance
-        "k hotel douala": { lat: 4.042307, lon: 9.688549 }, // hôtel
         "hotel akwa hin douala": { lat: 4.048526, lon: 9.696228 }, // hôtel
-        "hotel akwa palace douala": { lat: 4.0502822, lon: 9.6955661 }, // hôtel
         "krystal palace douala": { lat: 4.0565653, lon: 9.6993221 }, // hôtel
-        "onomo hotel douala": { lat: 4.0324366, lon: 9.6872204 }, // hôtel
-        "faya hotel douala": { lat: 4.0426471, lon: 9.7026584 }, // hôtel
-        "hotel sawa": { lat: 4.0340411, lon: 9.6839268 }, // hôtel
-        "star land hotel bonapriso": { lat: 4.0252875, lon: 9.6942199 }, // hôtel
+        "onomo hotel douala (Bonanjo)": { lat: 4.0324366, lon: 9.6872204 }, // hôtel
         "platinum cocotiers hôtel": { lat: 4.0387859, lon: 9.6832333 }, // hôtel
         "marriot metropolitan hotel douala cameroon": { lat: 4.0364741, lon: 9.726406 }, // hôtel
-        "hôtel bano palace, douala": { lat: 4.0527822, lon: 9.7034685 }, // hôtel
         "soaho douala airport hotel": { lat: 4.0192761, lon: 9.7196909 }, // hôtel
         "hôtel la falaise bonapriso": { lat: 4.0268045, lon: 9.7003661 }, // hôtel
-        "hotel vendome douala": { lat: 4.0843125, lon: 9.750443 }, // hôtel
-        "douala design hotel": { lat: 4.0381128, lon: 9.6938403 }, // hôtel
-        "manou hôtel douala": { lat: 4.0879637, lon: 9.7357744 }, // hôtel
-        "onomo hotel": { lat: 4.0510564, lon: 9.7678687 }, // hôtel
-        "hôtel somatel, douala": { lat: 4.0418019, lon: 9.6925816 }, // hôtel
+        "hotel vendome douala (Makepe)": { lat: 4.0843125, lon: 9.750443 }, // hôtel
+        "douala design hotel (Bali)": { lat: 4.0381128, lon: 9.6938403 }, // hôtel
+        "manou hôtel douala (Bonamoussadi)": { lat: 4.0879637, lon: 9.7357744 }, // hôtel
         "dolce vita palacio": { lat: 4.0871299, lon: 9.755752 }, // hôtel
-        "hôtel serena, douala": { lat: 4.042485, lon: 9.6956944 }, // hôtel
-        "hôtel vallee des princes , douala": { lat: 4.0554163, lon: 9.7073383 }, // hôtel
-        "foprolux palace hôtel": { lat: 4.0792359, lon: 9.753559 }, // hôtel
-        "noubou international hotel akwa": { lat: 4.044402, lon: 9.706626 }, // hôtel
+        "hôtel serena, douala (Bali)": { lat: 4.042485, lon: 9.6956944 }, // hôtel
         "aquarius marina 2000": { lat: 4.0062732, lon: 9.7010736 }, // hôtel
-        "hôtel peninsula plaza, douala": { lat: 4.0841321, lon: 9.7352596 }, // hôtel
-        "ebony hotel douala": { lat: 4.0445677, lon: 9.6975664 }, // hôtel
+        "ebony hotel douala (Akwa)": { lat: 4.0445677, lon: 9.6975664 }, // hôtel
         "hôtel résidence st david": { lat: 4.0182255, lon: 9.6994904 }, // hôtel
         "geneva hôtel": { lat: 4.0492932, lon: 9.747327 }, // hôtel
-        "hôtel tchero, douala": { lat: 4.0340012, lon: 9.6882617 }, // hôtel
         "hôtel la falaise bonanjo": { lat: 4.0459163, lon: 9.6880043 }, // hôtel
         "a. grand hôtel": { lat: 4.0284763, lon: 9.7176453 }, // hôtel
-        "futuris hotel": { lat: 4.0190938, lon: 9.698837 }, // hôtel
-        "sky hotel bonapriso": { lat: 4.02, lon: 9.6991667 }, // hôtel
-        "hôtel de l'air": { lat: 4.0195597, lon: 9.7013965 }, // hôtel
-        "afrique hôtel douala airport": { lat: 4.0257603, lon: 9.7321693 }, // hôtel
+        "futuris hotel (Bonapriso)": { lat: 4.0190938, lon: 9.698837 }, // hôtel
+        "afrique hôtel douala airport (Madagascar)": { lat: 4.0257603, lon: 9.7321693 }, // hôtel
         "regal hotel douala sable": { lat: 4.0806549, lon: 9.7300474 }, // hôtel
-        "hôtel prince de galles, douala": { lat: 4.0542282, lon: 9.6952251 }, // hôtel
         "résidence hôtelière borel douala": { lat: 4.090727, lon: 9.771354 }, // hôtel
         "mahaza soaho airport hotel": { lat: 4.0192493, lon: 9.7196533 }, // hôtel
-        "hotel la principauté:un sejour formidable, je vous recommande vivement cet espace": { lat: 4.0290409, lon: 9.7037509 }, // hôtel
-        "grand hotel city": { lat: 4.0417211, lon: 9.6999214 }, // hôtel
-        "guiko palace hôtel ( douala )": { lat: 4.059677, lon: 9.7133168 }, // hôtel
+        "hotel la principauté:un sejour formidable, je vous recommande vivement cet espace (Bonapriso)": { lat: 4.0290409, lon: 9.7037509 }, // hôtel
+        "grand hotel city (Akwa)": { lat: 4.0417211, lon: 9.6999214 }, // hôtel
+        "guiko palace hôtel ( douala ) (Deido)": { lat: 4.059677, lon: 9.7133168 }, // hôtel
         "hotel résidence narita": { lat: 4.0692349, lon: 9.7575845 }, // hôtel
-        "angel’s hotel": { lat: 4.0039978, lon: 9.8039669 }, // hôtel
-        "jet hôtel": { lat: 4.0101815, lon: 9.732717 }, // hôtel
-        "kemal hotel": { lat: 4.0827953, lon: 9.7513958 }, // hôtel
+        "angel’s hotel (Yassa)": { lat: 4.0039978, lon: 9.8039669 }, // hôtel
+        "kemal hotel (Makepe)": { lat: 4.0827953, lon: 9.7513958 }, // hôtel
         "villa magnum": { lat: 4.0872749, lon: 9.7523205 }, // hôtel
-        "hôtel beau rivage": { lat: 4.040961, lon: 9.6898013 }, // hôtel
         "hôtel exotic plaza": { lat: 4.0126464, lon: 9.8240738 }, // hôtel
         "t-square residence bonamoussadi": { lat: 4.0972426, lon: 9.7371494 }, // hôtel
-        "residence le carat": { lat: 4.0505691, lon: 9.7020717 }, // hôtel
+        "residence le carat (Akwa)": { lat: 4.0505691, lon: 9.7020717 }, // hôtel
         "hotel santa bella, douala": { lat: 4.0551768, lon: 9.730698 }, // hôtel
         "borelie guest house": { lat: 4.0768709, lon: 9.750331 }, // hôtel
         "convivium home": { lat: 4.0832281, lon: 9.7498664 }, // hôtel
-        "hôtel tomedi": { lat: 4.0582865, lon: 9.7113182 }, // hôtel
+        "hôtel tomedi (Deido)": { lat: 4.0582865, lon: 9.7113182 }, // hôtel
         "premium hôtel douala - bali": { lat: 4.0424243, lon: 9.693239 }, // hôtel
-        "merveille hôtel": { lat: 4.0891849, lon: 9.7428407 }, // hôtel
-        "residence le sommet": { lat: 4.0858973, lon: 9.76567 }, // hôtel
-        "saffana hotel": { lat: 4.0161478, lon: 9.7274913 }, // hôtel
-        "astoria hotel": { lat: 4.0496185, lon: 9.698405 }, // hôtel
-        "hotel adamaoua grand": { lat: 4.0428266, lon: 9.7021838 }, // hôtel
+        "residence le sommet (Logpom)": { lat: 4.0858973, lon: 9.76567 }, // hôtel
+        "astoria hotel (Akwa)": { lat: 4.0496185, lon: 9.698405 }, // hôtel
+        "hotel adamaoua grand (Akwa)": { lat: 4.0428266, lon: 9.7021838 }, // hôtel
         "résidence amar": { lat: 4.0412172, lon: 9.717055 }, // hôtel
-        "famy hotel": { lat: 4.0856008, lon: 9.7371264 }, // hôtel
-        "green restaurant & bar": { lat: 4.0395174, lon: 9.6926511 }, // hôtel
+        "famy hotel (Bonamoussadi)": { lat: 4.0856008, lon: 9.7371264 }, // hôtel
+        "green restaurant & bar (Bali)": { lat: 4.0395174, lon: 9.6926511 }, // hôtel
         "particular destiny suites": { lat: 4.0309375, lon: 9.7005625 }, // hôtel
-        "hôtel lewat": { lat: 4.0574259, lon: 9.7087978 }, // hôtel
         "naiveli-palm": { lat: 4.0543817, lon: 9.7653988 }, // hôtel
-        "residence la marina douala": { lat: 4.0888366, lon: 9.7451551 }, // hôtel
+        "residence la marina douala (Bonamoussadi)": { lat: 4.0888366, lon: 9.7451551 }, // hôtel
         "le nid resort": { lat: 4.0831137, lon: 9.7626769 }, // hôtel
-        "hôtel le château": { lat: 4.0339604, lon: 9.7250478 }, // hôtel
-        "d hotel dong fang yaduo": { lat: 4.0435732, lon: 9.6988636 }, // hôtel
+        "hôtel le château (Nylon)": { lat: 4.0339604, lon: 9.7250478 }, // hôtel
+        "d hotel dong fang yaduo (Akwa)": { lat: 4.0435732, lon: 9.6988636 }, // hôtel
         "alicia hotel": { lat: 4.0828157, lon: 9.7477899 }, // hôtel
-        "hôtel denver plaza": { lat: 4.0883087, lon: 9.7358771 }, // hôtel
         "jacob": { lat: 4.0093915, lon: 9.821029 }, // hôtel
         "line-residence": { lat: 4.0433297, lon: 9.7533354 }, // hôtel
         "the yard": { lat: 4.0277921, lon: 9.7013382 }, // restaurant
         "ritz regal": { lat: 4.0874082, lon: 9.738236 }, // restaurant
         "50 nuances de grey - restaurant douala": { lat: 4.0705284, lon: 9.7151077 }, // restaurant
-        "l'ethnic restaurant": { lat: 4.0220336, lon: 9.7027215 }, // restaurant
-        "restaurant \"la fourchette\", douala cameroun": { lat: 4.0539451, lon: 9.6974492 }, // restaurant
+        "l'ethnic restaurant (Bonapriso)": { lat: 4.0220336, lon: 9.7027215 }, // restaurant
+        "restaurant \"la fourchette\", douala cameroun (Akwa)": { lat: 4.0539451, lon: 9.6974492 }, // restaurant
         "le boj, douala": { lat: 4.0384767, lon: 9.6870064 }, // restaurant
-        "babylon restaurant & lounge": { lat: 4.0264777, lon: 9.6962162 }, // restaurant
-        "la marquise restaurant": { lat: 4.0251673, lon: 9.6975934 }, // restaurant
-        "saga africa restaurant - akwa, douala": { lat: 4.0512272, lon: 9.695621 }, // restaurant
+        "babylon restaurant & lounge (Bonapriso)": { lat: 4.0264777, lon: 9.6962162 }, // restaurant
+        "la marquise restaurant (Bonapriso)": { lat: 4.0251673, lon: 9.6975934 }, // restaurant
         "le cogala prestige": { lat: 4.0834651, lon: 9.6651673 }, // restaurant
         "don pedro": { lat: 4.0435057, lon: 9.697221 }, // restaurant
-        "restaurant 5 fourchettes, douala": { lat: 4.0277868, lon: 9.7026172 }, // restaurant
-        "le grilladin restaurant, douala": { lat: 4.0211727, lon: 9.701071 }, // restaurant
-        "a la broche, douala": { lat: 4.0238002, lon: 9.6989664 }, // restaurant
         "le bistro latin": { lat: 4.0254719, lon: 9.7000317 }, // restaurant
-        "piccola venezia restaurant, douala": { lat: 4.0254609, lon: 9.7025313 }, // restaurant
+        "piccola venezia restaurant, douala (Bonapriso)": { lat: 4.0254609, lon: 9.7025313 }, // restaurant
         "le mya": { lat: 4.0251632, lon: 9.6968272 }, // restaurant
-        "restaurant la ruche": { lat: 4.0444348, lon: 9.6870091 }, // restaurant
-        "restaurant le fouquet, douala": { lat: 4.0530069, lon: 9.6979884 }, // restaurant
         "la petite villageoise": { lat: 4.0502704, lon: 9.6965772 }, // restaurant
-        "restaurant le paradise, douala": { lat: 4.0239912, lon: 9.6992845 }, // restaurant
+        "restaurant le paradise, douala (Bonapriso)": { lat: 4.0239912, lon: 9.6992845 }, // restaurant
         "lynk privé bar & lounge": { lat: 4.0274239, lon: 9.6994261 }, // restaurant
-        "la casa de papel douala 237": { lat: 4.0966731, lon: 9.7426641 }, // restaurant
         "la pizzeria, douala": { lat: 4.0249853, lon: 9.6940912 }, // restaurant
-        "l'ovalie restaurant bar traiteur": { lat: 4.0288597, lon: 9.6972947 }, // restaurant
-        "bombay masala, douala": { lat: 4.0275602, lon: 9.6992556 }, // restaurant
         "les perroquets": { lat: 4.0403674, lon: 9.6931197 }, // restaurant
         "the grill & garden": { lat: 4.0044504, lon: 9.81032 }, // restaurant
         "saint germain": { lat: 4.0260022, lon: 9.6986094 }, // restaurant
@@ -5123,112 +4910,90 @@ var configDouala = {
         "bantou restaurant": { lat: 4.0829906, lon: 9.746434 }, // restaurant
         "le goût d'afriq": { lat: 4.0895216, lon: 9.750799 }, // restaurant
         "harrods lounge": { lat: 4.0851815, lon: 9.7495391 }, // restaurant
-        "bbq restaurant miga": { lat: 4.0296203, lon: 9.7001209 }, // restaurant
+        "bbq restaurant miga (Bonapriso)": { lat: 4.0296203, lon: 9.7001209 }, // restaurant
         "le sorento, douala": { lat: 4.020392, lon: 9.7007047 }, // restaurant
         "le dernier comptoir colonial & co, douala": { lat: 4.0254577, lon: 9.6674538 }, // restaurant
-        "la vigna restaurant": { lat: 4.0213938, lon: 9.6996802 }, // restaurant
-        "ô jamila restaurant": { lat: 4.0213798, lon: 9.6989754 }, // restaurant
-        "méditerranée restaurant, douala": { lat: 4.089604, lon: 9.7404355 }, // restaurant
-        "restaurant yalla yalla": { lat: 4.0246125, lon: 9.6980774 }, // restaurant
+        "la vigna restaurant (Bonapriso)": { lat: 4.0213938, lon: 9.6996802 }, // restaurant
+        "ô jamila restaurant (Bonapriso)": { lat: 4.0213798, lon: 9.6989754 }, // restaurant
+        "méditerranée restaurant, douala (Bonamoussadi)": { lat: 4.089604, lon: 9.7404355 }, // restaurant
+        "restaurant yalla yalla (Bonapriso)": { lat: 4.0246125, lon: 9.6980774 }, // restaurant
         "white house restaurant akwa": { lat: 4.0540352, lon: 9.6985799 }, // restaurant
         "les tontons afro douala": { lat: 4.0323227, lon: 9.6873035 }, // restaurant
         "tchopetyamo, douala": { lat: 4.0910475, lon: 9.7412256 }, // restaurant
         "haira walet foods douala": { lat: 4.0398143, lon: 9.6933223 }, // restaurant
         "atmosphere": { lat: 4.0980237, lon: 9.7493632 }, // restaurant
-        "restaurant wouri 5 etoiles": { lat: 4.0510602, lon: 9.6984791 }, // restaurant
+        "restaurant wouri 5 etoiles (Akwa)": { lat: 4.0510602, lon: 9.6984791 }, // restaurant
         "restaurant \"l'assiette gourmande\"": { lat: 4.0494504, lon: 9.7390791 }, // restaurant
         "friends food bonamoussadi": { lat: 4.0928551, lon: 9.7411946 }, // restaurant
-        "le paquebot, douala": { lat: 4.0236982, lon: 9.6688217 }, // restaurant
         "lgm le glacier moderne akwa": { lat: 4.0534128, lon: 9.6979786 }, // restaurant
         "murano lounge, douala": { lat: 4.0521454, lon: 9.6959307 }, // restaurant
         "aux 2 rives": { lat: 4.0273432, lon: 9.6982747 }, // restaurant
         "pimenterie t&b douala": { lat: 4.0834531, lon: 9.7528131 }, // restaurant
-        "restaurant la chaumière": { lat: 4.0248022, lon: 9.7002936 }, // restaurant
         "café d'afrique": { lat: 4.016239, lon: 9.7055694 }, // restaurant
-        "african chop's restaurant": { lat: 4.080371, lon: 9.6691084 }, // restaurant
+        "african chop's restaurant (Bonaberi)": { lat: 4.080371, lon: 9.6691084 }, // restaurant
         "africa lounge, douala": { lat: 4.0221755, lon: 9.701681 }, // restaurant
-        "restaurant chez passy, douala": { lat: 4.0368139, lon: 9.6986596 }, // restaurant
+        "restaurant chez passy, douala (Bali)": { lat: 4.0368139, lon: 9.6986596 }, // restaurant
         "le douala": { lat: 4.0372179, lon: 9.7027946 }, // restaurant
-        "kamer burn cameroun - restaurant grillade traditionnelle": { lat: 4.0592822, lon: 9.7116847 }, // restaurant
+        "kamer burn cameroun - restaurant grillade traditionnelle (Deido)": { lat: 4.0592822, lon: 9.7116847 }, // restaurant
         "african food / grill by emy": { lat: 4.088853, lon: 9.7372423 }, // restaurant
-        "restaurant le bambou": { lat: 4.0252322, lon: 9.6954594 }, // restaurant
-        "chez koll restaurant": { lat: 4.0500899, lon: 9.6963583 }, // restaurant
+        "restaurant le bambou (Bonapriso)": { lat: 4.0252322, lon: 9.6954594 }, // restaurant
+        "chez koll restaurant (Akwa)": { lat: 4.0500899, lon: 9.6963583 }, // restaurant
         "restaurant mkm signature | cacao bar (la falaise bonapriso)": { lat: 4.0267554, lon: 9.7004342 }, // restaurant
         "cafe vienna douala": { lat: 4.094253, lon: 9.7365787 }, // restaurant
         "le discophage, douala": { lat: 4.02659, lon: 9.7029402 }, // restaurant
         "the spoon": { lat: 4.0884071, lon: 9.7380444 }, // restaurant
         "raphaëlo pizza yassa (douala)": { lat: 4.0170527, lon: 9.7968991 }, // restaurant
-        "carrefour tam-tam, douala": { lat: 4.0101815, lon: 9.732717 }, // carrefour
         "carrefour elf douala cameroun": { lat: 4.0118546, lon: 9.7322844 }, // carrefour
-        "carrefour rhone poulenc": { lat: 4.0846202, lon: 9.7553105 }, // carrefour
-        "carrefour oasis": { lat: 4.0972855, lon: 9.7636914 }, // carrefour
-        "carrefour bon blanc": { lat: 4.0231441, lon: 9.7647513 }, // carrefour
-        "carrefour km bonamoussadi": { lat: 4.0995619, lon: 9.7410432 }, // carrefour
-        "carrefour ccc": { lat: 4.0334918, lon: 9.7402474 }, // carrefour
-        "carrefour tendon": { lat: 4.067853, lon: 9.7234362 }, // carrefour
+        "carrefour rhone poulenc (Makepe)": { lat: 4.0846202, lon: 9.7553105 }, // carrefour
+        "carrefour oasis (Kotto)": { lat: 4.0972855, lon: 9.7636914 }, // carrefour
+        "carrefour tendon (Bepanda)": { lat: 4.067853, lon: 9.7234362 }, // carrefour
         "carrefour nyalla pariso": { lat: 4.0242997, lon: 9.7932373 }, // carrefour
-        "carrefour pamplemousse": { lat: 4.0307196, lon: 9.7301967 }, // carrefour
+        "carrefour pamplemousse (Nylon)": { lat: 4.0307196, lon: 9.7301967 }, // carrefour
         "carrefour équipements akwa douala cameroun": { lat: 4.0473678, lon: 9.6957766 }, // carrefour
         "carrefour ancien marché plantain": { lat: 4.031011, lon: 9.7155314 }, // carrefour
-        "carrefour nelson mandela": { lat: 4.0117489, lon: 9.7324227 }, // carrefour
         "carrefour agip": { lat: 4.0480136, lon: 9.7196921 }, // carrefour
-        "parc d'attractions carrefour market": { lat: 4.0959358, lon: 9.7361059 }, // carrefour
-        "carrefour deido plage": { lat: 4.0688958, lon: 9.7119335 }, // carrefour
-        "carrefour eto’o": { lat: 4.0336383, lon: 9.6978422 }, // carrefour
-        "carrefour douche municipale - douala cameroun": { lat: 4.0428944, lon: 9.7029427 }, // carrefour
-        "carrefour de la paix": { lat: 4.0179593, lon: 9.796956 }, // carrefour
-        "carrefour huitième, douala": { lat: 4.0285581, lon: 9.7354766 }, // carrefour
+        "parc d'attractions carrefour market (Bonamoussadi)": { lat: 4.0959358, lon: 9.7361059 }, // carrefour
+        "carrefour eto’o (Bali)": { lat: 4.0336383, lon: 9.6978422 }, // carrefour
+        "carrefour douche municipale - douala cameroun (Akwa)": { lat: 4.0428944, lon: 9.7029427 }, // carrefour
+        "carrefour de la paix (Yassa)": { lat: 4.0179593, lon: 9.796956 }, // carrefour
+        "carrefour huitième, douala (Madagascar)": { lat: 4.0285581, lon: 9.7354766 }, // carrefour
         "carrefour makepe bm": { lat: 4.080755, lon: 9.7550752 }, // carrefour
         "les délices de samichou": { lat: 4.0440125, lon: 9.6972969 }, // carrefour
-        "carrefour cité": { lat: 4.047805, lon: 9.7615172 }, // carrefour
+        "carrefour cité (Cité des Palmiers)": { lat: 4.047805, lon: 9.7615172 }, // carrefour
         "carrefour ambiance": { lat: 4.0624395, lon: 9.7298823 }, // carrefour
         "carrefour mützig, douala": { lat: 4.1046677, lon: 9.6184515 }, // carrefour
-        "carrefour thomas nkono": { lat: 4.0227161, lon: 9.7081872 }, // carrefour
+        "carrefour thomas nkono (Bonapriso)": { lat: 4.0227161, lon: 9.7081872 }, // carrefour
         "carrefour bonamoutongo": { lat: 4.0669174, lon: 9.8004951 }, // carrefour
-        "carrefour trois bordel": { lat: 4.0069809, lon: 9.7521589 }, // carrefour
-        "carrefour andem": { lat: 4.0871313, lon: 9.7653109 }, // carrefour
-        "carrefour armée de l'air": { lat: 4.0188125, lon: 9.7043992 }, // carrefour
-        "carrefour casmando bepanda": { lat: 4.0698402, lon: 9.7293414 }, // carrefour
+        "carrefour trois bordel (Ndogpassi)": { lat: 4.0069809, lon: 9.7521589 }, // carrefour
+        "carrefour armée de l'air (Bonapriso)": { lat: 4.0188125, lon: 9.7043992 }, // carrefour
         "carrefour akwa palace akwa": { lat: 4.0494099, lon: 9.6948012 }, // carrefour
         "carrefour cabaret jakotone, douala": { lat: 4.0226728, lon: 9.7092855 }, // carrefour
-        "carrefour bonakoumouang": { lat: 4.0532921, lon: 9.7046677 }, // carrefour
-        "carrefour arno": { lat: 4.0485324, lon: 9.6932329 }, // carrefour
-        "carrefour taby": { lat: 4.0786307, lon: 9.7727885 }, // carrefour
-        "carrefour malla": { lat: 4.0667758, lon: 9.7258941 }, // carrefour
+        "carrefour bonakoumouang (Akwa)": { lat: 4.0532921, lon: 9.7046677 }, // carrefour
+        "carrefour taby (Logpom)": { lat: 4.0786307, lon: 9.7727885 }, // carrefour
+        "carrefour malla (Bepanda)": { lat: 4.0667758, lon: 9.7258941 }, // carrefour
         "carrefour cité des palmiers": { lat: 4.0557083, lon: 9.7619043 }, // carrefour
         "carrefour tankoua": { lat: 4.0990811, lon: 9.7745335 }, // carrefour
         "carrefour bifaga": { lat: 4.0676862, lon: 9.7515018 }, // carrefour
         "carrefour bocom makepe-misoke, douala": { lat: 4.0648535, lon: 9.7424621 }, // carrefour
-        "carrefour espoir, oyack": { lat: 4.0229704, lon: 9.746935 }, // carrefour
         "carrefour bana, oyack": { lat: 4.0255062, lon: 9.7473572 }, // carrefour
         "carrefour du collège la conquète": { lat: 4.0689149, lon: 9.7567501 }, // carrefour
         "carrefour dika akwa": { lat: 4.048032, lon: 9.7003303 }, // carrefour
         "carrefour des immeubles de kotto": { lat: 4.0931447, lon: 9.7518682 }, // carrefour
-        "carrefour petit pays": { lat: 4.079233, lon: 9.7492514 }, // carrefour
+        "carrefour petit pays (Makepe)": { lat: 4.079233, lon: 9.7492514 }, // carrefour
         "carrefour 3 mort": { lat: 4.0320554, lon: 9.742104 }, // carrefour
-        "carrefour paris dancing - douala": { lat: 4.0510564, lon: 9.7678687 }, // carrefour
         "carrefour lycée de logpom, douala": { lat: 4.0815348, lon: 9.7659383 }, // carrefour
         "carrefour sahel": { lat: 3.9976201, lon: 9.7244252 }, // carrefour
-        "glotelho carrefour soudanaise": { lat: 4.0477401, lon: 9.6942922 }, // carrefour
+        "glotelho carrefour soudanaise (Akwa)": { lat: 4.0477401, lon: 9.6942922 }, // carrefour
         "carrefour mamie yossa": { lat: 4.0517614, lon: 9.7305168 }, // carrefour
-        "carrefour rail japoma": { lat: 4.0510564, lon: 9.7678687 }, // carrefour
         "carrefour pendaison": { lat: 4.055292, lon: 9.7369827 }, // carrefour
         "carrefour des immeubles": { lat: 4.0766231, lon: 9.7784285 }, // carrefour
         "carrefour mtn cameroun douala akwa": { lat: 4.0508554, lon: 9.6955261 }, // carrefour
         "carrefour zepol akwa": { lat: 4.0524606, lon: 9.6970908 }, // carrefour
-        "carrefour pasteur - ,douala 5": { lat: 4.0510564, lon: 9.7678687 }, // carrefour
-        "behind carrefour market": { lat: 4.0891848, lon: 9.7428407 }, // carrefour
-        "carrefour alphonse": { lat: 3.9977856, lon: 9.7645608 }, // carrefour
-        "carrefour castel hall": { lat: 4.0325029, lon: 9.6951272 }, // carrefour
+        "carrefour alphonse (Ndogpassi)": { lat: 3.9977856, lon: 9.7645608 }, // carrefour
+        "carrefour castel hall (Bonapriso)": { lat: 4.0325029, lon: 9.6951272 }, // carrefour
         "source de quartier": { lat: 4.0277708, lon: 9.7135138 }, // quartier
-        "douala-cameroun": { lat: 4.0335214, lon: 9.715676 }, // quartier
         "mairie de douala iv, bonaberi": { lat: 4.0701767, lon: 9.6844717 }, // quartier
-        "quartier": { lat: 4.0510564, lon: 9.7678687 }, // quartier
-        "mairie douala 1er": { lat: 4.0495815, lon: 9.6908963 }, // quartier
-        "mairie douala 5ième": { lat: 4.089185, lon: 9.7427775 }, // quartier
-        "douala cameroun": { lat: 4.0510564, lon: 9.7678687 }, // quartier
         "nyalla": { lat: 4.0308405, lon: 9.7755576 }, // quartier
-        "douala quartier song mahop": { lat: 4.051056, lon: 9.767869 }, // quartier
         "logbessou plateau": { lat: 4.0832608, lon: 9.7761318 }, // quartier
         "mairie de douala 3ème": { lat: 4.037097, lon: 9.7564205 }, // quartier
         "logbessou, quartier saint": { lat: 4.0775962, lon: 9.7816784 }, // quartier
@@ -5241,7 +5006,6 @@ var configDouala = {
         "maison douala quartier nyala - three-bedroom apartment": { lat: 4.0334801, lon: 9.7808199 }, // quartier
         "quartier témoins": { lat: 4.0567846, lon: 9.7547886 }, // quartier
         "ndogbati douala cameroun": { lat: 4.0484464, lon: 9.7214655 }, // quartier
-        "chefferie du quartier ndogpassi 3 centre 2": { lat: 4.0510564, lon: 9.7678687 }, // quartier
         "fin goudron banguè douala manegoulè": { lat: 4.1003825, lon: 9.7507524 }, // quartier
         "ngodi": { lat: 4.0454792, lon: 9.707941 }, // quartier
         "mosquée quartier song-mahop douala": { lat: 4.015855, lon: 9.7326995 }, // quartier
@@ -5252,15 +5016,13 @@ var configDouala = {
         "sénateur bassa": { lat: 4.0570696, lon: 9.7685999 }, // quartier
         "douala": { lat: 4.0621472, lon: 9.7537233 }, // quartier
         "entree quartier guess": { lat: 4.083175, lon: 9.7947032 }, // quartier
-        "cathédrale st pierre et paul de bonadibong": { lat: 4.0442432, lon: 9.6926353 }, // église
-        "paroisse catholique sainte monique de makepe": { lat: 4.0827679, lon: 9.7539067 }, // église
         "notre dame de l'annonciation": { lat: 4.0919057, lon: 9.7394674 }, // église
         "paroisse catholique saint-esprit de bepanda omnisport": { lat: 4.0513353, lon: 9.7186414 }, // église
         "st françois d'assise de kotto": { lat: 4.0963941, lon: 9.7527956 }, // église
         "sion douala": { lat: 4.0576494, lon: 9.7474766 }, // église
         "paroisse universitaire saint thomas d'aquin": { lat: 4.0553815, lon: 9.7375913 }, // église
         "paroisse catholique saint dominique savio de bonapriso": { lat: 4.0257463, lon: 9.6957744 }, // église
-        "paroisse catholique saint jean de deïdo": { lat: 4.0669274, lon: 9.7135331 }, // église
+        "paroisse catholique saint jean de deïdo (Deido)": { lat: 4.0669274, lon: 9.7135331 }, // église
         "cmci douala": { lat: 4.0439582, lon: 9.7356752 }, // église
         "église presbytérienne du cameroun, beedi douala": { lat: 4.0588696, lon: 9.7673834 }, // église
         "vraie église de dieu du cameroun pk12": { lat: 4.067938, lon: 9.7885568 }, // église
@@ -5270,59 +5032,55 @@ var configDouala = {
         "paroisse catholique saint michel archange de nyalla": { lat: 4.0331331, lon: 9.7711651 }, // église
         "paroisse st charles lwanga": { lat: 4.0660249, lon: 9.7313221 }, // église
         "assemblées de dieu cameroun douala 1": { lat: 4.0339504, lon: 9.7069746 }, // église
-        "église universelle, douala": { lat: 4.0255413, lon: 9.7059584 }, // église
-        "eglise la compassion douala": { lat: 4.0265714, lon: 9.7030859 }, // église
+        "église universelle, douala (Bonapriso)": { lat: 4.0255413, lon: 9.7059584 }, // église
+        "eglise la compassion douala (Bonapriso)": { lat: 4.0265714, lon: 9.7030859 }, // église
         "paroisse catholique saint marc de la cité des palmiers": { lat: 4.053871, lon: 9.7615262 }, // église
         "epco douala béthanie": { lat: 4.0285304, lon: 9.785406 }, // église
         "eglise vases d'honneur assemblée verts pâturages": { lat: 4.0538169, lon: 9.7379564 }, // église
-        "paroisse catholique saint sacrement ndog bong": { lat: 4.0586233, lon: 9.7466499 }, // église
+        "paroisse catholique saint sacrement ndog bong (Ndogbong)": { lat: 4.0586233, lon: 9.7466499 }, // église
         "paroisse marie reine des apôtres de ndogpassi ii": { lat: 4.0088314, lon: 9.7544482 }, // église
         "mission catholique de congo": { lat: 4.0413214, lon: 9.7060212 }, // église
         "chappelle e.p.c.o": { lat: 4.0928325, lon: 9.7440459 }, // église
         "paroisse st guido maria conforti": { lat: 3.9937159, lon: 9.7753486 }, // église
         "faith bible church, douala": { lat: 4.0999274, lon: 9.6241116 }, // église
-        "eec paroisse du centenaire": { lat: 4.0507651, lon: 9.6920614 }, // église
+        "eec paroisse du centenaire (Akwa)": { lat: 4.0507651, lon: 9.6920614 }, // église
         "assemblées de dieu la borne douala": { lat: 4.0990786, lon: 9.7484029 }, // église
         "trinity baptist church mboppi douala": { lat: 4.0414389, lon: 9.7159689 }, // église
-        "notre dame des 7 douleurs": { lat: 4.0316661, lon: 9.7177442 }, // église
         "icc église de bassa": { lat: 4.0680066, lon: 9.7900225 }, // église
-        "eec paroisse du cinquantenaire": { lat: 4.0841507, lon: 9.7552921 }, // église
+        "eec paroisse du cinquantenaire (Makepe)": { lat: 4.0841507, lon: 9.7552921 }, // église
         "église catholique de bilongué": { lat: 4.015673, lon: 9.7431848 }, // église
         "eglise epc sion": { lat: 4.0510229, lon: 9.7331163 }, // église
         "paroisse catholique epiphanie de pk21": { lat: 4.1202801, lon: 9.8271317 }, // église
         "icc douala - église de yassa": { lat: 4.0183901, lon: 9.7957277 }, // église
-        "église catholique saint nicolas": { lat: 4.0187319, lon: 9.7603263 }, // église
+        "église catholique saint nicolas (Ndogpassi)": { lat: 4.0187319, lon: 9.7603263 }, // église
         "paroisse saint louis de bonaberi": { lat: 4.0747528, lon: 9.6730641 }, // église
         "mount moriah baptist church douala": { lat: 4.0593541, lon: 9.7293655 }, // église
         "assemblée compassion globale": { lat: 4.0536221, lon: 9.7056851 }, // église
-        "église mintere douala": { lat: 4.0140256, lon: 9.7585664 }, // église
+        "église mintere douala (Ndogpassi)": { lat: 4.0140256, lon: 9.7585664 }, // église
         "paroisse douala el shalom": { lat: 4.0993246, lon: 9.7529344 }, // église
         "paroisse catholique saint justin de yassa": { lat: 4.014779, lon: 9.8174747 }, // église
-        "eglise évangélique du cameroun eec de njo-njo": { lat: 4.0283558, lon: 9.6980154 }, // église
-        "paroisse saint françois xavier d'oyack": { lat: 4.0248463, lon: 9.7415099 }, // église
+        "eglise évangélique du cameroun eec de njo-njo (Bonapriso)": { lat: 4.0283558, lon: 9.6980154 }, // église
         "paroisse st paul de nylon": { lat: 4.0397713, lon: 9.7262672 }, // église
         "église de beedi": { lat: 4.060952, lon: 9.7646108 }, // église
         "église presbytèrienne camerounaise-paroisse douala el shalom": { lat: 4.1035866, lon: 9.7541092 }, // église
-        "la vraie eglise de dieu - ,douala 5": { lat: 4.0510564, lon: 9.7678687 }, // église
-        "l’église de jésus-christ des saints des derniers jours": { lat: 4.030963, lon: 9.7009835 }, // église
+        "l’église de jésus-christ des saints des derniers jours (Bonapriso)": { lat: 4.030963, lon: 9.7009835 }, // église
         "paroisse catholique saint ignace d'antioche de youpwe": { lat: 4.0148375, lon: 9.6982969 }, // église
         "christlife assembly church": { lat: 4.0895872, lon: 9.6636849 }, // église
         "sainte église du christ (bonamoussadi)": { lat: 4.0987497, lon: 9.7388335 }, // église
         "csc-church (christ sentinel community)": { lat: 4.0685487, lon: 9.7815461 }, // église
-        "église évangélique du cameroun - paroisse de bonaku 2": { lat: 4.0427837, lon: 9.708354 }, // église
-        "eec cite des palmiers,douala": { lat: 4.0523674, lon: 9.7636863 }, // église
+        "église évangélique du cameroun - paroisse de bonaku 2 (Akwa)": { lat: 4.0427837, lon: 9.708354 }, // église
         "ueec bonamoussadi(union des églises évangéliques au cameroun église locale de bonamousadi)": { lat: 4.1023453, lon: 9.7643181 }, // église
         "mission du plein evangile douala bonapriso": { lat: 4.0192689, lon: 9.7018507 }, // église
         "vraie église de dieu du cameroun assemblée de ccc": { lat: 4.0380374, lon: 9.7422568 }, // église
         "apostolic church deido - bonantonè": { lat: 4.0596159, lon: 9.7068071 }, // église
         "community hope international chapel (chic) douala": { lat: 4.0608514, lon: 9.7306136 }, // église
         "saint luc": { lat: 4.029456, lon: 9.7100952 }, // église
-        "église du héraut": { lat: 4.0618587, lon: 9.7218356 }, // église
+        "église du héraut (Bepanda)": { lat: 4.0618587, lon: 9.7218356 }, // église
         "paroisse epc douala jean-calvin de yassa": { lat: 3.9945908, lon: 9.8298076 }, // église
         "eec paroisse new-bell aviation": { lat: 4.0276982, lon: 9.7150737 }, // église
         "église évangélique du cameroun, paroisse de logbaba": { lat: 4.0325771, lon: 9.759655 }, // église
         "eglise catholique pk8": { lat: 4.0474801, lon: 9.7575002 }, // église
-        "église jesus city mission": { lat: 4.0531727, lon: 9.7624255 }, // église
+        "église jesus city mission (Cité des Palmiers)": { lat: 4.0531727, lon: 9.7624255 }, // église
         "paroisse catholique st thomas apôtre pk 10": { lat: 4.0494675, lon: 9.7790813 }, // paroisse
         "paroisse saint gabriel archange de bonamikano, bonaberi": { lat: 4.0894688, lon: 9.6769627 }, // paroisse
         "paroisse catholique sainte famille de ndogpassi iii": { lat: 4.0070858, lon: 9.770018 }, // paroisse
@@ -5334,11 +5092,9 @@ var configDouala = {
         "paroisse catholique st benoît de dallas pk15": { lat: 4.0905094, lon: 9.79129 }, // paroisse
         "paroisse catholique holy trinity de new bell": { lat: 4.0374285, lon: 9.7020683 }, // paroisse
         "paroisse catholique saint basile le grand de bassong logpom": { lat: 4.0718836, lon: 9.7793958 }, // paroisse
-        "paroisse catholique saint simon le zélote , kondi pk8": { lat: 4.0473147, lon: 9.7576534 }, // paroisse
         "paroisse catholique saint jacques de logbaba": { lat: 4.0295925, lon: 9.7621971 }, // paroisse
         "paroisse catholique saint hippolyte de la cité chirac/sad": { lat: 4.0079517, lon: 9.7857143 }, // paroisse
         "paroisse catholique toussaint de soboum": { lat: 4.0194417, lon: 9.73316 }, // paroisse
-        "paroisse notre dame du mont carmel": { lat: 4.0531334, lon: 9.6995773 }, // paroisse
         "paroisse catholique sainte thérèse de l'enfant jésus de mbengue city": { lat: 4.0617881, lon: 9.7761493 }, // paroisse
         "paroisse st jude apotre": { lat: 3.9816658, lon: 9.7848204 }, // paroisse
         "paroisse catholique saint victor 1er de sodikombo": { lat: 4.0709525, lon: 9.7892572 }, // paroisse
@@ -5350,21 +5106,19 @@ var configDouala = {
         "paroisse catholique saint mathieu de ndog-mbe": { lat: 4.0390984, lon: 9.7552911 }, // paroisse
         "paroisse catholique saint athanase de pk17-pk18": { lat: 4.0920129, lon: 9.8069491 }, // paroisse
         "paroisse eucharistique": { lat: 4.1054094, lon: 9.7391577 }, // paroisse
-        "paroisse catholique saint mathias de petits wouri bonamoussongo": { lat: 4.0760042, lon: 9.7335396 }, // paroisse
+        "paroisse catholique saint mathias de petits wouri bonamoussongo (Bepanda)": { lat: 4.0760042, lon: 9.7335396 }, // paroisse
         "paroisse eec de grand moulin": { lat: 4.0665467, lon: 9.7195015 }, // paroisse
         "paroisse mariavites sainte marie de la dibamba": { lat: 3.9951833, lon: 9.8333167 }, // paroisse
-        "paroisse saint sacrement": { lat: 4.0510564, lon: 9.7678687 }, // paroisse
         "paroisse catholique jesus le bon pasteur boko": { lat: 3.9922465, lon: 9.7653596 }, // paroisse
         "paroisse catholique saint paul vi de bonamoutongo": { lat: 4.0644248, lon: 9.7995033 }, // paroisse
         "paroisse notre-dame de lourdes de japoma": { lat: 4.0309845, lon: 9.7949154 }, // paroisse
-        "paroisse catholique christ sauveur de bangué": { lat: 4.1048113, lon: 9.759517 }, // paroisse
+        "paroisse catholique christ sauveur de bangué (Kotto)": { lat: 4.1048113, lon: 9.759517 }, // paroisse
         "paroisse catholique sacré cœur de ndogpassi ii": { lat: 4.0182623, lon: 9.7603564 }, // paroisse
         "paroisse catholique saint bernard de nyalla nkembe": { lat: 4.0246768, lon: 9.7824947 }, // paroisse
         "paroisse sainte irenée de mbanga-bongo": { lat: 3.9792764, lon: 9.7572514 }, // paroisse
         "paroisse catholique pentecôte de new town aéroport": { lat: 4.0128931, lon: 9.7281226 }, // paroisse
         "paroisse saint cyprien maetur ngodi bakoko": { lat: 4.0033567, lon: 9.7867807 }, // paroisse
-        "entrée enset (paroisse st sacrement)": { lat: 4.0585952, lon: 9.746302 }, // paroisse
-        "entrée paroisse catholique": { lat: 4.0510564, lon: 9.7678687 }, // paroisse
+        "entrée enset (paroisse st sacrement) (Ndogbong)": { lat: 4.0585952, lon: 9.746302 }, // paroisse
         "paroisse catholique saint thadée de bobongo": { lat: 3.9886792, lon: 9.7372536 }, // paroisse
         "paroisse catholique sainte-anne de nkongmondo 7": { lat: 4.0340282, lon: 9.7016904 }, // paroisse
         "salle paroissiale centenaire a - f": { lat: 4.0484269, lon: 9.6917944 }, // paroisse
@@ -5373,39 +5127,33 @@ var configDouala = {
         "eglise catholique, poste de beedi s/c paroisse st vianney de beedi": { lat: 4.0630236, lon: 9.7724937 }, // paroisse
         "paroisse eec 150naire de nylon": { lat: 4.0297162, lon: 9.7288455 }, // paroisse
         "paroisse sainte marthe de lendi": { lat: 4.1165475, lon: 9.7765835 }, // paroisse
-        "paroisse engoutouk akamba catherine chapelle douala": { lat: 4.0434658, lon: 9.7424253 }, // paroisse
         "paroisse catholique saint corneille de nkolbong": { lat: 4.0169024, lon: 9.8005243 }, // paroisse
         "mosquée ccc douala": { lat: 4.0362473, lon: 9.7407049 }, // mosquée
         "mosquée de douala": { lat: 4.0463245, lon: 9.7639348 }, // mosquée
         "mosquée de bonamoussadi": { lat: 4.0971315, lon: 9.746855 }, // mosquée
-        "mosquée centrale de new bell": { lat: 4.0239746, lon: 9.7149071 }, // mosquée
         "mosquée face grand mall douala cameroun": { lat: 4.0223102, lon: 9.721043 }, // mosquée
         "mosquée al rawdah": { lat: 4.0320319, lon: 9.7347375 }, // mosquée
-        "mosquée": { lat: 4.0772836, lon: 9.7610173 }, // mosquée
-        "mosquée al rahma": { lat: 4.0389426, lon: 9.7009807 }, // mosquée
+        "Mosquée (Logpom – secteur Montana City)": { lat: 4.0772836, lon: 9.7610173 }, // mosquée
+        "mosquée al rahma (Bali)": { lat: 4.0389426, lon: 9.7009807 }, // mosquée
         "mosquée al-ikhlas denver bonamoussadi": { lat: 4.0961739, lon: 9.733007 }, // mosquée
         "mosquée senegalaise": { lat: 4.0391011, lon: 9.7030081 }, // mosquée
-        "mosquée de marché dakar centrale": { lat: 4.0283601, lon: 9.7337345 }, // mosquée
+        "mosquée de marché dakar centrale (Madagascar)": { lat: 4.0283601, lon: 9.7337345 }, // mosquée
         "mosquée de la cité des palmiers": { lat: 4.0557515, lon: 9.7618464 }, // mosquée
         "mosquée bamoun": { lat: 4.0286754, lon: 9.7121665 }, // mosquée
         "mosquée al-aqça ngodi-bakoko": { lat: 3.9855673, lon: 9.7914017 }, // mosquée
-        "mosquée al-houda": { lat: 4.0371878, lon: 9.6998981 }, // mosquée
+        "mosquée al-houda (Bali)": { lat: 4.0371878, lon: 9.6998981 }, // mosquée
         "bonaloka grande mosquée": { lat: 4.0244306, lon: 9.7251658 }, // mosquée
         "mosquée bilal cameroun ( masdjid )": { lat: 4.0127853, lon: 9.7229235 }, // mosquée
-        "université de douala": { lat: 4.0558562, lon: 9.7342639 }, // université
         "université de douala, campus 1": { lat: 4.055632, lon: 9.7433385 }, // université
         "institut universitaire de technologies de douala": { lat: 4.0348089, lon: 9.7472666 }, // institut supérieur
         "iug-ista (institut supérieure des technologies avancées)": { lat: 4.04226, lon: 9.7531439 }, // institut supérieur
         "institut universitaire de la côte - iuc": { lat: 4.0830962, lon: 9.7803254 }, // institut supérieur
         "isma-institut superieur de management": { lat: 4.0937785, lon: 9.7359692 }, // institut supérieur
-        "institut universitaire et stratégique de l'estuaire (iues / insam)": { lat: 4.045485, lon: 9.73499 }, // institut supérieur
         "institut supérieur dale kietzman": { lat: 4.0150004, lon: 9.8150996 }, // institut supérieur
         "institut supérieur yimga à ange raphaël": { lat: 4.0526231, lon: 9.7344542 }, // institut supérieur
         "institut supérieur de l'espoir (inses)": { lat: 4.0947121, lon: 9.6645577 }, // institut supérieur
         "institut supérieur dualla manga bell": { lat: 4.0129569, lon: 9.6953705 }, // institut supérieur
         "institut supérieur sa'a djamen": { lat: 3.9888543, lon: 9.7897824 }, // institut supérieur
-        "institut universitaire des leaders ex isem-ibcg": { lat: 4.0687933, lon: 9.703895 }, // institut supérieur
-        "institut universitaire de la côte (iuc), campus akwa-douala": { lat: 4.0590429, lon: 9.7029178 }, // institut supérieur
         "institut supérieur des métier de gestion, d'informatique et de santé": { lat: 4.0988643, lon: 9.6518036 }, // institut supérieur
         "institut universitaire du golfe de guinée(iug)": { lat: 4.0419242, lon: 9.7542796 }, // institut supérieur
         "iuget (istti), douala": { lat: 4.0845196, lon: 9.7344731 }, // institut supérieur
@@ -5424,23 +5172,17 @@ var configDouala = {
         "isicom, douala": { lat: 4.0998327, lon: 9.7713375 }, // institut supérieur
         "institut sig?en": { lat: 4.0855333, lon: 9.7449251 }, // institut supérieur
         "institut ucac-icam, campus de douala": { lat: 3.9698931, lon: 9.7918787 }, // institut supérieur
-        "ecole supérieure techniques la salle, douala": { lat: 4.0531334, lon: 9.6995773 }, // institut supérieur
         "institut universitaire des grandes ecoles des tropiques, bonaberi": { lat: 4.0955816, lon: 9.649733 }, // institut supérieur
-        "islape (l’institut supérieur la perle)": { lat: 3.970778, lon: 9.813235 }, // institut supérieur
         "isp-necta academy - formation professionnel et formation supérieur à ndokoti, douala": { lat: 4.0453663, lon: 9.7371127 }, // institut supérieur
         "iug-esg, douala": { lat: 4.0444913, lon: 9.7485369 }, // institut supérieur
         "isp piderc": { lat: 4.0517975, lon: 9.7001327 }, // institut supérieur
         "institut superieure de commerce et administration des collectivites iscac, douala": { lat: 4.0916667, lon: 9.7623386 }, // institut supérieur
-        "institut supérieur d'etudes commerciales et de management appliqué - isecma cameroun": { lat: 4.0510564, lon: 9.7678687 }, // institut supérieur
         "isttam": { lat: 4.0496926, lon: 9.7458654 }, // institut supérieur
         "isgte, institut supérieur du génie thermique et energétique": { lat: 4.0622104, lon: 9.7483912 }, // institut supérieur
         "isetag": { lat: 3.9981234, lon: 9.7992106 }, // institut supérieur
         "stem university institute douala": { lat: 4.1023666, lon: 9.629133 }, // institut supérieur
         "institut supérieur polytechnique wisdom": { lat: 3.9971954, lon: 9.7993818 }, // institut supérieur
         "école nationale supérieure polytechnique de douala": { lat: 4.0907178, lon: 9.8038599 }, // institut supérieur
-        "institut supérieur d'informatique et de gestion": { lat: 4.0510564, lon: 9.7678687 }, // institut supérieur
-        "institut supérieur nova sup": { lat: 4.0510564, lon: 9.7678687 }, // institut supérieur
-        "esiac (école supérieure d'ingénieurs et de management d'afrique centrale)": { lat: 4.0447843, lon: 9.7537641 }, // institut supérieur
         "stalwart university institute": { lat: 4.0851397, lon: 9.7366029 }, // institut supérieur
         "campus c esg, douala": { lat: 4.0394149, lon: 9.753054 }, // institut supérieur
         "institut universitaire isbipo": { lat: 4.1080905, lon: 9.6394206 }, // institut supérieur
@@ -5452,7 +5194,6 @@ var configDouala = {
         "ecole supérieure de commerce et de management pigier cameroun": { lat: 4.0571471, lon: 9.7097163 }, // institut supérieur
         "siantou campus de coron": { lat: 4.0222039, lon: 9.726881 }, // institut supérieur
         "cplan": { lat: 4.0818125, lon: 9.7293125 }, // institut supérieur
-        "paness-iht (institut des hautes technologies et de management)": { lat: 4.0681364, lon: 9.7107273 }, // institut supérieur
         "institut interculturel italien de douala": { lat: 4.0139755, lon: 9.8213376 }, // institut supérieur
         "iura - institut universitaire de la renaissance africaine campus de bonabéri-douala": { lat: 4.0794613, lon: 9.6701952 }, // institut supérieur
         "enset douala": { lat: 4.0567046, lon: 9.7438228 }, // institut supérieur
@@ -5463,18 +5204,12 @@ var configDouala = {
         "groupe universitaire deutou": { lat: 4.0767687, lon: 9.7532346 }, // institut supérieur
         "institut jardin d'afrique": { lat: 4.0563138, lon: 9.7659401 }, // institut supérieur
         "isfa": { lat: 4.0400917, lon: 9.6892822 }, // institut supérieur
-        "faculté de génie industriel, douala": { lat: 4.0907519, lon: 9.8041707 }, // institut supérieur
         "groupe universitaire bilingue isg-issad": { lat: 4.0608721, lon: 9.7135804 }, // institut supérieur
         "jfn hightech university institute": { lat: 4.0757148, lon: 9.7361222 }, // institut supérieur
         "isa-iug douala": { lat: 4.0424118, lon: 9.7530459 }, // institut supérieur
         "douala institute of technology": { lat: 4.0850387, lon: 9.7570625 }, // institut supérieur
         "st louis university douala": { lat: 4.1051609, lon: 9.6152645 }, // institut supérieur
-        "pigier cameroun": { lat: 4.0574505, lon: 9.7098179 }, // institut supérieur
-        "stade de japoma": { lat: 4.0052828, lon: 9.8251599 }, // stade
         "stade de football de japoma": { lat: 4.0064019, lon: 9.8227493 }, // stade
-        "stade de la réunification": { lat: 4.0559743, lon: 9.7188481 }, // stade
-        "stade camtel de bepanda, douala": { lat: 4.0620841, lon: 9.7248611 }, // stade
-        "stade mbappé leppé": { lat: 4.0443856, lon: 9.6939701 }, // stade
         "stade de bepanda": { lat: 4.0710174, lon: 9.7225249 }, // stade
         "stade annexe bepanda": { lat: 4.0541993, lon: 9.7200261 }, // stade
         "stade njoh": { lat: 4.0872771, lon: 9.7776646 }, // stade
@@ -5486,20 +5221,16 @@ var configDouala = {
         "stade caïman": { lat: 4.0543927, lon: 9.7674723 }, // stade
         "stade leo": { lat: 4.0410163, lon: 9.7615927 }, // stade
         "stade de foot makepe missoke": { lat: 4.062379, lon: 9.7395264 }, // stade
-        "stade municipal de ngodi": { lat: 4.0462585, lon: 9.7051053 }, // stade
         "stade marion": { lat: 4.0503718, lon: 9.728405 }, // stade
         "terkocam": { lat: 4.0451526, lon: 9.7583872 }, // stade
         "stade song'a bonewonda": { lat: 4.077228, lon: 9.718519 }, // stade
         "stade manioc": { lat: 4.0142148, lon: 9.7657024 }, // stade
         "stade de lendi": { lat: 4.119308, lon: 9.7824313 }, // stade
-        "stade biao": { lat: 4.0523674, lon: 9.7636863 }, // stade
         "kimalé multisports": { lat: 4.0221652, lon: 9.6893401 }, // stade
-        "bepanda omnisport": { lat: 4.0541289, lon: 9.7240899 }, // stade
         "stade york pk9": { lat: 4.0460006, lon: 9.7647864 }, // stade
         "stade de ngoma": { lat: 4.1071735, lon: 9.8139282 }, // stade
         "stade fabien de bonanjo": { lat: 4.0333948, lon: 9.6860804 }, // stade
         "stade municipal de bilongue": { lat: 4.0149339, lon: 9.7381892 }, // stade
-        "stade marion & piscine, cité-sic": { lat: 4.0792993, lon: 9.7260542 }, // stade
         "stade les merveilles de logbessou": { lat: 4.0785792, lon: 9.7876603 }, // stade
         "santa maria stadium": { lat: 4.0923459, lon: 9.7774818 }, // stade
         "stade vallée de la paix": { lat: 3.9755521, lon: 9.7529616 }, // stade
@@ -5511,10 +5242,8 @@ var configDouala = {
         "stade omnisports de la réunification": { lat: 4.0563778, lon: 9.7187387 }, // stade
         "stade de la révolution sam dibola de pindo": { lat: 4.062275, lon: 9.7836457 }, // stade
         "stade shine city - 2v2b": { lat: 3.9847549, lon: 9.8201915 }, // stade
-        "stade camerail": { lat: 4.0427318, lon: 9.7267906 }, // stade
         "stade pierre borneau pk14": { lat: 4.0790545, lon: 9.7956195 }, // stade
         "stade asecna": { lat: 4.0266293, lon: 9.7229644 }, // stade
-        "stade du combat ⚽ 🏟️": { lat: 4.0510564, lon: 9.7678687 }, // stade
         "stade mpandjo": { lat: 4.0987375, lon: 9.6721918 }, // stade
         "stade mauryvanas": { lat: 4.0930751, lon: 9.7627784 }, // stade
         "artisanat national stadium": { lat: 4.0451972, lon: 9.6920951 }, // stade
@@ -5527,16 +5256,13 @@ var configDouala = {
         "stade fandena, pk 12": { lat: 4.0609166, lon: 9.782249 }, // stade
         "cepec": { lat: 4.0002024, lon: 9.8249903 }, // stade
         "stade camps des officiers pk12": { lat: 4.0581875, lon: 9.7864531 }, // stade
-        "stade de nyalla kambo 2": { lat: 4.0510564, lon: 9.7678687 }, // stade
         "gymnase de l'école américaine": { lat: 4.0225989, lon: 9.7035577 }, // stade
         "orange makepe football stadium": { lat: 4.0759757, lon: 9.7497346 }, // stade
         "stade la pépinière": { lat: 4.0414616, lon: 9.7508205 }, // stade
         "stade de football carol": { lat: 4.061423, lon: 9.790342 }, // stade
-        "stadium hotel": { lat: 4.0510564, lon: 9.7678687 }, // stade
         "entrée stade asecna de bonanloka": { lat: 4.022632, lon: 9.7244732 }, // stade
         "stade premier danger": { lat: 4.0114358, lon: 9.7555844 }, // stade
         "fin parking du stade japoma ( entrée colonelle)": { lat: 4.0062207, lon: 9.8315644 }, // stade
-        "stade maracana de log baba": { lat: 4.0372652, lon: 9.7608333 }, // stade
         "stade annexe": { lat: 4.0549366, lon: 9.7206546 }, // stade
         "stade 3 poteaux": { lat: 4.0320982, lon: 9.7309772 }, // stade
         "stade non glacé belle air": { lat: 4.0517115, lon: 9.8003643 }, // stade
@@ -5559,7 +5285,6 @@ var configDouala = {
         "eneo sports club": { lat: 4.0466699, lon: 9.7381439 }, // complexe sportif
         "complexe académique francis nganou": { lat: 4.0905375, lon: 9.7291094 }, // complexe sportif
         "pp sports": { lat: 4.0506569, lon: 9.7019793 }, // complexe sportif
-        "complexe sportif eneo bassa": { lat: 4.0388928, lon: 9.7316282 }, // complexe sportif
         "centre sportif ac-vedes": { lat: 4.0692365, lon: 9.7796544 }, // complexe sportif
         "gram sporting club": { lat: 4.0451807, lon: 9.6886296 }, // complexe sportif
         "mb academy bépanda douala": { lat: 4.0528458, lon: 9.7204106 }, // complexe sportif
@@ -5568,7 +5293,6 @@ var configDouala = {
         "salle de sport": { lat: 4.0911715, lon: 9.7738101 }, // complexe sportif
         "jojo sport center": { lat: 4.0772714, lon: 9.7486338 }, // complexe sportif
         "club pad": { lat: 4.028641, lon: 9.687452 }, // complexe sportif
-        "amicale des entraineurs de football du cameroun section littoral douala": { lat: 4.0510564, lon: 9.7678687 }, // complexe sportif
         "salle de sport le bonheur pk13": { lat: 4.0340938, lon: 9.8069623 }, // complexe sportif
         "chrono futsal bonaberi": { lat: 4.0809418, lon: 9.6688722 }, // complexe sportif
         "parcours vita": { lat: 4.0807852, lon: 9.742526 }, // complexe sportif
@@ -5583,25 +5307,19 @@ var configDouala = {
         "stade bahel pk21": { lat: 4.1198333, lon: 9.8313867 }, // complexe sportif
         "poolfeller billiard arena": { lat: 4.0761131, lon: 9.7638795 }, // complexe sportif
         "douala sport health center": { lat: 4.0840359, lon: 9.7424548 }, // complexe sportif
-        "stade sonel": { lat: 4.0102428, lon: 9.7681204 }, // complexe sportif
         "prestige sportive": { lat: 4.0682637, lon: 9.710359 }, // complexe sportif
         "complexe nzeuli basket": { lat: 4.1020333, lon: 9.755109 }, // complexe sportif
-        "gims": { lat: 4.0945282, lon: 9.7699599 }, // complexe sportif
         "modeste marboua": { lat: 4.0272488, lon: 9.7056794 }, // complexe sportif
         "african football academy": { lat: 4.0846475, lon: 9.7238952 }, // complexe sportif
-        "hôtel sportif": { lat: 4.0214436, lon: 9.7023034 }, // complexe sportif
+        "hôtel sportif (Bonapriso)": { lat: 4.0214436, lon: 9.7023034 }, // complexe sportif
         "opiom lounge bonamoussadi": { lat: 4.0922374, lon: 9.7414291 }, // complexe sportif
-        "complexe barclay": { lat: 4.055048, lon: 9.7488366 }, // complexe sportif
+        "complexe barclay (Ndogbong)": { lat: 4.055048, lon: 9.7488366 }, // complexe sportif
         "n & n gym cameroon": { lat: 4.0293072, lon: 9.7725087 }, // complexe sportif
-        "boni sport": { lat: 4.0277868, lon: 9.7026172 }, // complexe sportif
         "city sport akwa": { lat: 4.0466061, lon: 9.6971205 }, // complexe sportif
         "complexe moderne le w.a.b": { lat: 4.0866915, lon: 9.734806 }, // complexe sportif
         "botown lounge": { lat: 4.0402607, lon: 9.6956222 }, // complexe sportif
         "royal dance sport academy - école de danse fitness gym": { lat: 4.0547863, lon: 9.7323478 }, // complexe sportif
         "afrik sport 237": { lat: 4.063232, lon: 9.7255424 }, // complexe sportif
-        "bushido fighters management": { lat: 4.0510564, lon: 9.7678687 }, // complexe sportif
-        "cinéma l'eden": { lat: 4.0544971, lon: 9.7149422 }, // cinéma
-        "canalolympia bessengué": { lat: 4.055242, lon: 9.7117693 }, // cinéma
         "sylver screen cinéma": { lat: 4.0235063, lon: 9.7198561 }, // cinéma
         "l'oeil du cinema": { lat: 4.0691876, lon: 9.7341457 }, // cinéma
         "ancien cinéma l'étoile": { lat: 4.0419188, lon: 9.7031379 }, // cinéma
@@ -5613,21 +5331,13 @@ var configDouala = {
         "vos films et séries": { lat: 4.0564154, lon: 9.731135 }, // cinéma
         "le scénariste": { lat: 4.0652495, lon: 9.7341533 }, // cinéma
         "tetch media": { lat: 4.0675092, lon: 9.7245634 }, // cinéma
-        "bonapriso ancien cinéma le palmier": { lat: 4.0247797, lon: 9.7002788 }, // cinéma
         "3d animation camer": { lat: 4.0635616, lon: 9.7602322 }, // cinéma
-        "ckré cinéma": { lat: 4.0891849, lon: 9.7428407 }, // cinéma
         "cfpc dls": { lat: 4.0274366, lon: 9.7135736 }, // cinéma
-        "cinéma eden": { lat: 4.0511, lon: 9.7679 }, // cinéma
-        "ancien cinéma le rex - ,douala 1": { lat: 4.0510564, lon: 9.7678687 }, // cinéma
-        "a.s.p": { lat: 4.0434658, lon: 9.7424253 }, // cinéma
         "l'olympia lounge": { lat: 4.0901151, lon: 9.7362254 }, // cinéma
         "game room entertaiment": { lat: 4.0937587, lon: 9.7545334 }, // cinéma
-        "littlemovie": { lat: 4.0510564, lon: 9.7678687 }, // cinéma
         "movie hall": { lat: 4.0494046, lon: 9.7008665 }, // cinéma
         "rivière de ancien cinéma foato au wouri": { lat: 4.0838594, lon: 9.6732581 }, // cinéma
         "club des figurants": { lat: 4.0305501, lon: 9.7072559 }, // cinéma
-        "entre modernite et traditon": { lat: 4.0510564, lon: 9.7678687 }, // cinéma
-        "point central": { lat: 4.0247797, lon: 9.7002788 }, // cinéma
         "m plus": { lat: 4.0529373, lon: 9.7618503 }, // cinéma
         "cinéma à l'air libre": { lat: 4.0780618, lon: 9.7485905 }, // cinéma
         "skyscreen": { lat: 4.0352476, lon: 9.6949195 }, // cinéma
@@ -5635,82 +5345,63 @@ var configDouala = {
         "ibimo studios": { lat: 4.0799466, lon: 9.7265714 }, // cinéma
         "tbt": { lat: 4.0749556, lon: 9.6732759 }, // cinéma
         "salvador nyemen": { lat: 4.0472875, lon: 9.7492031 }, // cinéma
-        "bessengue": { lat: 4.0473278, lon: 9.711424 }, // cinéma
         "nabla academy": { lat: 4.0247194, lon: 9.7354148 }, // cinéma
         "racine corporate": { lat: 4.0892171, lon: 9.7428848 }, // cinéma
         "dylan nails arts": { lat: 4.018857, lon: 9.7039228 }, // cinéma
-        "cyscomedie club": { lat: 4.0510564, lon: 9.7678687 }, // cinéma
         "studionotaboo": { lat: 4.0551946, lon: 9.7012319 }, // cinéma
-        "impal media prod": { lat: 4.0510564, lon: 9.7678687 }, // cinéma
         "troupe théâtrale": { lat: 4.070146, lon: 9.7262622 }, // cinéma
-        "figures actions": { lat: 4.0531334, lon: 9.6995773 }, // cinéma
         "obin production": { lat: 4.0917444, lon: 9.6581632 }, // cinéma
-        "fefisco": { lat: 4.0510564, lon: 9.7678687 }, // cinéma
         "3 face studio prod": { lat: 4.0398535, lon: 9.7045084 }, // cinéma
-        "musée maritime museum douala": { lat: 4.038618, lon: 9.6844557 }, // musée
-        "doual'art": { lat: 4.0433422, lon: 9.6870661 }, // musée
         "african philanthropist museum": { lat: 4.0774942, lon: 9.6508664 }, // musée
-        "salle de fête arena, douala": { lat: 4.0942054, lon: 9.7361975 }, // salle des fêtes
+        "salle de fête arena, douala (Bonamoussadi)": { lat: 4.0942054, lon: 9.7361975 }, // salle des fêtes
         "golden hall": { lat: 4.0254039, lon: 9.7013203 }, // salle des fêtes
         "château blanc- salles de fêtes & appartements meublés et piscine": { lat: 4.0683734, lon: 9.7562312 }, // salle des fêtes
         "place saint david": { lat: 4.0327279, lon: 9.6871579 }, // salle des fêtes
         "place sainte elisa": { lat: 4.060333, lon: 9.7445921 }, // salle des fêtes
-        "ets dipita - salle de fêtes à douala": { lat: 4.0978809, lon: 9.7361153 }, // salle des fêtes
+        "ets dipita - salle de fêtes à douala (Bonamoussadi)": { lat: 4.0978809, lon: 9.7361153 }, // salle des fêtes
         "salle des fêtes terrasse de ndogbong": { lat: 4.0569787, lon: 9.7501509 }, // salle des fêtes
         "the windsor salle de banquets": { lat: 4.0821622, lon: 9.7275566 }, // salle des fêtes
         "il palazzo": { lat: 4.0985501, lon: 9.7374139 }, // salle des fêtes
-        "marisa garden - espace évènementiel à douala": { lat: 3.970778, lon: 9.813235 }, // salle des fêtes
         "place des fêtes de bessèkè": { lat: 4.0456204, lon: 9.6907645 }, // salle des fêtes
         "ndogbati salle de banquet": { lat: 4.0460598, lon: 9.7327531 }, // salle des fêtes
         "zespaces cameroon": { lat: 4.0846202, lon: 9.7552155 }, // salle des fêtes
         "salle de fête village": { lat: 4.0083351, lon: 9.7466233 }, // salle des fêtes
-        "sorepco - salle des fêtes akwa": { lat: 4.0506878, lon: 9.7021382 }, // salle des fêtes
         "le rodann": { lat: 4.0075259, lon: 9.7991873 }, // salle des fêtes
-        "saphir group évent, salle de banquets, espace vert - rooftop": { lat: 4.0802829, lon: 9.7521951 }, // salle des fêtes
-        "akwa": { lat: 4.0505728, lon: 9.7029384 }, // salle des fêtes
+        "saphir group évent, salle de banquets, espace vert - rooftop (Makepe)": { lat: 4.0802829, lon: 9.7521951 }, // salle des fêtes
         "prestige room": { lat: 4.0869753, lon: 9.746699 }, // salle des fêtes
-        "la salle olympia": { lat: 4.0453256, lon: 9.6879307 }, // salle des fêtes
+        "la salle olympia (Bonanjo)": { lat: 4.0453256, lon: 9.6879307 }, // salle des fêtes
         "pavillon royal byblos": { lat: 4.0503845, lon: 9.6942427 }, // salle des fêtes
-        "le pouc'key": { lat: 4.082774, lon: 9.7463712 }, // salle des fêtes
         "queen's park": { lat: 4.0521216, lon: 9.6992302 }, // salle des fêtes
         "chapito douala": { lat: 4.0512345, lon: 9.696443 }, // salle des fêtes
         "salle des fêtes la couronne": { lat: 4.0434336, lon: 9.6972829 }, // salle des fêtes
         "saint john's plaza": { lat: 4.0233913, lon: 9.7009688 }, // salle des fêtes
         "complexe wab": { lat: 4.0861458, lon: 9.7333361 }, // salle des fêtes
-        "castel hall": { lat: 4.0321641, lon: 9.6944981 }, // salle des fêtes
-        "hall saint james, salle de fête": { lat: 4.0160543, lon: 9.7968505 }, // salle des fêtes
-        "salle de fêtes eneo ndokoti": { lat: 4.043488, lon: 9.7424291 }, // salle des fêtes
+        "hall saint james, salle de fête (Yassa)": { lat: 4.0160543, lon: 9.7968505 }, // salle des fêtes
         "cercle municipal et multimédia de douala": { lat: 4.0317574, lon: 9.689646 }, // salle des fêtes
         "rond point salle de fête d'akwa douala": { lat: 4.0927731, lon: 9.7521157 }, // salle des fêtes
-        "salle de spectacle (ip nanfah)": { lat: 4.0845555, lon: 9.7445708 }, // salle des fêtes
+        "salle de spectacle (ip nanfah) (Bonamoussadi)": { lat: 4.0845555, lon: 9.7445708 }, // salle des fêtes
         "bocom hall yassa": { lat: 4.0028155, lon: 9.8132472 }, // salle des fêtes
         "maison du parti de bonanjo": { lat: 4.0317137, lon: 9.6884096 }, // salle des fêtes
-        "hôtel le combattant": { lat: 4.0372868, lon: 9.6890697 }, // salle des fêtes
+        "hôtel le combattant (Bonanjo)": { lat: 4.0372868, lon: 9.6890697 }, // salle des fêtes
         "dalle des fêtes la providence": { lat: 4.0547599, lon: 9.7031657 }, // salle des fêtes
         "la falaise diamond": { lat: 4.0454298, lon: 9.6869802 }, // salle des fêtes
-        "christy salle de fête": { lat: 3.9706853, lon: 9.8132651 }, // salle des fêtes
-        "douala beach": { lat: 4.0945282, lon: 9.7699599 }, // salle des fêtes
         "complexe la promenade": { lat: 4.0195625, lon: 9.6945625 }, // salle des fêtes
-        "restaurant first class, douala": { lat: 4.0801553, lon: 9.7526136 }, // salle des fêtes
-        "akwa saphir": { lat: 4.0531334, lon: 9.6995773 }, // salle des fêtes
+        "restaurant first class, douala (Makepe)": { lat: 4.0801553, lon: 9.7526136 }, // salle des fêtes
         "salle de fête golden palace": { lat: 4.0354804, lon: 9.8009124 }, // salle des fêtes
         "4 angels - events & real estate": { lat: 4.0708836, lon: 9.7566425 }, // salle des fêtes
-        "queen's park event's": { lat: 4.0510564, lon: 9.7678687 }, // salle des fêtes
         "salle de fête le bien être et service traiteur": { lat: 4.0512042, lon: 9.7682409 }, // salle des fêtes
         "salle des fetes uebc bonamouang": { lat: 4.0833539, lon: 9.7193957 }, // salle des fêtes
         "salle de fête cafrad bépanda": { lat: 4.0691733, lon: 9.7292572 }, // salle des fêtes
         "le volvo": { lat: 4.0460264, lon: 9.7327154 }, // salle des fêtes
         "espace boukarou (kecth(": { lat: 4.0391565, lon: 9.7460461 }, // salle des fêtes
         "panthéon": { lat: 4.0732011, lon: 9.7544461 }, // salle des fêtes
-        "salle de fête bocom": { lat: 4.0030418, lon: 9.813044 }, // salle des fêtes
+        "salle de fête bocom (Yassa)": { lat: 4.0030418, lon: 9.813044 }, // salle des fêtes
         "chez edoge": { lat: 4.0568743, lon: 9.7500909 }, // salle des fêtes
-        "le manoir tropical": { lat: 4.0510564, lon: 9.7678687 }, // salle des fêtes
         "neptune garden": { lat: 4.090672, lon: 9.7412314 }, // salle des fêtes
         "the way travel agency and services": { lat: 4.0535388, lon: 9.7051538 }, // salle des fêtes
         "mairie de douala 5e": { lat: 4.0924183, lon: 9.7360827 }, // salle des fêtes
         "the luce lounge": { lat: 4.0780402, lon: 9.7519437 }, // salle des fêtes
         "easy event location": { lat: 4.0895744, lon: 9.6660669 }, // salle des fêtes
-        "la colombe": { lat: 4.0793475, lon: 9.7260381 }, // salle des fêtes
         "gs1 cameroun": { lat: 4.0504617, lon: 9.7017995 }, // salle des fêtes
         "foyer balaveng bapi de douala": { lat: 3.9900958, lon: 9.7613183 }, // salle des fêtes
         "parc de bonanjo": { lat: 4.0428606, lon: 9.6864324 }, // parc
@@ -5723,7 +5414,6 @@ var configDouala = {
         "b'ssadi grand manege": { lat: 4.0907956, lon: 9.740621 }, // parc
         "magic park": { lat: 4.0690245, lon: 9.7086951 }, // parc
         "ô'loko": { lat: 4.0028914, lon: 9.8197355 }, // parc
-        "parc des princes bell": { lat: 4.0364814, lon: 9.6914522 }, // parc
         "splash park yassa": { lat: 3.9939908, lon: 9.8189965 }, // parc
         "kiddrive": { lat: 4.023252, lon: 9.7194816 }, // parc
         "rond point makepe": { lat: 4.0791593, lon: 9.7492397 }, // parc
@@ -5738,7 +5428,6 @@ var configDouala = {
         "rond point lauréat": { lat: 4.0923595, lon: 9.7369726 }, // parc
         "carrefour bonbon": { lat: 3.9877375, lon: 9.8187969 }, // parc
         "jarden public": { lat: 4.03756, lon: 9.7200556 }, // parc
-        "akwa parc bonaminkengue": { lat: 4.0435375, lon: 9.7037969 }, // parc
         "parc wouri de bonassama": { lat: 4.0698214, lon: 9.6876619 }, // parc
         "esso parc": { lat: 4.1139926, lon: 9.6272085 }, // parc
         "mbanya park": { lat: 4.0804874, lon: 9.725647 }, // parc
@@ -5751,14 +5440,12 @@ var configDouala = {
         "casse ferrailles, douala": { lat: 4.0482195, lon: 9.7109909 }, // parc
         "park des mille merveilles": { lat: 4.094764, lon: 9.7648699 }, // parc
         "bonabéri car park": { lat: 4.0964779, lon: 9.6533681 }, // parc
-        "kpark": { lat: 4.0510564, lon: 9.7678687 }, // parc
-        "bekoko": { lat: 4.0510564, lon: 9.7678687 }, // parc
         "rond point conquête": { lat: 4.0689286, lon: 9.7567837 }, // parc
         "dibamba beach 🏖": { lat: 3.9608619, lon: 9.8004999 }, // parc
         "carrefour ébène logpom": { lat: 4.0723465, lon: 9.7772385 }, // parc
         "camp camion ( face dangote)": { lat: 4.0703713, lon: 9.701599 }, // parc
         "parc à bois de sefac s.a": { lat: 4.0338981, lon: 9.6796912 }, // parc
-        "carrefour les roses": { lat: 4.1032334, lon: 9.7587146 }, // parc
+        "carrefour les roses (Kotto)": { lat: 4.1032334, lon: 9.7587146 }, // parc
         "place du village bonamatoumbe": { lat: 4.1150134, lon: 9.6792696 }, // parc
         "eden park": { lat: 4.0851207, lon: 9.7494667 }, // parc
         "gamesarena237": { lat: 4.0108716, lon: 9.8062447 }, // parc
@@ -5774,15 +5461,11 @@ var configDouala = {
         "terrain pk27": { lat: 4.1669289, lon: 9.8439639 }, // parc
         "centre culturel français": { lat: 4.0435501, lon: 9.6882211 }, // centre culturel
         "geraudes cultural center": { lat: 4.016266, lon: 9.7834842 }, // centre culturel
-        "le palais de la culture sawa": { lat: 4.0447147, lon: 9.6907005 }, // centre culturel
         "centre culturel besni": { lat: 4.0605625, lon: 9.7862969 }, // centre culturel
         "centre régional loterie américaine ( ambassade des états unis )": { lat: 4.0578666, lon: 9.740117 }, // centre culturel
-        "centre de formation professionelle d'excellence de douala": { lat: 4.0455725, lon: 9.7314858 }, // centre culturel
         "compass institute - centre de formation professionnelle à douala": { lat: 4.0544365, lon: 9.7621001 }, // centre culturel
         "centre multilinguistique sans frontière- douala": { lat: 4.0595327, lon: 9.71086 }, // centre culturel
         "laba - libre académie des beaux-arts": { lat: 4.0408563, lon: 9.7620277 }, // centre culturel
-        "acarad": { lat: 4.0510564, lon: 9.7678687 }, // centre culturel
-        "ipc - centre de formation, institut professionnel de certification de douala": { lat: 4.0584568, lon: 9.7115448 }, // centre culturel
         "visiocare academy - centre de formation linguistique informatique et immigration": { lat: 4.0543861, lon: 9.7621071 }, // centre culturel
         "institut deutsches sprachenzentrum": { lat: 4.0476847, lon: 9.7686866 }, // centre culturel
         "ktc center - douala": { lat: 4.0596922, lon: 9.751021 }, // centre culturel
@@ -5795,9 +5478,7 @@ var configDouala = {
         "localhost academy": { lat: 4.0485735, lon: 9.7298913 }, // centre culturel
         "american corner douala": { lat: 4.0305123, lon: 9.6885626 }, // centre culturel
         "centre linguistique americain": { lat: 4.0551486, lon: 9.696551 }, // centre culturel
-        "centre linguistique de bonanjo, douala": { lat: 4.0305037, lon: 9.6885626 }, // centre culturel
         "centre de formation multitechniques": { lat: 4.047218, lon: 9.733365 }, // centre culturel
-        "rond-point deido": { lat: 4.0641994, lon: 9.7068745 }, // centre culturel
         "ila - douala, since 1997": { lat: 4.0485886, lon: 9.6916718 }, // centre culturel
         "duca, douala": { lat: 4.054908, lon: 9.7037399 }, // centre culturel
         "secel douala": { lat: 4.09036, lon: 9.739493 }, // centre culturel
@@ -5808,102 +5489,92 @@ var configDouala = {
         "afrotitude home douala cameroon": { lat: 4.0585, lon: 9.7283854 }, // centre culturel
         "imit - information technology learning center and computer-based exams in douala, cameroon": { lat: 4.0595784, lon: 9.7106386 }, // centre culturel
         "slz-douala": { lat: 4.0609831, lon: 9.7146506 }, // centre culturel
-        "cmpj référence douala": { lat: 4.0388928, lon: 9.7316282 }, // centre culturel
         "oasi italiana douala": { lat: 4.0679534, lon: 9.7281143 }, // centre culturel
         "centre linguistique russe du cameroun": { lat: 4.0269964, lon: 9.7044698 }, // centre culturel
         "institut tyrannus douala-deido": { lat: 4.0663745, lon: 9.7101267 }, // centre culturel
         "figs - education douala": { lat: 4.027071, lon: 9.6938398 }, // centre culturel
         "clid ( centre de langue et de culture italienne de douala )": { lat: 4.0497178, lon: 9.7412428 }, // centre culturel
         "cfpe douala": { lat: 4.036825, lon: 9.7687067 }, // centre culturel
-        "pjbad balengou officiel": { lat: 4.0510564, lon: 9.7678687 }, // centre culturel
         "les cauris": { lat: 4.0433585, lon: 9.7022139 }, // centre culturel
         "étude me grâce nkake bollanga": { lat: 4.0479146, lon: 9.7233997 }, // notaire
         "notaire bilingue": { lat: 4.0707595, lon: 9.6810544 }, // notaire
         "notaire sandrine mongoue": { lat: 4.0475992, lon: 9.6938294 }, // notaire
-        "cabinet notaire (me eboutou)": { lat: 4.0430406, lon: 9.6890442 }, // notaire
+        "cabinet notaire (me eboutou) (Bonanjo)": { lat: 4.0430406, lon: 9.6890442 }, // notaire
         "etude me ngalla joseph - notaire": { lat: 4.0589293, lon: 9.7264994 }, // notaire
         "etude me enguele dipanda gisele, notaire": { lat: 4.045409, lon: 9.7373443 }, // notaire
         "etude me nicole piameu gueguang": { lat: 4.0714371, lon: 9.6821365 }, // notaire
-        "etude me evelyne kamako": { lat: 4.0498185, lon: 9.69791 }, // notaire
         "4m legal and tax": { lat: 4.0970773, lon: 9.7379071 }, // notaire
         "d.moukouri & partners": { lat: 4.023993, lon: 9.7012376 }, // notaire
         "etude maitre wansi kameni narcisse armand": { lat: 4.0872757, lon: 9.6640414 }, // notaire
-        "cabinet d'avocats ngué et associés": { lat: 4.0481787, lon: 9.6945228 }, // notaire
-        "tamfu & co. law firm": { lat: 4.0510564, lon: 9.7678687 }, // notaire
+        "cabinet d'avocats ngué et associés (Akwa)": { lat: 4.0481787, lon: 9.6945228 }, // notaire
         "nova notaire & associés au cameroun": { lat: 4.0584045, lon: 9.7019614 }, // notaire
         "notaire douala": { lat: 4.0523533, lon: 9.6997808 }, // notaire
         "etude maître jacques tongoue hamedak, notaire": { lat: 4.0902906, lon: 9.6619488 }, // notaire
         "ashunchong and partners law firm": { lat: 4.0463888, lon: 9.7061065 }, // notaire
-        "cabinet notaire me moukouri": { lat: 4.0445972, lon: 9.7385839 }, // notaire
+        "cabinet notaire me moukouri (Ndokoti)": { lat: 4.0445972, lon: 9.7385839 }, // notaire
         "étude maître nkono marie jeanne": { lat: 4.049667, lon: 9.7037266 }, // notaire
         "cama law firm": { lat: 4.0248225, lon: 9.7013973 }, // notaire
         "zangue and partners": { lat: 4.016263, lon: 9.705183 }, // notaire
         "port autonome de kribi": { lat: 4.0280784, lon: 9.7667479 }, // notaire
         "etude bille ekongolo née bebe rose souffrance": { lat: 4.0519128, lon: 9.6991292 }, // notaire
         "notaire": { lat: 4.0713165, lon: 9.6822687 }, // notaire
-        "cabinet amougou": { lat: 4.0927828, lon: 9.7394961 }, // notaire
-        "onana & partners law firm": { lat: 4.038085, lon: 9.6940104 }, // notaire
+        "cabinet amougou (Bonamoussadi)": { lat: 4.0927828, lon: 9.7394961 }, // notaire
         "chambre nationale des huissiers de justice et agents d'exécution du": { lat: 4.0529594, lon: 9.6997962 }, // huissier de justice
-        "bitanga & partners lawfirm - cabinet d'avocats a douala - cameroun": { lat: 4.0636056, lon: 9.7142325 }, // cabinet d'avocat
+        "bitanga & partners lawfirm - cabinet d'avocats a douala - cameroun (Deido)": { lat: 4.0636056, lon: 9.7142325 }, // cabinet d'avocat
         "tchiffo & co law office": { lat: 4.0430749, lon: 9.7093808 }, // cabinet d'avocat
         "credence legal (attorneys-at-law) law firm": { lat: 4.0550845, lon: 9.7030858 }, // cabinet d'avocat
         "nkamwah limen law firm": { lat: 4.0573639, lon: 9.7041585 }, // cabinet d'avocat
         "jfc-avocats cameroun": { lat: 4.042612, lon: 9.7042243 }, // cabinet d'avocat
         "bongam and youmbi law firm": { lat: 4.0494783, lon: 9.7002558 }, // cabinet d'avocat
         "citadel law firm": { lat: 4.0586785, lon: 9.7113911 }, // cabinet d'avocat
-        "prima attorneys": { lat: 4.0531334, lon: 9.6995773 }, // cabinet d'avocat
-        "cabinet d'avocat simo & partners law firm": { lat: 4.056706, lon: 9.7128923 }, // cabinet d'avocat
-        "cabinet d'avocats ndoum & massouka": { lat: 4.0524897, lon: 9.6992282 }, // cabinet d'avocat
-        "takunjuh & partners law firm": { lat: 4.0531334, lon: 9.6995773 }, // cabinet d'avocat
+        "cabinet d'avocat simo & partners law firm (Deido)": { lat: 4.056706, lon: 9.7128923 }, // cabinet d'avocat
+        "cabinet d'avocats ndoum & massouka (Akwa)": { lat: 4.0524897, lon: 9.6992282 }, // cabinet d'avocat
         "the abeng law firm - cameroon": { lat: 4.0290645, lon: 9.7019888 }, // cabinet d'avocat
-        "cabinet nyemb": { lat: 4.0261875, lon: 9.7035156 }, // cabinet d'avocat
+        "cabinet nyemb (Bonapriso)": { lat: 4.0261875, lon: 9.7035156 }, // cabinet d'avocat
         "d.happi avocats": { lat: 4.0272803, lon: 9.695484 }, // cabinet d'avocat
         "le juridique consulting": { lat: 4.0489221, lon: 9.6954237 }, // cabinet d'avocat
         "nico halle & co. law firm": { lat: 4.0713081, lon: 9.6826753 }, // cabinet d'avocat
-        "cabinet la réserve": { lat: 4.0396859, lon: 9.6959247 }, // cabinet d'avocat
-        "cabinet d'avocats chazai wamba": { lat: 4.0217497, lon: 9.6985684 }, // cabinet d'avocat
+        "cabinet la réserve (Bali)": { lat: 4.0396859, lon: 9.6959247 }, // cabinet d'avocat
+        "cabinet d'avocats chazai wamba (Bonapriso)": { lat: 4.0217497, lon: 9.6985684 }, // cabinet d'avocat
         "the fambove law firm": { lat: 4.0586812, lon: 9.7113922 }, // cabinet d'avocat
         "legal power firm": { lat: 4.0360971, lon: 9.6976609 }, // cabinet d'avocat
-        "cabinet d'avocats cheikh ali al assad et associés": { lat: 4.0563118, lon: 9.7016049 }, // cabinet d'avocat
-        "cabinet ninine, avocats au barreau du cameroun": { lat: 4.0427532, lon: 9.6873396 }, // cabinet d'avocat
+        "cabinet d'avocats cheikh ali al assad et associés (Akwa)": { lat: 4.0563118, lon: 9.7016049 }, // cabinet d'avocat
+        "cabinet ninine, avocats au barreau du cameroun (Bonanjo)": { lat: 4.0427532, lon: 9.6873396 }, // cabinet d'avocat
         "avocat conseil": { lat: 4.073414, lon: 9.7986549 }, // cabinet d'avocat
-        "cabinet d’avocats sonkoua et associés": { lat: 4.060494, lon: 9.7127837 }, // cabinet d'avocat
+        "cabinet d’avocats sonkoua et associés (Deido)": { lat: 4.060494, lon: 9.7127837 }, // cabinet d'avocat
         "cabinet d'avocats tchamo mafetgo clémence": { lat: 4.064266, lon: 9.7190193 }, // cabinet d'avocat
         "scp cloud law firm": { lat: 4.0470239, lon: 9.700533 }, // cabinet d'avocat
         "cecy legal by maître kuete kuete cécile alida": { lat: 4.0838967, lon: 9.740607 }, // cabinet d'avocat
         "ct avocats": { lat: 4.0367161, lon: 9.6895571 }, // cabinet d'avocat
-        "cabinet d’avocats abdoul aziz": { lat: 4.0247797, lon: 9.7002788 }, // cabinet d'avocat
         "kgo law firm": { lat: 4.0196722, lon: 9.704534 }, // cabinet d'avocat
         "atanga law office": { lat: 4.0423489, lon: 9.7040984 }, // cabinet d'avocat
-        "cabinet d'avocats me leuga denis t": { lat: 4.0374868, lon: 9.6929707 }, // cabinet d'avocat
-        "cabinet d'avocats fousse": { lat: 4.0365613, lon: 9.6970773 }, // cabinet d'avocat
-        "cabinet oum enonchong": { lat: 4.0514849, lon: 9.6930288 }, // cabinet d'avocat
+        "cabinet d'avocats me leuga denis t (Bali)": { lat: 4.0374868, lon: 9.6929707 }, // cabinet d'avocat
+        "cabinet d'avocats fousse (Bali)": { lat: 4.0365613, lon: 9.6970773 }, // cabinet d'avocat
+        "cabinet oum enonchong (Akwa)": { lat: 4.0514849, lon: 9.6930288 }, // cabinet d'avocat
         "dikuba law firm": { lat: 4.0395158, lon: 9.6970452 }, // cabinet d'avocat
-        "cabinet maitre mbarga": { lat: 4.0847222, lon: 9.6664207 }, // cabinet d'avocat
-        "cabinet d'avocats priso": { lat: 4.0511625, lon: 9.6984859 }, // cabinet d'avocat
+        "cabinet maitre mbarga (Bonaberi)": { lat: 4.0847222, lon: 9.6664207 }, // cabinet d'avocat
+        "cabinet d'avocats priso (Akwa)": { lat: 4.0511625, lon: 9.6984859 }, // cabinet d'avocat
         "yatchet and partners": { lat: 4.0439348, lon: 9.7425208 }, // cabinet d'avocat
         "elessa & partners law firm": { lat: 4.0450014, lon: 9.7054836 }, // cabinet d'avocat
-        "cabinet d'avocats martine nitcheu": { lat: 4.0514375, lon: 9.6986875 }, // cabinet d'avocat
+        "cabinet d'avocats martine nitcheu (Akwa)": { lat: 4.0514375, lon: 9.6986875 }, // cabinet d'avocat
         "nemba law firm": { lat: 4.027401, lon: 9.6982418 }, // cabinet d'avocat
         "cabinet d'avocats marcelle abomo": { lat: 4.0704332, lon: 9.7182612 }, // cabinet d'avocat
         "jn avocats": { lat: 4.0416723, lon: 9.6878751 }, // cabinet d'avocat
         "nfm": { lat: 4.059018, lon: 9.703118 }, // cabinet d'avocat
-        "dongmo law & finance (cabinets d'avocats)": { lat: 4.0515863, lon: 9.6997454 }, // cabinet d'avocat
+        "dongmo law & finance (cabinets d'avocats) (Akwa)": { lat: 4.0515863, lon: 9.6997454 }, // cabinet d'avocat
         "dayspring law firm": { lat: 4.0849151, lon: 9.7411794 }, // cabinet d'avocat
         "nwayin & associates law firm": { lat: 4.0361414, lon: 9.6982916 }, // cabinet d'avocat
-        "cabinet d'avocats yves ndoumbe dibasso": { lat: 4.0510564, lon: 9.7678687 }, // cabinet d'avocat
-        "cabinet d'avocats mezatio & partners": { lat: 4.051366, lon: 9.7019375 }, // cabinet d'avocat
-        "cabinet d'avocats - me tchonang yakam albertine": { lat: 4.0461736, lon: 9.6953827 }, // cabinet d'avocat
+        "cabinet d'avocats mezatio & partners (Akwa)": { lat: 4.051366, lon: 9.7019375 }, // cabinet d'avocat
+        "cabinet d'avocats - me tchonang yakam albertine (Akwa)": { lat: 4.0461736, lon: 9.6953827 }, // cabinet d'avocat
         "muluh & partners law firm": { lat: 4.0588566, lon: 9.7030783 }, // cabinet d'avocat
-        "cabinet me tougoua djokouale guy alain": { lat: 4.0517819, lon: 9.7009172 }, // cabinet d'avocat
+        "cabinet me tougoua djokouale guy alain (Akwa)": { lat: 4.0517819, lon: 9.7009172 }, // cabinet d'avocat
         "ntinglet ayuk taku & partners law firm": { lat: 4.0379885, lon: 9.6982734 }, // cabinet d'avocat
         "nya & co. law firm": { lat: 4.0540839, lon: 9.6972562 }, // cabinet d'avocat
-        "cabinet d'avocats quentin komatchou": { lat: 4.038085, lon: 9.6940104 }, // cabinet d'avocat
         "ghogomu and partners law firm": { lat: 4.0713511, lon: 9.6824569 }, // cabinet d'avocat
         "etah-nan & co": { lat: 4.0399612, lon: 9.6917899 }, // cabinet d'avocat
         "wat immigration": { lat: 4.0891133, lon: 9.7423484 }, // cabinet d'avocat
-        "cabinet d'avocats me nonga blanche": { lat: 4.0477487, lon: 9.6935956 }, // cabinet d'avocat
-        "cabinet boyo": { lat: 4.0484213, lon: 9.6984795 }, // cabinet d'avocat
+        "cabinet d'avocats me nonga blanche (Akwa)": { lat: 4.0477487, lon: 9.6935956 }, // cabinet d'avocat
+        "cabinet boyo (Akwa)": { lat: 4.0484213, lon: 9.6984795 }, // cabinet d'avocat
         "cnna law firm": { lat: 4.0938724, lon: 9.6585006 }, // cabinet d'avocat
         "legal cameroun": { lat: 4.0567136, lon: 9.69825 }, // cabinet d'avocat
         "aatandpartners law firm": { lat: 4.0564616, lon: 9.7130938 }, // cabinet d'avocat
@@ -5911,37 +5582,30 @@ var configDouala = {
         "cabinet maître fogang beuden zacharie noël": { lat: 4.0807587, lon: 9.7227086 }, // cabinet d'avocat
         "juritax conseil": { lat: 4.0268778, lon: 9.7191465 }, // cabinet d'avocat
         "hozana-immigration cameroun": { lat: 4.0828688, lon: 9.7453103 }, // cabinet d'avocat
-        "cabinet leuga": { lat: 4.0510564, lon: 9.7678687 }, // cabinet d'avocat
-        "cabinet njikey arnaud avocats": { lat: 4.0793475, lon: 9.7260381 }, // cabinet d'avocat
-        "cabinet djitchoua and partners": { lat: 4.0528528, lon: 9.6986364 }, // cabinet d'avocat
-        "cabinet d'expertise comptable pierre wanssy & associes": { lat: 4.0283267, lon: 9.6973403 }, // cabinet comptable
+        "cabinet djitchoua and partners (Akwa)": { lat: 4.0528528, lon: 9.6986364 }, // cabinet d'avocat
+        "cabinet d'expertise comptable pierre wanssy & associes (Bonapriso)": { lat: 4.0283267, lon: 9.6973403 }, // cabinet comptable
         "comptis consulting group": { lat: 4.0543981, lon: 9.6977127 }, // cabinet comptable
-        "cabinet grant thornton (audit - advisory - tax - legal)": { lat: 4.0540917, lon: 9.6987384 }, // cabinet comptable
+        "cabinet grant thornton (audit - advisory - tax - legal) (Akwa)": { lat: 4.0540917, lon: 9.6987384 }, // cabinet comptable
         "chenwi-associates": { lat: 4.0898971, lon: 9.735883 }, // cabinet comptable
         "newko audit": { lat: 4.0240816, lon: 9.7012489 }, // cabinet comptable
         "cga impact consulting": { lat: 4.0604532, lon: 9.7088909 }, // cabinet comptable
-        "cabinet okalla ahanda": { lat: 4.0535215, lon: 9.6948324 }, // cabinet comptable
+        "cabinet okalla ahanda (Akwa)": { lat: 4.0535215, lon: 9.6948324 }, // cabinet comptable
         "kpmg afrique centrale": { lat: 4.0355129, lon: 9.6884848 }, // cabinet comptable
-        "ernst & young": { lat: 4.055283, lon: 9.6991273 }, // cabinet comptable
         "africaine d'expertise comptable": { lat: 4.0514092, lon: 9.7024902 }, // cabinet comptable
-        "audit & financial consultants": { lat: 4.0510564, lon: 9.7678687 }, // cabinet comptable
         "rodec conseils cameroun": { lat: 4.0563815, lon: 9.6988951 }, // cabinet comptable
         "accounting & business solutions 360": { lat: 4.0773627, lon: 9.7472995 }, // cabinet comptable
         "mfca and associates": { lat: 4.082288, lon: 9.6629877 }, // cabinet comptable
-        "cabinet alm consultants": { lat: 4.0497294, lon: 9.6926978 }, // cabinet comptable
+        "cabinet alm consultants (Akwa)": { lat: 4.0497294, lon: 9.6926978 }, // cabinet comptable
         "asah alpha & co": { lat: 4.0276891, lon: 9.7017563 }, // cabinet comptable
         "lemec consulting – comptabilité & fiscalité": { lat: 4.0952732, lon: 9.7360758 }, // cabinet comptable
         "cagesco, conseil en management": { lat: 4.044674, lon: 9.699083 }, // cabinet comptable
-        "ace consulting llc": { lat: 4.0891849, lon: 9.7428407 }, // cabinet comptable
         "bekolo & partners": { lat: 4.0216209, lon: 9.7024457 }, // cabinet comptable
         "mbm added value": { lat: 4.051431, lon: 9.6962882 }, // cabinet comptable
-        "empire audit conseil": { lat: 4.0544441, lon: 9.6984975 }, // cabinet comptable
         "nikels consulting": { lat: 4.0589901, lon: 9.7349955 }, // cabinet comptable
-        "synergy consulting cameroon": { lat: 4.0491056, lon: 9.6966359 }, // cabinet comptable
-        "cabinet d'audit fiscal wafo": { lat: 4.0469481, lon: 9.6959899 }, // cabinet comptable
+        "cabinet d'audit fiscal wafo (Akwa)": { lat: 4.0469481, lon: 9.6959899 }, // cabinet comptable
         "ddes consulting": { lat: 4.0531834, lon: 9.7475487 }, // cabinet comptable
-        "cabinet hikoko consulting": { lat: 4.0372898, lon: 9.6939346 }, // cabinet comptable
-        "sfai central africa | cabinet wafo jp": { lat: 4.0510612, lon: 9.697944 }, // cabinet comptable
+        "cabinet hikoko consulting (Bali)": { lat: 4.0372898, lon: 9.6939346 }, // cabinet comptable
+        "sfai central africa | cabinet wafo jp (Akwa)": { lat: 4.0510612, lon: 9.697944 }, // cabinet comptable
         "ebanda & partners": { lat: 4.0513779, lon: 9.7680471 }, // cabinet comptable
         "cacokag consulting": { lat: 4.0480055, lon: 9.6954692 }, // cabinet comptable
         "high fiscalia management and graphic consulting": { lat: 4.0856777, lon: 9.7654213 }, // cabinet comptable
@@ -5953,39 +5617,33 @@ var configDouala = {
         "melsome consulting": { lat: 4.0768418, lon: 9.7473164 }, // cabinet comptable
         "alma conseil": { lat: 4.0710563, lon: 9.6694417 }, // cabinet comptable
         "dl & associates llc": { lat: 4.0518022, lon: 9.7011161 }, // cabinet comptable
-        "maximmacs cabinet conseil moby mpah": { lat: 4.0511589, lon: 9.6965716 }, // cabinet comptable
-        "ficac sarl": { lat: 4.0869619, lon: 9.7439282 }, // cabinet comptable
-        "cabinet challenges consulting sarl": { lat: 4.0510564, lon: 9.7678687 }, // cabinet comptable
-        "stategikonseil africa": { lat: 4.0414605, lon: 9.6887549 }, // cabinet comptable
-        "cabinet comptable et conseil fiscal (cccf sarl)": { lat: 4.0180494, lon: 9.797197 }, // cabinet comptable
+        "maximmacs cabinet conseil moby mpah (Akwa)": { lat: 4.0511589, lon: 9.6965716 }, // cabinet comptable
+        "ficac sarl (Bonamoussadi)": { lat: 4.0869619, lon: 9.7439282 }, // cabinet comptable
+        "cabinet comptable et conseil fiscal (cccf sarl) (Yassa)": { lat: 4.0180494, lon: 9.797197 }, // cabinet comptable
         "cga performance afrique and engineering": { lat: 4.0548894, lon: 9.7014214 }, // cabinet comptable
-        "anc partners consulting (ancpc group sarl)": { lat: 4.085067, lon: 9.7422857 }, // cabinet comptable
+        "anc partners consulting (ancpc group sarl) (Bonamoussadi)": { lat: 4.085067, lon: 9.7422857 }, // cabinet comptable
         "pearl consultants cameroon": { lat: 4.0387159, lon: 9.6871829 }, // cabinet comptable
-        "ecc-conseils": { lat: 4.0500999, lon: 9.6939603 }, // cabinet comptable
         "jjd-cpa": { lat: 4.0550076, lon: 9.7011756 }, // cabinet comptable
-        "kfm audit & conseil sarl": { lat: 4.049528, lon: 9.6996631 }, // cabinet comptable
+        "kfm audit & conseil sarl (Akwa)": { lat: 4.049528, lon: 9.6996631 }, // cabinet comptable
         "audit vision": { lat: 4.0241694, lon: 9.6929958 }, // cabinet comptable
         "cabinet apc sarl": { lat: 4.0668226, lon: 9.7608344 }, // cabinet comptable
         "expects-mac bonapriso douala": { lat: 4.0303374, lon: 9.6997993 }, // cabinet comptable
         "auditec-foirier consulting": { lat: 4.0268012, lon: 9.6940876 }, // cabinet comptable
         "kleos expertise": { lat: 4.0493751, lon: 9.761502 }, // cabinet comptable
-        "cabinet comptable": { lat: 4.0247797, lon: 9.7002788 }, // cabinet comptable
         "adagfi consulting": { lat: 4.0662647, lon: 9.716018 }, // cabinet comptable
         "akintola williams & co": { lat: 4.0369667, lon: 9.6918426 }, // cabinet comptable
         "eb-partners group": { lat: 4.055504, lon: 9.6994626 }, // cabinet comptable
-        "sofisec sarl": { lat: 4.0477144, lon: 9.6972627 }, // cabinet comptable
+        "sofisec sarl (Akwa)": { lat: 4.0477144, lon: 9.6972627 }, // cabinet comptable
         "bk success consulting": { lat: 4.0609386, lon: 9.7520208 }, // cabinet comptable
         "deloitte cameroun": { lat: 4.0394537, lon: 9.685542 }, // cabinet comptable
         "timba & partners": { lat: 4.0495466, lon: 9.6995179 }, // cabinet comptable
-        "cabinet kmcg": { lat: 4.0547354, lon: 9.7012282 }, // cabinet comptable
         "baker tilly": { lat: 4.0413658, lon: 9.689254 }, // cabinet comptable
         "eca conseils": { lat: 4.0553178, lon: 9.6990332 }, // cabinet comptable
-        "prime management company": { lat: 4.0971022, lon: 9.7409199 }, // cabinet comptable
+        "prime management company (Bonamoussadi)": { lat: 4.0971022, lon: 9.7409199 }, // cabinet comptable
         "strength entreprise": { lat: 4.0732412, lon: 9.6506701 }, // cabinet comptable
-        "wg management consulting": { lat: 4.0384389, lon: 9.7169971 }, // cabinet comptable
-        "expertia conseil sarl": { lat: 4.0532782, lon: 9.7621783 }, // cabinet comptable
+        "expertia conseil sarl (Cité des Palmiers)": { lat: 4.0532782, lon: 9.7621783 }, // cabinet comptable
         "koul à well & associes": { lat: 4.0253115, lon: 9.7928943 }, // cabinet comptable
-        "cabinet aecc": { lat: 4.0434885, lon: 9.6881595 }, // cabinet comptable
+        "cabinet aecc (Bonanjo)": { lat: 4.0434885, lon: 9.6881595 }, // cabinet comptable
         "cabinet fk consulting": { lat: 4.0436991, lon: 9.6966171 }, // cabinet comptable
         "alliance consulting sarl": { lat: 4.0827616, lon: 9.7302491 }, // cabinet comptable
         "camfisc": { lat: 4.0648804, lon: 9.741121 }, // cabinet comptable
@@ -5994,19 +5652,16 @@ var configDouala = {
         "agc assurances - assurances générales du cameroun": { lat: 4.0499224, lon: 9.6909491 }, // assurance
         "immeuble allianz bonanjo": { lat: 4.0375766, lon: 9.6879686 }, // assurance
         "ascoma cameroun": { lat: 4.0574257, lon: 9.7003903 }, // assurance
-        "agences activa vie": { lat: 4.0543594, lon: 9.6968374 }, // assurance
+        "agences activa vie (Akwa)": { lat: 4.0543594, lon: 9.6968374 }, // assurance
         "zenithe insurance s.a direction general": { lat: 4.0486885, lon: 9.7006884 }, // assurance
         "prudential beneficial general insurance": { lat: 4.0526843, lon: 9.7042837 }, // assurance
-        "gmc assurances": { lat: 4.0424206, lon: 9.6876727 }, // assurance
         "activa cameroon": { lat: 4.0327841, lon: 9.6931346 }, // assurance
         "axa royal united": { lat: 4.0542475, lon: 9.698387 }, // assurance
         "chanas assurances": { lat: 4.0430628, lon: 9.6875117 }, // assurance
         "area assurances": { lat: 4.043548, lon: 9.6874432 }, // assurance
-        "grace assur sarl": { lat: 4.0213215, lon: 9.7025666 }, // assurance
+        "grace assur sarl (Bonapriso)": { lat: 4.0213215, lon: 9.7025666 }, // assurance
         "cpa assurances": { lat: 4.0511284, lon: 9.6953238 }, // assurance
         "direction générale sanlam cameroun": { lat: 4.0389239, lon: 9.6857436 }, // assurance
-        "sunu assurances vie cameroun": { lat: 4.0453165, lon: 9.6932303 }, // assurance
-        "sunu assurances iard cameroun": { lat: 4.0453165, lon: 9.6932303 }, // assurance
         "area assurance bonamoussadi": { lat: 4.089459, lon: 9.7411788 }, // assurance
         "bureau direct allianz assurance akwa": { lat: 4.0533752, lon: 9.7018923 }, // assurance
         "afriinsurance s.a": { lat: 4.0466602, lon: 9.6935251 }, // assurance
@@ -6018,10 +5673,8 @@ var configDouala = {
         "agence generale axa bonanjo": { lat: 4.0571427, lon: 9.7024029 }, // assurance
         "douala1.com s.a.": { lat: 4.0536439, lon: 9.6982583 }, // assurance
         "cauris assurances": { lat: 4.052498, lon: 9.6967433 }, // assurance
-        "beneficial life insurance": { lat: 4.0596915, lon: 9.7118174 }, // assurance
         "generalia assurances": { lat: 4.042551, lon: 9.687464 }, // assurance
         "prudential beneficial life assurance": { lat: 4.0680633, lon: 9.716725 }, // assurance
-        "mount fako insurance brokers and co. - life insurance - health insurance - personal accidents": { lat: 4.054318, lon: 9.698246 }, // assurance
         "gmc akwa liberté": { lat: 4.0485413, lon: 9.6947452 }, // assurance
         "zenithe insurance bureau direct douala sud": { lat: 4.0459324, lon: 9.7331763 }, // assurance
         "royal onyx insurance cie": { lat: 4.0526958, lon: 9.6968209 }, // assurance
@@ -6031,12 +5684,9 @@ var configDouala = {
         "wafa assurance": { lat: 4.0212654, lon: 9.6997841 }, // assurance
         "area assurances bd akwa": { lat: 4.0491792, lon: 9.7014588 }, // assurance
         "olea insurance solutions": { lat: 4.038362, lon: 9.6877637 }, // assurance
-        "baloon assurance cameroun": { lat: 4.05039, lon: 9.6953651 }, // assurance
-        "carrefour bp cite sic": { lat: 4.0510564, lon: 9.7678687 }, // assurance
         "saar assurances bonanjo": { lat: 4.0445568, lon: 9.6878197 }, // assurance
         "gmc assurances bureau direct douala est": { lat: 4.0085274, lon: 9.7458708 }, // assurance
         "cnps bonanjo (assurance volontaire)": { lat: 4.0403887, lon: 9.6887817 }, // assurance
-        "allianz": { lat: 4.0510564, lon: 9.7678687 }, // assurance
         "cameroun assurance": { lat: 4.037093, lon: 9.6888488 }, // assurance
         "ozaune insurance": { lat: 4.0559483, lon: 9.7016705 }, // assurance
         "les mutuelles réunies (lmr)": { lat: 4.0540646, lon: 9.7011671 }, // assurance
@@ -6044,14 +5694,13 @@ var configDouala = {
         "e.t.assurances bonamoussadi": { lat: 4.0906567, lon: 9.7411766 }, // assurance
         "soccar assurances": { lat: 4.0557118, lon: 9.6988215 }, // assurance
         "pro assur, akwa": { lat: 4.0532991, lon: 9.6978952 }, // assurance
-        "nsia assurances agence jon's & partners": { lat: 4.0387652, lon: 9.6918433 }, // assurance
+        "nsia assurances agence jon's & partners (Bali)": { lat: 4.0387652, lon: 9.6918433 }, // assurance
         "crystal assurance": { lat: 4.0457618, lon: 9.7531275 }, // assurance
         "leader assurance": { lat: 4.0508907, lon: 9.6971916 }, // assurance
         "nsia assurance vie et non vie kotto": { lat: 4.0921143, lon: 9.7493476 }, // assurance
         "sonam assurances vie cameroun": { lat: 4.0482433, lon: 9.6930288 }, // assurance
-        "elmas services sarl": { lat: 4.0508734, lon: 9.7013471 }, // assurance
+        "elmas services sarl (Akwa)": { lat: 4.0508734, lon: 9.7013471 }, // assurance
         "zenithe insurance,bureau direct akwa": { lat: 4.0531538, lon: 9.6975906 }, // assurance
-        "mutuelle pro assurance sarl douala": { lat: 4.0510564, lon: 9.7678687 }, // assurance
         "seguris assurance": { lat: 4.0451794, lon: 9.6857816 }, // assurance
         "agc assurance bonamoussadi": { lat: 4.0869214, lon: 9.7412048 }, // assurance
         "gmc assurances bonamoussadi": { lat: 4.083923, lon: 9.736347 }, // assurance
@@ -6059,7 +5708,6 @@ var configDouala = {
         "mouvassur investissements cameroun": { lat: 4.053526, lon: 9.7043802 }, // assurance
         "entrée sanlam bonanjo": { lat: 4.0387125, lon: 9.6871719 }, // assurance
         "assur expert d&g": { lat: 4.0534929, lon: 9.696568 }, // assurance
-        "ais assurance services": { lat: 4.090287, lon: 9.6610134 }, // assurance
         "nsia assurances vie": { lat: 4.0244815, lon: 9.7041347 }, // assurance
         "lma-assurance": { lat: 4.1022372, lon: 9.6295691 }, // assurance
         "courtage d'assurances et de reassurances scoma": { lat: 4.0574741, lon: 9.7004461 }, // assurance
@@ -6069,14 +5717,13 @@ var configDouala = {
         "ets ntumvi's services": { lat: 4.0701183, lon: 9.7247749 }, // transfert d'argent
         "moneygram": { lat: 4.0444856, lon: 9.6999515 }, // transfert d'argent
         "western union": { lat: 4.0277511, lon: 9.6975277 }, // transfert d'argent
-        "express exchange agence carrefour zachman": { lat: 4.0546904, lon: 9.7492558 }, // transfert d'argent
+        "express exchange agence carrefour zachman (Ndogbong)": { lat: 4.0546904, lon: 9.7492558 }, // transfert d'argent
         "express exchange agence cite sic": { lat: 4.0523522, lon: 9.7342311 }, // transfert d'argent
         "express exchange akwa tiff": { lat: 4.0440047, lon: 9.6972966 }, // transfert d'argent
         "express exchange s.a": { lat: 4.0421132, lon: 9.7028734 }, // transfert d'argent
         "wafacash": { lat: 4.0362273, lon: 9.6936634 }, // transfert d'argent
         "express exchange bonamoussadi": { lat: 4.092024, lon: 9.7411632 }, // transfert d'argent
         "wafacash akwa liberté": { lat: 4.0554218, lon: 9.698674 }, // transfert d'argent
-        "michael mica": { lat: 4.0510564, lon: 9.7678687 }, // transfert d'argent
         "finex douala (foreign investment exchange)": { lat: 4.0483912, lon: 9.6965474 }, // transfert d'argent
         "express union marché ndogbassi": { lat: 4.0058311, lon: 9.7566063 }, // transfert d'argent
         "express exchange": { lat: 4.061017, lon: 9.7122938 }, // transfert d'argent
@@ -6088,32 +5735,25 @@ var configDouala = {
         "verone finance et service": { lat: 4.0651724, lon: 9.7884121 }, // transfert d'argent
         "express union rond point deido": { lat: 4.0657384, lon: 9.7082108 }, // transfert d'argent
         "emi money, beedi": { lat: 4.0662578, lon: 9.7596171 }, // transfert d'argent
-        "la medina sarl": { lat: 4.0954554, lon: 9.7497473 }, // transfert d'argent
         "world exchange & coworking bonamoussadi": { lat: 4.0938272, lon: 9.7365534 }, // transfert d'argent
-        "lions immo - agence immobilière": { lat: 4.0293299, lon: 9.699455 }, // agence immobilière
+        "lions immo - agence immobilière (Bonapriso)": { lat: 4.0293299, lon: 9.699455 }, // agence immobilière
         "imo24 immobilier": { lat: 4.076547, lon: 9.7512302 }, // agence immobilière
         "africa immobilier - douala": { lat: 4.0447202, lon: 9.6990483 }, // agence immobilière
-        "immo prestige cameroon": { lat: 3.9706862, lon: 9.8132672 }, // agence immobilière
         "afro real estate cameroon": { lat: 4.0326541, lon: 9.6933746 }, // agence immobilière
         "douala village": { lat: 4.0091524, lon: 9.743853 }, // agence immobilière
-        "afriqpnb cameroon": { lat: 4.0531334, lon: 9.6995773 }, // agence immobilière
         "rassur immobilier": { lat: 4.0836847, lon: 9.754671 }, // agence immobilière
-        "agence immobilière la garantie": { lat: 4.0510564, lon: 9.7678687 }, // agence immobilière
-        "rental square - agence immobilière et location de voiture au cameroun": { lat: 4.0247797, lon: 9.7002788 }, // agence immobilière
         "logements du cameroun": { lat: 4.0381566, lon: 9.6912543 }, // agence immobilière
         "well-done real estate": { lat: 4.0807245, lon: 9.7215841 }, // agence immobilière
-        "land and house sales in douala": { lat: 4.0776927, lon: 9.6508559 }, // agence immobilière
         "concept immobilier & design": { lat: 4.0282415, lon: 9.6961878 }, // agence immobilière
         "centriq -ad real estate": { lat: 4.0506874, lon: 9.695375 }, // agence immobilière
         "signature appartements": { lat: 4.054181, lon: 9.7492867 }, // agence immobilière
         "logez-vous": { lat: 4.0837219, lon: 9.7699806 }, // agence immobilière
         "sci kingdom": { lat: 4.0984747, lon: 9.7441081 }, // agence immobilière
         "c2g.immo": { lat: 4.0850226, lon: 9.781539 }, // agence immobilière
-        "diaspo-mboa sarl": { lat: 4.089452, lon: 9.740993 }, // agence immobilière
+        "diaspo-mboa sarl (Bonamoussadi)": { lat: 4.089452, lon: 9.740993 }, // agence immobilière
         "access douala": { lat: 4.0942183, lon: 9.7672276 }, // agence immobilière
         "eliseo offices akwa - ancienne clinique du dr marcel bebey-eyidi": { lat: 4.0495952, lon: 9.6995009 }, // agence immobilière
         "epee line": { lat: 4.0286742, lon: 9.6971298 }, // agence immobilière
-        "pk12 (marché) à côté du libanais": { lat: 4.0602377, lon: 9.7849929 }, // agence immobilière
         "l'empreinte des générations": { lat: 4.0855778, lon: 9.7658569 }, // agence immobilière
         "unicef douala": { lat: 4.0358525, lon: 9.6888296 }, // agence immobilière
         "enarco group": { lat: 4.0083085, lon: 9.7472691 }, // agence immobilière
@@ -6122,17 +5762,15 @@ var configDouala = {
         "the house of golden treasures": { lat: 4.0955542, lon: 9.7396582 }, // agence immobilière
         "noudy and co": { lat: 4.0849579, lon: 9.7332288 }, // agence immobilière
         "pro service cameroon": { lat: 4.0891458, lon: 9.7428433 }, // agence immobilière
-        "société civile immobilière fok": { lat: 4.0463192, lon: 9.6881013 }, // agence immobilière
+        "société civile immobilière fok (Bonanjo)": { lat: 4.0463192, lon: 9.6881013 }, // agence immobilière
         "the modern rustic": { lat: 4.0866874, lon: 9.7619779 }, // agence immobilière
         "sci-aic": { lat: 4.0486507, lon: 9.7666599 }, // agence immobilière
-        "univers immobiliers sarl": { lat: 4.0859664, lon: 9.7597046 }, // agence immobilière
-        "terrains a vendre services sarl": { lat: 4.085793, lon: 9.7607661 }, // agence immobilière
-        "casa bliss residence": { lat: 4.0891849, lon: 9.7428407 }, // agence immobilière
-        "horizon sarl": { lat: 4.093789, lon: 9.7415595 }, // agence immobilière
-        "l'immeuble queen m.n.m": { lat: 4.0819899, lon: 9.7557798 }, // agence immobilière
-        "sci la solution sarl": { lat: 4.0836238, lon: 9.7537285 }, // agence immobilière
-        "sci evolution sarl": { lat: 4.0852705, lon: 9.7412431 }, // agence immobilière
-        "j et t trading international": { lat: 4.0605537, lon: 9.7382479 }, // agence immobilière
+        "univers immobiliers sarl (Logpom)": { lat: 4.0859664, lon: 9.7597046 }, // agence immobilière
+        "terrains a vendre services sarl (Logpom)": { lat: 4.085793, lon: 9.7607661 }, // agence immobilière
+        "horizon sarl (Bonamoussadi)": { lat: 4.093789, lon: 9.7415595 }, // agence immobilière
+        "l'immeuble queen m.n.m (Makepe)": { lat: 4.0819899, lon: 9.7557798 }, // agence immobilière
+        "sci la solution sarl (Makepe)": { lat: 4.0836238, lon: 9.7537285 }, // agence immobilière
+        "sci evolution sarl (Bonamoussadi)": { lat: 4.0852705, lon: 9.7412431 }, // agence immobilière
         "residence njionkou isaac": { lat: 4.0386861, lon: 9.7498609 }, // agence immobilière
         "gaaho": { lat: 4.0842806, lon: 9.7480882 }, // agence immobilière
         "darewatch group": { lat: 4.0861199, lon: 9.7417898 }, // agence immobilière
@@ -6140,63 +5778,51 @@ var configDouala = {
         "mathis latour résidence": { lat: 4.0991007, lon: 9.749938 }, // agence immobilière
         "la belle allure douala": { lat: 4.0294627, lon: 9.6940557 }, // agence immobilière
         "aziz consulting sarl": { lat: 4.072934, lon: 9.7544098 }, // agence immobilière
-        "sci chalice estate": { lat: 4.0510564, lon: 9.7678687 }, // agence immobilière
         "sci hn": { lat: 4.0786173, lon: 9.7792702 }, // agence immobilière
-        "makepe entrée marié lumière": { lat: 4.0510564, lon: 9.7678687 }, // agence immobilière
-        "immobilier du cameroun": { lat: 4.0510564, lon: 9.7678687 }, // agence immobilière
-        "sci bourse marche logpom sarl": { lat: 4.0853612, lon: 9.7646273 }, // agence immobilière
         "luxury rentals pro": { lat: 4.0413624, lon: 9.7296911 }, // agence immobilière
         "nmf real estate": { lat: 4.0828194, lon: 9.7789409 }, // agence immobilière
-        "gane luxury homes": { lat: 4.0891849, lon: 9.7428407 }, // agence immobilière
         "kola logements meublés & espace co-working": { lat: 4.0763224, lon: 9.7465951 }, // agence immobilière
-        "immobilier camer.akwa": { lat: 4.0891849, lon: 9.7428407 }, // agence immobilière
-        "house of horevom agence immobilière": { lat: 4.0854447, lon: 9.7412012 }, // agence immobilière
+        "house of horevom agence immobilière (Bonamoussadi)": { lat: 4.0854447, lon: 9.7412012 }, // agence immobilière
         "house engine": { lat: 4.010175, lon: 9.7374398 }, // agence immobilière
         "proxima immobilier": { lat: 4.0917754, lon: 9.7440628 }, // agence immobilière
         "tempo square": { lat: 4.0726137, lon: 9.8055052 }, // agence immobilière
         "new land": { lat: 4.0591131, lon: 9.7496159 }, // agence immobilière
         "codec immobilier cameroun": { lat: 4.0016635, lon: 9.7622474 }, // agence immobilière
         "léa immobilier sarl du cameroun": { lat: 4.085694, lon: 9.7569782 }, // agence immobilière
-        "house market world": { lat: 4.0510564, lon: 9.7678687 }, // agence immobilière
-        "groupe shine immo": { lat: 4.0510564, lon: 9.7678687 }, // agence immobilière
         "mankis coworking space": { lat: 4.083877, lon: 9.7561046 }, // agence immobilière
         "bencor immobilier": { lat: 4.050494, lon: 9.7609503 }, // agence immobilière
         "espace immobilier": { lat: 4.0549426, lon: 9.7318365 }, // agence immobilière
         "graphics system sa": { lat: 4.0819301, lon: 9.6633209 }, // imprimerie
-        "easyprinting cameroon solutions professionnelles & fournitures d'entreprise": { lat: 4.0442663, lon: 9.7438786 }, // imprimerie
-        "ajc graphic sarl": { lat: 4.0619752, lon: 9.7382478 }, // imprimerie
+        "easyprinting cameroon solutions professionnelles & fournitures d'entreprise (Ndokoti)": { lat: 4.0442663, lon: 9.7438786 }, // imprimerie
+        "ajc graphic sarl (Makepe)": { lat: 4.0619752, lon: 9.7382478 }, // imprimerie
         "macacos sa": { lat: 4.0442687, lon: 9.6920445 }, // imprimerie
         "indigo impression numérique": { lat: 4.0445625, lon: 9.6976875 }, // imprimerie
         "apollo graphics": { lat: 4.0477671, lon: 9.7006692 }, // imprimerie
         "colorex cameroon": { lat: 4.0577325, lon: 9.725867 }, // imprimerie
         "sophin print": { lat: 4.0470635, lon: 9.6939134 }, // imprimerie
-        "amad sarl": { lat: 4.0510564, lon: 9.7678687 }, // imprimerie
         "graphics corporation": { lat: 4.0495279, lon: 9.7005257 }, // imprimerie
         "impexteam": { lat: 4.0648988, lon: 9.6825573 }, // imprimerie
         "carton ondulé-shopping bag-eco-produits emballage kaki emballage papier": { lat: 4.0347299, lon: 9.7947351 }, // imprimerie
-        "imagine creative sarl": { lat: 4.0510415, lon: 9.6981425 }, // imprimerie
-        "cerima sarl": { lat: 4.0520483, lon: 9.6945722 }, // imprimerie
-        "print industry": { lat: 4.057953, lon: 9.7041583 }, // imprimerie
+        "imagine creative sarl (Akwa)": { lat: 4.0510415, lon: 9.6981425 }, // imprimerie
+        "cerima sarl (Akwa)": { lat: 4.0520483, lon: 9.6945722 }, // imprimerie
         "photocopie impression": { lat: 4.0580433, lon: 9.740142 }, // imprimerie
         "cprint digital": { lat: 4.0541875, lon: 9.7038125 }, // imprimerie
         "djacom": { lat: 4.0570029, lon: 9.7011749 }, // imprimerie
-        "y.print sarl": { lat: 4.05332, lon: 9.7028022 }, // imprimerie
+        "y.print sarl (Akwa)": { lat: 4.05332, lon: 9.7028022 }, // imprimerie
         "digital print services": { lat: 4.0715977, lon: 9.7186211 }, // imprimerie
-        "3y graphic sarl": { lat: 4.0474502, lon: 9.698801 }, // imprimerie
-        "k-print sarl (imprimerie)": { lat: 4.0481999, lon: 9.6993352 }, // imprimerie
+        "3y graphic sarl (Akwa)": { lat: 4.0474502, lon: 9.698801 }, // imprimerie
+        "k-print sarl (imprimerie) (Akwa)": { lat: 4.0481999, lon: 9.6993352 }, // imprimerie
         "imprimerie nationale - agence de douala": { lat: 4.0577187, lon: 9.7093368 }, // imprimerie
         "l'central": { lat: 4.0017462, lon: 9.7620943 }, // imprimerie
         "asanji print center": { lat: 4.0863414, lon: 9.7604917 }, // imprimerie
         "quickprint": { lat: 4.0662153, lon: 9.7333424 }, // imprimerie
         "inkcreators": { lat: 4.0567525, lon: 9.7102495 }, // imprimerie
-        "imprimerie papeterie africaine": { lat: 4.0510564, lon: 9.7678687 }, // imprimerie
         "graphic industrie": { lat: 4.0554165, lon: 9.6995382 }, // imprimerie
         "digital print cameroun": { lat: 4.0438007, lon: 9.6981591 }, // imprimerie
-        "editech sarl": { lat: 4.0671034, lon: 9.7120128 }, // imprimerie
+        "editech sarl (Deido)": { lat: 4.0671034, lon: 9.7120128 }, // imprimerie
         "k-graphic imprimerie": { lat: 4.0200654, lon: 9.7695668 }, // imprimerie
         "magic print": { lat: 4.0522622, lon: 9.7376196 }, // imprimerie
         "ori trade center sarl": { lat: 4.0107842, lon: 9.757883 }, // imprimerie
-        "imprimerie anacia": { lat: 4.0531334, lon: 9.6995773 }, // imprimerie
         "impact graphics, douala": { lat: 4.0447893, lon: 9.6995736 }, // imprimerie
         "power-house graphic": { lat: 4.089148, lon: 9.7825177 }, // imprimerie
         "leader print": { lat: 4.0529224, lon: 9.7041228 }, // imprimerie
@@ -6206,12 +5832,10 @@ var configDouala = {
         "kj consulting": { lat: 4.0540872, lon: 9.7387705 }, // imprimerie
         "katy print sarl": { lat: 4.0618849, lon: 9.7198867 }, // imprimerie
         "micro graphic": { lat: 4.0516019, lon: 9.7014364 }, // imprimerie
-        "y.group": { lat: 4.0547354, lon: 9.7012282 }, // imprimerie
         "n-mont graphics": { lat: 4.0173174, lon: 9.7257947 }, // imprimerie
         "inkova": { lat: 4.0593332, lon: 9.702951 }, // imprimerie
         "imprimerie africain": { lat: 4.0626211, lon: 9.7193036 }, // imprimerie
-        "dewone print": { lat: 4.0510564, lon: 9.7678687 }, // imprimerie
-        "assgraphic sarl": { lat: 4.0497418, lon: 9.7019536 }, // imprimerie
+        "assgraphic sarl (Akwa)": { lat: 4.0497418, lon: 9.7019536 }, // imprimerie
         "technocom business and printing": { lat: 4.0542953, lon: 9.7360046 }, // imprimerie
         "mac graphic": { lat: 4.0456661, lon: 9.6994884 }, // imprimerie
         "groupe image vision": { lat: 4.044493, lon: 9.7459105 }, // imprimerie
@@ -6221,16 +5845,14 @@ var configDouala = {
         "ketsia services": { lat: 4.0528194, lon: 9.7343047 }, // imprimerie
         "yal'inn": { lat: 4.047126, lon: 9.7002927 }, // imprimerie
         "ferry design": { lat: 4.0529445, lon: 9.7022855 }, // imprimerie
-        "volcan goldy sarl": { lat: 4.0510564, lon: 9.7678687 }, // imprimerie
         "buetec broderie": { lat: 4.0874874, lon: 9.7678974 }, // imprimerie
         "j.b print média": { lat: 4.0492028, lon: 9.7404213 }, // imprimerie
-        "printland atelier": { lat: 4.0948439, lon: 9.7609385 }, // imprimerie
+        "printland atelier (Kotto)": { lat: 4.0948439, lon: 9.7609385 }, // imprimerie
         "fal graphic": { lat: 4.0504581, lon: 9.6976356 }, // imprimerie
         "la centrale africaine d'impression": { lat: 4.0536391, lon: 9.7689299 }, // imprimerie
         "visibility": { lat: 4.0559057, lon: 9.7023603 }, // imprimerie
         "wilson's print": { lat: 4.061205, lon: 9.719122 }, // imprimerie
         "mutuelle multiprint": { lat: 4.0529104, lon: 9.6976111 }, // imprimerie
-        "roland cameroun": { lat: 4.0891849, lon: 9.7428407 }, // imprimerie
         "at-graphiline": { lat: 4.0883263, lon: 9.6695011 }, // imprimerie
         "print services plus": { lat: 4.0849087, lon: 9.7337195 }, // imprimerie
         "seven stars sarl": { lat: 4.0830899, lon: 9.7258498 }, // imprimerie
@@ -6238,7 +5860,7 @@ var configDouala = {
         "nodhem services": { lat: 3.9731694, lon: 9.8137504 }, // imprimerie
         "drums print and communication": { lat: 4.0541544, lon: 9.6986481 }, // imprimerie
         "douala graphics arts sarl": { lat: 4.0622667, lon: 9.729652 }, // imprimerie
-        "mad communication sarl": { lat: 4.0440187, lon: 9.6983389 }, // imprimerie
+        "mad communication sarl (Akwa)": { lat: 4.0440187, lon: 9.6983389 }, // imprimerie
         "ax production": { lat: 4.1007418, lon: 9.7476817 }, // studio d'enregistrement
         "studio squadroom enregistrement et production audiovisuelle": { lat: 4.0595282, lon: 9.7242985 }, // studio d'enregistrement
         "immortalize studio": { lat: 4.1031786, lon: 9.6373417 }, // studio d'enregistrement
@@ -6252,46 +5874,37 @@ var configDouala = {
         "eyes records production": { lat: 4.0880319, lon: 9.7656515 }, // studio d'enregistrement
         "m.hice studio": { lat: 4.0597955, lon: 9.7137249 }, // studio d'enregistrement
         "its too much records": { lat: 4.0528812, lon: 9.695953 }, // studio d'enregistrement
-        "overseas music": { lat: 4.0776927, lon: 9.6508559 }, // studio d'enregistrement
-        "fsr music": { lat: 4.0510564, lon: 9.7678687 }, // studio d'enregistrement
         "talbeatz recordings": { lat: 4.1010467, lon: 9.7582483 }, // studio d'enregistrement
-        "m abdul raz studio d'enregistrement": { lat: 4.0336377, lon: 9.7120224 }, // studio d'enregistrement
         "don ray nation": { lat: 4.1165518, lon: 9.6199735 }, // studio d'enregistrement
         "cirronyx studios": { lat: 4.0816801, lon: 9.7562202 }, // studio d'enregistrement
         "m.e records": { lat: 4.0363758, lon: 9.760125 }, // studio d'enregistrement
         "magik records studio": { lat: 4.089959, lon: 9.7538682 }, // studio d'enregistrement
         "lakomi record": { lat: 4.0137363, lon: 9.7316018 }, // studio d'enregistrement
         "rapzonemusik": { lat: 4.0218125, lon: 9.7290625 }, // studio d'enregistrement
-        "alpha better records": { lat: 4.0605537, lon: 9.7382479 }, // studio d'enregistrement
         "soft music entertainment": { lat: 4.0801875, lon: 9.7719375 }, // studio d'enregistrement
         "africavenir studios": { lat: 4.0795382, lon: 9.6700957 }, // studio d'enregistrement
         "boss land records": { lat: 4.057349, lon: 9.711575 }, // studio d'enregistrement
-        "alpha lion entertainment": { lat: 4.0510564, lon: 9.7678687 }, // studio d'enregistrement
         "lamido production": { lat: 4.0523219, lon: 9.7316487 }, // studio d'enregistrement
         "the waves studios": { lat: 4.1006155, lon: 9.7307456 }, // studio d'enregistrement
         "lemoose studio": { lat: 4.0421823, lon: 9.7430943 }, // studio d'enregistrement
         "glau studios": { lat: 4.0831552, lon: 9.7567599 }, // studio d'enregistrement
         "moly studios, mx-1": { lat: 4.01248, lon: 9.7236699 }, // studio d'enregistrement
         "red carpet records": { lat: 4.0971959, lon: 9.7364863 }, // studio d'enregistrement
-        "muna mboa studio": { lat: 4.0540716, lon: 9.7260727 }, // studio d'enregistrement
         "certitude entertainment": { lat: 4.0403645, lon: 9.709589 }, // studio d'enregistrement
         "victorine entertainment": { lat: 4.0599495, lon: 9.748481 }, // studio d'enregistrement
-        "boyoways studio": { lat: 4.0510564, lon: 9.7678687 }, // studio d'enregistrement
         "berywest music ent.": { lat: 4.0681155, lon: 9.6505747 }, // studio d'enregistrement
         "dallarco recordz": { lat: 4.0633045, lon: 9.7372457 }, // studio d'enregistrement
         "the studio akwa": { lat: 4.0219321, lon: 9.7025447 }, // studio d'enregistrement
         "hope valley studios": { lat: 4.0890129, lon: 9.7592974 }, // studio d'enregistrement
         "recording studio": { lat: 4.1103375, lon: 9.6479511 }, // studio d'enregistrement
         "rb-record studio": { lat: 4.0332611, lon: 9.7882583 }, // studio d'enregistrement
-        "studio rockson b": { lat: 4.0386401, lon: 9.7642341 }, // studio d'enregistrement
-        "bc empire": { lat: 4.051056, lon: 9.767869 }, // studio d'enregistrement
         "parazit production": { lat: 4.0566535, lon: 9.7621843 }, // studio d'enregistrement
         "voices-company services": { lat: 4.0816776, lon: 9.7941565 }, // studio d'enregistrement
         "one1love music": { lat: 4.0187296, lon: 9.7962068 }, // studio d'enregistrement
         "kili records": { lat: 4.0686055, lon: 9.7177969 }, // studio d'enregistrement
         "rl empire xvii": { lat: 4.0714585, lon: 9.7149354 }, // studio d'enregistrement
         "the studio bonamoussadi": { lat: 4.0869659, lon: 9.7442115 }, // studio d'enregistrement
-        "real recordz (kessy company sarl)": { lat: 4.0994104, lon: 9.7366508 }, // studio d'enregistrement
+        "real recordz (kessy company sarl) (Bonamoussadi)": { lat: 4.0994104, lon: 9.7366508 }, // studio d'enregistrement
         "radio television equinoxe": { lat: 4.0536172, lon: 9.7047382 }, // radio
         "radio balafon": { lat: 4.0828819, lon: 9.7288908 }, // radio
         "radio bonne nouvelle": { lat: 4.0592868, lon: 9.7116983 }, // radio
@@ -6306,59 +5919,40 @@ var configDouala = {
         "immeuble balafon tv": { lat: 4.0828936, lon: 9.7288603 }, // radio
         "dash tv": { lat: 4.0231299, lon: 9.6929312 }, // radio
         "abk radio": { lat: 4.0566784, lon: 9.732096 }, // radio
-        "jambo fm 91": { lat: 4.0510564, lon: 9.7678687 }, // radio
         "hausafulani radio": { lat: 3.9943129, lon: 9.7241161 }, // radio
         "ancienne radio bonne nouvelles": { lat: 4.0457049, lon: 9.7091181 }, // radio
-        "radio solution tv": { lat: 4.0535769, lon: 9.705594 }, // radio
-        "radio al houda": { lat: 4.0605537, lon: 9.7382479 }, // radio
-        "maison de la radio (avenue de gaule) - douala 1": { lat: 4.0510564, lon: 9.7678687 }, // radio
         "mediafrique radio": { lat: 4.0520152, lon: 9.6962805 }, // radio
         "for you média africa": { lat: 4.0650822, lon: 9.7113641 }, // radio
         "proxy radio": { lat: 4.0321276, lon: 9.7890517 }, // radio
         "canal de vie television": { lat: 4.0530413, lon: 9.7391278 }, // radio
-        "radio sport info 92.3 fm": { lat: 4.0393952, lon: 9.6947297 }, // radio
         "dynamique fm": { lat: 4.0609367, lon: 9.7159176 }, // radio
         "volum'3": { lat: 4.08462, lon: 9.733998 }, // radio
-        "radio racine fm": { lat: 4.0510564, lon: 9.7678687 }, // radio
-        "radio mont sion": { lat: 4.0510564, lon: 9.7678687 }, // radio
         "abk group": { lat: 4.0820412, lon: 9.7296247 }, // radio
         "radio restauration de vie": { lat: 4.0644042, lon: 9.7401216 }, // radio
         "réveil fm 103.6": { lat: 4.0762773, lon: 9.7539617 }, // radio
         "miango fm": { lat: 4.0280113, lon: 9.6884035 }, // radio
         "abk télévision": { lat: 4.0818074, lon: 9.7293501 }, // radio
-        "mnlv africa": { lat: 4.0523674, lon: 9.7636863 }, // radio
         "oraimo home cmr": { lat: 4.0408953, lon: 9.701684 }, // radio
         "ltm television": { lat: 4.0668895, lon: 9.7112594 }, // radio
         "réveille-toi prions ensemble": { lat: 4.052597, lon: 9.7687652 }, // radio
-        "dbs tv cameroun": { lat: 4.0510564, lon: 9.7678687 }, // radio
-        "bonanjo": { lat: 4.0394288, lon: 9.6870459 }, // radio
         "carrefour radio bonne nouvelle de ngodi": { lat: 4.0456125, lon: 9.7089219 }, // radio
         "centre d’imagerie médicale de bonamoussadi": { lat: 4.0844611, lon: 9.7393651 }, // radio
-        "cerad": { lat: 4.0631646, lon: 9.7142479 }, // radio
         "fnac douala": { lat: 4.0353505, lon: 9.6945083 }, // radio
         "samsung galaxy hdobo": { lat: 4.0372755, lon: 9.6887074 }, // radio
-        "radio television carrefour": { lat: 4.0359037, lon: 9.7418046 }, // radio
         "centre international d'imagerie médicale et de medécine": { lat: 4.0632529, lon: 9.7299876 }, // radio
         "shopping grace divine": { lat: 4.0365672, lon: 9.7028955 }, // radio
-        "audace média groupe": { lat: 4.0510564, lon: 9.7678687 }, // radio
-        "glotelho": { lat: 4.0475556, lon: 9.6941276 }, // radio
         "landro telecom": { lat: 4.0028757, lon: 9.7414095 }, // radio
         "now technologies center": { lat: 4.0491264, lon: 9.7014072 }, // radio
         "cameroon world pictures sarl": { lat: 4.0126128, lon: 9.7426925 }, // radio
-        "bonabéri": { lat: 4.090287, lon: 9.6610134 }, // radio
         "centre imagerie medicale de douala bonapriso": { lat: 4.0244106, lon: 9.7015421 }, // radio
         "un media": { lat: 4.0591644, lon: 9.7115955 }, // radio
-        "bureau veritas": { lat: 4.0283547, lon: 9.6779928 }, // radio
         "acmar media group": { lat: 4.0235685, lon: 9.6935386 }, // radio
         "cotco s.a": { lat: 4.0224955, lon: 9.7005389 }, // radio
-        "mairie douala 1": { lat: 4.0657869, lon: 9.714611 }, // radio
-        "islamiya radio": { lat: 4.0359037, lon: 9.7418046 }, // radio
         "sun plus tv": { lat: 4.0212509, lon: 9.702476 }, // chaîne de télévision
         "canal 2 international": { lat: 4.0240928, lon: 9.6994425 }, // chaîne de télévision
         "african tv": { lat: 4.0424776, lon: 9.7517638 }, // chaîne de télévision
         "canal+ online cameroun": { lat: 4.0751528, lon: 9.7928181 }, // chaîne de télévision
         "direction dbs tv": { lat: 4.0364575, lon: 9.7301723 }, // chaîne de télévision
-        "mymedia prime": { lat: 4.1011002, lon: 9.7514525 }, // chaîne de télévision
         "tv+ cameroun": { lat: 4.0288994, lon: 9.697287 }, // chaîne de télévision
         "cam 10 télévision": { lat: 4.0688761, lon: 9.7133118 }, // chaîne de télévision
         "canal + cameroun siège": { lat: 4.0354199, lon: 9.6884756 }, // chaîne de télévision
@@ -6366,7 +5960,6 @@ var configDouala = {
         "mavericks inc.": { lat: 4.0995226, lon: 9.6362706 }, // chaîne de télévision
         "cri tv": { lat: 4.0372715, lon: 9.7601981 }, // chaîne de télévision
         "straight 7tv": { lat: 4.0474417, lon: 9.7381713 }, // chaîne de télévision
-        "utia elec - television repair and sales": { lat: 4.090287, lon: 9.6610134 }, // chaîne de télévision
         "la patience tv": { lat: 4.0119968, lon: 9.7520834 }, // chaîne de télévision
         "teledistribution samuella": { lat: 4.0802616, lon: 9.7192462 }, // chaîne de télévision
         "starsat electronic cameroun": { lat: 4.0506147, lon: 9.6931834 }, // chaîne de télévision
@@ -6376,7 +5969,6 @@ var configDouala = {
         "club journal 64 mn": { lat: 4.0480145, lon: 9.7663485 }, // journal
         "affordable.cm": { lat: 4.0495284, lon: 9.7488974 }, // journal
         "dook cameroun": { lat: 4.0581138, lon: 9.7265271 }, // journal
-        "le journal d'ivy": { lat: 4.0510564, lon: 9.7678687 }, // journal
         "cameroonnews": { lat: 4.0566318, lon: 9.7743698 }, // journal
         "pages jaunes pro du cameroun": { lat: 4.0588296, lon: 9.707254 }, // journal
         "librairie de détail messapresse": { lat: 4.0531129, lon: 9.6972142 }, // journal
@@ -6384,14 +5976,10 @@ var configDouala = {
         "quotidien le messager douala": { lat: 4.0497368, lon: 9.7003968 }, // journal
         "regard sur le continent": { lat: 4.0390863, lon: 9.6866811 }, // journal
         "wakadeals": { lat: 4.0891852, lon: 9.7428407 }, // journal
-        "cameroun news": { lat: 4.0531334, lon: 9.6995773 }, // journal
         "woow": { lat: 4.0366104, lon: 9.7011953 }, // journal
-        "237 jnm corporation": { lat: 4.0359037, lon: 9.7418046 }, // journal
         "ça presse": { lat: 4.0269413, lon: 9.690343 }, // journal
-        "day to day lifestyle.cm": { lat: 4.0933397, lon: 9.7382479 }, // journal
         "lavoixperroquet": { lat: 4.0538439, lon: 9.7715449 }, // journal
         "joyful shawarma": { lat: 4.0453446, lon: 9.7358151 }, // journal
-        "ekwallachristianmédia": { lat: 4.0359037, lon: 9.7418046 }, // journal
         "cyber café s.t.d": { lat: 4.0568551, lon: 9.7387094 }, // cybercafé
         "cybercafe digital together ari douala": { lat: 3.9951144, lon: 9.7820401 }, // cybercafé
         "loterie américaine 2027-cyber cafe starbucks (photo 4x4, 5x5, photo demande visa) photocopie, impression, internet, scanner": { lat: 4.0930042, lon: 9.7436618 }, // cybercafé
@@ -6403,10 +5991,9 @@ var configDouala = {
         "cyber sunshine vip": { lat: 4.0842383, lon: 9.7558043 }, // cybercafé
         "ets paris": { lat: 4.0809458, lon: 9.728039 }, // cybercafé
         "m-society technology & services": { lat: 4.032887, lon: 9.7403318 }, // cybercafé
-        "divine business connection": { lat: 4.083834, lon: 9.770657 }, // cybercafé
         "beng's multi-service": { lat: 4.0437719, lon: 9.7541078 }, // cybercafé
         "ets acc (alphacyberconnect)": { lat: 4.0763989, lon: 9.7288215 }, // cybercafé
-        "cyber cafe e-commerce": { lat: 4.0696608, lon: 9.7294856 }, // cybercafé
+        "cyber cafe e-commerce (Bepanda)": { lat: 4.0696608, lon: 9.7294856 }, // cybercafé
         "cyberzone": { lat: 4.0858914, lon: 9.7219789 }, // cybercafé
         "vision bureautique": { lat: 4.081434, lon: 9.728132 }, // cybercafé
         "quality care clinic": { lat: 4.0954768, lon: 9.6488413 }, // cybercafé
@@ -6428,41 +6015,29 @@ var configDouala = {
         "pro bureautique": { lat: 4.0154219, lon: 9.7431653 }, // cybercafé
         "uig ( univers d'investissement grobale)": { lat: 3.9964135, lon: 9.7724644 }, // cybercafé
         "secretarial place douala": { lat: 4.0250128, lon: 9.7056638 }, // cybercafé
-        "modevavion sarl": { lat: 4.0722664, lon: 9.7454126 }, // cybercafé
+        "modevavion sarl (Makepe)": { lat: 4.0722664, lon: 9.7454126 }, // cybercafé
         "le numerik": { lat: 4.0714075, lon: 9.724515 }, // cybercafé
         "talex network": { lat: 3.9888027, lon: 9.7908439 }, // cybercafé
-        "expo tech services": { lat: 4.0091541, lon: 9.8277405 }, // cybercafé
         "online passport enrolement / pre-enrolement passeport enligne": { lat: 4.0888072, lon: 9.6539639 }, // cybercafé
         "mrcom - moulay ripert and company": { lat: 4.0532307, lon: 9.7312046 }, // cybercafé
         "mmi cyber café": { lat: 4.0047887, lon: 9.7704655 }, // cybercafé
         "dubai business center": { lat: 4.0287587, lon: 9.7106916 }, // cybercafé
         "3a multi-service": { lat: 4.0036528, lon: 9.7592768 }, // cybercafé
         "univers graphic": { lat: 4.0257109, lon: 9.7092731 }, // cybercafé
-        "service saisie étudiants cité des palmiers": { lat: 4.0523674, lon: 9.7636863 }, // cybercafé
-        "cefo tech": { lat: 4.057953, lon: 9.7041583 }, // cybercafé
         "cyber de baden baden": { lat: 4.104204, lon: 9.753965 }, // cybercafé
-        "data activations": { lat: 4.0510564, lon: 9.7678687 }, // cybercafé
-        "ancien riche impression couleur a3, a4,a5": { lat: 4.0558562, lon: 9.7342639 }, // cybercafé
-        "gaby": { lat: 4.0510564, lon: 9.7678687 }, // cybercafé
         "impact digital agency": { lat: 4.1086442, lon: 9.640952 }, // cybercafé
-        "pro-info et services": { lat: 4.0510564, lon: 9.7678687 }, // cybercafé
         "le samarithin": { lat: 4.0454057, lon: 9.7027339 }, // cybercafé
         "rama services": { lat: 4.0503582, lon: 9.701949 }, // cybercafé
         "personal computer": { lat: 4.0103358, lon: 9.7418308 }, // cybercafé
         "kebra games": { lat: 4.0766977, lon: 9.7670603 }, // cybercafé
-        "ledy graphique": { lat: 4.0510564, lon: 9.7678687 }, // cybercafé
         "global trust solution (gts)": { lat: 4.0925909, lon: 9.6597149 }, // cybercafé
-        "sandji": { lat: 4.0523674, lon: 9.7636863 }, // cybercafé
         "nyimi premier multimédia service": { lat: 3.991482, lon: 9.7637568 }, // cybercafé
         "elsa bureautique": { lat: 4.0262493, lon: 9.7397884 }, // cybercafé
         "col-link": { lat: 4.0047366, lon: 9.7706589 }, // cybercafé
         "cybershow douala": { lat: 4.0550375, lon: 9.7070147 }, // cybercafé
         "clings-tech office": { lat: 4.0968739, lon: 9.6441922 }, // cybercafé
-        "sabango's telecoms": { lat: 4.0891849, lon: 9.7428407 }, // cybercafé
         "vista services": { lat: 4.0964602, lon: 9.6523387 }, // cybercafé
-        "igbariam everywhere in the latest universe": { lat: 4.0239746, lon: 9.7149071 }, // cybercafé
         "bolo89": { lat: 4.0723017, lon: 9.7157346 }, // cybercafé
-        "kf new business": { lat: 4.0510564, lon: 9.7678687 }, // cybercafé
         "t&w business solution": { lat: 4.1001438, lon: 9.7508131 }, // cybercafé
         "cyber@bou bois de singes": { lat: 4.0366375, lon: 9.7125469 }, // cybercafé
         "eureka design&consulting": { lat: 4.0832497, lon: 9.7701455 }, // cybercafé
@@ -6477,7 +6052,6 @@ var configDouala = {
         "cfpma: centre de formation professionnelle en conduite d'engins lourds et des métiers d’avenir": { lat: 4.0587339, lon: 9.7239594 }, // centre de formation
         "centre de formation professionnelle - aries": { lat: 4.0796087, lon: 9.7890161 }, // centre de formation
         "centre de formation professionnelle du commerce et du monde digital": { lat: 4.0837996, lon: 9.770657 }, // centre de formation
-        "centre de formation professionnelle gamaliel": { lat: 4.083834, lon: 9.7706569 }, // centre de formation
         "cfp cic centre de formation professionnelle en conduite et mécanique d'engins lourds": { lat: 3.9987065, lon: 9.7704326 }, // centre de formation
         "centre de formation professionnelle fohboussi": { lat: 4.0892949, lon: 9.7652008 }, // centre de formation
         "apave centre de formation": { lat: 4.0245387, lon: 9.6983744 }, // centre de formation
@@ -6489,12 +6063,10 @@ var configDouala = {
         "centre de formation professionnelle psdi": { lat: 4.0632354, lon: 9.7353576 }, // centre de formation
         "centre de formation professionnelle dreams smart it services(cfp-dsits)": { lat: 4.0619463, lon: 9.7852675 }, // centre de formation
         "ifpoma": { lat: 4.0235493, lon: 9.7931605 }, // centre de formation
-        "centre de formation professionnelle ma base cfp m": { lat: 4.090287, lon: 9.661013 }, // centre de formation
         "centre de formation professionnelle de langues komepe": { lat: 4.0378416, lon: 9.7606244 }, // centre de formation
         "tcf training douala": { lat: 4.0536068, lon: 9.7154443 }, // centre de formation
         "institut de formation professionnelle innov academie": { lat: 4.0832601, lon: 9.7483019 }, // centre de formation
         "cfpddt - centre de formation en douane et transit": { lat: 4.0492758, lon: 9.6999387 }, // centre de formation
-        "centre de formation professionnelle profade": { lat: 4.0995619, lon: 9.7410432 }, // centre de formation
         "groupe cefor": { lat: 4.0644763, lon: 9.7199154 }, // centre de formation
         "centre de formation professionnelle abdel aida en stylisme et modélisme": { lat: 4.0449624, lon: 9.6968603 }, // centre de formation
         "cfp ecariste : centre de formation professionnelle en conduite et maintenance d’engins lourds": { lat: 4.0818552, lon: 9.74714 }, // centre de formation
@@ -6503,13 +6075,11 @@ var configDouala = {
         "collège cefti": { lat: 4.0823719, lon: 9.7264188 }, // centre de formation
         "centre de formation sociale en informatique": { lat: 4.0506595, lon: 9.7306806 }, // centre de formation
         "centre de formation professionnelle speedy print (cfpsp)": { lat: 4.0866687, lon: 9.7438881 }, // centre de formation
-        "safety and quality management institute douala": { lat: 4.0473278, lon: 9.711424 }, // centre de formation
         "didson academy": { lat: 4.0486838, lon: 9.7242974 }, // centre de formation
         "ecole canadienne inter-nations campus douala": { lat: 4.0897697, lon: 9.7423497 }, // centre de formation
         "imit - institute of management and information technology": { lat: 4.0536195, lon: 9.7155635 }, // centre de formation
         "centre de formation professionnelle tuina international (cfpti)": { lat: 4.09272, lon: 9.7452034 }, // centre de formation
         "centre de formation cplan": { lat: 4.019244, lon: 9.7697133 }, // centre de formation
-        "cfp dps": { lat: 4.0540715, lon: 9.7260728 }, // centre de formation
         "centre de formation professionnelle agree sage info": { lat: 4.0930905, lon: 9.6592241 }, // centre de formation
         "les ateliers pratiques douala - centre de formation professionnelle agréé par le minefop": { lat: 4.0358848, lon: 9.6981943 }, // centre de formation
         "institut de formation professionnelle kas academy (ifp kasa)": { lat: 3.9974495, lon: 9.7995568 }, // centre de formation
@@ -6519,17 +6089,14 @@ var configDouala = {
         "powerbache education-campus de bonamoussadi": { lat: 4.0625173, lon: 9.7140013 }, // centre de formation
         "cfppb gic-elinfa": { lat: 4.0785412, lon: 9.6711284 }, // centre de formation
         "centre de formation paramédicale, forpropharma - bonapriso": { lat: 4.0300532, lon: 9.6955154 }, // centre de formation
-        "centre de formation pour la pratique de l'hôtellerie (cfoprah)": { lat: 4.0510564, lon: 9.7678687 }, // centre de formation
         "allotraining": { lat: 4.0022209, lon: 9.7596322 }, // centre de formation
         "ciop de douala (centre d'information et d'orientation professionnelles de douala)": { lat: 4.0439825, lon: 9.6854587 }, // centre de formation
-        "cugit consulting douala": { lat: 4.0544441, lon: 9.6984975 }, // centre de formation
         "centre de formation berohana academy": { lat: 4.0518126, lon: 9.7011175 }, // centre de formation
         "wesco cameroun": { lat: 4.0506462, lon: 9.7291656 }, // centre de formation
         "auto-école le conquérant": { lat: 4.0920558, lon: 9.6597518 }, // auto-école
         "auto ecole francis": { lat: 4.0504103, lon: 9.6962738 }, // auto-école
         "auto école az+": { lat: 4.0952769, lon: 9.6483951 }, // auto-école
         "auto école indonésienne": { lat: 4.0227655, lon: 9.7373314 }, // auto-école
-        "auto école platus - formation en conduite automobile": { lat: 4.0710307, lon: 9.7142817 }, // auto-école
         "auto ecole chancimi": { lat: 4.0752049, lon: 9.777123 }, // auto-école
         "auto école edouard": { lat: 4.0590738, lon: 9.7259028 }, // auto-école
         "chia-auto-ecole": { lat: 4.075599, lon: 9.7475051 }, // auto-école
@@ -6550,10 +6117,8 @@ var configDouala = {
         "auto-école bilingue juste pour une formation honnête et de qualité": { lat: 4.080081, lon: 9.7881027 }, // auto-école
         "auto-école des jumeaux": { lat: 4.0598651, lon: 9.7443075 }, // auto-école
         "auto école nico": { lat: 4.0901107, lon: 9.7461252 }, // auto-école
-        "auto ecole joviale": { lat: 4.083834, lon: 9.770657 }, // auto-école
         "auto école alliance": { lat: 3.9954996, lon: 9.7813577 }, // auto-école
         "auto-école bon berger": { lat: 4.0592231, lon: 9.7396389 }, // auto-école
-        "auto-école moderne du littoral": { lat: 4.0510564, lon: 9.7678687 }, // auto-école
         "auto ecole francis agence de bonamoussadi, douala.": { lat: 4.0922208, lon: 9.7444369 }, // auto-école
         "auto-ecole pentagone": { lat: 4.0924802, lon: 9.75925 }, // auto-école
         "auto-école la renaissance": { lat: 4.0085955, lon: 9.7437841 }, // auto-école
@@ -6561,7 +6126,6 @@ var configDouala = {
         "auto-école la maîtrise": { lat: 4.0486837, lon: 9.7242975 }, // auto-école
         "auto ecole francais": { lat: 4.0362497, lon: 9.6944415 }, // auto-école
         "auto-école des nations ,douala ,cité des palmiers": { lat: 4.0550869, lon: 9.7621332 }, // auto-école
-        "auto ecole lamar": { lat: 4.0510564, lon: 9.7678687 }, // auto-école
         "auto ecole japonaise": { lat: 4.0256587, lon: 9.7326526 }, // auto-école
         "auto-ecole canadienne": { lat: 4.0700462, lon: 9.7249137 }, // auto-école
         "auto ecole francaise": { lat: 4.0670071, lon: 9.7160724 }, // auto-école
@@ -6574,7 +6138,6 @@ var configDouala = {
         "auto école ngassa": { lat: 4.0635743, lon: 9.762441 }, // auto-école
         "auto école le parisien": { lat: 4.0084673, lon: 9.7476111 }, // auto-école
         "les camélias (driving school)": { lat: 4.0336025, lon: 9.763531 }, // auto-école
-        "auto-ecole equatoriale village": { lat: 4.0510564, lon: 9.7678687 }, // auto-école
         "auto école francis agence de pk 14": { lat: 4.0791233, lon: 9.792145 }, // auto-école
         "auto-école bilingue akezou": { lat: 4.0848519, lon: 9.7552137 }, // auto-école
         "auto école kassap": { lat: 3.9992237, lon: 9.8043194 }, // auto-école
@@ -6582,7 +6145,6 @@ var configDouala = {
         "auto école la couronne": { lat: 4.0660125, lon: 9.7887656 }, // auto-école
         "auto école jojo": { lat: 4.0448244, lon: 9.6965379 }, // auto-école
         "auto-école continentale": { lat: 4.0596232, lon: 9.7669043 }, // auto-école
-        "auto-ecole new generation": { lat: 4.0510564, lon: 9.7678687 }, // auto-école
         "auto-école nguenk's drive logbessou": { lat: 4.0832512, lon: 9.7766062 }, // auto-école
         "auto école martino": { lat: 4.1100568, lon: 9.7652451 }, // auto-école
         "auto-ecole yannick": { lat: 4.0454403, lon: 9.7514738 }, // auto-école
@@ -6593,87 +6155,80 @@ var configDouala = {
         "auto-école jojo pk13": { lat: 4.0754875, lon: 9.7929219 }, // auto-école
         "15do permis": { lat: 4.0413555, lon: 9.7211467 }, // auto-école
         "auto-école française - agence de ndokoti": { lat: 4.0410084, lon: 9.7458507 }, // auto-école
-        "global services vocational training institute": { lat: 4.0891849, lon: 9.7428407 }, // auto-école
         "auto ecole safety drive": { lat: 4.093835, lon: 9.7361423 }, // auto-école
-        "auto école le titan": { lat: 4.0372652, lon: 9.7608333 }, // auto-école
         "auto école bilingue grand ducal": { lat: 4.0940486, lon: 9.7442675 }, // auto-école
         "auto-ecole st.thomas": { lat: 4.0557134, lon: 9.7623986 }, // auto-école
         "auto école francis de nyalla": { lat: 4.0339468, lon: 9.7819173 }, // auto-école
-        "auto-école": { lat: 4.0134386, lon: 9.7170073 }, // auto-école
         "auto-école les majors": { lat: 4.0259248, lon: 9.7280481 }, // auto-école
-        "shine dental clinic - cabinet dentaire à douala": { lat: 4.0757041, lon: 9.7471059 }, // cabinet dentaire
-        "cabinet dentaire elode": { lat: 4.0817682, lon: 9.7563148 }, // cabinet dentaire
+        "shine dental clinic - cabinet dentaire à douala (Makepe)": { lat: 4.0757041, lon: 9.7471059 }, // cabinet dentaire
+        "cabinet dentaire elode (Makepe)": { lat: 4.0817682, lon: 9.7563148 }, // cabinet dentaire
         "cabinet dentaire safy": { lat: 4.0928064, lon: 9.7519101 }, // cabinet dentaire
-        "cabinet dentaire p dental clinic": { lat: 4.0869601, lon: 9.7434619 }, // cabinet dentaire
+        "cabinet dentaire p dental clinic (Bonamoussadi)": { lat: 4.0869601, lon: 9.7434619 }, // cabinet dentaire
         "the advocate dental clinic, douala": { lat: 4.094998, lon: 9.622363 }, // cabinet dentaire
         "cabinet dentaire de la clinique marie mère de douala-bonaberi": { lat: 4.08268, lon: 9.655398 }, // cabinet dentaire
-        "clinique dentaire internationale douala": { lat: 4.0967656, lon: 9.7441946 }, // cabinet dentaire
-        "cabinet dentaire marie-milane, dr tonleu gwladys": { lat: 4.0871375, lon: 9.7651742 }, // cabinet dentaire
-        "cabinet dentaire sadjo": { lat: 4.0818858, lon: 9.7803831 }, // cabinet dentaire
-        "cabinet dentaire shekina": { lat: 4.0737708, lon: 9.6761579 }, // cabinet dentaire
-        "cabinet dentaire shemuel": { lat: 3.9993583, lon: 9.7657445 }, // cabinet dentaire
+        "clinique dentaire internationale douala (Bonamoussadi)": { lat: 4.0967656, lon: 9.7441946 }, // cabinet dentaire
+        "cabinet dentaire marie-milane, dr tonleu gwladys (Logpom)": { lat: 4.0871375, lon: 9.7651742 }, // cabinet dentaire
+        "cabinet dentaire sadjo (Logbessou)": { lat: 4.0818858, lon: 9.7803831 }, // cabinet dentaire
+        "cabinet dentaire shekina (Bonaberi)": { lat: 4.0737708, lon: 9.6761579 }, // cabinet dentaire
+        "cabinet dentaire shemuel (Ndogpassi)": { lat: 3.9993583, lon: 9.7657445 }, // cabinet dentaire
         "cabinet dentaire dr muvandimwe stanislas": { lat: 4.0465702, lon: 9.7322708 }, // cabinet dentaire
-        "clinique dentaire wado": { lat: 4.0827629, lon: 9.7705111 }, // cabinet dentaire
-        "cabinet dentaire mages du sourire": { lat: 4.0178528, lon: 9.7964916 }, // cabinet dentaire
+        "clinique dentaire wado (Logpom)": { lat: 4.0827629, lon: 9.7705111 }, // cabinet dentaire
+        "cabinet dentaire mages du sourire (Yassa)": { lat: 4.0178528, lon: 9.7964916 }, // cabinet dentaire
         "sparks dental clinic": { lat: 4.0529024, lon: 9.6971639 }, // cabinet dentaire
         "cabinet dentaire smiles corporation": { lat: 4.0210078, lon: 9.8017372 }, // cabinet dentaire
-        "cabinet dentaire le sourire": { lat: 4.0387798, lon: 9.6947568 }, // cabinet dentaire
+        "cabinet dentaire le sourire (Bali)": { lat: 4.0387798, lon: 9.6947568 }, // cabinet dentaire
         "cabinet dentaire beausourire, bonamoussadi": { lat: 4.0945457, lon: 9.7412619 }, // cabinet dentaire
         "cabinet dentaire d'akwa dr tayou": { lat: 4.0510491, lon: 9.6961275 }, // cabinet dentaire
         "cabinet dentaire bliss": { lat: 4.0659837, lon: 9.7887744 }, // cabinet dentaire
         "clinique dentaire de la maetur": { lat: 4.0074178, lon: 9.7960525 }, // cabinet dentaire
         "clinique dentaire l'odyssée du sourire": { lat: 4.0494809, lon: 9.7399545 }, // cabinet dentaire
-        "cabinet dentaire emmanuel": { lat: 4.0917907, lon: 9.7362598 }, // cabinet dentaire
+        "cabinet dentaire emmanuel (Bonamoussadi)": { lat: 4.0917907, lon: 9.7362598 }, // cabinet dentaire
         "cabinet dentaire l'apex": { lat: 4.0827547, lon: 9.7463073 }, // cabinet dentaire
         "cabinet dentaire le saphir": { lat: 4.0422219, lon: 9.71577 }, // cabinet dentaire
-        "cabinet dentaire leching": { lat: 4.0373798, lon: 9.7638006 }, // cabinet dentaire
-        "clinique dentaire royale": { lat: 4.0894684, lon: 9.7409567 }, // cabinet dentaire
-        "cabinet dentaire dr dzokem": { lat: 4.048932, lon: 9.7012158 }, // cabinet dentaire
-        "cabinet dentaire phident esthetic": { lat: 4.002746, lon: 9.7593296 }, // cabinet dentaire
+        "cabinet dentaire leching (Logbaba)": { lat: 4.0373798, lon: 9.7638006 }, // cabinet dentaire
+        "clinique dentaire royale (Bonamoussadi)": { lat: 4.0894684, lon: 9.7409567 }, // cabinet dentaire
+        "cabinet dentaire dr dzokem (Akwa)": { lat: 4.048932, lon: 9.7012158 }, // cabinet dentaire
+        "cabinet dentaire phident esthetic (Ndogpassi)": { lat: 4.002746, lon: 9.7593296 }, // cabinet dentaire
         "cabinet dentaire la colombe": { lat: 4.030092, lon: 9.7898676 }, // cabinet dentaire
-        "cabinet dentaire la belle canine": { lat: 4.0547334, lon: 9.7651663 }, // cabinet dentaire
+        "cabinet dentaire la belle canine (Cité des Palmiers)": { lat: 4.0547334, lon: 9.7651663 }, // cabinet dentaire
         "centre médical et dentaire du palais (cmdp)": { lat: 4.0433303, lon: 9.6872434 }, // cabinet dentaire
-        "cabinet dentaire ascolta": { lat: 4.0396486, lon: 9.6872269 }, // cabinet dentaire
+        "cabinet dentaire ascolta (Bonanjo)": { lat: 4.0396486, lon: 9.6872269 }, // cabinet dentaire
         "cabinet dentaire sony dental care": { lat: 4.018275, lon: 9.7357361 }, // cabinet dentaire
         "cabinet dentaire dentasmile": { lat: 3.9935791, lon: 9.7944869 }, // cabinet dentaire
         "madiba dental clinic": { lat: 4.0415562, lon: 9.6990003 }, // cabinet dentaire
-        "cabinet dentaire elina": { lat: 4.0285764, lon: 9.7002334 }, // cabinet dentaire
+        "cabinet dentaire elina (Bonapriso)": { lat: 4.0285764, lon: 9.7002334 }, // cabinet dentaire
         "cabinet dentaire ste colette": { lat: 4.0105447, lon: 9.7995064 }, // cabinet dentaire
-        "cabinet dentaire sympadent": { lat: 4.0216891, lon: 9.7037022 }, // cabinet dentaire
+        "cabinet dentaire sympadent (Bonapriso)": { lat: 4.0216891, lon: 9.7037022 }, // cabinet dentaire
         "cabinet dentaire": { lat: 4.0341329, lon: 9.6959826 }, // cabinet dentaire
-        "cabinet dr. behle zoung-kanyi": { lat: 4.0366794, lon: 9.6956739 }, // cabinet dentaire
-        "cabinet dentaire simarth , vallée happysport": { lat: 4.0877215, lon: 9.7521375 }, // cabinet dentaire
-        "cabinet dentaire the skye": { lat: 4.0857827, lon: 9.738513 }, // cabinet dentaire
-        "cabinet dentaire kiloforce": { lat: 4.0536663, lon: 9.6978828 }, // cabinet dentaire
+        "cabinet dr. behle zoung-kanyi (Bali)": { lat: 4.0366794, lon: 9.6956739 }, // cabinet dentaire
+        "cabinet dentaire simarth , vallée happysport (Makepe)": { lat: 4.0877215, lon: 9.7521375 }, // cabinet dentaire
+        "cabinet dentaire the skye (Bonamoussadi)": { lat: 4.0857827, lon: 9.738513 }, // cabinet dentaire
+        "cabinet dentaire kiloforce (Akwa)": { lat: 4.0536663, lon: 9.6978828 }, // cabinet dentaire
         "dentalia cabinet dentaire": { lat: 4.0824765, lon: 9.7439652 }, // cabinet dentaire
-        "cabinet dentaire dr fouenang carine sarl": { lat: 4.0494213, lon: 9.7609454 }, // cabinet dentaire
-        "cabinet dentaire du dr maurice vander schueren": { lat: 4.0202196, lon: 9.7008758 }, // cabinet dentaire
-        "cabinet dentaire du cao": { lat: 4.0540715, lon: 9.7260728 }, // cabinet dentaire
+        "cabinet dentaire dr fouenang carine sarl (Cité des Palmiers)": { lat: 4.0494213, lon: 9.7609454 }, // cabinet dentaire
+        "cabinet dentaire du dr maurice vander schueren (Bonapriso)": { lat: 4.0202196, lon: 9.7008758 }, // cabinet dentaire
         "cabinet dentaire du stade": { lat: 4.0149207, lon: 9.8188204 }, // cabinet dentaire
         "cabinet dentaire yaks": { lat: 4.0795032, lon: 9.7884993 }, // cabinet dentaire
-        "my dentist (cabinet dentaire)": { lat: 4.0236667, lon: 9.7039695 }, // cabinet dentaire
+        "my dentist (cabinet dentaire) (Bonapriso)": { lat: 4.0236667, lon: 9.7039695 }, // cabinet dentaire
         "cabinet dentaire flash": { lat: 4.0521832, lon: 9.7724686 }, // cabinet dentaire
         "clinic santa maria": { lat: 4.0886886, lon: 9.751784 }, // cabinet dentaire
-        "cabinet dentaire dr ngonya emmanuel": { lat: 4.0245625, lon: 9.7051875 }, // cabinet dentaire
-        "clinique dentaire de yassa": { lat: 3.9706853, lon: 9.8132651 }, // cabinet dentaire
-        "cabinet dentaire les aslans": { lat: 4.064348, lon: 9.7428501 }, // cabinet dentaire
-        "cabinet médical santé famille - dentiste et généraliste": { lat: 4.0353192, lon: 9.695271 }, // cabinet dentaire
-        "beadental care": { lat: 4.0510564, lon: 9.7678687 }, // cabinet dentaire
-        "saint michel clinique": { lat: 4.0521321, lon: 9.7005241 }, // cabinet dentaire
-        "new smile médical center and mbv dental clinic bonaberi": { lat: 4.090287, lon: 9.6610134 }, // cabinet dentaire
+        "cabinet dentaire dr ngonya emmanuel (Bonapriso)": { lat: 4.0245625, lon: 9.7051875 }, // cabinet dentaire
+        "cabinet dentaire les aslans (Makepe)": { lat: 4.064348, lon: 9.7428501 }, // cabinet dentaire
+        "cabinet médical santé famille - dentiste et généraliste (Bali)": { lat: 4.0353192, lon: 9.695271 }, // cabinet dentaire
+        "saint michel clinique (Akwa)": { lat: 4.0521321, lon: 9.7005241 }, // cabinet dentaire
         "dr. kg dental clinic douala": { lat: 4.102194, lon: 9.6296187 }, // cabinet dentaire
         "clinique de japoma - yassa": { lat: 4.0184918, lon: 9.7981436 }, // cabinet dentaire
-        "cabinet dentaire smile dental": { lat: 4.0740219, lon: 9.744862 }, // cabinet dentaire
+        "cabinet dentaire smile dental (Makepe)": { lat: 4.0740219, lon: 9.744862 }, // cabinet dentaire
         "cabinet dentaire bethel": { lat: 4.0715048, lon: 9.7550148 }, // cabinet dentaire
-        "ubunt'u cabinet dentaire": { lat: 4.0922648, lon: 9.7442072 }, // cabinet dentaire
+        "ubunt'u cabinet dentaire (Bonamoussadi)": { lat: 4.0922648, lon: 9.7442072 }, // cabinet dentaire
         "premium dental": { lat: 4.0819923, lon: 9.7858002 }, // cabinet dentaire
-        "cabinet dentaire gloria": { lat: 4.0351541, lon: 9.6960007 }, // cabinet dentaire
+        "cabinet dentaire gloria (Bali)": { lat: 4.0351541, lon: 9.6960007 }, // cabinet dentaire
         "assolupcadent ong": { lat: 4.0865021, lon: 9.7445903 }, // cabinet dentaire
         "cabinet dentaire le sourire retrouvé": { lat: 4.0463125, lon: 9.7351875 }, // cabinet dentaire
-        "polyclinique archange": { lat: 4.0309369, lon: 9.7032436 }, // cabinet dentaire
+        "polyclinique archange (Bonapriso)": { lat: 4.0309369, lon: 9.7032436 }, // cabinet dentaire
         "cabinet dentaire la renaissance": { lat: 4.0704831, lon: 9.7182652 }, // cabinet dentaire
-        "cabinet dentaire pearl": { lat: 4.0890866, lon: 9.7426381 }, // cabinet dentaire
-        "cabinet d'optique la rétine": { lat: 4.0416865, lon: 9.7021648 }, // opticien
+        "cabinet dentaire pearl (Bonamoussadi)": { lat: 4.0890866, lon: 9.7426381 }, // cabinet dentaire
+        "cabinet d'optique la rétine (Akwa)": { lat: 4.0416865, lon: 9.7021648 }, // opticien
         "maison optique douala ( opticien visagiste)": { lat: 4.0322858, lon: 9.6946372 }, // opticien
         "glamour optique (original)": { lat: 4.0479589, lon: 9.7006612 }, // opticien
         "golden eyes optic douala": { lat: 4.0201648, lon: 9.701237 }, // opticien
@@ -6682,27 +6237,26 @@ var configDouala = {
         "valdoz optic douala": { lat: 4.0564003, lon: 9.7015424 }, // opticien
         "free optic": { lat: 4.0526694, lon: 9.6970104 }, // opticien
         "bellevue optique": { lat: 4.0417479, lon: 9.695388 }, // opticien
-        "gift optical sarl": { lat: 4.0483836, lon: 9.7000195 }, // opticien
-        "vision care centre sarl": { lat: 4.0481514, lon: 9.6969856 }, // opticien
+        "gift optical sarl (Akwa)": { lat: 4.0483836, lon: 9.7000195 }, // opticien
+        "vision care centre sarl (Akwa)": { lat: 4.0481514, lon: 9.6969856 }, // opticien
         "nya optics": { lat: 4.0960768, lon: 9.7465975 }, // opticien
         "dm optique sarl": { lat: 4.1010847, lon: 9.6323921 }, // opticien
-        "l'opticien sarl": { lat: 4.0406907, lon: 9.6934811 }, // opticien
-        "tchaya optique sarl": { lat: 4.0471048, lon: 9.699293 }, // opticien
+        "l'opticien sarl (Bali)": { lat: 4.0406907, lon: 9.6934811 }, // opticien
+        "tchaya optique sarl (Akwa)": { lat: 4.0471048, lon: 9.699293 }, // opticien
         "k vision care": { lat: 4.0569483, lon: 9.7134088 }, // opticien
         "opticien douala": { lat: 4.0203504, lon: 9.7013423 }, // opticien
-        "cabinet optique shemuel": { lat: 3.9993559, lon: 9.7657656 }, // opticien
+        "cabinet optique shemuel (Ndogpassi)": { lat: 3.9993559, lon: 9.7657656 }, // opticien
         "eagle's eye optics medical": { lat: 4.0418531, lon: 9.7029642 }, // opticien
         "lunetterie ivo": { lat: 4.0398601, lon: 9.7014367 }, // opticien
-        "optic laser medical sarl": { lat: 4.0488611, lon: 9.700778 }, // opticien
+        "optic laser medical sarl (Akwa)": { lat: 4.0488611, lon: 9.700778 }, // opticien
         "saoudia optique": { lat: 4.0504111, lon: 9.6962526 }, // opticien
         "gilles andré vision sarl": { lat: 4.0832393, lon: 9.7452398 }, // opticien
-        "la ligne optic": { lat: 4.054318, lon: 9.698246 }, // opticien
         "royal optic cameroon": { lat: 4.0400901, lon: 9.6914881 }, // opticien
         "hope eye care center": { lat: 4.008386, lon: 9.7489886 }, // opticien
         "valdoz optic douala (bonaberi)": { lat: 4.0799573, lon: 9.6655564 }, // opticien
         "london vision": { lat: 4.0502178, lon: 9.6991585 }, // opticien
         "optique medicale la fibre": { lat: 4.084636, lon: 9.7342344 }, // opticien
-        "doyoan optic sarl": { lat: 4.0969704, lon: 9.7378598 }, // opticien
+        "doyoan optic sarl (Bonamoussadi)": { lat: 4.0969704, lon: 9.7378598 }, // opticien
         "lunetterie lumumba": { lat: 4.0844634, lon: 9.7422602 }, // opticien
         "noellashine vision": { lat: 4.0729056, lon: 9.7977424 }, // opticien
         "crystalys optic - bonapriso": { lat: 4.0223125, lon: 9.7029375 }, // opticien
@@ -6720,11 +6274,10 @@ var configDouala = {
         "belliz eyecare": { lat: 4.0618734, lon: 9.7178957 }, // opticien
         "disc optique meical": { lat: 4.0325464, lon: 9.6957443 }, // opticien
         "cabinet d'optique médicale i see": { lat: 4.0628276, lon: 9.7201667 }, // opticien
-        "optic swiss sarl": { lat: 4.0484285, lon: 9.6961162 }, // opticien
+        "optic swiss sarl (Akwa)": { lat: 4.0484285, lon: 9.6961162 }, // opticien
         "horizon eyes clinic": { lat: 4.0456923, lon: 9.7672864 }, // opticien
         "le cristallin optique": { lat: 4.045295, lon: 9.698103 }, // opticien
         "clairis optique": { lat: 4.0249304, lon: 9.7921296 }, // opticien
-        "ludif optique": { lat: 4.0510564, lon: 9.7678687 }, // opticien
         "world vision optique médicale": { lat: 4.0484425, lon: 9.7008591 }, // opticien
         "sky optics": { lat: 4.0525046, lon: 9.7037961 }, // opticien
         "tchaya optique yassa": { lat: 4.0043213, lon: 9.803313 }, // opticien
@@ -6733,18 +6286,16 @@ var configDouala = {
         "lapaire": { lat: 4.0519344, lon: 9.7376183 }, // opticien
         "optic center": { lat: 4.0416715, lon: 9.7008922 }, // opticien
         "leroy optique medicale yassa": { lat: 4.0131525, lon: 9.7985678 }, // opticien
-        "univers optique": { lat: 4.0540715, lon: 9.7260728 }, // opticien
         "lunetterie vision plus": { lat: 4.0084573, lon: 9.7454955 }, // opticien
-        "omb optique sarl": { lat: 4.0711129, lon: 9.6819448 }, // opticien
+        "omb optique sarl (Bonaberi)": { lat: 4.0711129, lon: 9.6819448 }, // opticien
         "référence optique médicale cinq sens sarl": { lat: 4.0289025, lon: 9.726166 }, // opticien
         "maff optique sarl": { lat: 4.0439317, lon: 9.6968867 }, // opticien
         "jackson eye clinic/clinic des yeux jackson": { lat: 4.0922983, lon: 9.7484323 }, // opticien
-        "ideal glass vision sarl": { lat: 4.0620015, lon: 9.7529344 }, // opticien
+        "ideal glass vision sarl (Ndogbong)": { lat: 4.0620015, lon: 9.7529344 }, // opticien
         "maranatha optics": { lat: 4.0420181, lon: 9.6946916 }, // opticien
         "jephte optique sarl": { lat: 4.0454983, lon: 9.7507768 }, // opticien
         "lynx vision": { lat: 4.040083, lon: 9.6966912 }, // opticien
         "spaceoptic médical": { lat: 4.0429448, lon: 9.7043746 }, // opticien
-        "clinique des yeux capelli": { lat: 4.0510564, lon: 9.7678687 }, // opticien
         "iris optometrie": { lat: 4.0367215, lon: 9.7306376 }, // opticien
         "shifa optique medical": { lat: 4.0848455, lon: 9.7374308 }, // opticien
         "ngas's optic": { lat: 4.0418518, lon: 9.7020552 }, // opticien
@@ -6764,29 +6315,19 @@ var configDouala = {
         "first choice medical": { lat: 4.0818241, lon: 9.7198568 }, // kinésithérapeute
         "physiowithlora": { lat: 4.0965224, lon: 9.6471088 }, // kinésithérapeute
         "centre annol de kinésithérapie et de bien-être": { lat: 4.0825671, lon: 9.7463691 }, // kinésithérapeute
-        "santé des os de docteur mohamed mokhtar": { lat: 4.0681364, lon: 9.7107273 }, // kinésithérapeute
-        "physiotherapy with flash(boris)": { lat: 4.0359037, lon: 9.7418046 }, // kinésithérapeute
         "lae’s physiotherapy (pt audrey eyidi)": { lat: 4.0550091, lon: 9.7018396 }, // kinésithérapeute
         "kiné rehab douala": { lat: 4.0505165, lon: 9.6998612 }, // kinésithérapeute
-        "kineo nature": { lat: 4.0510564, lon: 9.7678687 }, // kinésithérapeute
         "le kiné divin": { lat: 4.056246, lon: 9.7031877 }, // kinésithérapeute
-        "cabinet de kinésithérapie nyamsi": { lat: 4.0523674, lon: 9.7636863 }, // kinésithérapeute
-        "ur physiotherapist": { lat: 4.090287, lon: 9.6610134 }, // kinésithérapeute
         "kdo médecine": { lat: 4.0701411, lon: 9.6834788 }, // kinésithérapeute
         "centre pédiatrique de bonapriso": { lat: 4.021899, lon: 9.7025966 }, // kinésithérapeute
-        "centre de médecine physique hysique": { lat: 4.0510564, lon: 9.7678687 }, // kinésithérapeute
-        "lkjroyal-physiomedica": { lat: 4.0510564, lon: 9.7678687 }, // kinésithérapeute
         "physio rehab center": { lat: 4.0155035, lon: 9.8178436 }, // kinésithérapeute
-        "santé visiothérapie": { lat: 4.0891849, lon: 9.7428407 }, // kinésithérapeute
         "cab-kiné-santé+": { lat: 4.0105153, lon: 9.7430692 }, // kinésithérapeute
         "guérisseuse": { lat: 4.0188349, lon: 9.7731308 }, // kinésithérapeute
         "centre de massage thérapeutique(cemather)": { lat: 4.0439169, lon: 9.6973919 }, // kinésithérapeute
-        "physiotherapy by vv": { lat: 4.0776927, lon: 9.6508559 }, // kinésithérapeute
         "l'obstétricien": { lat: 4.0824225, lon: 9.7398008 }, // kinésithérapeute
         "allô kiné & protéine": { lat: 4.0908543, lon: 9.7437351 }, // kinésithérapeute
         "orthoflex": { lat: 4.0605269, lon: 9.7162599 }, // kinésithérapeute
         "centre médical le chrystale": { lat: 4.0826721, lon: 9.7466163 }, // kinésithérapeute
-        "healthlink direct": { lat: 4.0891849, lon: 9.7428407 }, // kinésithérapeute
         "centre de chirurgie de la main et des paralysies de douala": { lat: 4.0877963, lon: 9.7354806 }, // kinésithérapeute
         "centre de rhumatologie de douala": { lat: 4.0534563, lon: 9.7026732 }, // kinésithérapeute
         "la maison du psy": { lat: 4.087433, lon: 9.7372304 }, // kinésithérapeute
@@ -6794,53 +6335,43 @@ var configDouala = {
         "nek center health": { lat: 4.0335759, lon: 9.7653548 }, // kinésithérapeute
         "institut convergence psy santé": { lat: 4.0243313, lon: 9.6925458 }, // kinésithérapeute
         "therapy shu": { lat: 4.0340892, lon: 9.7055117 }, // kinésithérapeute
-        "école de formation paramedicale": { lat: 4.0510564, lon: 9.7678687 }, // kinésithérapeute
         "grace health center": { lat: 4.0861781, lon: 9.7614084 }, // kinésithérapeute
-        "bj service et vente": { lat: 4.0247797, lon: 9.7002788 }, // kinésithérapeute
-        "cabinet médical « horizon 2035 »": { lat: 3.9961544, lon: 9.7644733 }, // kinésithérapeute
         "medical kirea la grâce": { lat: 4.0844183, lon: 9.7391458 }, // kinésithérapeute
         "edcoh consulting cares and services": { lat: 4.0938253, lon: 9.731653 }, // kinésithérapeute
         "centre de santé et maternité elohim": { lat: 3.9786427, lon: 9.7765997 }, // maternité
         "centre de santé et maternité maurille": { lat: 3.9816732, lon: 9.767932 }, // maternité
         "hemsworth maternity and pediatric health center": { lat: 4.0509711, lon: 9.7343316 }, // maternité
-        "centre santé et maternite sainte cecile": { lat: 4.0510564, lon: 9.7678687 }, // maternité
         "clinique saint come de nyalla": { lat: 4.0300335, lon: 9.7907432 }, // maternité
         "centre de santé et maternité bassa palace": { lat: 4.0734389, lon: 9.7914322 }, // maternité
         "dispensaire et maternite la misericode": { lat: 4.065565, lon: 9.7302337 }, // maternité
         "centre médical et maternité sainte-léonie": { lat: 4.0383581, lon: 9.7538266 }, // maternité
         "clinique la grace": { lat: 4.028217, lon: 9.7117611 }, // maternité
-        "centre de santé et maternité la miséricorde ndogpassi": { lat: 4.0510564, lon: 9.7678687 }, // maternité
         "centre de santé et maternité le commis": { lat: 3.9814893, lon: 9.7888945 }, // maternité
         "clinique la patience annexe": { lat: 4.0579451, lon: 9.7400476 }, // maternité
-        "centre de santé et maternité ''good shepherd''": { lat: 4.0089129, lon: 9.7652692 }, // maternité
         "dispensaire maternité st ambroise & rita logbaba 2 poteaux": { lat: 4.0301887, lon: 9.7667983 }, // maternité
         "dispensaire et maternité pmi jean paul 2": { lat: 4.062241, lon: 9.7197152 }, // maternité
         "gynaissance": { lat: 4.0653125, lon: 9.7183125 }, // maternité
         "centre medical emergence divine": { lat: 4.0633777, lon: 9.7305366 }, // maternité
-        "clinique marie thérèse de ndogbong": { lat: 4.051056, lon: 9.767869 }, // maternité
         "centre médico-pédiatrique beau bébé, douala": { lat: 4.0518277, lon: 9.7011326 }, // maternité
-        "polyclinique innov'a": { lat: 4.0552914, lon: 9.6997164 }, // maternité
-        "clinique necker": { lat: 4.0922197, lon: 9.745708 }, // maternité
+        "polyclinique innov'a (Akwa)": { lat: 4.0552914, lon: 9.6997164 }, // maternité
+        "clinique necker (Bonamoussadi)": { lat: 4.0922197, lon: 9.745708 }, // maternité
         "clinique marie thérèse": { lat: 4.0678126, lon: 9.7520298 }, // maternité
-        "hôpital ad lucem bali": { lat: 4.038085, lon: 9.6940104 }, // maternité
-        "clinique véto santé": { lat: 4.0777794, lon: 9.7667933 }, // clinique vétérinaire
+        "clinique véto santé (Logpom)": { lat: 4.0777794, lon: 9.7667933 }, // clinique vétérinaire
         "cevetco(centre vétérinaire de la côte)": { lat: 4.0840921, lon: 9.7542477 }, // clinique vétérinaire
-        "clinique mobile vétérinaire vetafric sarl douala, dr ben salam": { lat: 4.0444625, lon: 9.7325469 }, // clinique vétérinaire
+        "clinique mobile vétérinaire vetafric sarl douala, dr ben salam (Ndogsimbi)": { lat: 4.0444625, lon: 9.7325469 }, // clinique vétérinaire
         "vt consult": { lat: 4.0289476, lon: 9.7006304 }, // clinique vétérinaire
-        "cabinet vétérinaire du littoral": { lat: 4.0556563, lon: 9.7005082 }, // clinique vétérinaire
         "ihssane animals house (cabinet vétérinaire)": { lat: 4.0324375, lon: 9.7164375 }, // clinique vétérinaire
-        "camvet sarl, cabinet veterinaire": { lat: 4.0235422, lon: 9.7044907 }, // clinique vétérinaire
-        "cabinet vétérinaire vet siko": { lat: 4.0048836, lon: 9.8030202 }, // clinique vétérinaire
+        "camvet sarl, cabinet veterinaire (Bonapriso)": { lat: 4.0235422, lon: 9.7044907 }, // clinique vétérinaire
+        "cabinet vétérinaire vet siko (Yassa)": { lat: 4.0048836, lon: 9.8030202 }, // clinique vétérinaire
         "regional veterinary clinic douala": { lat: 4.0459003, lon: 9.7100707 }, // clinique vétérinaire
-        "caphavet sarl agence douala": { lat: 4.0589544, lon: 9.7116707 }, // clinique vétérinaire
-        "tropical veterinaire sarl": { lat: 4.0184226, lon: 9.7964704 }, // clinique vétérinaire
+        "caphavet sarl agence douala (Deido)": { lat: 4.0589544, lon: 9.7116707 }, // clinique vétérinaire
+        "tropical veterinaire sarl (Yassa)": { lat: 4.0184226, lon: 9.7964704 }, // clinique vétérinaire
         "cabinet vétérinaire canaanland (cavetca)": { lat: 4.037564, lon: 9.7231546 }, // clinique vétérinaire
-        "sopravet sarl": { lat: 3.9998726, lon: 9.7667653 }, // clinique vétérinaire
-        "pharmacie vétérinaire": { lat: 4.0037978, lon: 9.7573993 }, // clinique vétérinaire
+        "sopravet sarl (Ndogpassi)": { lat: 3.9998726, lon: 9.7667653 }, // clinique vétérinaire
+        "pharmacie vétérinaire (Ndogpassi)": { lat: 4.0037978, lon: 9.7573993 }, // clinique vétérinaire
         "sodiprovet sarl": { lat: 4.0709169, lon: 9.6804589 }, // clinique vétérinaire
         "lovely animales vet": { lat: 4.0555801, lon: 9.7496331 }, // clinique vétérinaire
-        "cabinet veto vision - vétérinaire bonaberi": { lat: 4.090287, lon: 9.6610134 }, // clinique vétérinaire
-        "spv pharmacie veterinaire": { lat: 4.072119, lon: 9.7271114 }, // clinique vétérinaire
+        "spv pharmacie veterinaire (Bepanda)": { lat: 4.072119, lon: 9.7271114 }, // clinique vétérinaire
         "institut de beauté gladstone, douala": { lat: 4.0248804, lon: 9.6986466 }, // salon de coiffure
         "mark andrew": { lat: 4.0228132, lon: 9.7016124 }, // salon de coiffure
         "good feeling coiffure douala": { lat: 4.0422308, lon: 9.6951122 }, // salon de coiffure
@@ -6854,10 +6385,9 @@ var configDouala = {
         "ultimate beauty spa": { lat: 4.0896159, lon: 9.7419671 }, // salon de coiffure
         "audrey beauty spa, douala deido": { lat: 4.0655884, lon: 9.7095281 }, // salon de coiffure
         "beauty lux": { lat: 4.0400363, lon: 9.6940968 }, // salon de coiffure
-        "professional wig maker douala, hair ventilating, luxury hair vendor , wig trainer in douala by jidamyhairproducts": { lat: 4.0891849, lon: 9.7428407 }, // salon de coiffure
         "naomi dreadlocks studio": { lat: 4.0775537, lon: 9.6722869 }, // salon de coiffure
         "mahaza beauty yassa": { lat: 4.0301887, lon: 9.7897925 }, // salon de coiffure
-        "tanyamod sarl": { lat: 4.0896131, lon: 9.7437223 }, // salon de coiffure
+        "tanyamod sarl (Bonamoussadi)": { lat: 4.0896131, lon: 9.7437223 }, // salon de coiffure
         "essila": { lat: 4.0196114, lon: 9.7044758 }, // salon de coiffure
         "b-sho skin clinic": { lat: 4.0927966, lon: 9.7464459 }, // salon de coiffure
         "loft 237": { lat: 4.0253686, lon: 9.7038727 }, // salon de coiffure
@@ -6867,17 +6397,15 @@ var configDouala = {
         "bmt beauty": { lat: 4.0997542, lon: 9.7433304 }, // salon de coiffure
         "the concept care (hair, nails, spa & more)": { lat: 4.0809235, lon: 9.7472585 }, // salon de coiffure
         "omega spa": { lat: 4.0848508, lon: 9.7341878 }, // salon de coiffure
-        "khanya l salon": { lat: 4.0272069, lon: 9.695541 }, // salon de coiffure
+        "khanya l salon (Bonapriso)": { lat: 4.0272069, lon: 9.695541 }, // salon de coiffure
         "sisq'o coiffure": { lat: 4.0391372, lon: 9.6937885 }, // salon de coiffure
         "salon esthétique emcy beauty": { lat: 4.0454874, lon: 9.7247096 }, // salon de coiffure
-        "diva's beauty salon d'esthétique, coiffure mixte ,formation et cosmétiques": { lat: 4.0846994, lon: 9.7659864 }, // salon de coiffure
-        "stolz beauty barbershop & spa (stolz spa & nail bar))": { lat: 4.0742899, lon: 9.6761528 }, // salon de coiffure
-        "posh beauty salon": { lat: 4.0195597, lon: 9.7013965 }, // salon de coiffure
+        "diva's beauty salon d'esthétique, coiffure mixte ,formation et cosmétiques (Logpom)": { lat: 4.0846994, lon: 9.7659864 }, // salon de coiffure
+        "stolz beauty barbershop & spa (stolz spa & nail bar)) (Bonaberi)": { lat: 4.0742899, lon: 9.6761528 }, // salon de coiffure
         "najal the beauty box": { lat: 4.0338412, lon: 9.6950033 }, // salon de coiffure
         "jedaa beauty - institut de beauté à bali-douala": { lat: 4.0362758, lon: 9.6964529 }, // salon de coiffure
-        "viva coiffure": { lat: 4.0510564, lon: 9.7678687 }, // salon de coiffure
-        "hair force 1 (barber shop & spa)": { lat: 4.0860762, lon: 9.7605969 }, // salon de coiffure
-        "natural beauty store shop & salon": { lat: 4.0526205, lon: 9.7635643 }, // salon de coiffure
+        "hair force 1 (barber shop & spa) (Logpom)": { lat: 4.0860762, lon: 9.7605969 }, // salon de coiffure
+        "natural beauty store shop & salon (Cité des Palmiers)": { lat: 4.0526205, lon: 9.7635643 }, // salon de coiffure
         "aphrodite": { lat: 4.0922428, lon: 9.7429673 }, // salon de coiffure
         "kenros mon coiffeur": { lat: 4.0847263, lon: 9.748595 }, // salon de coiffure
         "zoe empire beauty salon": { lat: 4.0947881, lon: 9.7725254 }, // salon de coiffure
@@ -6887,9 +6415,9 @@ var configDouala = {
         "salon de coiffure la star": { lat: 4.0030973, lon: 9.7383412 }, // salon de coiffure
         "institut thomas see different": { lat: 4.0549423, lon: 9.7066872 }, // salon de coiffure
         "havilah beauty salon dla": { lat: 4.085265, lon: 9.7234689 }, // salon de coiffure
-        "l' atelier de la lace": { lat: 4.0283952, lon: 9.6963083 }, // salon de coiffure
+        "l' atelier de la lace (Bonapriso)": { lat: 4.0283952, lon: 9.6963083 }, // salon de coiffure
         "joselinah beauty world": { lat: 4.018268, lon: 9.704121 }, // salon de coiffure
-        "bliss beauty salon": { lat: 4.0922635, lon: 9.7559486 }, // salon de coiffure
+        "bliss beauty salon (Kotto)": { lat: 4.0922635, lon: 9.7559486 }, // salon de coiffure
         "salon de beauté equilibre": { lat: 4.0844217, lon: 9.7482573 }, // salon de coiffure
         "kasiroche ( barbeshop & pple )": { lat: 4.0842737, lon: 9.7557653 }, // salon de coiffure
         "ghomba beauty": { lat: 4.0741572, lon: 9.7171507 }, // salon de coiffure
@@ -6904,7 +6432,7 @@ var configDouala = {
         "rama coiffure homme, douala bonamoussadi (mrs kotto)": { lat: 4.0960723, lon: 9.7493296 }, // salon de coiffure
         "belliz hair & beauty": { lat: 4.0416931, lon: 9.6941364 }, // salon de coiffure
         "bel'hair centre de bien être": { lat: 4.0450133, lon: 9.7611854 }, // salon de coiffure
-        "salon esthetique chinois": { lat: 4.0260591, lon: 9.6968108 }, // salon de coiffure
+        "salon esthetique chinois (Bonapriso)": { lat: 4.0260591, lon: 9.6968108 }, // salon de coiffure
         "evers beauty": { lat: 4.0589288, lon: 9.7508006 }, // salon de coiffure
         "it_beauty": { lat: 4.0491243, lon: 9.7557051 }, // salon de coiffure
         "oliver's institute": { lat: 4.0848369, lon: 9.7384204 }, // salon de coiffure
@@ -6945,10 +6473,9 @@ var configDouala = {
         "institut perle d'ebene douala logpom montana city.": { lat: 4.075706, lon: 9.7629413 }, // institut de beauté
         "epiderm institut": { lat: 4.0286236, lon: 9.6993814 }, // institut de beauté
         "luna's beauty institut deido": { lat: 4.069969, lon: 9.7143039 }, // institut de beauté
-        "krystal spa douala": { lat: 4.0510564, lon: 9.7678687 }, // institut de beauté
         "jam's the beauty hub": { lat: 4.0997294, lon: 9.7378053 }, // institut de beauté
         "institut envoûtée by muriel blanche": { lat: 4.0656442, lon: 9.7511422 }, // institut de beauté
-        "beauty garden spa & salon": { lat: 4.0828244, lon: 9.7704662 }, // institut de beauté
+        "beauty garden spa & salon (Logpom)": { lat: 4.0828244, lon: 9.7704662 }, // institut de beauté
         "au bel'hair - espace de bien-être": { lat: 4.0992054, lon: 9.750607 }, // institut de beauté
         "utopia beauty": { lat: 4.08508, lon: 9.7490294 }, // institut de beauté
         "kate beauty institute": { lat: 4.0850945, lon: 9.73405 }, // institut de beauté
@@ -6961,58 +6488,55 @@ var configDouala = {
         "so beauty & wellness": { lat: 4.0284964, lon: 9.7005912 }, // institut de beauté
         "institut professionnel de beauté anita preciuos": { lat: 4.0676683, lon: 9.7111553 }, // institut de beauté
         "angel cleaner": { lat: 4.0232403, lon: 9.7008778 }, // pressing
-        "élégance pressing sarl": { lat: 4.0399181, lon: 9.6874036 }, // pressing
+        "élégance pressing sarl (Bonanjo)": { lat: 4.0399181, lon: 9.6874036 }, // pressing
         "glorious pressing kotto - blanchisserie lavage lingerie produits de nettoyage, lavage et entretien tapis de sol et mural,": { lat: 4.0899685, lon: 9.7559502 }, // pressing
-        "bling pressing carrefour macon": { lat: 4.0869204, lon: 9.7414673 }, // pressing
-        "british pressing": { lat: 4.0671111, lon: 9.7111667 }, // pressing
+        "bling pressing carrefour macon (Bonamoussadi)": { lat: 4.0869204, lon: 9.7414673 }, // pressing
+        "british pressing (Deido)": { lat: 4.0671111, lon: 9.7111667 }, // pressing
         "tizah’s laundry ( pressing )": { lat: 4.0927598, lon: 9.7522705 }, // pressing
-        "top pressing": { lat: 4.0778129, lon: 9.7508621 }, // pressing
-        "laclarté pressing": { lat: 4.0879041, lon: 9.7435796 }, // pressing
-        "l’atelier du linge pressing": { lat: 4.0755091, lon: 9.7463191 }, // pressing
+        "top pressing (Makepe)": { lat: 4.0778129, lon: 9.7508621 }, // pressing
+        "laclarté pressing (Bonamoussadi)": { lat: 4.0879041, lon: 9.7435796 }, // pressing
+        "l’atelier du linge pressing (Makepe)": { lat: 4.0755091, lon: 9.7463191 }, // pressing
         "élégance pressing": { lat: 4.0482471, lon: 9.719673 }, // pressing
-        "majestic pressing": { lat: 4.0837461, lon: 9.7457533 }, // pressing
-        "allo pressing express": { lat: 4.0283125, lon: 9.7003125 }, // pressing
-        "bling pressing nouvelle route": { lat: 4.0786905, lon: 9.6673975 }, // pressing
+        "allo pressing express (Bonapriso)": { lat: 4.0283125, lon: 9.7003125 }, // pressing
+        "bling pressing nouvelle route (Bonaberi)": { lat: 4.0786905, lon: 9.6673975 }, // pressing
         "elegance pressing deido": { lat: 4.06509, lon: 9.7140779 }, // pressing
-        "jewash - pressing à domicile": { lat: 4.0583384, lon: 9.7106851 }, // pressing
+        "jewash - pressing à domicile (Deido)": { lat: 4.0583384, lon: 9.7106851 }, // pressing
         "global cleaning services": { lat: 4.0625546, lon: 9.7140065 }, // pressing
-        "sherif pressing": { lat: 4.0718226, lon: 9.7282142 }, // pressing
+        "sherif pressing (Bepanda)": { lat: 4.0718226, lon: 9.7282142 }, // pressing
         "smart pressing - ndogbat": { lat: 4.0485468, lon: 9.7223623 }, // pressing
         "select pressing": { lat: 4.0415698, lon: 9.6917252 }, // pressing
-        "glorious pressing": { lat: 4.0833296, lon: 9.7313962 }, // pressing
+        "glorious pressing (Bonamoussadi)": { lat: 4.0833296, lon: 9.7313962 }, // pressing
         "eco pressing makepe": { lat: 4.0742549, lon: 9.7453584 }, // pressing
-        "le lavodrome pressing": { lat: 4.0864269, lon: 9.7542807 }, // pressing
-        "laundry service pressing": { lat: 4.0931585, lon: 9.7335117 }, // pressing
+        "le lavodrome pressing (Makepe)": { lat: 4.0864269, lon: 9.7542807 }, // pressing
+        "laundry service pressing (Bonamoussadi)": { lat: 4.0931585, lon: 9.7335117 }, // pressing
         "aïcha pressing": { lat: 4.0312087, lon: 9.7148653 }, // pressing
-        "maxi's pressing": { lat: 4.0510564, lon: 9.7678687 }, // pressing
         "bling pressing bonapriso": { lat: 4.0248052, lon: 9.7008646 }, // pressing
         "global pressing": { lat: 4.1016432, lon: 9.6384196 }, // pressing
-        "ange net net pressing": { lat: 4.0578969, lon: 9.7232561 }, // pressing
+        "ange net net pressing (Bepanda)": { lat: 4.0578969, lon: 9.7232561 }, // pressing
         "bling pressing akwa": { lat: 4.0525112, lon: 9.7037989 }, // pressing
-        "prestige pressing": { lat: 4.0566291, lon: 9.7218466 }, // pressing
-        "wash here pressing & laundry service": { lat: 4.0849943, lon: 9.7384282 }, // pressing
-        "la silhouette pressing": { lat: 4.0888086, lon: 9.7411254 }, // pressing
-        "bling pressing st tropez": { lat: 4.0756527, lon: 9.7464333 }, // pressing
-        "bling pressing ndongbong zachmann": { lat: 4.0543221, lon: 9.7494647 }, // pressing
-        "cervo sarl": { lat: 4.0457791, lon: 9.7019692 }, // pressing
+        "prestige pressing (Bepanda)": { lat: 4.0566291, lon: 9.7218466 }, // pressing
+        "wash here pressing & laundry service (Bonamoussadi)": { lat: 4.0849943, lon: 9.7384282 }, // pressing
+        "la silhouette pressing (Bonamoussadi)": { lat: 4.0888086, lon: 9.7411254 }, // pressing
+        "bling pressing st tropez (Makepe)": { lat: 4.0756527, lon: 9.7464333 }, // pressing
+        "bling pressing ndongbong zachmann (Ndogbong)": { lat: 4.0543221, lon: 9.7494647 }, // pressing
+        "cervo sarl (Akwa)": { lat: 4.0457791, lon: 9.7019692 }, // pressing
         "l’écrin du linge": { lat: 4.0339594, lon: 9.7737467 }, // pressing
-        "lankeu pressing": { lat: 4.0920775, lon: 9.7411706 }, // pressing
-        "bling pressing ancienne route": { lat: 4.0766061, lon: 9.6731391 }, // pressing
+        "lankeu pressing (Bonamoussadi)": { lat: 4.0920775, lon: 9.7411706 }, // pressing
+        "bling pressing ancienne route (Bonaberi)": { lat: 4.0766061, lon: 9.6731391 }, // pressing
         "dress doctor laundry service": { lat: 4.0733878, lon: 9.7209578 }, // pressing
-        "ab pressing": { lat: 4.0932163, lon: 9.6478294 }, // pressing
+        "ab pressing (Bonaberi)": { lat: 4.0932163, lon: 9.6478294 }, // pressing
         "easy 2 pressing": { lat: 4.0522857, lon: 9.7195566 }, // pressing
-        "princesse pressing": { lat: 4.0230778, lon: 9.705055 }, // pressing
-        "starlight pressing": { lat: 4.0954641, lon: 9.7584385 }, // pressing
-        "favourite pressing": { lat: 4.0919986, lon: 9.6462723 }, // pressing
+        "princesse pressing (Bonapriso)": { lat: 4.0230778, lon: 9.705055 }, // pressing
+        "starlight pressing (Kotto)": { lat: 4.0954641, lon: 9.7584385 }, // pressing
+        "favourite pressing (Bonaberi)": { lat: 4.0919986, lon: 9.6462723 }, // pressing
         "élégance pressing, ndogpassi": { lat: 4.0028711, lon: 9.7619443 }, // pressing
-        "network express pressing": { lat: 4.0598731, lon: 9.7509586 }, // pressing
-        "le roi pressing & services": { lat: 4.0818321, lon: 9.6684808 }, // pressing
-        "perfect wash pressing": { lat: 4.0510564, lon: 9.7678687 }, // pressing
+        "network express pressing (Ndogbong)": { lat: 4.0598731, lon: 9.7509586 }, // pressing
+        "le roi pressing & services (Bonaberi)": { lat: 4.0818321, lon: 9.6684808 }, // pressing
         "pressing le bel éclat": { lat: 4.035648, lon: 9.7424081 }, // pressing
         "wash. me (laundry)": { lat: 4.0218514, lon: 9.8023032 }, // pressing
-        "perfecto pressing business-cité des plamiers 2": { lat: 4.0531637, lon: 9.7649649 }, // pressing
-        "taf pressing": { lat: 4.0686316, lon: 9.7237375 }, // pressing
-        "fash pressing": { lat: 4.03767, lon: 9.698648 }, // pressing
+        "perfecto pressing business-cité des plamiers 2 (Cité des Palmiers)": { lat: 4.0531637, lon: 9.7649649 }, // pressing
+        "taf pressing (Bepanda)": { lat: 4.0686316, lon: 9.7237375 }, // pressing
+        "fash pressing (Bali)": { lat: 4.03767, lon: 9.698648 }, // pressing
         "mon linge": { lat: 4.0944399, lon: 9.7441214 }, // pressing
         "bling pressing kotto": { lat: 4.0922899, lon: 9.7493329 }, // pressing
         "network express pressing - cité des palmiers": { lat: 4.0528061, lon: 9.761617 }, // pressing
@@ -7021,101 +6545,94 @@ var configDouala = {
         "excellence pressing": { lat: 4.1119179, lon: 9.7560027 }, // pressing
         "nettoycam pressing": { lat: 4.023461, lon: 9.7271715 }, // pressing
         "swift pressing": { lat: 4.0648324, lon: 9.7343407 }, // pressing
-        "mayar pressing": { lat: 4.0770445, lon: 9.6724494 }, // pressing
+        "mayar pressing (Bonaberi)": { lat: 4.0770445, lon: 9.6724494 }, // pressing
         "blanchisserie c-clean": { lat: 4.0488806, lon: 9.7349771 }, // pressing
         "pressing glam's": { lat: 4.0819442, lon: 9.758369 }, // pressing
         "éco pressing, douala , cité des palmiers": { lat: 4.053939, lon: 9.7617573 }, // pressing
         "côté d’azur pressing": { lat: 4.0550489, lon: 9.7068313 }, // pressing
-        "paradis pressing": { lat: 4.0361413, lon: 9.6982916 }, // pressing
         "cote d'azur pressing sité sic": { lat: 4.0524165, lon: 9.7341807 }, // pressing
         "network express pressing - logpom": { lat: 4.0827561, lon: 9.7704808 }, // pressing
-        "pressing victoire": { lat: 4.0243378, lon: 9.793213 }, // pressing
+        "pressing victoire (Yassa)": { lat: 4.0243378, lon: 9.793213 }, // pressing
         "bling pressing bao": { lat: 4.0358337, lon: 9.7309159 }, // pressing
-        "jms pressing": { lat: 4.0634414, lon: 9.7400045 }, // pressing
-        "king pressing": { lat: 4.037492, lon: 9.6989678 }, // pressing
+        "jms pressing (Makepe)": { lat: 4.0634414, lon: 9.7400045 }, // pressing
+        "king pressing (Bali)": { lat: 4.037492, lon: 9.6989678 }, // pressing
         "tendance pressing": { lat: 4.0334, lon: 9.72572 }, // pressing
         "perfecto pressing business-cité des palmiers": { lat: 4.0501363, lon: 9.7616127 }, // pressing
         "eco pressing douala": { lat: 4.0380688, lon: 9.7087813 }, // pressing
         "booklean & co": { lat: 4.1131055, lon: 9.7707206 }, // pressing
-        "tchoko pressing": { lat: 4.0623249, lon: 9.706842 }, // pressing
+        "tchoko pressing (Deido)": { lat: 4.0623249, lon: 9.706842 }, // pressing
         "machia'h laundry": { lat: 4.0252954, lon: 9.7383771 }, // pressing
-        "garage automobile douala": { lat: 4.0929684, lon: 9.6587406 }, // garage automobile
-        "garage kana automobile": { lat: 4.0873931, lon: 9.7776139 }, // garage automobile
-        "garage auto nova": { lat: 4.0888086, lon: 9.7361934 }, // garage automobile
+        "garage automobile douala (Bonaberi)": { lat: 4.0929684, lon: 9.6587406 }, // garage automobile
+        "garage kana automobile (Logbessou)": { lat: 4.0873931, lon: 9.7776139 }, // garage automobile
+        "garage auto nova (Bonamoussadi)": { lat: 4.0888086, lon: 9.7361934 }, // garage automobile
         "gap motors": { lat: 4.0182414, lon: 9.7166558 }, // garage automobile
         "3s motors, douala": { lat: 4.0546112, lon: 9.7002317 }, // garage automobile
         "turkish technique garage auto expertise": { lat: 4.0573071, lon: 9.7043389 }, // garage automobile
-        "garage auto": { lat: 4.0616009, lon: 9.7396636 }, // garage automobile
-        "gabonais garage": { lat: 4.0455751, lon: 9.7507888 }, // garage automobile
+        "garage auto (Makepe)": { lat: 4.0616009, lon: 9.7396636 }, // garage automobile
+        "gabonais garage (Ndokoti)": { lat: 4.0455751, lon: 9.7507888 }, // garage automobile
         "garage auto saint thomas": { lat: 4.0621875, lon: 9.7196875 }, // garage automobile
         "hgs garage - automobile repairs & services ltd": { lat: 4.0901837, lon: 9.6642562 }, // garage automobile
         "garage automobile hybride ges": { lat: 4.090361, lon: 9.7648195 }, // garage automobile
-        "garage 3s": { lat: 4.0547088, lon: 9.7004609 }, // garage automobile
-        "garage automobile général électronic & services": { lat: 4.0893711, lon: 9.7653437 }, // garage automobile
+        "garage 3s (Akwa)": { lat: 4.0547088, lon: 9.7004609 }, // garage automobile
+        "garage automobile général électronic & services (Logpom)": { lat: 4.0893711, lon: 9.7653437 }, // garage automobile
         "ets garage dynamique auto service": { lat: 4.0582106, lon: 9.7279015 }, // garage automobile
-        "ngala auto garage ltd": { lat: 4.090287, lon: 9.6610134 }, // garage automobile
-        "mrs": { lat: 4.0444645, lon: 9.7468117 }, // garage automobile
+        "mrs (Ndokoti)": { lat: 4.0444645, lon: 9.7468117 }, // garage automobile
         "general auto services gas": { lat: 4.0404702, lon: 9.7272778 }, // garage automobile
-        "garage automobile ets la référence plus": { lat: 4.0545534, lon: 9.7477616 }, // garage automobile
+        "garage automobile ets la référence plus (Ndogbong)": { lat: 4.0545534, lon: 9.7477616 }, // garage automobile
         "autohaus vw cameroon": { lat: 4.050208, lon: 9.704703 }, // garage automobile
         "fyt automobile": { lat: 4.0091031, lon: 9.7453557 }, // garage automobile
-        "garage flora": { lat: 4.0518268, lon: 9.7005946 }, // garage automobile
+        "garage flora (Akwa)": { lat: 4.0518268, lon: 9.7005946 }, // garage automobile
         "tracta auto services": { lat: 4.0608178, lon: 9.7065186 }, // garage automobile
         "kls automotive service": { lat: 4.082493, lon: 9.7279674 }, // garage automobile
         "dimitri automobile": { lat: 4.0409002, lon: 9.7111832 }, // garage automobile
-        "garage emeka auto": { lat: 4.0866605, lon: 9.733571 }, // garage automobile
-        "garage auto location express": { lat: 4.02935, lon: 9.701102 }, // garage automobile
+        "garage emeka auto (Bonamoussadi)": { lat: 4.0866605, lon: 9.733571 }, // garage automobile
+        "garage auto location express (Bonapriso)": { lat: 4.02935, lon: 9.701102 }, // garage automobile
         "emergence auto": { lat: 4.0558453, lon: 9.7641237 }, // garage automobile
         "garage dongmo automobile": { lat: 4.0718859, lon: 9.7606361 }, // garage automobile
         "andrintech automobile engineering garage.": { lat: 4.0988383, lon: 9.6370604 }, // garage automobile
         "dozass automobile": { lat: 4.0482673, lon: 9.7205901 }, // garage automobile
-        "autoland solutions services - truck garage douala": { lat: 4.0941599, lon: 9.6613091 }, // garage automobile
-        "garage auto hervé": { lat: 4.070091, lon: 9.723216 }, // garage automobile
-        "garage service multifonctions": { lat: 4.0843982, lon: 9.6696373 }, // garage automobile
-        "ets garage auto fixpress": { lat: 4.083834, lon: 9.770657 }, // garage automobile
+        "autoland solutions services - truck garage douala (Bonaberi)": { lat: 4.0941599, lon: 9.6613091 }, // garage automobile
+        "garage auto hervé (Bepanda)": { lat: 4.070091, lon: 9.723216 }, // garage automobile
+        "garage service multifonctions (Bonaberi)": { lat: 4.0843982, lon: 9.6696373 }, // garage automobile
         "yves automobile": { lat: 4.0717515, lon: 9.6732989 }, // garage automobile
         "garage auto top": { lat: 4.0574728, lon: 9.7546026 }, // garage automobile
         "prims auto garage": { lat: 4.0902593, lon: 9.7529877 }, // garage automobile
         "federal pneumaticien": { lat: 4.0489424, lon: 9.7008362 }, // garage automobile
         "centre auto la prudence +": { lat: 4.0837083, lon: 9.6818849 }, // garage automobile
-        "garage point technologique": { lat: 4.0490473, lon: 9.7005937 }, // garage automobile
+        "garage point technologique (Akwa)": { lat: 4.0490473, lon: 9.7005937 }, // garage automobile
         "nn automotive services": { lat: 4.0511547, lon: 9.7377236 }, // garage automobile
-        "garage thompson": { lat: 4.0433709, lon: 9.7115318 }, // garage automobile
+        "garage thompson (Akwa)": { lat: 4.0433709, lon: 9.7115318 }, // garage automobile
         "garage chinois yatchika": { lat: 3.9965643, lon: 9.8004615 }, // garage automobile
-        "garage automobile pikin mbouda": { lat: 4.0854168, lon: 9.7808428 }, // garage automobile
+        "garage automobile pikin mbouda (Logbessou)": { lat: 4.0854168, lon: 9.7808428 }, // garage automobile
         "sacam ( société automobile camerounais)": { lat: 4.0230704, lon: 9.6752047 }, // garage automobile
-        "garage la demande": { lat: 4.0907666, lon: 9.7450702 }, // garage automobile
+        "garage la demande (Bonamoussadi)": { lat: 4.0907666, lon: 9.7450702 }, // garage automobile
         "garage auto service": { lat: 4.0824807, lon: 9.7460407 }, // garage automobile
         "solution garage": { lat: 4.0862542, lon: 9.7955571 }, // garage automobile
-        "garage saint tropez": { lat: 4.0734317, lon: 9.7436235 }, // garage automobile
-        "branco automobile": { lat: 4.083834, lon: 9.770657 }, // garage automobile
-        "abg auto service sarl": { lat: 4.0969672, lon: 9.7541599 }, // garage automobile
-        "kem's services garage automobile": { lat: 4.0510564, lon: 9.7678687 }, // garage automobile
-        "garage profil": { lat: 4.0558686, lon: 9.6959147 }, // garage automobile
+        "garage saint tropez (Makepe)": { lat: 4.0734317, lon: 9.7436235 }, // garage automobile
+        "abg auto service sarl (Kotto)": { lat: 4.0969672, lon: 9.7541599 }, // garage automobile
+        "garage profil (Akwa)": { lat: 4.0558686, lon: 9.6959147 }, // garage automobile
         "garage auto mota": { lat: 4.0632367, lon: 9.7211103 }, // garage automobile
         "rpm motors": { lat: 4.0507625, lon: 9.697295 }, // garage automobile
         "vk auto sarl - garage et laverie automobile": { lat: 3.9709213, lon: 9.8132699 }, // garage automobile
         "ti auto": { lat: 4.0460922, lon: 9.7075305 }, // garage automobile
-        "garage boris automobile": { lat: 4.0510564, lon: 9.7678687 }, // garage automobile
-        "advance auto sarl": { lat: 4.064395, lon: 9.7178624 }, // garage automobile
+        "advance auto sarl (Deido)": { lat: 4.064395, lon: 9.7178624 }, // garage automobile
         "inauto": { lat: 4.0458966, lon: 9.7017764 }, // garage automobile
         "duvalier automobile": { lat: 4.0888997, lon: 9.6641177 }, // garage automobile
         "face garage chinois": { lat: 3.98714, lon: 9.8035665 }, // garage automobile
-        "garage sami auto": { lat: 4.0426087, lon: 9.7315159 }, // garage automobile
+        "garage sami auto (Ndogsimbi)": { lat: 4.0426087, lon: 9.7315159 }, // garage automobile
         "garage automobile de logpom": { lat: 4.087533, lon: 9.762433 }, // garage automobile
-        "star business che wat": { lat: 4.0776926, lon: 9.6508559 }, // garage automobile
         "douglas automobile": { lat: 4.0265519, lon: 9.7719176 }, // garage automobile
-        "garage du progrès": { lat: 4.0629229, lon: 9.705235 }, // garage automobile
+        "garage du progrès (Deido)": { lat: 4.0629229, lon: 9.705235 }, // garage automobile
         "new system motor service - mecatronique": { lat: 4.0565334, lon: 9.767574 }, // garage automobile
         "garage automobile modène eugène et forche": { lat: 4.0863002, lon: 9.6644468 }, // garage automobile
-        "garage léo auto luxe": { lat: 4.0858156, lon: 9.7594909 }, // garage automobile
-        "garage playboy": { lat: 4.0526663, lon: 9.7049204 }, // garage automobile
+        "garage léo auto luxe (Logpom)": { lat: 4.0858156, lon: 9.7594909 }, // garage automobile
+        "garage playboy (Akwa)": { lat: 4.0526663, lon: 9.7049204 }, // garage automobile
         "ets yves auto": { lat: 4.0342802, lon: 9.7331925 }, // garage automobile
         "japan collection": { lat: 4.049131, lon: 9.7010223 }, // garage automobile
-        "garage autostop sarl": { lat: 4.0400386, lon: 9.6945196 }, // garage automobile
+        "garage autostop sarl (Bali)": { lat: 4.0400386, lon: 9.6945196 }, // garage automobile
         "m. motors": { lat: 4.0389622, lon: 9.698999 }, // garage automobile
         "wci-visite technique automobile, douala": { lat: 4.0267915, lon: 9.7206292 }, // garage automobile
-        "ffy solution auto sarl": { lat: 4.0834883, lon: 9.7355767 }, // garage automobile
+        "ffy solution auto sarl (Bonamoussadi)": { lat: 4.0834883, lon: 9.7355767 }, // garage automobile
         "car wash bocom youpwe": { lat: 4.0168826, lon: 9.6978427 }, // lavage auto
         "car wash vk auto yassa douala cameroun": { lat: 4.0093, lon: 9.800205 }, // lavage auto
         "mobile car wash": { lat: 4.0342999, lon: 9.7645826 }, // lavage auto
@@ -7135,51 +6652,44 @@ var configDouala = {
         "laverie/car wash": { lat: 4.0897744, lon: 9.7386815 }, // lavage auto
         "chez aladji sow": { lat: 4.0716371, lon: 9.7476709 }, // lavage auto
         "lenix car wash besseke": { lat: 4.0475233, lon: 9.6894767 }, // lavage auto
-        "wep sarl": { lat: 4.0756829, lon: 9.6734754 }, // lavage auto
+        "wep sarl (Bonaberi)": { lat: 4.0756829, lon: 9.6734754 }, // lavage auto
         "laverie moderne": { lat: 4.0317169, lon: 9.8006606 }, // lavage auto
-        "my car wash": { lat: 4.089185, lon: 9.7427775 }, // lavage auto
         "auto world": { lat: 4.034943, lon: 9.6933139 }, // lavage auto
         "excel car center": { lat: 4.0292524, lon: 9.700792 }, // lavage auto
-        "site station de services auto": { lat: 4.0897409, lon: 9.7368804 }, // lavage auto
+        "site station de services auto (Bonamoussadi)": { lat: 4.0897409, lon: 9.7368804 }, // lavage auto
         "lave plus express": { lat: 4.0333244, lon: 9.808632 }, // lavage auto
         "multi services laverie automobile": { lat: 4.0818592, lon: 9.7466916 }, // lavage auto
         "laverie diamond - car wash": { lat: 4.0703029, lon: 9.7556772 }, // lavage auto
         "bercy premium car wash": { lat: 4.0511507, lon: 9.6965966 }, // lavage auto
         "ploutos 7": { lat: 4.093046, lon: 9.744553 }, // lavage auto
-        "garage": { lat: 4.0415899, lon: 9.7090571 }, // lavage auto
+        "garage (Akwa)": { lat: 4.0415899, lon: 9.7090571 }, // lavage auto
         "dollar": { lat: 4.0687958, lon: 9.757021 }, // lavage auto
         "papa vehicle one": { lat: 4.0324952, lon: 9.7598934 }, // lavage auto
-        "garage auto moderne": { lat: 4.0510564, lon: 9.7678687 }, // lavage auto
-        "lavomatic corail": { lat: 4.0510564, lon: 9.7678687 }, // lavage auto
-        "carrefour yassa": { lat: 4.000664, lon: 9.8055282 }, // lavage auto
-        "petit mobile": { lat: 4.0510564, lon: 9.7678687 }, // lavage auto
         "cleanride mobile detailing": { lat: 4.0860184, lon: 9.6386299 }, // lavage auto
         "bossman resto-bar": { lat: 4.0822482, lon: 9.7751793 }, // lavage auto
-        "clean master237 sarlu": { lat: 4.0853908, lon: 9.7451983 }, // lavage auto
+        "clean master237 sarlu (Bonamoussadi)": { lat: 4.0853908, lon: 9.7451983 }, // lavage auto
         "reduction automobile": { lat: 4.0859487, lon: 9.7540268 }, // lavage auto
         "lenix clean": { lat: 4.0874375, lon: 9.7383125 }, // lavage auto
         "the royalty complexe": { lat: 4.071642, lon: 9.7549236 }, // lavage auto
         "esso clean": { lat: 4.0804499, lon: 9.7809754 }, // lavage auto
-        "laverie": { lat: 4.078411, lon: 9.6759131 }, // lavage auto
+        "Laverie (Bonabéri – secteur Bonambapé)": { lat: 4.078411, lon: 9.6759131 }, // lavage auto
         "laverie bonaberi": { lat: 4.088481, lon: 9.6672243 }, // lavage auto
         "squares vip": { lat: 4.0836862, lon: 9.7755324 }, // lavage auto
         "pont blanchisser": { lat: 4.0250875, lon: 9.7381406 }, // lavage auto
-        "happy laundry": { lat: 4.0891849, lon: 9.7428407 }, // lavage auto
-        "totalenergies bojongo": { lat: 4.0994867, lon: 9.6363253 }, // lavage auto
         "complexe maxime": { lat: 4.0893025, lon: 9.6608417 }, // lavage auto
         "cogeni camp yabassi": { lat: 4.0432512, lon: 9.7093338 }, // quincaillerie
         "bernabé cameroun": { lat: 4.0507218, lon: 9.7013147 }, // quincaillerie
         "quifeurou": { lat: 4.026855, lon: 9.6850393 }, // quincaillerie
         "fokou douche": { lat: 4.0426445, lon: 9.7042827 }, // quincaillerie
         "quincaillerie la renaissance pk24": { lat: 4.1480878, lon: 9.8341634 }, // quincaillerie
-        "alko sarl": { lat: 4.0546121, lon: 9.6938524 }, // quincaillerie
+        "alko sarl (Akwa)": { lat: 4.0546121, lon: 9.6938524 }, // quincaillerie
         "cogeni douche": { lat: 4.0425536, lon: 9.7038327 }, // quincaillerie
         "ets c.d.m.c petit mboppi": { lat: 4.0448501, lon: 9.7135925 }, // quincaillerie
         "sonecomx activa": { lat: 4.0540051, lon: 9.6960589 }, // quincaillerie
         "alu-king hardware": { lat: 4.0500232, lon: 9.7186375 }, // quincaillerie
         "quifeurou plus bonamoussadi": { lat: 4.0845622, lon: 9.7362729 }, // quincaillerie
         "sorepco mboppi": { lat: 4.0440623, lon: 9.7121753 }, // quincaillerie
-        "construcam sarl": { lat: 4.0468549, lon: 9.6954233 }, // quincaillerie
+        "construcam sarl (Akwa)": { lat: 4.0468549, lon: 9.6954233 }, // quincaillerie
         "massa jean construction": { lat: 4.0868667, lon: 9.7409534 }, // quincaillerie
         "simel-co": { lat: 4.075454, lon: 9.7215886 }, // quincaillerie
         "quincaillerie seraco": { lat: 4.1370041, lon: 9.7814057 }, // quincaillerie
@@ -7192,7 +6702,6 @@ var configDouala = {
         "color ceramica sarl": { lat: 4.0519078, lon: 9.69154 }, // quincaillerie
         "planet trading": { lat: 4.0708845, lon: 9.755488 }, // quincaillerie
         "fin goudron ndogbon": { lat: 4.0623606, lon: 9.7533301 }, // quincaillerie
-        "saha quincaillerie": { lat: 4.0510564, lon: 9.7678687 }, // quincaillerie
         "quincaillerie jojo plus": { lat: 4.0443092, lon: 9.7437936 }, // quincaillerie
         "leader express cameroun": { lat: 4.0497647, lon: 9.6984252 }, // quincaillerie
         "quincaillerie sahel sarl": { lat: 3.9979579, lon: 9.7244746 }, // quincaillerie
@@ -7208,29 +6717,23 @@ var configDouala = {
         "sat elect": { lat: 4.0427535, lon: 9.7430904 }, // quincaillerie
         "quincaillerie sofa": { lat: 4.0872258, lon: 9.7677785 }, // quincaillerie
         "ets aulem": { lat: 4.0814731, lon: 9.7945422 }, // quincaillerie
-        "rainbowrama": { lat: 4.0891849, lon: 9.7428407 }, // quincaillerie
-        "quincalleri pk12": { lat: 4.0510564, lon: 9.7678687 }, // quincaillerie
-        "yomeg sarl": { lat: 4.0659395, lon: 9.7235179 }, // quincaillerie
-        "galerie carrefour maçon": { lat: 4.088237, lon: 9.7409242 }, // quincaillerie
+        "yomeg sarl (Bepanda)": { lat: 4.0659395, lon: 9.7235179 }, // quincaillerie
+        "galerie carrefour maçon (Bonamoussadi)": { lat: 4.088237, lon: 9.7409242 }, // quincaillerie
         "quincaillerie incontournables": { lat: 4.0091335, lon: 9.739797 }, // quincaillerie
         "quincaillerie pas à pas construction": { lat: 4.0677207, lon: 9.7247486 }, // quincaillerie
         "quincaillerie universal": { lat: 3.9996104, lon: 9.8054996 }, // quincaillerie
-        "complexe le travail": { lat: 4.0510564, lon: 9.7678687 }, // quincaillerie
         "centrale d afrique du cameroun import export": { lat: 4.0449128, lon: 9.6986865 }, // quincaillerie
         "quifeurou agence yassa": { lat: 4.0008752, lon: 9.8068393 }, // quincaillerie
         "yannick quincaillerie bonaberi": { lat: 4.0944822, lon: 9.6572887 }, // quincaillerie
         "bertinicam": { lat: 4.0040488, lon: 9.754676 }, // quincaillerie
-        "magasin outils outillage": { lat: 4.0510564, lon: 9.7678687 }, // quincaillerie
-        "piol market": { lat: 4.0902143, lon: 9.736302 }, // quincaillerie
-        "cogeni village": { lat: 4.0050402, lon: 9.7541498 }, // quincaillerie
+        "piol market (Bonamoussadi)": { lat: 4.0902143, lon: 9.736302 }, // quincaillerie
         "etablissement djomo": { lat: 4.0345638, lon: 9.794627 }, // quincaillerie
         "alko quincaillerie": { lat: 4.0467933, lon: 9.6973717 }, // quincaillerie
         "mini quincaillerie robert": { lat: 4.1063659, lon: 9.7557652 }, // quincaillerie
-        "sorepco sodiko": { lat: 4.0510564, lon: 9.7678687 }, // quincaillerie
         "cogeni bonamoussadi": { lat: 4.0846047, lon: 9.7336794 }, // quincaillerie
         "eclairage zeuflix": { lat: 4.0064694, lon: 9.7102121 }, // quincaillerie
-        "hdcc home sarl": { lat: 4.0222864, lon: 9.7939335 }, // quincaillerie
-        "saplodec sarl": { lat: 4.0460966, lon: 9.6955268 }, // quincaillerie
+        "hdcc home sarl (Yassa)": { lat: 4.0222864, lon: 9.7939335 }, // quincaillerie
+        "saplodec sarl (Akwa)": { lat: 4.0460966, lon: 9.6955268 }, // quincaillerie
         "mendjo sarl": { lat: 4.0435724, lon: 9.696527 }, // quincaillerie
         "equimat": { lat: 4.1120924, lon: 9.7705757 }, // quincaillerie
         "quincaillerie china market": { lat: 4.0163401, lon: 9.8124539 }, // quincaillerie
@@ -7238,7 +6741,7 @@ var configDouala = {
         "original construction": { lat: 4.016481, lon: 9.7942902 }, // quincaillerie
         "l&m market": { lat: 4.0462803, lon: 9.7148531 }, // quincaillerie
         "sorepco yassa": { lat: 4.0011582, lon: 9.808417 }, // quincaillerie
-        "femic sarl douala, import-export, quincaillerie générale, équipements industriels, pompe solaire": { lat: 4.0445375, lon: 9.7046094 }, // quincaillerie
+        "femic sarl douala, import-export, quincaillerie générale, équipements industriels, pompe solaire (Akwa)": { lat: 4.0445375, lon: 9.7046094 }, // quincaillerie
         "sté fogouck sarl": { lat: 4.0340538, lon: 9.781282 }, // quincaillerie
         "société formen sarl": { lat: 3.9735573, lon: 9.8150485 }, // quincaillerie
         "socamat s.a.": { lat: 4.0607206, lon: 9.7010886 }, // quincaillerie
@@ -7248,52 +6751,42 @@ var configDouala = {
         "dépôt guinness": { lat: 3.9968053, lon: 9.7819573 }, // dépôt de boissons
         "dda sparkling": { lat: 4.0462079, lon: 9.6953074 }, // dépôt de boissons
         "bvs distribution cameroun": { lat: 4.039114, lon: 9.7293755 }, // dépôt de boissons
-        "dépôt de boissons hygienique “le transfo”": { lat: 4.0112923, lon: 9.7416873 }, // dépôt de boissons
-        "time's distribution sarl": { lat: 4.0290527, lon: 9.7717163 }, // dépôt de boissons
+        "dépôt de boissons hygienique “le transfo” (Ndogpassi)": { lat: 4.0112923, lon: 9.7416873 }, // dépôt de boissons
+        "time's distribution sarl (Ndogpassi)": { lat: 4.0290527, lon: 9.7717163 }, // dépôt de boissons
         "boissons du cameroun (direction)": { lat: 4.0369375, lon: 9.6934375 }, // dépôt de boissons
-        "douala bar": { lat: 4.0466641, lon: 9.7000168 }, // dépôt de boissons
+        "douala bar (Akwa)": { lat: 4.0466641, lon: 9.7000168 }, // dépôt de boissons
         "dama shop distribution": { lat: 4.0470868, lon: 9.7133765 }, // dépôt de boissons
         "horeb sarl": { lat: 4.0646166, lon: 9.7609328 }, // dépôt de boissons
-        "total beverage cmr": { lat: 4.0902873, lon: 9.7363992 }, // dépôt de boissons
-        "carefour ancien depot guiness": { lat: 4.020665, lon: 9.7043388 }, // dépôt de boissons
+        "total beverage cmr (Bonamoussadi)": { lat: 4.0902873, lon: 9.7363992 }, // dépôt de boissons
+        "carefour ancien depot guiness (Bonapriso)": { lat: 4.020665, lon: 9.7043388 }, // dépôt de boissons
         "dah-ken sarl": { lat: 4.0726817, lon: 9.7924056 }, // dépôt de boissons
         "all business supplier sarl": { lat: 4.1099027, lon: 9.6372949 }, // dépôt de boissons
-        "marybou sarl": { lat: 4.0866999, lon: 9.76397 }, // dépôt de boissons
+        "marybou sarl (Logpom)": { lat: 4.0866999, lon: 9.76397 }, // dépôt de boissons
         "la maison du cognac douala": { lat: 4.0174845, lon: 9.7061761 }, // dépôt de boissons
-        "guinness cameroun diageo": { lat: 4.0479762, lon: 9.7428453 }, // dépôt de boissons
         "dépôt de planches": { lat: 3.9958996, lon: 9.7814202 }, // dépôt de boissons
-        "winner beverages sarl": { lat: 4.0510564, lon: 9.7678687 }, // dépôt de boissons
         "dépôt de bière madame bilong": { lat: 4.0478659, lon: 9.8025661 }, // dépôt de boissons
         "le quai - brewery dock (welsyn grassfield sarl)": { lat: 3.9864752, lon: 9.8052127 }, // dépôt de boissons
-        "espace royal sarl": { lat: 4.0471654, lon: 9.7000499 }, // dépôt de boissons
+        "espace royal sarl (Akwa)": { lat: 4.0471654, lon: 9.7000499 }, // dépôt de boissons
         "usine brasserie ndokoti": { lat: 4.0432946, lon: 9.7469864 }, // dépôt de boissons
         "macave by alimentation provinciale": { lat: 4.043063, lon: 9.7073691 }, // dépôt de boissons
         "suncam industry develop co.ltd": { lat: 4.0551492, lon: 9.697353 }, // dépôt de boissons
         "complexe conteneur bar, douala": { lat: 4.0821763, lon: 9.7535225 }, // dépôt de boissons
         "source du pays s.a.": { lat: 4.0666405, lon: 9.6849626 }, // dépôt de boissons
-        "signature snack-bar": { lat: 4.0900411, lon: 9.7462966 }, // dépôt de boissons
+        "signature snack-bar (Bonamoussadi)": { lat: 4.0900411, lon: 9.7462966 }, // dépôt de boissons
         "sdad(société de distribution et d'achats divers)": { lat: 4.0464608, lon: 9.7159138 }, // dépôt de boissons
         "dépôt guinness ndogsibi": { lat: 4.0180559, lon: 9.735625 }, // dépôt de boissons
-        "kings & queens royal": { lat: 4.0681364, lon: 9.7107273 }, // dépôt de boissons
-        "ms investment sarl": { lat: 4.0518631, lon: 9.7676238 }, // dépôt de boissons
-        "la différence new style dépôt de boisson cite des palmier": { lat: 4.0534625, lon: 9.7626719 }, // dépôt de boissons
-        "mcf sarl": { lat: 4.0444914, lon: 9.7066485 }, // dépôt de boissons
+        "ms investment sarl (Cité des Palmiers)": { lat: 4.0518631, lon: 9.7676238 }, // dépôt de boissons
+        "la différence new style dépôt de boisson cite des palmier (Cité des Palmiers)": { lat: 4.0534625, lon: 9.7626719 }, // dépôt de boissons
+        "mcf sarl (Akwa)": { lat: 4.0444914, lon: 9.7066485 }, // dépôt de boissons
         "dépôt guiness, ngwele": { lat: 4.0894793, lon: 9.6487883 }, // dépôt de boissons
-        "wine city akwa nord": { lat: 4.0510564, lon: 9.7678687 }, // dépôt de boissons
         "cdc (distributeur boisson)": { lat: 4.027987, lon: 9.7113082 }, // dépôt de boissons
         "scdp": { lat: 4.0479893, lon: 9.718947 }, // dépôt de boissons
-        "detoxxia": { lat: 4.0531334, lon: 9.6995773 }, // dépôt de boissons
-        "depot de planche": { lat: 4.0434658, lon: 9.7424252 }, // dépôt de boissons
         "lilou’s natural juice": { lat: 4.0826207, lon: 9.7535901 }, // dépôt de boissons
-        "kam'eau": { lat: 4.083834, lon: 9.7706569 }, // dépôt de boissons
         "broli | africa food distribution": { lat: 4.0292363, lon: 9.6854075 }, // dépôt de boissons
-        "groupe bourgeon cameroun sa": { lat: 4.0510564, lon: 9.7678687 }, // dépôt de boissons
         "sodes sarl": { lat: 4.0435804, lon: 9.7164023 }, // dépôt de boissons
         "les boissons du cameroun": { lat: 4.0691423, lon: 9.6807294 }, // dépôt de boissons
         "les brasseries du cameroun": { lat: 4.1104612, lon: 9.6220925 }, // dépôt de boissons
         "opiom gold": { lat: 4.0892804, lon: 9.7467878 }, // dépôt de boissons
-        "depot loyal boy": { lat: 4.0510564, lon: 9.7678687 }, // dépôt de boissons
-        "honorable jus de fruits": { lat: 4.0510564, lon: 9.7678687 }, // dépôt de boissons
         "black&white douala": { lat: 4.0425628, lon: 9.6911673 }, // dépôt de boissons
         "bvs production cameroun s.a": { lat: 4.0383496, lon: 9.7288177 }, // dépôt de boissons
         "cycy shop": { lat: 4.0276186, lon: 9.7622302 }, // dépôt de boissons
@@ -7304,41 +6797,35 @@ var configDouala = {
         "ari village au niveau de dépôt guiness": { lat: 3.9708042, lon: 9.8135493 }, // dépôt de boissons
         "congelcam marché makepe missoke": { lat: 4.0635562, lon: 9.7364937 }, // poissonnerie
         "poissonnerie big fish": { lat: 4.0371084, lon: 9.7123135 }, // poissonnerie
-        "malimba poissonnerie et restaurant": { lat: 4.0270757, lon: 9.6954367 }, // poissonnerie
+        "malimba poissonnerie et restaurant (Bonapriso)": { lat: 4.0270757, lon: 9.6954367 }, // poissonnerie
         "marché aux poissons de youpwe": { lat: 4.008414, lon: 9.6979495 }, // poissonnerie
         "poissonnerie congelcam": { lat: 4.0414058, lon: 9.745379 }, // poissonnerie
         "poissonnerie congelcam, marché saker": { lat: 4.0660268, lon: 9.7090512 }, // poissonnerie
         "congelcam marché dakar": { lat: 4.028954, lon: 9.7340782 }, // poissonnerie
         "freshka poissonnerie": { lat: 4.0784743, lon: 9.6741136 }, // poissonnerie
         "congelcam japom": { lat: 4.0321079, lon: 9.788873 }, // poissonnerie
-        "boucherie poissonnerie pp&l": { lat: 4.0876692, lon: 9.7359925 }, // poissonnerie
         "alimentation poissonnerie la grace plus de monfebe": { lat: 4.1364871, lon: 9.8237251 }, // poissonnerie
         "poissonnerie florida": { lat: 4.0049464, lon: 9.7566566 }, // poissonnerie
         "poissonnerie thalassa": { lat: 4.0431716, lon: 9.7062484 }, // poissonnerie
         "poissonerie aqua mar": { lat: 4.0520488, lon: 9.7626066 }, // poissonnerie
         "poissonnerie golf fish": { lat: 4.0734052, lon: 9.7239322 }, // poissonnerie
         "poissonnerie jully": { lat: 4.0600092, lon: 9.7124347 }, // poissonnerie
-        "poissonnerie du pêcheur": { lat: 4.0510564, lon: 9.7678687 }, // poissonnerie
         "poissonnerie marc": { lat: 3.9982282, lon: 9.7193662 }, // poissonnerie
         "poissonnerie la fine écaille": { lat: 4.0785292, lon: 9.6753694 }, // poissonnerie
-        "ets la grace plus": { lat: 4.0510564, lon: 9.7678687 }, // poissonnerie
         "precious fish shop": { lat: 4.0639377, lon: 9.7354138 }, // poissonnerie
         "aquamarket, conseils achat vente du matériel de pêche et d'aquaculture": { lat: 4.0716855, lon: 9.7201709 }, // poissonnerie
         "poissonnerie la ménagère marché mabanda": { lat: 4.0704375, lon: 9.6635625 }, // poissonnerie
         "poissonnerie pasko ( fresh fish center )": { lat: 4.0927027, lon: 9.7376054 }, // poissonnerie
         "flore silure": { lat: 4.0326648, lon: 9.7596075 }, // poissonnerie
-        "continental fish": { lat: 4.0523674, lon: 9.7636863 }, // poissonnerie
-        "poissonnerie umi sarl": { lat: 4.0921307, lon: 9.7375173 }, // poissonnerie
+        "poissonnerie umi sarl (Bonamoussadi)": { lat: 4.0921307, lon: 9.7375173 }, // poissonnerie
         "poissonnerie la ménagère marché cité des palmiers": { lat: 4.0523125, lon: 9.7628125 }, // poissonnerie
         "pp&l boucherie poissonnerie charcuterie": { lat: 4.0878214, lon: 9.7360116 }, // poissonnerie
         "poissonnerie francky": { lat: 4.086087, lon: 9.7656153 }, // poissonnerie
         "mammy fish": { lat: 4.0721251, lon: 9.6884185 }, // poissonnerie
-        "sokinfa sarl": { lat: 4.0724822, lon: 9.7246912 }, // poissonnerie
+        "sokinfa sarl (Bepanda)": { lat: 4.0724822, lon: 9.7246912 }, // poissonnerie
         "poissonnerie la managère nyalla": { lat: 4.0321875, lon: 9.7893125 }, // poissonnerie
         "cité la poissonnerie yansoki": { lat: 3.9700403, lon: 9.7934124 }, // poissonnerie
-        "nors seafood restaurant": { lat: 4.0883653, lon: 9.7519335 }, // poissonnerie
         "congelcam pk14": { lat: 4.0792101, lon: 9.7936338 }, // poissonnerie
-        "ets eveline fish": { lat: 4.0290694, lon: 9.6786977 }, // poissonnerie
         "la boucherie de bonapriso (nouvelle)": { lat: 4.0265192, lon: 9.6965446 }, // boucherie
         "boucherie charcuterie ndoumin (bcn sarl)": { lat: 4.0521401, lon: 9.7313543 }, // boucherie
         "boucherie charcuterie royale": { lat: 4.0889939, lon: 9.7428016 }, // boucherie
@@ -7346,18 +6833,16 @@ var configDouala = {
         "bcl": { lat: 4.0613238, lon: 9.7070489 }, // boucherie
         "le comptoir fermier deido": { lat: 4.0661779, lon: 9.7190209 }, // boucherie
         "la bouche rit": { lat: 4.0214856, lon: 9.7023783 }, // boucherie
-        "boucherain": { lat: 4.0891849, lon: 9.7428407 }, // boucherie
         "brochetto international": { lat: 4.0503521, lon: 9.7621814 }, // boucherie
         "super 45 multi-services plus": { lat: 4.0854952, lon: 9.7550682 }, // boucherie
         "mon boucher": { lat: 4.0297537, lon: 9.7066815 }, // boucherie
-        "fadil boucherie grand hangar": { lat: 4.090287, lon: 9.6610134 }, // boucherie
         "boucherie halal bonamoussadi": { lat: 4.0780285, lon: 9.7620741 }, // boucherie
         "chez gaston": { lat: 4.0229851, lon: 9.7018878 }, // boucherie
         "boucherie meilleure soya douala aéroport face station ola": { lat: 4.0175375, lon: 9.7250469 }, // boucherie
         "hello rabbit cmr": { lat: 4.1026039, lon: 9.6152145 }, // boucherie
         "le roi du frais": { lat: 4.0789257, lon: 9.7731561 }, // boucherie
         "boucherie héritier": { lat: 4.0928162, lon: 9.7382172 }, // boucherie
-        "fresh carnés boutique": { lat: 4.0066574, lon: 9.7982221 }, // boucherie
+        "fresh carnés boutique (Yassa)": { lat: 4.0066574, lon: 9.7982221 }, // boucherie
         "boucherie ernest à bassong": { lat: 4.0802399, lon: 9.7721015 }, // boucherie
         "boucherie ahidjo": { lat: 4.0232953, lon: 9.7257467 }, // boucherie
         "boucherie de porc de ndokoti": { lat: 4.0443511, lon: 9.7453941 }, // boucherie
@@ -7365,8 +6850,7 @@ var configDouala = {
         "boucherie wansara": { lat: 4.0508773, lon: 9.6972047 }, // boucherie
         "le comptoir fermier bonamoussdi": { lat: 4.0990642, lon: 9.740882 }, // boucherie
         "bio flesh": { lat: 4.0764357, lon: 9.7218802 }, // boucherie
-        "boucherie": { lat: 4.0342589, lon: 9.7087732 }, // boucherie
-        "bao cash and carry bonamoussadi": { lat: 4.0899082, lon: 9.7397278 }, // boucherie
+        "Boucherie (New Bell)": { lat: 4.0342589, lon: 9.7087732 }, // boucherie
         "boucherie moderne chez alhaji petit bouba": { lat: 4.0098866, lon: 9.6991072 }, // boucherie
         "boucherie fongo-tongo": { lat: 4.078818, lon: 9.7939215 }, // boucherie
         "arshida+": { lat: 4.0472847, lon: 9.6987657 }, // boucherie
@@ -7379,9 +6863,8 @@ var configDouala = {
         "santa lucia - yassa": { lat: 4.0187928, lon: 9.7953881 }, // boucherie
         "santa lucia cite palmiers": { lat: 4.0525436, lon: 9.7621609 }, // boucherie
         "isuewu food": { lat: 4.0444396, lon: 9.709033 }, // boucherie
-        "le grill": { lat: 4.0945282, lon: 9.7699599 }, // boucherie
         "boucherie saint pierre": { lat: 4.0324528, lon: 9.7886803 }, // boucherie
-        "gajo livestock sarl": { lat: 4.0748716, lon: 9.7476745 }, // boucherie
+        "gajo livestock sarl (Makepe)": { lat: 4.0748716, lon: 9.7476745 }, // boucherie
         "charcutier youssef": { lat: 4.022028, lon: 9.7024539 }, // boucherie
         "chocolate sarayi": { lat: 4.0919875, lon: 9.7373594 }, // pâtisserie
         "melkay pâtisserie": { lat: 4.1218405, lon: 9.8350413 }, // pâtisserie
@@ -7393,37 +6876,34 @@ var configDouala = {
         "davilae empire": { lat: 4.0094385, lon: 9.7409998 }, // pâtisserie
         "maison z": { lat: 4.0227815, lon: 9.7939965 }, // pâtisserie
         "cake hush": { lat: 4.0847101, lon: 9.7338305 }, // pâtisserie
-        "boulangerie patisserie simo, douala": { lat: 4.0673163, lon: 9.7164004 }, // pâtisserie
+        "boulangerie patisserie simo, douala (Deido)": { lat: 4.0673163, lon: 9.7164004 }, // pâtisserie
         "famously pastry": { lat: 4.0284081, lon: 9.6963179 }, // pâtisserie
         "fine's cake's": { lat: 4.0401749, lon: 9.7521553 }, // pâtisserie
         "les délices de m.y": { lat: 4.0608269, lon: 9.7151274 }, // pâtisserie
         "the royal bakery": { lat: 4.0762392, lon: 9.7474899 }, // pâtisserie
         "patisserie l'eden": { lat: 4.0120594, lon: 9.8044895 }, // pâtisserie
-        "beatrice pâtisserie": { lat: 4.0510564, lon: 9.7678687 }, // pâtisserie
-        "pâtisserie dave": { lat: 3.9991352, lon: 9.7673914 }, // pâtisserie
+        "pâtisserie dave (Ndogpassi)": { lat: 3.9991352, lon: 9.7673914 }, // pâtisserie
         "les délices de belvy": { lat: 4.0719741, lon: 9.7730576 }, // pâtisserie
-        "pâtisserie saveurs tropicales": { lat: 4.0336176, lon: 9.7257271 }, // pâtisserie
+        "pâtisserie saveurs tropicales (Nylon)": { lat: 4.0336176, lon: 9.7257271 }, // pâtisserie
         "pâtisserie village": { lat: 4.0029202, lon: 9.7484434 }, // pâtisserie
-        "quick délices (pâtisserie -mignardises -jus naturels - glaces)": { lat: 4.0647977, lon: 9.7396805 }, // pâtisserie
-        "kook-eaz pastry and restaurant": { lat: 4.0232134, lon: 9.7023133 }, // pâtisserie
+        "quick délices (pâtisserie -mignardises -jus naturels - glaces) (Makepe)": { lat: 4.0647977, lon: 9.7396805 }, // pâtisserie
+        "kook-eaz pastry and restaurant (Bonapriso)": { lat: 4.0232134, lon: 9.7023133 }, // pâtisserie
         "les douceurs de rita": { lat: 4.0644978, lon: 9.7646857 }, // pâtisserie
-        "esther patisserie marque vitrine de 2s groupe sarl": { lat: 4.052464, lon: 9.7655396 }, // pâtisserie
+        "esther patisserie marque vitrine de 2s groupe sarl (Cité des Palmiers)": { lat: 4.052464, lon: 9.7655396 }, // pâtisserie
         "les délices des jeck's": { lat: 4.0311207, lon: 9.7685442 }, // pâtisserie
         "king's cake": { lat: 4.0619633, lon: 9.7516819 }, // pâtisserie
-        "good bem's": { lat: 4.0510564, lon: 9.7678687 }, // pâtisserie
         "maguy bliss cake &mignardises": { lat: 4.0862542, lon: 9.7614561 }, // pâtisserie
-        "rinel pâtisserie s.a": { lat: 4.0262743, lon: 9.7737112 }, // pâtisserie
+        "rinel pâtisserie s.a (Ndogpassi)": { lat: 4.0262743, lon: 9.7737112 }, // pâtisserie
         "nady gadgets": { lat: 4.0842898, lon: 9.7209894 }, // pâtisserie
         "paul": { lat: 4.0255599, lon: 9.6974122 }, // pâtisserie
         "la krepp de chacha sarl": { lat: 4.0714487, lon: 9.7544289 }, // pâtisserie
         "delicious tasty": { lat: 4.0764737, lon: 9.7461273 }, // pâtisserie
         "la pâtissière by jb": { lat: 4.0531605, lon: 9.7695953 }, // pâtisserie
-        "daniel pâtisserie et rôtisserie": { lat: 4.0663357, lon: 9.7088744 }, // pâtisserie
+        "daniel pâtisserie et rôtisserie (Deido)": { lat: 4.0663357, lon: 9.7088744 }, // pâtisserie
         "noe pâtisserie": { lat: 4.0636633, lon: 9.7598242 }, // pâtisserie
-        "pâtisserie évangélique": { lat: 4.0359037, lon: 9.7418046 }, // pâtisserie
         "pâtisserie evangeline": { lat: 3.994316, lon: 9.7702975 }, // pâtisserie
-        "la villa pâtisserie sarl au cameroun": { lat: 4.084442, lon: 9.7688547 }, // pâtisserie
-        "gina patisserie": { lat: 4.038839, lon: 9.6972384 }, // pâtisserie
+        "la villa pâtisserie sarl au cameroun (Logpom)": { lat: 4.084442, lon: 9.7688547 }, // pâtisserie
+        "gina patisserie (Bali)": { lat: 4.038839, lon: 9.6972384 }, // pâtisserie
         "délégation régionale du minfopra": { lat: 4.007099, lon: 9.8121122 }, // délégation régionale
         "delegation regionale de l'education de base du littoral": { lat: 4.0364131, lon: 9.6832342 }, // délégation régionale
         "délégation régionale des enseignements secondaires": { lat: 4.0343663, lon: 9.6921695 }, // délégation régionale
@@ -7433,43 +6913,34 @@ var configDouala = {
         "délégation régionale minader (ministère de l'agriculture et du développement rural)": { lat: 4.0375591, lon: 9.6838134 }, // délégation régionale
         "art délégation régionale de douala": { lat: 4.0353831, lon: 9.6887636 }, // délégation régionale
         "délégation régionale de l'élevage": { lat: 4.0461384, lon: 9.7143582 }, // délégation régionale
-        "délégation régionale a la sûreté national": { lat: 4.0510564, lon: 9.7678687 }, // délégation régionale
         "délégation régionale des forêts et de la faune, littoral": { lat: 4.0383429, lon: 9.6870368 }, // délégation régionale
         "délégation régionale de la sûreté nationale": { lat: 4.0407071, lon: 9.6841817 }, // délégation régionale
-        "délégation régionale de l'environnement": { lat: 4.0394288, lon: 9.6869906 }, // délégation régionale
         "délégation régionale des travaux publics": { lat: 4.0415185, lon: 9.6887351 }, // délégation régionale
-        "délégation régionale du commerce littoral": { lat: 4.0513103, lon: 9.6950676 }, // délégation régionale
+        "délégation régionale du commerce littoral (Akwa)": { lat: 4.0513103, lon: 9.6950676 }, // délégation régionale
         "délégation régionale des transports": { lat: 4.0382522, lon: 9.6889532 }, // délégation régionale
         "délégation régionale des transports (bureau des transports akwa)": { lat: 4.0476261, lon: 9.6975169 }, // délégation régionale
         "ministère de la communication, délégation régionale du littoral/ministry of communication,regional delegation": { lat: 4.0394819, lon: 9.6844982 }, // délégation régionale
         "délégation régionale de l'emploi et de la formation professionnelle": { lat: 4.036965, lon: 9.687645 }, // délégation régionale
         "délegation regionale de l'education secondaire": { lat: 4.0337591, lon: 9.6924286 }, // délégation régionale
-        "délégation régionale du minat": { lat: 4.0510564, lon: 9.7678687 }, // délégation régionale
         "delegation regionale de l'eau et de l'energie": { lat: 4.0820074, lon: 9.7298822 }, // délégation régionale
-        "délegation régionale elecam-littoral": { lat: 4.0510564, lon: 9.7678687 }, // délégation régionale
         "délégation régionale du ministère des postes et télécommunications du littoral": { lat: 4.0436017, lon: 9.6854101 }, // délégation régionale
         "delegation régionale du travail et de la sécurité sociale du littoral": { lat: 4.0403084, lon: 9.6887094 }, // délégation régionale
         "antenne régionale du littoral de l’office du baccalauréat du cameroun": { lat: 4.0273726, lon: 9.7100185 }, // délégation régionale
-        "délégation regionale de l'éducation de base": { lat: 4.0510564, lon: 9.7678687 }, // délégation régionale
-        "délégation regionale des sports et de l'education physique du littoral": { lat: 4.0394288, lon: 9.6869906 }, // délégation régionale
         "capef/délégation régionale pour le littoral": { lat: 4.0373969, lon: 9.6864991 }, // délégation régionale
         "délégation régionale des ptt bonanjo": { lat: 4.0436903, lon: 9.6865246 }, // délégation régionale
-        "délégation régionale de la chambre de commerce (ccima)": { lat: 4.0372492, lon: 9.6861445 }, // délégation régionale
+        "délégation régionale de la chambre de commerce (ccima) (Bonanjo)": { lat: 4.0372492, lon: 9.6861445 }, // délégation régionale
         "bureau régional": { lat: 4.0407705, lon: 9.6861626 }, // délégation régionale
-        "délégation régionale du travail et de la sécurité sociale de bonanjo": { lat: 4.0403895, lon: 9.6888234 }, // délégation régionale
-        "delegation regionale des arts et de la culture (ancien hôpital nachtigal)": { lat: 4.0396473, lon: 9.6847747 }, // délégation régionale
+        "delegation regionale des arts et de la culture (ancien hôpital nachtigal) (Bonanjo)": { lat: 4.0396473, lon: 9.6847747 }, // délégation régionale
         "conseil régional du littoral": { lat: 4.0414377, lon: 9.6853215 }, // délégation régionale
         "délégation régionale de la promotion de la femme et de la famille": { lat: 4.0438927, lon: 9.6851905 }, // délégation régionale
         "delegation des mines de l'industrie et du developpement technologique": { lat: 4.0821592, lon: 9.7298403 }, // délégation régionale
         "délégation départementale des domaines, du cadastre et des affaires foncières du wouri": { lat: 4.0455391, lon: 9.6864622 }, // délégation départementale
         "délégation départementale des pme littoral": { lat: 4.051318, lon: 9.6945015 }, // délégation départementale
         "delegation départementale des travaux publics du wouri": { lat: 4.0458912, lon: 9.7416608 }, // délégation départementale
-        "délégation départementale de l'habitat et du développement urbain": { lat: 4.0394288, lon: 9.6869905 }, // délégation départementale
         "délégation départementale de l’eau et de l’énergie du wouri": { lat: 4.0528722, lon: 9.6976326 }, // délégation départementale
         "chefferie supérieure canton akwa": { lat: 4.0498187, lon: 9.6996973 }, // chefferie
         "chefferie traditionnelle de ngoma": { lat: 4.0950636, lon: 9.756825 }, // chefferie
         "chefferie traditionnelle de bonejang": { lat: 4.0522378, lon: 9.7030403 }, // chefferie
-        "chefferie traditionnelle de kotto- bassa": { lat: 4.0950305, lon: 9.756827 }, // chefferie
         "chefferie traditionnelle de 3 ème degré de jebale": { lat: 4.1102227, lon: 9.7006568 }, // chefferie
         "chefferie traditionnelle du village bonadiwoto/boko - annexe boko zone de recasement": { lat: 4.0071083, lon: 9.7697958 }, // chefferie
         "chefferie mbanga bakoko": { lat: 4.0076389, lon: 9.8046368 }, // chefferie
@@ -7479,23 +6950,20 @@ var configDouala = {
         "kotto chefferie, trois cocotiers": { lat: 4.094504, lon: 9.7579167 }, // chefferie
         "chefferie supérieure du canton bell": { lat: 4.0369403, lon: 9.6923594 }, // chefferie
         "chefferie traditionnelle de logbessou": { lat: 4.0844185, lon: 9.7829951 }, // chefferie
-        "chefferie traditionnelle douala bassa'a": { lat: 4.0510564, lon: 9.7678687 }, // chefferie
         "chefferie du quartier al-aqça ngodi-bakoko": { lat: 3.9851141, lon: 9.7918851 }, // chefferie
         "chefferie de bonapriso": { lat: 4.0220875, lon: 9.7063565 }, // chefferie
         "chefferie bonakouamouang bonamoukouri": { lat: 4.0557038, lon: 9.7044135 }, // chefferie
         "chefferie 3eme degré bibamba bonanloka, centre d'etat civil": { lat: 4.0228149, lon: 9.7260875 }, // chefferie
         "chefferie traditionnelle de makepe 2 et 3": { lat: 4.0801229, lon: 9.7556156 }, // chefferie
-        "deuxième entrée chefferie mbanga-bakoko douala cameroun": { lat: 4.0058625, lon: 9.8023594 }, // chefferie
+        "deuxième entrée chefferie mbanga-bakoko douala cameroun (Yassa)": { lat: 4.0058625, lon: 9.8023594 }, // chefferie
         "sapeurs-pompiers / fire dept.": { lat: 4.046914, lon: 9.7059676 }, // caserne
         "la caserne des meubles sable (siège)": { lat: 4.0826461, lon: 9.7298015 }, // caserne
         "brigarde de gendarmerie compagnie du port de douala": { lat: 4.0623105, lon: 9.70166 }, // caserne
         "sapeurs-pompiers": { lat: 4.0159275, lon: 9.7876982 }, // caserne
         "la caserne": { lat: 4.0414006, lon: 9.8040613 }, // caserne
         "b.i.r": { lat: 4.0288811, lon: 9.6676412 }, // caserne
-        "ancien commissariat de police": { lat: 4.0422647, lon: 9.6855091 }, // caserne
         "la caserne des bijoux": { lat: 4.0254138, lon: 9.7104557 }, // caserne
         "la caserne des 6 soldats": { lat: 4.0479464, lon: 9.8048653 }, // caserne
-        "prison centrale de newbell": { lat: 4.0350547, lon: 9.7072885 }, // prison
         "bibliothèque djaïli amadou amal à douala.": { lat: 4.013055, lon: 9.7679483 }, // bibliothèque
         "bibliothèque municipale": { lat: 4.0417864, lon: 9.6856749 }, // bibliothèque
         "anlu bibliothèque": { lat: 4.0194258, lon: 9.7438678 }, // bibliothèque
@@ -7509,7 +6977,6 @@ var configDouala = {
         "book store": { lat: 4.0793474, lon: 9.7260381 }, // bibliothèque
         "sportheque bibliotheque sportive": { lat: 4.0496075, lon: 9.7039271 }, // bibliothèque
         "the forest creative loft": { lat: 4.037153, lon: 9.6986814 }, // bibliothèque
-        "ets lumiere": { lat: 3.9706862, lon: 9.8132672 }, // bibliothèque
         "sikanti": { lat: 4.0483579, lon: 9.7699736 }, // bibliothèque
         "isang legal resource center": { lat: 4.0720979, lon: 9.7460082 }, // bibliothèque
         "galerie mam": { lat: 4.0370593, lon: 9.6883498 }, // galerie d'art
@@ -7525,16 +6992,10 @@ var configDouala = {
         "galeries peyrissac": { lat: 4.0533874, lon: 9.6974791 }, // galerie d'art
         "bwo art gallery": { lat: 4.0254275, lon: 9.7012359 }, // galerie d'art
         "horizon": { lat: 4.040144, lon: 9.6950679 }, // galerie d'art
-        "nelson art gallery": { lat: 4.0510564, lon: 9.7678687 }, // galerie d'art
-        "galerie virtuelle decart": { lat: 4.0510564, lon: 9.7678687 }, // galerie d'art
         "stcustom": { lat: 4.1058976, lon: 9.7529959 }, // galerie d'art
         "gondwana art collective": { lat: 4.0262764, lon: 9.6965499 }, // galerie d'art
-        "ng art": { lat: 4.0510564, lon: 9.7678687 }, // galerie d'art
         "le bazar de viva": { lat: 4.0882872, lon: 9.764744 }, // galerie d'art
-        "kam arts atelier": { lat: 4.0424138, lon: 9.6897156 }, // galerie d'art
-        "fok-art": { lat: 4.0247797, lon: 9.7002788 }, // galerie d'art
-        "andops": { lat: 4.0510564, lon: 9.7678687 }, // galerie d'art
-        "la nouvelle liberté": { lat: 4.0641886, lon: 9.7068568 }, // galerie d'art
+        "kam arts atelier (Bonanjo)": { lat: 4.0424138, lon: 9.6897156 }, // galerie d'art
         "palm-tec academy": { lat: 4.0925006, lon: 9.8024654 }, // galerie d'art
         "chefor made juicy": { lat: 4.0503667, lon: 9.763112 }, // galerie d'art
         "bryan tamoh (juice box arts)": { lat: 4.0520752, lon: 9.7397251 }, // galerie d'art
@@ -7542,75 +7003,56 @@ var configDouala = {
         "jasmine création": { lat: 4.05784, lon: 9.7365755 }, // galerie d'art
         "nouwou samuel junior": { lat: 4.0650946, lon: 9.7397419 }, // galerie d'art
         "african soul market": { lat: 4.0332881, lon: 9.6917842 }, // galerie d'art
-        "cotecc bafut": { lat: 4.0510564, lon: 9.7678687 }, // galerie d'art
-        "docteur sakassou": { lat: 4.0510564, lon: 9.7678687 }, // galerie d'art
         "monument nachtigal": { lat: 4.0411469, lon: 9.6852053 }, // monument
         "monument du cinquantenaire de l'armée": { lat: 4.016362, lon: 9.6985494 }, // monument
         "la pagode": { lat: 4.0433596, lon: 9.6871422 }, // monument
         "ancienne residence du chef de circonscription": { lat: 4.0414343, lon: 9.6852539 }, // monument
-        "le monument": { lat: 4.0239746, lon: 9.7149071 }, // monument
         "village de la sculpture ( aavisw )": { lat: 4.009771, lon: 9.7396477 }, // monument
         "la colonne pascale": { lat: 4.0260597, lon: 9.7063193 }, // monument
         "const'art": { lat: 4.0097732, lon: 9.7397051 }, // monument
         "feu rouge bessengue": { lat: 4.0585178, lon: 9.7115177 }, // monument
-        "monument de roi akwa": { lat: 4.0469167, lon: 9.7001633 }, // monument
         "free france cross of lorraine monument": { lat: 4.0488431, lon: 9.6904383 }, // monument
-        "monument du général leclerc de hauteclocque": { lat: 4.0431061, lon: 9.6854642 }, // monument
         "nouveau pont du wouri": { lat: 4.0721093, lon: 9.6932741 }, // pont
         "pont sur le wouri": { lat: 4.0723401, lon: 9.6947734 }, // pont
         "pont papa douala": { lat: 3.9926526, lon: 9.7934904 }, // pont
         "pont joss": { lat: 4.0429812, lon: 9.6905369 }, // pont
         "bek's entreprise": { lat: 4.071699, lon: 9.7181596 }, // pont
-        "pont casser": { lat: 4.0605537, lon: 9.7382479 }, // pont
-        "pond joss": { lat: 4.0429813, lon: 9.6901539 }, // pont
         "rond pont feu rouge": { lat: 4.0591143, lon: 9.7112874 }, // pont
         "nouvelle route logpom": { lat: 4.0710321, lon: 9.7600041 }, // pont
         "pont afrique du sud": { lat: 4.0148727, lon: 9.7632824 }, // pont
         "makepe pond cassé": { lat: 4.0731865, lon: 9.7386138 }, // pont
         "pont missoke": { lat: 4.0683974, lon: 9.7436434 }, // pont
-        "pont bonabassem la citée perdue": { lat: 4.0540715, lon: 9.7260728 }, // pont
         "premier pont de bonaloka": { lat: 4.0255403, lon: 9.7265713 }, // pont
-        "new wouri bridge": { lat: 4.0531425, lon: 9.6995823 }, // pont
         "pont gabonais": { lat: 4.061872, lon: 9.776903 }, // pont
         "carrefour pont cassé": { lat: 4.07159, lon: 9.7382252 }, // pont
         "pont bonabasseng": { lat: 4.0709152, lon: 9.7187161 }, // pont
         "3r22+pg2 pont blanchisseur": { lat: 4.0517345, lon: 9.8011825 }, // pont
-        "nouveau echangeur simplifié pont joss - boulevard de la gare, douala 1": { lat: 4.0510564, lon: 9.7678687 }, // échangeur
-        "echangeur de bekoko": { lat: 4.0510564, lon: 9.7678687 }, // échangeur
         "gare ferroviaire de douala-bessengue": { lat: 4.0518986, lon: 9.7118031 }, // gare ferroviaire
         "gare de bessengue": { lat: 4.0537854, lon: 9.7115981 }, // gare ferroviaire
         "ateliers centraux de bassa/camrail": { lat: 4.0453592, lon: 9.7248091 }, // gare ferroviaire
         "gare de dibamba": { lat: 4.0472334, lon: 9.8311959 }, // gare ferroviaire
-        "totalenergies gare bassa": { lat: 4.0420782, lon: 9.744692 }, // gare ferroviaire
-        "aéroport international de douala": { lat: 4.0134386, lon: 9.7170073 }, // aéroport
-        "ange security sarl": { lat: 4.083834, lon: 9.7706569 }, // agence de sécurité
         "africa security cameroun": { lat: 4.0426784, lon: 9.6872931 }, // agence de sécurité
-        "agence de protection et de securite aps": { lat: 4.085574, lon: 9.7495975 }, // agence de sécurité
+        "agence de protection et de securite aps (Makepe)": { lat: 4.085574, lon: 9.7495975 }, // agence de sécurité
         "africa security": { lat: 4.0245523, lon: 9.6934719 }, // agence de sécurité
         "jmds international sarl": { lat: 4.0488589, lon: 9.7297221 }, // agence de sécurité
         "dak gardiennage douala": { lat: 4.0262205, lon: 9.7008716 }, // agence de sécurité
         "g4s service systeme en live": { lat: 4.0298858, lon: 9.6989383 }, // agence de sécurité
         "global security system": { lat: 4.0343298, lon: 9.7507095 }, // agence de sécurité
         "3s security": { lat: 4.0557321, lon: 9.7026849 }, // agence de sécurité
-        "vigilant eagle security (ves)": { lat: 4.0776927, lon: 9.6508559 }, // agence de sécurité
-        "ray-z entreprise sarl": { lat: 4.0857824, lon: 9.7644984 }, // agence de sécurité
+        "ray-z entreprise sarl (Logpom)": { lat: 4.0857824, lon: 9.7644984 }, // agence de sécurité
         "essoka security": { lat: 4.0192174, lon: 9.706387 }, // agence de sécurité
-        "sps security sarl": { lat: 4.0466267, lon: 9.7077841 }, // agence de sécurité
-        "max power security and construction sarl": { lat: 4.0929202, lon: 9.6584659 }, // agence de sécurité
+        "sps security sarl (Akwa)": { lat: 4.0466267, lon: 9.7077841 }, // agence de sécurité
+        "max power security and construction sarl (Bonaberi)": { lat: 4.0929202, lon: 9.6584659 }, // agence de sécurité
         "high tech security group": { lat: 4.0540835, lon: 9.7260542 }, // agence de sécurité
-        "premier security company limited": { lat: 4.0910468, lon: 9.6610023 }, // agence de sécurité
+        "premier security company limited (Bonaberi)": { lat: 4.0910468, lon: 9.6610023 }, // agence de sécurité
         "sicass-cameroun": { lat: 4.0507388, lon: 9.6939928 }, // agence de sécurité
         "general security & engineering company sarl / gsec sarl": { lat: 4.0120298, lon: 9.7329569 }, // agence de sécurité
         "hsc cameroun": { lat: 4.0164166, lon: 9.7011272 }, // agence de sécurité
         "noa sécurité mondiale": { lat: 4.0471382, lon: 9.7308912 }, // agence de sécurité
-        "art consulting ltd": { lat: 4.038085, lon: 9.6940104 }, // agence de sécurité
-        "mike tango security & resilience": { lat: 4.0247797, lon: 9.7002788 }, // agence de sécurité
         "sunshine sécurity-services sarl": { lat: 4.0144084, lon: 9.7521459 }, // agence de sécurité
         "power rangers protection": { lat: 4.0098234, lon: 9.804274 }, // agence de sécurité
         "security cameroon prof": { lat: 4.0273937, lon: 9.7342398 }, // agence de sécurité
-        "tactical": { lat: 4.0510564, lon: 9.7678687 }, // agence de sécurité
         "karayes group": { lat: 4.0443211, lon: 9.6970434 }, // agence de sécurité
-        "emploi service s.a (headquarters)": { lat: 4.0409586, lon: 9.699033 }, // agence de sécurité
         "gts alarm": { lat: 4.0189416, lon: 9.7006711 }, // agence de sécurité
         "css-international": { lat: 4.0969543, lon: 9.7372253 }, // agence de sécurité
         "css engineering": { lat: 4.0810497, lon: 9.7536837 }, // agence de sécurité
@@ -7618,7 +7060,7 @@ var configDouala = {
         "oropex services": { lat: 4.054532, lon: 9.69808 }, // agence de sécurité
         "orange makepe douala": { lat: 4.0754362, lon: 9.7474302 }, // agence de sécurité
         "asecna douala": { lat: 4.0161054, lon: 9.7166947 }, // agence de sécurité
-        "gts infotel - agence douala": { lat: 4.0605781, lon: 9.7131251 }, // agence de sécurité
+        "gts infotel - agence douala (Deido)": { lat: 4.0605781, lon: 9.7131251 }, // agence de sécurité
         "hi-tech vision cameroun": { lat: 4.0454545, lon: 9.7326867 }, // agence de sécurité
         "cnps douala": { lat: 4.0394596, lon: 9.6855668 }, // agence de sécurité
         "general express brazzaville": { lat: 4.0265041, lon: 9.7306356 }, // agence de sécurité
@@ -7626,98 +7068,77 @@ var configDouala = {
         "gece | gardiennage entretien construction electricité": { lat: 4.0709753, lon: 9.6804139 }, // agence de sécurité
         "all low cost transit": { lat: 4.0462643, lon: 9.6951176 }, // transit
         "sté ggb transit": { lat: 4.0389941, lon: 9.6937777 }, // transit
-        "sahel transit sarl": { lat: 4.0535759, lon: 9.6992498 }, // transit
+        "sahel transit sarl (Akwa)": { lat: 4.0535759, lon: 9.6992498 }, // transit
         "brad transit": { lat: 4.0269819, lon: 9.6978768 }, // transit
         "solutions transit": { lat: 4.0189464, lon: 9.6989535 }, // transit
-        "ym transit": { lat: 4.0531425, lon: 9.6995823 }, // transit
-        "compagnie internationale de transport et de transit": { lat: 4.0247797, lon: 9.7002788 }, // transit
         "amp transit": { lat: 4.0516172, lon: 9.6977661 }, // transit
-        "afric development transit sarl": { lat: 4.0451956, lon: 9.7002218 }, // transit
+        "afric development transit sarl (Akwa)": { lat: 4.0451956, lon: 9.7002218 }, // transit
         "transit lodge douala": { lat: 4.0066961, lon: 9.8029595 }, // transit
         "cam transit sa": { lat: 4.0275535, lon: 9.6789801 }, // transit
         "jemi transit cameroun": { lat: 4.052933, lon: 9.761681 }, // transit
         "nittral sarl": { lat: 4.0384343, lon: 9.7233239 }, // transit
-        "eb transit sarl": { lat: 4.0416415, lon: 9.693964 }, // transit
-        "qualité transit sarl": { lat: 4.049994, lon: 9.6968378 }, // transit
+        "eb transit sarl (Bali)": { lat: 4.0416415, lon: 9.693964 }, // transit
+        "qualité transit sarl (Akwa)": { lat: 4.049994, lon: 9.6968378 }, // transit
         "best transit & logistics cameroon": { lat: 4.0596765, lon: 9.7019624 }, // transit
-        "transit express dédouanement vente de voitures": { lat: 4.0510564, lon: 9.7678687 }, // transit
-        "royal transit passion(rtp)": { lat: 4.0510564, lon: 9.7678687 }, // transit
         "handling and transport": { lat: 4.0228394, lon: 9.7021031 }, // transit
         "global freightage services - gfs": { lat: 4.0183347, lon: 9.6791291 }, // transit
         "sitrab sarl, cameroun": { lat: 4.0514282, lon: 9.6914353 }, // transit
         "zenab transport transit logistics (zttl sarl)": { lat: 3.99326, lon: 9.8321466 }, // transit
-        "gama transit group": { lat: 4.0531334, lon: 9.6995773 }, // transit
         "tss maritime transport (parc de douala)": { lat: 4.02253, lon: 9.6796964 }, // transit
         "express cargo transit": { lat: 4.0454875, lon: 9.7020071 }, // transit
         "express transit & travel": { lat: 4.0470657, lon: 9.6987715 }, // transit
-        "maoni transit sarl": { lat: 4.0470971, lon: 9.7003435 }, // transit
-        "cameroon business transit sarl cbt": { lat: 4.0456054, lon: 9.6937756 }, // transit
+        "maoni transit sarl (Akwa)": { lat: 4.0470971, lon: 9.7003435 }, // transit
+        "cameroon business transit sarl cbt (Akwa)": { lat: 4.0456054, lon: 9.6937756 }, // transit
         "my transport service": { lat: 4.0553891, lon: 9.7375983 }, // transit
         "continental transit and services (cotrans)": { lat: 4.0591428, lon: 9.7040618 }, // transit
         "bgft douala": { lat: 4.0483213, lon: 9.7003542 }, // transit
         "régie du terminal à conteneurs ( rtc )": { lat: 4.0406098, lon: 9.6818237 }, // transit
         "pam-transit": { lat: 4.038487, lon: 9.6872605 }, // transit
         "mira transport douala cameroun": { lat: 4.0133243, lon: 9.6739359 }, // transit
-        "vision globale logistique et transit sarl": { lat: 4.0434843, lon: 9.6883246 }, // transit
-        "expert-transit sarl": { lat: 4.0392228, lon: 9.6868484 }, // transit
+        "vision globale logistique et transit sarl (Bonanjo)": { lat: 4.0434843, lon: 9.6883246 }, // transit
+        "expert-transit sarl (Bonanjo)": { lat: 4.0392228, lon: 9.6868484 }, // transit
         "delta transport sarl": { lat: 4.0230292, lon: 9.6740385 }, // transit
-        "flux transit et logistique": { lat: 4.0394288, lon: 9.6869905 }, // transit
         "buty transit sarl": { lat: 4.0127629, lon: 9.7225025 }, // transit
         "victory flag transit": { lat: 4.0428783, lon: 9.6864105 }, // transit
         "ctgs douanes et transit": { lat: 4.0251741, lon: 9.7107808 }, // transit
-        "codecco transit": { lat: 4.038085, lon: 9.6940104 }, // transit
-        "nova transit": { lat: 4.0531334, lon: 9.6995773 }, // transit
         "universal transit services": { lat: 4.0472279, lon: 9.6985502 }, // transit
-        "y.m.transit sarl": { lat: 4.0467041, lon: 9.6990303 }, // transit
+        "y.m.transit sarl (Akwa)": { lat: 4.0467041, lon: 9.6990303 }, // transit
         "maryland transit": { lat: 4.0444983, lon: 9.6867607 }, // transit
         "b.m.d transit": { lat: 4.0446078, lon: 9.7043045 }, // transit
         "groupe ndi samba douane-transit-logistique": { lat: 4.0552101, lon: 9.7037168 }, // transit
-        "agence de transit et marketing irad douala": { lat: 4.0279408, lon: 9.688922 }, // transit
+        "agence de transit et marketing irad douala (Bonanjo)": { lat: 4.0279408, lon: 9.688922 }, // transit
         "camas group": { lat: 4.022521, lon: 9.670388 }, // transit
-        "korech international sarl (douane-transit transport logistique, prestations de services)": { lat: 4.0484116, lon: 9.6987669 }, // transit
-        "national enterprise services & transit sarl": { lat: 4.0510564, lon: 9.7678687 }, // transit
-        "bhb cargo-transit et logistique-import/export": { lat: 4.0510564, lon: 9.7678687 }, // transit
-        "esca transit": { lat: 4.0491056, lon: 9.6966359 }, // transit
+        "korech international sarl (douane-transit transport logistique, prestations de services) (Akwa)": { lat: 4.0484116, lon: 9.6987669 }, // transit
         "trains transit international et services": { lat: 4.065459, lon: 9.708363 }, // transit
         "mad 8p transit": { lat: 4.0217268, lon: 9.6768529 }, // transit
         "eagle transit": { lat: 4.0621183, lon: 9.6956452 }, // transit
-        "delta industries": { lat: 4.038085, lon: 9.6940104 }, // transit
         "groupe ahmadou fils transit": { lat: 4.0397978, lon: 9.6840979 }, // transit
         "bureau de transit du cameroun": { lat: 4.0378073, lon: 9.687383 }, // transit
-        "d2os transit sarl": { lat: 4.0036098, lon: 9.7617271 }, // transit
+        "d2os transit sarl (Ndogpassi)": { lat: 4.0036098, lon: 9.7617271 }, // transit
         "burit bureau international de transit": { lat: 4.053925, lon: 9.6965984 }, // transit
-        "douala prix cadeaux": { lat: 4.0681364, lon: 9.7107273 }, // transit
-        "prime imperial transit": { lat: 4.0510564, lon: 9.7678687 }, // transit
         "best transit service": { lat: 4.0516985, lon: 9.7653367 }, // transit
-        "magasin 8p transit": { lat: 4.0510564, lon: 9.7678687 }, // transit
         "camji transit": { lat: 4.0305536, lon: 9.7033338 }, // transit
         "entrepot cncc": { lat: 4.0387777, lon: 9.7453307 }, // entrepôt
         "ucb-dépôt ndogsimbi": { lat: 4.0405667, lon: 9.7403636 }, // entrepôt
         "wfp- maersk warehouse": { lat: 4.0277173, lon: 9.6854345 }, // entrepôt
         "apm terminals": { lat: 4.0248575, lon: 9.6885182 }, // entrepôt
-        "p2 yard geodis-cotco dla": { lat: 4.0510564, lon: 9.7678687 }, // entrepôt
         "yara w/h ste sonam": { lat: 4.0681803, lon: 9.701884 }, // entrepôt
         "magasin du tpl douala": { lat: 4.0073779, lon: 9.8203541 }, // entrepôt
         "dépôt lubrifiants total cameroun, douala": { lat: 4.0316266, lon: 9.6810713 }, // entrepôt
-        "entrepôt sous douane (société show off sarl )": { lat: 4.0510564, lon: 9.7678687 }, // entrepôt
-        "etg agri inputs cameroon sarl": { lat: 4.0487135, lon: 9.7006629 }, // entrepôt
+        "etg agri inputs cameroon sarl (Akwa)": { lat: 4.0487135, lon: 9.7006629 }, // entrepôt
         "entrepôt eneo bassa": { lat: 4.0475861, lon: 9.7399278 }, // entrepôt
         "ndogbong citadelle": { lat: 4.0593039, lon: 9.7509208 }, // entrepôt
-        "belgocam ahala": { lat: 4.0510564, lon: 9.7678687 }, // entrepôt
         "port autonome de douala": { lat: 4.0567587, lon: 9.6962247 }, // entrepôt
         "tec yassa centrale": { lat: 4.027348, lon: 9.7863665 }, // entrepôt
-        "maersk - unicef warehouse": { lat: 4.0290694, lon: 9.6786977 }, // entrepôt
         "arewa industrie": { lat: 4.0107177, lon: 9.6856748 }, // entrepôt
         "pad douala": { lat: 4.0263818, lon: 9.6799706 }, // entrepôt
         "douala centre pilote 2": { lat: 4.0441375, lon: 9.76852 }, // entrepôt
         "scdp douala": { lat: 3.9959536, lon: 9.8343275 }, // entrepôt
         "wahou space": { lat: 3.9928221, lon: 9.7941222 }, // entrepôt
         "seco": { lat: 4.0324276, lon: 9.683193 }, // entrepôt
-        "smart distribution": { lat: 4.0531334, lon: 9.6995773 }, // entrepôt
         "business care cit warehouse": { lat: 4.0197864, lon: 9.6739385 }, // entrepôt
         "direction longrich bonanjo": { lat: 4.0323735, lon: 9.6891162 }, // entrepôt
         "sany cameroon sarl — entrepôt privé sous douane”": { lat: 4.016587, lon: 9.6750497 }, // entrepôt
-        "3t storage": { lat: 4.0290694, lon: 9.6786977 }, // entrepôt
         "depot petrolier marin mrs_peschaud": { lat: 4.0265363, lon: 9.6697521 }, // entrepôt
         "bassa": { lat: 4.0283727, lon: 9.749612 }, // entrepôt
         "adi cargo": { lat: 4.0660565, lon: 9.7888361 }, // entrepôt
@@ -7727,14 +7148,11 @@ var configDouala = {
         "chia logistics ltd": { lat: 4.0754401, lon: 9.7463128 }, // entrepôt
         "pacifique agrégat": { lat: 3.99652, lon: 9.8348005 }, // entrepôt
         "afisa grain terminal": { lat: 4.0473678, lon: 9.6858018 }, // entrepôt
-        "new dream sarl": { lat: 4.0791143, lon: 9.7695306 }, // entrepôt
+        "new dream sarl (Logpom)": { lat: 4.0791143, lon: 9.7695306 }, // entrepôt
         "henri et frères bassa": { lat: 4.026779, lon: 9.754336 }, // entrepôt
         "lipam sarl": { lat: 4.044988, lon: 9.7138185 }, // entrepôt
         "insuco douala": { lat: 4.0549842, lon: 9.6961682 }, // entrepôt
         "dépôt cm010": { lat: 4.0157988, lon: 9.6795978 }, // entrepôt
-        "soalimex.sarl": { lat: 4.0945282, lon: 9.7699599 }, // entrepôt
-        "base logistique sogec": { lat: 4.0891849, lon: 9.7428407 }, // entrepôt
-        "scieries de ndogbong": { lat: 4.0510564, lon: 9.7678687 }, // entrepôt
         "2sk sarl entrepôt sous douane": { lat: 4.092768, lon: 9.7527153 }, // entrepôt
         "kamlog": { lat: 4.0287418, lon: 9.6905807 }, // entrepôt
         "p-log": { lat: 4.022901, lon: 9.6773294 }, // entrepôt
@@ -7752,16 +7170,14 @@ var configDouala = {
         "entrepôt sic cacaos": { lat: 4.0560351, lon: 9.7306695 }, // entrepôt
         "icd port sec": { lat: 4.025655, lon: 9.686896 }, // entrepôt
         "starinov": { lat: 4.0827499, lon: 9.7460188 }, // entrepôt
-        "jpsolaire-sarl": { lat: 4.0966731, lon: 9.7426641 }, // entrepôt
         "smart logistics and services": { lat: 4.0359904, lon: 9.6962101 }, // entrepôt
-        "jdstroress": { lat: 4.0510564, lon: 9.7678687 }, // entrepôt
         "terrain majeste edoube denver 1": { lat: 4.0845482, lon: 9.7294512 }, // entrepôt
         "broli essengue": { lat: 3.9828798, lon: 9.7756856 }, // entrepôt
         "entrepôt de pièces détachées sany cameroon": { lat: 4.017307, lon: 9.674026 }, // entrepôt
         "mta express": { lat: 4.0453444, lon: 9.6871969 }, // entrepôt
         "profood cameroon": { lat: 4.0517636, lon: 9.7052541 }, // entrepôt
         "entrepôt global business": { lat: 4.0430117, lon: 9.7511338 }, // entrepôt
-        "asta trading sarl": { lat: 4.0731163, lon: 9.7651133 }, // entrepôt
+        "asta trading sarl (Logpom)": { lat: 4.0731163, lon: 9.7651133 }, // entrepôt
         "le bijoutier 237": { lat: 4.0969405, lon: 9.7461876 }, // bijouterie
         "rk bijouterie": { lat: 4.0545616, lon: 9.7016789 }, // bijouterie
         "bijouterie concorde": { lat: 4.0506278, lon: 9.6978855 }, // bijouterie
@@ -7769,30 +7185,25 @@ var configDouala = {
         "bijouterie mine d'or du cameroun": { lat: 4.0511574, lon: 9.6961085 }, // bijouterie
         "ben collins bijouterie douala akwa": { lat: 4.0360291, lon: 9.6997278 }, // bijouterie
         "dollars bijoux dla": { lat: 4.0468251, lon: 9.69565 }, // bijouterie
-        "akwa douala": { lat: 4.0531334, lon: 9.6995773 }, // bijouterie
         "bijouterie wade": { lat: 4.0527017, lon: 9.7049357 }, // bijouterie
         "bijouterie em": { lat: 4.0525683, lon: 9.6976795 }, // bijouterie
         "al dim jeweller's bijouterieحب group": { lat: 4.0398535, lon: 9.7045083 }, // bijouterie
         "j&r votre bijoutier": { lat: 4.095344, lon: 9.7359517 }, // bijouterie
         "b-unit items": { lat: 4.0439036, lon: 9.7433009 }, // bijouterie
         "pépite d'or": { lat: 4.0528403, lon: 9.6997508 }, // bijouterie
-        "mg market": { lat: 4.045197, lon: 9.7416919 }, // bijouterie
-        "bijouterie étoile d’or": { lat: 4.0461875, lon: 9.6935625 }, // bijouterie
+        "mg market (Ndokoti)": { lat: 4.045197, lon: 9.7416919 }, // bijouterie
         "luxury shop": { lat: 4.0624676, lon: 9.7342629 }, // bijouterie
-        "boutique djomga": { lat: 4.0402888, lon: 9.7026675 }, // bijouterie
+        "boutique djomga (Akwa)": { lat: 4.0402888, lon: 9.7026675 }, // bijouterie
         "bijouterie la pepitt dor argent silvani": { lat: 4.0475789, lon: 9.7282682 }, // bijouterie
         "bubenson bijouterie": { lat: 4.0398868, lon: 9.7028449 }, // bijouterie
         "empire of efa beauty": { lat: 4.055418, lon: 9.7288831 }, // bijouterie
         "tictac horlogerie et bijouterie de luxe": { lat: 4.0531478, lon: 9.6995517 }, // bijouterie
-        "customized jewelleries phiberian jewelleries": { lat: 4.0239746, lon: 9.7149071 }, // bijouterie
         "accessoires by tania": { lat: 4.0997613, lon: 9.7426467 }, // bijouterie
         "dame chic accessoires": { lat: 4.0920979, lon: 9.6409795 }, // bijouterie
         "br house": { lat: 4.0589524, lon: 9.7135727 }, // bijouterie
         "bijouterie kazou radiab chez cheikh": { lat: 4.0488756, lon: 9.6994868 }, // bijouterie
         "prince bijoux": { lat: 4.0534043, lon: 9.7386856 }, // bijouterie
         "cj glam – bijoux & accessoires de mode": { lat: 4.0490646, lon: 9.7300931 }, // bijouterie
-        "nass luxury watches": { lat: 4.0510564, lon: 9.7678687 }, // bijouterie
-        "bijouterie royale": { lat: 4.0510564, lon: 9.7678687 }, // bijouterie
         "kinky": { lat: 4.0921898, lon: 9.7374323 }, // bijouterie
         "jew's by krine bijouterie fine": { lat: 4.0233417, lon: 9.7196975 }, // bijouterie
         "zion king global": { lat: 4.0264558, lon: 9.7900502 }, // bijouterie
@@ -7800,8 +7211,6 @@ var configDouala = {
         "la bague parfaite": { lat: 4.0303798, lon: 9.7673537 }, // bijouterie
         "lovisa cameroun": { lat: 4.0353157, lon: 9.6941569 }, // bijouterie
         "hb bijouterie": { lat: 4.0325018, lon: 9.7656482 }, // bijouterie
-        "gentlemen mboa": { lat: 4.0531334, lon: 9.6995773 }, // bijouterie
-        "bijoux otop": { lat: 4.0443335, lon: 9.7038021 }, // bijouterie
         "global maxi business": { lat: 4.0633551, lon: 9.7095 }, // bijouterie
         "bijouterie lune d'or": { lat: 4.0432418, lon: 9.6881782 }, // bijouterie
         "aaliyah jewelry": { lat: 4.0557118, lon: 9.717132 }, // bijouterie
@@ -7810,7 +7219,6 @@ var configDouala = {
         "lustria": { lat: 4.0902014, lon: 9.6610306 }, // bijouterie
         "cath jewelry store": { lat: 4.1000003, lon: 9.7420859 }, // bijouterie
         "bijouterie of sfcl": { lat: 4.0018975, lon: 9.8047955 }, // bijouterie
-        "linéis": { lat: 4.0891849, lon: 9.7428407 }, // bijouterie
         "ekezin jewelry store": { lat: 4.0458487, lon: 9.7146775 }, // bijouterie
         "gewelry store": { lat: 4.0724853, lon: 9.7691417 }, // bijouterie
         "bijouterie du coin": { lat: 4.042349, lon: 9.6885878 }, // bijouterie
@@ -7820,31 +7228,23 @@ var configDouala = {
         "la reine des bijoux": { lat: 4.0528864, lon: 9.7040914 }, // bijouterie
         "marché des bijoux": { lat: 4.0404441, lon: 9.7018878 }, // bijouterie
         "back of africa land bank": { lat: 4.0464953, lon: 9.7159558 }, // bijouterie
-        "bijoux de reine": { lat: 4.0510564, lon: 9.7678687 }, // bijouterie
         "laila’s collections💎": { lat: 4.050783, lon: 9.6949324 }, // bijouterie
         "gaëlle business": { lat: 4.0550655, lon: 9.7006775 }, // bijouterie
         "bijouterie kenyda": { lat: 4.0706951, lon: 9.7189412 }, // bijouterie
         "the jewelry house": { lat: 4.088311, lon: 9.7441914 }, // bijouterie
-        "local rough uncut diamonds shop": { lat: 4.0776927, lon: 9.6508559 }, // bijouterie
-        "eunoia jewels & accessories": { lat: 4.0510564, lon: 9.7678687 }, // bijouterie
         "imperial watches": { lat: 4.0466128, lon: 9.6954574 }, // bijouterie
         "mira bijoux": { lat: 4.0047116, lon: 9.8059107 }, // bijouterie
         "franco suisse ,bijouterie": { lat: 4.0222901, lon: 9.6978687 }, // bijouterie
-        "bijouterie brad": { lat: 4.0510564, lon: 9.7678687 }, // bijouterie
         "almas bijoux et accessoires": { lat: 4.0411169, lon: 9.7680337 }, // bijouterie
         "christ bijoux": { lat: 4.0513515, lon: 9.737543 }, // bijouterie
         "houseofjewlry": { lat: 4.0810495, lon: 9.7563442 }, // bijouterie
         "joaillier (reparation bijou)": { lat: 4.0378087, lon: 9.7183614 }, // bijouterie
-        "brune accessoire": { lat: 4.0510564, lon: 9.7678687 }, // bijouterie
-        "vm jewellery": { lat: 4.0510564, lon: 9.7678687 }, // bijouterie
         "s&r girly shop 🛍️": { lat: 4.0644335, lon: 9.7825665 }, // bijouterie
-        "bijouterie kalish": { lat: 4.0954554, lon: 9.7497473 }, // bijouterie
         "la boutique de suzanne": { lat: 4.0355451, lon: 9.7162259 }, // bijouterie
         "showroom vision confort akwa": { lat: 4.0491357, lon: 9.6968605 }, // magasin de meubles
         "vision confort bonamoussadi": { lat: 4.0844409, lon: 9.7240665 }, // magasin de meubles
         "société ice meubles et deco - akwa": { lat: 4.0492667, lon: 9.6934753 }, // magasin de meubles
-        "ice meubles et electromenager - bonamoussadi": { lat: 4.089185, lon: 9.7427775 }, // magasin de meubles
-        "batiluxe sarl": { lat: 4.0492312, lon: 9.6966218 }, // magasin de meubles
+        "batiluxe sarl (Akwa)": { lat: 4.0492312, lon: 9.6966218 }, // magasin de meubles
         "planète meubles": { lat: 4.053257, lon: 9.700564 }, // magasin de meubles
         "classic meubles": { lat: 4.0521834, lon: 9.7047765 }, // magasin de meubles
         "maison de décorations": { lat: 4.0871648, lon: 9.7370443 }, // magasin de meubles
@@ -7853,7 +7253,7 @@ var configDouala = {
         "meuble douala": { lat: 4.0586605, lon: 9.7446389 }, // magasin de meubles
         "easy bed cameroun": { lat: 4.0421758, lon: 9.7240439 }, // magasin de meubles
         "ameublement cameroun": { lat: 4.0857738, lon: 9.7249116 }, // magasin de meubles
-        "ceteq sarl - ameublement equipement bâtiments et travaux publics à douala": { lat: 4.0843779, lon: 9.7327279 }, // magasin de meubles
+        "ceteq sarl - ameublement equipement bâtiments et travaux publics à douala (Bonamoussadi)": { lat: 4.0843779, lon: 9.7327279 }, // magasin de meubles
         "atmosphères douala": { lat: 4.0242183, lon: 9.697794 }, // magasin de meubles
         "hifa meuble": { lat: 4.0508257, lon: 9.6968103 }, // magasin de meubles
         "tps mobilier": { lat: 4.0210766, lon: 9.7849752 }, // magasin de meubles
@@ -7866,12 +7266,11 @@ var configDouala = {
         "palatial meubles": { lat: 4.0449293, lon: 9.6996751 }, // magasin de meubles
         "new bell": { lat: 4.0385295, lon: 9.7189031 }, // magasin de meubles
         "orca office store": { lat: 4.0530811, lon: 9.6924738 }, // magasin de meubles
-        "pdg solution": { lat: 4.0510564, lon: 9.7678687 }, // magasin de meubles
         "bois des singes": { lat: 4.0082368, lon: 9.7087074 }, // magasin de meubles
         "micasa by mcg douala": { lat: 4.0275963, lon: 9.6987847 }, // magasin de meubles
         "immeuble lumiere pk5": { lat: 4.0415074, lon: 9.7206064 }, // magasin de meubles
         "rihab déco": { lat: 4.0606154, lon: 9.709888 }, // magasin de meubles
-        "meta trade sarl - mobilier & équipements pro": { lat: 4.038826, lon: 9.6946348 }, // magasin de meubles
+        "meta trade sarl - mobilier & équipements pro (Bali)": { lat: 4.038826, lon: 9.6946348 }, // magasin de meubles
         "home of comfort (akwa nord)": { lat: 4.074059, lon: 9.7168271 }, // magasin de meubles
         "meuble et design cameroun": { lat: 4.0975349, lon: 9.7535313 }, // magasin de meubles
         "ata comfort household furniture, douala": { lat: 4.0986184, lon: 9.6370157 }, // magasin de meubles
@@ -7890,12 +7289,8 @@ var configDouala = {
         "camci akwa-douala": { lat: 4.0560309, lon: 9.6958906 }, // magasin de meubles
         "meublesorca": { lat: 4.0085167, lon: 9.740092 }, // magasin de meubles
         "fotecom": { lat: 4.0163709, lon: 9.7386558 }, // magasin de meubles
-        "meubles et matelas de luxe": { lat: 4.0510564, lon: 9.7678687 }, // magasin de meubles
-        "amali douala": { lat: 4.051056, lon: 9.767869 }, // magasin de meubles
         "jolis matelas pk16": { lat: 4.0866622, lon: 9.7954053 }, // magasin de meubles
         "ets ktm meubles": { lat: 4.0995729, lon: 9.635484 }, // magasin de meubles
-        "brocante - household, clothing, shoes, electronics at bonaberi, douala": { lat: 4.0776879, lon: 9.6508401 }, // magasin de meubles
-        "jt luxury furniture": { lat: 4.0361413, lon: 9.6982916 }, // magasin de meubles
         "magasin 1001 tapis": { lat: 4.0480404, lon: 9.70006 }, // magasin de meubles
         "meuble tek": { lat: 4.0814549, lon: 9.7284988 }, // magasin de meubles
         "king confort": { lat: 4.098846, lon: 9.637216 }, // magasin de meubles
@@ -7903,15 +7298,13 @@ var configDouala = {
         "canopy house douala, fabrication et vente tentes et chapiteaux, sonorisation, service traiteur": { lat: 4.0899903, lon: 9.6587145 }, // magasin de meubles
         "richart meuble services": { lat: 4.0163229, lon: 9.738918 }, // magasin de meubles
         "luxury meuble": { lat: 4.0086324, lon: 9.7483422 }, // magasin de meubles
-        "eger meuble": { lat: 4.0605537, lon: 9.7382479 }, // magasin de meubles
         "la maison des meubles": { lat: 4.0615625, lon: 9.7633928 }, // magasin de meubles
         "cameix menuiserie ébénisterie – bp3507": { lat: 4.0412842, lon: 9.7429495 }, // menuiserie
-        "menuiserie - meubles de la ville de douala": { lat: 4.0510564, lon: 9.7678687 }, // menuiserie
         "gefur": { lat: 4.009841, lon: 9.7358953 }, // menuiserie
         "macoria pvc et aluminium": { lat: 4.0785544, lon: 9.7528439 }, // menuiserie
         "lenux wood": { lat: 4.1033125, lon: 9.7545625 }, // menuiserie
         "km design": { lat: 4.0576604, lon: 9.7681327 }, // menuiserie
-        "pdm menuiserie entreprise générale": { lat: 4.0262463, lon: 9.7010996 }, // menuiserie
+        "pdm menuiserie entreprise générale (Bonapriso)": { lat: 4.0262463, lon: 9.7010996 }, // menuiserie
         "la maison du menusier": { lat: 4.0585246, lon: 9.7333589 }, // menuiserie
         "ms bois menuiserie": { lat: 4.0116977, lon: 9.808668 }, // menuiserie
         "mhs les galeries vale": { lat: 4.0465321, lon: 9.707673 }, // menuiserie
@@ -7924,15 +7317,12 @@ var configDouala = {
         "groupe socaft": { lat: 4.0701165, lon: 9.7101397 }, // menuiserie
         "design & decor woodtech sarl": { lat: 3.9862973, lon: 9.8192763 }, // menuiserie
         "la grande meublerie": { lat: 4.0637189, lon: 9.743778 }, // menuiserie
-        "mcm (menuiserie et construction métallique)": { lat: 4.0510564, lon: 9.7678687 }, // menuiserie
-        "technologie des métiers du bois douala": { lat: 4.0510564, lon: 9.7678687 }, // menuiserie
         "luxury design": { lat: 4.0430916, lon: 9.7500485 }, // menuiserie
         "rolux usine": { lat: 4.07587, lon: 9.7796212 }, // menuiserie
         "iroko center - menuiserie général, makepe missoke": { lat: 4.062013, lon: 9.7443516 }, // menuiserie
         "solmat wood": { lat: 4.0240547, lon: 9.7894088 }, // menuiserie
         "menuiserie ligne moderne": { lat: 4.051436, lon: 9.746483 }, // menuiserie
         "menuiserie nikor would design": { lat: 4.0684095, lon: 9.7268092 }, // menuiserie
-        "la maison du bois": { lat: 4.083834, lon: 9.770657 }, // menuiserie
         "ceteq compagnie équatoriale des travaux et d'équipements": { lat: 4.0569428, lon: 9.7124515 }, // menuiserie
         "ets avarice aluminium": { lat: 4.099602, lon: 9.6249739 }, // menuiserie
         "atelier douala": { lat: 3.9718988, lon: 9.8261589 }, // menuiserie
@@ -7943,14 +7333,11 @@ var configDouala = {
         "lerenouveau sarl menuiserie & japoma gaz est monde uni makepe": { lat: 4.0759248, lon: 9.7524593 }, // menuiserie
         "bricol lux": { lat: 3.9781116, lon: 9.7973386 }, // menuiserie
         "menuiserie e.b.m": { lat: 4.0017091, lon: 9.7592849 }, // menuiserie
-        "prolux med sarl": { lat: 4.0510564, lon: 9.7678687 }, // menuiserie
-        "danwood": { lat: 4.0510564, lon: 9.7678687 }, // menuiserie
         "meuble tinha": { lat: 4.0700352, lon: 9.71785 }, // menuiserie
         "patrick vision bois": { lat: 4.00998, lon: 9.738561 }, // menuiserie
         "fabcam": { lat: 4.0163126, lon: 9.7388454 }, // menuiserie
         "école monde uni, douala": { lat: 4.0745474, lon: 9.7522697 }, // menuiserie
-        "concept pluriel sarl": { lat: 4.0083998, lon: 9.7490675 }, // menuiserie
-        "atembois": { lat: 4.0793634, lon: 9.7260076 }, // menuiserie
+        "concept pluriel sarl (Ndogpassi)": { lat: 4.0083998, lon: 9.7490675 }, // menuiserie
         "afrique bois": { lat: 4.042654, lon: 9.7147349 }, // menuiserie
         "ets alongmo": { lat: 4.1013018, lon: 9.7704827 }, // menuiserie
         "bw-tech( best wood technologies)": { lat: 4.045489, lon: 9.7079404 }, // menuiserie
@@ -7975,7 +7362,6 @@ var configDouala = {
         "mcn cameroon": { lat: 4.0952398, lon: 9.7715074 }, // menuiserie
         "francis bois": { lat: 4.025386, lon: 9.791408 }, // menuiserie
         "zavier mzg alu": { lat: 4.0405861, lon: 9.7109251 }, // menuiserie
-        "fowo meubles": { lat: 4.0793634, lon: 9.7260076 }, // menuiserie
         "dani-angel international furniture": { lat: 4.0758484, lon: 9.6699477 }, // menuiserie
         "solution matériaux": { lat: 4.0454505, lon: 9.6946659 }, // menuiserie
         "acatex - centre de formation styliste modéliste à douala": { lat: 4.0550893, lon: 9.706812 }, // atelier de couture
@@ -7989,19 +7375,16 @@ var configDouala = {
         "space clothing cameroon": { lat: 4.0812746, lon: 9.7593709 }, // atelier de couture
         "cameroon classic tailor": { lat: 4.0454889, lon: 9.7079403 }, // atelier de couture
         "flolia exclusive": { lat: 4.0646275, lon: 9.7428651 }, // atelier de couture
-        "ma boutique africastyle sarl": { lat: 4.0789508, lon: 9.7325337 }, // atelier de couture
+        "ma boutique africastyle sarl (Bepanda)": { lat: 4.0789508, lon: 9.7325337 }, // atelier de couture
         "leo design couture": { lat: 4.0262283, lon: 9.7041221 }, // atelier de couture
         "laure kuitche design": { lat: 4.035366, lon: 9.771277 }, // atelier de couture
         "lys couture nyalla": { lat: 4.0314878, lon: 9.7886901 }, // atelier de couture
         "k2m mode": { lat: 4.0960027, lon: 9.7493546 }, // atelier de couture
         "zz clothing - bonapriso": { lat: 4.031943, lon: 9.6967854 }, // atelier de couture
         "france couture": { lat: 4.1289929, lon: 9.8266411 }, // atelier de couture
-        "coco style": { lat: 4.0510564, lon: 9.7678687 }, // atelier de couture
         "fashion mixte": { lat: 4.0201755, lon: 9.7360963 }, // atelier de couture
         "révolution couture": { lat: 4.0378569, lon: 9.6991221 }, // atelier de couture
-        "rêve sur mesure 🪡✂️": { lat: 4.0510564, lon: 9.7678687 }, // atelier de couture
         "odiline couture": { lat: 4.0551271, lon: 9.7367758 }, // atelier de couture
-        "maison de haute couture mixte": { lat: 4.0510564, lon: 9.7678687 }, // atelier de couture
         "myoho life": { lat: 4.0462404, lon: 9.6950589 }, // atelier de couture
         "zibia": { lat: 3.9915957, lon: 9.7901633 }, // atelier de couture
         "nemale clothing": { lat: 4.0392418, lon: 9.6957309 }, // atelier de couture
@@ -8009,7 +7392,6 @@ var configDouala = {
         "danielle styliste": { lat: 4.1236326, lon: 9.7732882 }, // atelier de couture
         "mvic la marque": { lat: 4.0533915, lon: 9.7353826 }, // atelier de couture
         "delchise mode": { lat: 4.0723667, lon: 9.7174403 }, // atelier de couture
-        "mcs ( maintenance couture service).": { lat: 4.0510564, lon: 9.7678687 }, // atelier de couture
         "idrim-fashion": { lat: 4.0053096, lon: 9.8123933 }, // atelier de couture
         "new fashion academy": { lat: 4.0474274, lon: 9.7552967 }, // atelier de couture
         "clap style empire": { lat: 4.084888, lon: 9.7579071 }, // atelier de couture
@@ -8017,7 +7399,6 @@ var configDouala = {
         "sproc sarl bilongue": { lat: 4.0127215, lon: 9.7409222 }, // atelier de couture
         "di'andrée couture": { lat: 4.0351825, lon: 9.6984537 }, // atelier de couture
         "maryel couture": { lat: 4.0272467, lon: 9.7044072 }, // atelier de couture
-        "atelier couture hayatou": { lat: 4.0449412, lon: 9.7002788 }, // atelier de couture
         "pamel blim couture": { lat: 4.1106211, lon: 9.8132582 }, // atelier de couture
         "jemann": { lat: 4.0970136, lon: 9.7459593 }, // atelier de couture
         "gamji vêtements": { lat: 4.0340476, lon: 9.7113219 }, // atelier de couture
@@ -8029,7 +7410,6 @@ var configDouala = {
         "bini fils & faouzi fashion": { lat: 4.0688844, lon: 9.7117806 }, // atelier de couture
         "the loft prestige : beauté, bien être, couture, prêt à porter & thé": { lat: 4.0231987, lon: 9.6962458 }, // atelier de couture
         "sophia couture": { lat: 4.0214861, lon: 9.7078529 }, // atelier de couture
-        "rijo style": { lat: 4.0510564, lon: 9.7678687 }, // atelier de couture
         "idris_couture": { lat: 3.968698, lon: 9.8167978 }, // atelier de couture
         "bbn - the best by nath": { lat: 4.0826523, lon: 9.7302856 }, // atelier de couture
         "sidney riches fashion house": { lat: 4.0693625, lon: 9.6605639 }, // atelier de couture
@@ -8037,29 +7417,25 @@ var configDouala = {
         "el dabo": { lat: 4.0875248, lon: 9.7360172 }, // atelier de couture
         "king ahmad couture": { lat: 4.0432514, lon: 9.6996656 }, // atelier de couture
         "concept_anasa3": { lat: 4.0058726, lon: 9.7676392 }, // atelier de couture
-        "ñst designs fashion": { lat: 4.0681364, lon: 9.7107273 }, // atelier de couture
         "afo akom haute couture": { lat: 4.0821162, lon: 9.719997 }, // atelier de couture
         "institut de formation professionnelle damarice new style": { lat: 3.9934507, lon: 9.8084843 }, // atelier de couture
         "atelier sadick couture": { lat: 4.0338626, lon: 9.7126294 }, // atelier de couture
         "anita's african traditional wears": { lat: 4.096722, lon: 9.6556667 }, // atelier de couture
         "hts": { lat: 4.0819011, lon: 9.758925 }, // atelier de couture
         "margo's mode": { lat: 4.088614, lon: 9.746358 }, // atelier de couture
-        "the k-legacy sarl": { lat: 4.083834, lon: 9.7706569 }, // atelier de couture
         "brescia": { lat: 4.057706, lon: 9.7098605 }, // atelier de couture
-        "joy by zita": { lat: 4.090287, lon: 9.6610134 }, // atelier de couture
-        "haute couture mixte": { lat: 4.0510564, lon: 9.7678687 }, // atelier de couture
         "km design academy": { lat: 4.05899, lon: 9.7167994 }, // atelier de couture
         "numero uno, douala": { lat: 4.0541653, lon: 9.6979434 }, // boutique de vêtements
-        "kadel boutique": { lat: 4.0468658, lon: 9.6965287 }, // boutique de vêtements
-        "boutique sol's douala-cameroun": { lat: 4.0643726, lon: 9.7147029 }, // boutique de vêtements
+        "kadel boutique (Akwa)": { lat: 4.0468658, lon: 9.6965287 }, // boutique de vêtements
+        "boutique sol's douala-cameroun (Deido)": { lat: 4.0643726, lon: 9.7147029 }, // boutique de vêtements
         "eskiss mode": { lat: 4.0870146, lon: 9.7402262 }, // boutique de vêtements
         "laissez-faire shop": { lat: 4.0869315, lon: 9.7418786 }, // boutique de vêtements
         "kiabi": { lat: 4.027748, lon: 9.698735 }, // boutique de vêtements
         "the end glamour by ray luv fashion shop": { lat: 4.0840646, lon: 9.728047 }, // boutique de vêtements
         "adina (douala)": { lat: 4.0708658, lon: 9.7140512 }, // boutique de vêtements
         "boutique nassara, douala": { lat: 4.0718679, lon: 9.7174016 }, // boutique de vêtements
-        "donald boutique": { lat: 4.0064857, lon: 9.7535513 }, // boutique de vêtements
-        "jeune et jolie - boutique de vêtements chaussures bijouterie beauty center douala": { lat: 4.0610283, lon: 9.7128046 }, // boutique de vêtements
+        "donald boutique (Ndogpassi)": { lat: 4.0064857, lon: 9.7535513 }, // boutique de vêtements
+        "jeune et jolie - boutique de vêtements chaussures bijouterie beauty center douala (Deido)": { lat: 4.0610283, lon: 9.7128046 }, // boutique de vêtements
         "lakelle": { lat: 4.0283731, lon: 9.697625 }, // boutique de vêtements
         "youpey": { lat: 4.0865675, lon: 9.76634 }, // boutique de vêtements
         "l'île des friperies": { lat: 4.0320565, lon: 9.7739833 }, // boutique de vêtements
@@ -8075,7 +7451,7 @@ var configDouala = {
         "margot": { lat: 4.028304, lon: 9.7003353 }, // boutique de vêtements
         "l'univers du luxe 237": { lat: 4.0557502, lon: 9.7474394 }, // boutique de vêtements
         "abalii boutique": { lat: 4.0454802, lon: 9.6956921 }, // boutique de vêtements
-        "iam boutique": { lat: 4.0234654, lon: 9.7001361 }, // boutique de vêtements
+        "iam boutique (Bonapriso)": { lat: 4.0234654, lon: 9.7001361 }, // boutique de vêtements
         "l'habilleur": { lat: 4.0477744, lon: 9.699577 }, // boutique de vêtements
         "glamour mode, douala": { lat: 4.0492385, lon: 9.6953109 }, // boutique de vêtements
         "whizz kliff designs fashion house (deido)": { lat: 4.0649752, lon: 9.7078048 }, // boutique de vêtements
@@ -8083,54 +7459,46 @@ var configDouala = {
         "mt-shopping": { lat: 4.0592731, lon: 9.7338735 }, // boutique de vêtements
         "noces byjacky (douala)": { lat: 4.0451874, lon: 9.6969352 }, // boutique de vêtements
         "george florence boutique": { lat: 4.0436018, lon: 9.6967439 }, // boutique de vêtements
-        "drip kloset_fashion & shoe store douala": { lat: 4.0531334, lon: 9.6995773 }, // boutique de vêtements
         "ullydreams": { lat: 4.068154, lon: 9.7511175 }, // boutique de vêtements
         "frenchkind, douala (bonapriso)": { lat: 4.0209551, lon: 9.6998555 }, // boutique de vêtements
         "letsgoshop_by_anna": { lat: 4.0808138, lon: 9.747455 }, // boutique de vêtements
         "men with style store": { lat: 4.0951305, lon: 9.7363418 }, // boutique de vêtements
-        "boutique layette doudou mama": { lat: 4.051056, lon: 9.767869 }, // boutique de vêtements
         "at kha hall": { lat: 4.0702371, lon: 9.7281339 }, // boutique de vêtements
-        "imagin conception boutique mode, douala": { lat: 4.0490648, lon: 9.7009556 }, // boutique de vêtements
+        "imagin conception boutique mode, douala (Akwa)": { lat: 4.0490648, lon: 9.7009556 }, // boutique de vêtements
         "luxury 90 - store": { lat: 4.0404678, lon: 9.6946255 }, // boutique de vêtements
         "le mille shop": { lat: 4.0499022, lon: 9.773798 }, // boutique de vêtements
         "my fashion world(whats fab)": { lat: 4.0944375, lon: 9.7411892 }, // boutique de vêtements
-        "game fashion, boutique officielle de the djites": { lat: 4.0480328, lon: 9.6970542 }, // boutique de vêtements
+        "game fashion, boutique officielle de the djites (Akwa)": { lat: 4.0480328, lon: 9.6970542 }, // boutique de vêtements
         "c beau et pas cher": { lat: 4.084449, lon: 9.7431459 }, // boutique de vêtements
         "shop by k’ress": { lat: 4.0174514, lon: 9.7967225 }, // boutique de vêtements
         "jjk shop": { lat: 4.0363237, lon: 9.7029091 }, // boutique de vêtements
         "afrik kaba": { lat: 4.0852998, lon: 9.7238408 }, // boutique de vêtements
         "precision, l'art de bien se vêtir !": { lat: 4.0948624, lon: 9.7362562 }, // boutique de vêtements
         "i am 237(bonapriso)": { lat: 4.0233604, lon: 9.7010102 }, // boutique de vêtements
-        "boutique arc en ciel": { lat: 4.085631, lon: 9.7565796 }, // boutique de vêtements
+        "boutique arc en ciel (Makepe)": { lat: 4.085631, lon: 9.7565796 }, // boutique de vêtements
         "senkys": { lat: 4.0490873, lon: 9.7399707 }, // boutique de vêtements
         "edimo design douala grand mall": { lat: 4.0229196, lon: 9.7197364 }, // boutique de vêtements
         "outfit store": { lat: 4.0850115, lon: 9.7340178 }, // boutique de vêtements
         "pavel shop": { lat: 4.0435982, lon: 9.6970321 }, // boutique de vêtements
-        "lammoa boutique": { lat: 4.0672873, lon: 9.7129518 }, // boutique de vêtements
+        "lammoa boutique (Deido)": { lat: 4.0672873, lon: 9.7129518 }, // boutique de vêtements
         "valoren group": { lat: 4.0271194, lon: 9.699662 }, // boutique de vêtements
-        "hôtel dreams palace": { lat: 4.0884311, lon: 9.7397012 }, // boutique de vêtements
+        "hôtel dreams palace (Bonamoussadi)": { lat: 4.0884311, lon: 9.7397012 }, // boutique de vêtements
         "zara by johnny picard": { lat: 4.088059, lon: 9.7357605 }, // boutique de vêtements
-        "la boutique des maillots": { lat: 4.0952533, lon: 9.7363512 }, // boutique de vêtements
+        "la boutique des maillots (Bonamoussadi)": { lat: 4.0952533, lon: 9.7363512 }, // boutique de vêtements
         "ally boutik": { lat: 4.0651699, lon: 9.7140895 }, // boutique de vêtements
-        "sublime fossi boutique": { lat: 4.0582441, lon: 9.723174 }, // boutique de vêtements
+        "sublime fossi boutique (Bepanda)": { lat: 4.0582441, lon: 9.723174 }, // boutique de vêtements
         "layette pour tous by daniel ange tchoum'b": { lat: 4.0604279, lon: 9.7127115 }, // boutique de vêtements
-        "kael boutique": { lat: 4.051056, lon: 9.767869 }, // boutique de vêtements
         "charis biz": { lat: 4.0320963, lon: 9.7889915 }, // boutique de vêtements
         "face marché legumes, douala": { lat: 4.0703407, lon: 9.6641841 }, // boutique de vêtements
         "afritude mood": { lat: 4.077481, lon: 9.7167433 }, // boutique de vêtements
         "companion by ci&cie": { lat: 4.0848771, lon: 9.7528173 }, // boutique de vêtements
         "yanick design shoes": { lat: 4.0441009, lon: 9.7017485 }, // magasin de chaussures
         "woos'h": { lat: 4.0977251, lon: 9.7366494 }, // magasin de chaussures
-        "authentik store": { lat: 4.0510564, lon: 9.7678687 }, // magasin de chaussures
         "sneakers for hoopers": { lat: 4.0440432, lon: 9.7011061 }, // magasin de chaussures
         "amanda shoes": { lat: 4.050339, lon: 9.7687058 }, // magasin de chaussures
-        "shoestyle cameroun": { lat: 4.0540716, lon: 9.7260727 }, // magasin de chaussures
-        "tchokos sarl": { lat: 4.0439659, lon: 9.7021232 }, // magasin de chaussures
-        "akwa douche marché chinois": { lat: 4.0437023, lon: 9.7023544 }, // magasin de chaussures
+        "tchokos sarl (Akwa)": { lat: 4.0439659, lon: 9.7021232 }, // magasin de chaussures
         "fabrice shop shoes store": { lat: 4.0440397, lon: 9.7010633 }, // magasin de chaussures
-        "grande pointure shoes store": { lat: 4.0531334, lon: 9.6995773 }, // magasin de chaussures
         "omes shoes": { lat: 4.0899682, lon: 9.7419103 }, // magasin de chaussures
-        "pogba shop": { lat: 4.0891849, lon: 9.7428407 }, // magasin de chaussures
         "aldo bali": { lat: 4.0353325, lon: 9.6943268 }, // magasin de chaussures
         "tchokos super grossiste": { lat: 4.0437898, lon: 9.7021739 }, // magasin de chaussures
         "l'or secrets shop": { lat: 4.0443862, lon: 9.7010168 }, // magasin de chaussures
@@ -8139,17 +7507,13 @@ var configDouala = {
         "chaussures finesto": { lat: 4.0378467, lon: 9.6947164 }, // magasin de chaussures
         "invincible": { lat: 4.0972832, lon: 9.7369286 }, // magasin de chaussures
         "shoes and more bonamoussadi, sable": { lat: 4.0846637, lon: 9.7239793 }, // magasin de chaussures
-        "mkarts boutique douala": { lat: 4.0510564, lon: 9.7678687 }, // magasin de chaussures
         "maison blanche shoes": { lat: 4.089709, lon: 9.7454986 }, // magasin de chaussures
-        "laurence men shoes": { lat: 4.0510564, lon: 9.7678687 }, // magasin de chaussures
         "rossshoes": { lat: 4.0528788, lon: 9.6990173 }, // magasin de chaussures
         "shoes and bags addict": { lat: 4.0627471, lon: 9.7070044 }, // magasin de chaussures
         "mavi shoop – chaussures homme & femme": { lat: 4.0447583, lon: 9.7001587 }, // magasin de chaussures
         "be sport, bonapriso": { lat: 4.0237771, lon: 9.697527 }, // magasin de chaussures
         "emchic": { lat: 4.0712485, lon: 9.7189153 }, // magasin de chaussures
         "ayem store 237 - votre boutique de commandes personnalisées à douala": { lat: 4.0383343, lon: 9.7795381 }, // magasin de chaussures
-        "boutique de chaussures": { lat: 4.0531334, lon: 9.6995773 }, // magasin de chaussures
-        "adeline shoes center": { lat: 4.0510564, lon: 9.7678687 }, // magasin de chaussures
         "tchokos plus": { lat: 4.0863773, lon: 9.762872 }, // magasin de chaussures
         "vendeur de chaussures friperie - akwa douala": { lat: 4.0445845, lon: 9.6973755 }, // magasin de chaussures
         "pantoufles lanqin": { lat: 4.0412598, lon: 9.7028381 }, // magasin de chaussures
@@ -8162,9 +7526,8 @@ var configDouala = {
         "evaka douala": { lat: 4.0469282, lon: 9.6972573 }, // magasin de chaussures
         "boutique de chaussures fripe": { lat: 4.0361182, lon: 9.7099782 }, // magasin de chaussures
         "univers de chaussures": { lat: 4.0155488, lon: 9.8300974 }, // magasin de chaussures
-        "entrée ucb douala": { lat: 4.0387851, lon: 9.7342661 }, // magasin de chaussures
+        "entrée ucb douala (Ndogsimbi)": { lat: 4.0387851, lon: 9.7342661 }, // magasin de chaussures
         "douala business shop": { lat: 4.0524687, lon: 9.6995049 }, // magasin de chaussures
-        "djuiko shoes pk10": { lat: 4.0510564, lon: 9.7678687 }, // magasin de chaussures
         "fashion men shoes": { lat: 4.0791465, lon: 9.7492394 }, // magasin de chaussures
         "la case à fragrance": { lat: 4.0267101, lon: 9.6965332 }, // parfumerie
         "scensoria bonapriso": { lat: 4.026343, lon: 9.6990868 }, // parfumerie
@@ -8185,17 +7548,14 @@ var configDouala = {
         "parfums collection privée by amanda": { lat: 4.0484868, lon: 9.7214711 }, // parfumerie
         "parfumerie bel'dame": { lat: 4.0595968, lon: 9.7512535 }, // parfumerie
         "parfumerie arc-en-ciel": { lat: 4.0820421, lon: 9.7804798 }, // parfumerie
-        "yakam's parfumerie": { lat: 4.0510564, lon: 9.7678687 }, // parfumerie
         "maison joviale": { lat: 4.0079801, lon: 9.7672033 }, // parfumerie
         "gao collection": { lat: 4.0748557, lon: 9.7274888 }, // parfumerie
-        "glowbyraph": { lat: 4.0510564, lon: 9.7678687 }, // parfumerie
         "overdose perfume": { lat: 4.0848687, lon: 9.7511953 }, // parfumerie
         "dm perfume cameroun": { lat: 4.083516, lon: 9.749245 }, // parfumerie
         "voile de charme": { lat: 4.0967688, lon: 9.7439154 }, // parfumerie
         "myallscent": { lat: 4.0017475, lon: 9.7615616 }, // parfumerie
         "extraits cameroun _ maison de parfum": { lat: 4.0365125, lon: 9.6903281 }, // parfumerie
         "la maison du parfum by signature": { lat: 4.0420067, lon: 9.6871286 }, // parfumerie
-        "les senteurs d'anais": { lat: 4.0510564, lon: 9.7678687 }, // parfumerie
         "parfumerie petit boss": { lat: 4.0636491, lon: 9.7356354 }, // parfumerie
         "parfumerie - orange money": { lat: 4.066182, lon: 9.7119664 }, // parfumerie
         "parfumerie l’africain en question jp": { lat: 4.0921014, lon: 9.7375595 }, // parfumerie
@@ -8203,7 +7563,6 @@ var configDouala = {
         "parfumerie rosa": { lat: 4.0156998, lon: 9.7595571 }, // parfumerie
         "glory international lines": { lat: 4.054579, lon: 9.7148839 }, // parfumerie
         "nap-nawoli": { lat: 4.0270808, lon: 9.6957496 }, // parfumerie
-        "sensora, bar à parfums": { lat: 4.038085, lon: 9.6940104 }, // parfumerie
         "doña fragrance": { lat: 4.0405284, lon: 9.7610531 }, // parfumerie
         "parfumerie la colombe": { lat: 4.1104995, lon: 9.770335 }, // parfumerie
         "blessing cosmetics": { lat: 4.0873074, lon: 9.6665964 }, // parfumerie
@@ -8211,8 +7570,7 @@ var configDouala = {
         "nolem cosmétique paris": { lat: 4.0617393, lon: 9.7658342 }, // parfumerie
         "maison de luxe": { lat: 4.0907643, lon: 9.736586 }, // parfumerie
         "odor cosmétique": { lat: 4.0540958, lon: 9.7350385 }, // parfumerie
-        "evaka grand mall": { lat: 4.0230372, lon: 9.7194093 }, // parfumerie
-        "josy enters market": { lat: 4.0500411, lon: 9.6993071 }, // parfumerie
+        "josy enters market (Akwa)": { lat: 4.0500411, lon: 9.6993071 }, // parfumerie
         "fair and white douala ( akwa dika)": { lat: 4.0486583, lon: 9.7010579 }, // parfumerie
         "laulau fragrance officiel": { lat: 4.0496173, lon: 9.7723699 }, // parfumerie
         "little seasons concept store": { lat: 4.0475361, lon: 9.6950265 }, // parfumerie
@@ -8226,9 +7584,6 @@ var configDouala = {
         "m&s labels": { lat: 4.0767219, lon: 9.6799439 }, // parfumerie
         "ng perfumes": { lat: 4.0955178, lon: 9.7358889 }, // parfumerie
         "she'scents": { lat: 4.0831879, lon: 9.7476993 }, // parfumerie
-        "scent of passion": { lat: 4.0945282, lon: 9.7699599 }, // parfumerie
-        "ets jrc": { lat: 4.0510564, lon: 9.7678687 }, // parfumerie
-        "nyka fragrance": { lat: 4.0891849, lon: 9.7428407 }, // parfumerie
         "mbonge luxury scents": { lat: 4.1119466, lon: 9.6225801 }, // parfumerie
         "essence & style/bags, perfumes and clothing": { lat: 4.0794797, lon: 9.7209282 }, // parfumerie
         "ajb moments- gifts & parfums": { lat: 4.0946881, lon: 9.7503223 }, // parfumerie
@@ -8250,7 +7605,7 @@ var configDouala = {
         "telsland bookshop": { lat: 4.0803125, lon: 9.7516875 }, // librairie
         "solution bookshop bonamoussadi": { lat: 4.0846259, lon: 9.7375419 }, // librairie
         "kyas": { lat: 4.0612923, lon: 9.7133825 }, // librairie
-        "lipacam sarl": { lat: 4.047584, lon: 9.6954762 }, // librairie
+        "lipacam sarl (Akwa)": { lat: 4.047584, lon: 9.6954762 }, // librairie
         "d.elvisco bookshop": { lat: 4.0676882, lon: 9.7109279 }, // librairie
         "librairie de logpom": { lat: 4.0870652, lon: 9.7646179 }, // librairie
         "harvard bookshop": { lat: 4.0323976, lon: 9.7064892 }, // librairie
@@ -8259,10 +7614,7 @@ var configDouala = {
         "librairie papeterie bilingue saint francisco": { lat: 4.0600287, lon: 9.7245213 }, // librairie
         "librairie hatier douala cameroun": { lat: 4.0666045, lon: 9.728728 }, // librairie
         "lipamave sarl": { lat: 4.0631777, lon: 9.7185524 }, // librairie
-        "bolanga – librairie jeunesse afrocentrée (livres & jeux éducatifs)": { lat: 4.090287, lon: 9.661013 }, // librairie
-        "bookbank 237": { lat: 4.0931305, lon: 9.7419742 }, // librairie
-        "librairie espace blessing": { lat: 4.0510564, lon: 9.7678687 }, // librairie
-        "librairie de la cite5": { lat: 4.0954554, lon: 9.7497473 }, // librairie
+        "bookbank 237 (Bonamoussadi)": { lat: 4.0931305, lon: 9.7419742 }, // librairie
         "librairie la plume du savoir": { lat: 4.0084966, lon: 9.749366 }, // librairie
         "librairie papeterie bilingue des écoles": { lat: 4.0660471, lon: 9.7150041 }, // librairie
         "librairie les champions": { lat: 4.0440151, lon: 9.744063 }, // librairie
@@ -8274,29 +7626,23 @@ var configDouala = {
         "moveup librairie": { lat: 4.0401915, lon: 9.6963485 }, // librairie
         "solutions bookshop yassa": { lat: 4.0180783, lon: 9.7957538 }, // librairie
         "librairie papeterie bilingue de lendi": { lat: 4.1154604, lon: 9.7727486 }, // librairie
-        "ste pembo sarl": { lat: 4.0464107, lon: 9.6992052 }, // librairie
+        "ste pembo sarl (Akwa)": { lat: 4.0464107, lon: 9.6992052 }, // librairie
         "librairie papeterie bilingue lipacha": { lat: 4.066375, lon: 9.7291753 }, // librairie
-        "ecrivain publique": { lat: 4.0510564, lon: 9.7678687 }, // librairie
         "toupi bookshop": { lat: 4.0729702, lon: 9.7247711 }, // librairie
-        "meetlearn": { lat: 4.0510564, lon: 9.7678687 }, // librairie
         "mlp store, librairie papeterie, presse, livres scolaires, consommables bureautiques": { lat: 4.0416298, lon: 9.6940794 }, // librairie
-        "christian librairie doualaztf": { lat: 4.0434658, lon: 9.7424253 }, // librairie
         "librairie papeterie bilingue la réussite de ndogbong": { lat: 4.0583129, lon: 9.7504447 }, // librairie
         "librairie papeterie le fleuron": { lat: 4.0332321, lon: 9.7859945 }, // librairie
         "librairie papeterie manou": { lat: 4.0181979, lon: 9.7699056 }, // librairie
         "libraries papeterie de bonamoussadi": { lat: 4.0925464, lon: 9.7415032 }, // librairie
         "gaïtan bookshop and services": { lat: 4.0814971, lon: 9.668063 }, // librairie
-        "dream land service": { lat: 4.090287, lon: 9.6610134 }, // librairie
         "f-line": { lat: 4.0952741, lon: 9.7365548 }, // librairie
         "maison mtn (librairie)": { lat: 4.0494125, lon: 9.7743906 }, // librairie
         "librairie sel et lumière du monde": { lat: 4.0245074, lon: 9.7068713 }, // librairie
         "librairie de la miséricorde divine": { lat: 4.0566585, lon: 9.7348993 }, // librairie
-        "le récit": { lat: 4.0247797, lon: 9.7002788 }, // librairie
         "maison du livre et de la presse": { lat: 4.0416518, lon: 9.6939941 }, // librairie
         "librairie papeterie bilingue la colombe": { lat: 4.047745, lon: 9.7290289 }, // librairie
         "lipagare": { lat: 4.042537, lon: 9.744064 }, // librairie
         "forest whispers, douala , cameroon": { lat: 4.1070475, lon: 9.755552 }, // librairie
-        "honey & hibiscus bookclub": { lat: 4.089185, lon: 9.7427775 }, // librairie
         "librairie papeterie bilingue la référence": { lat: 4.112112, lon: 9.7706482 }, // librairie
         "librairie papeterie emmergence": { lat: 4.0785929, lon: 9.7934905 }, // librairie
         "la librairie le succès de lendi": { lat: 4.1180342, lon: 9.7841291 }, // librairie
@@ -8309,44 +7655,33 @@ var configDouala = {
         "good center": { lat: 3.9988091, lon: 9.8056692 }, // librairie
         "likalo kids space": { lat: 4.0097286, lon: 9.800518 }, // librairie
         "librairie bilingue le flambeau": { lat: 4.0787257, lon: 9.793018 }, // librairie
-        "labasky spot": { lat: 4.0510564, lon: 9.7678687 }, // librairie
-        "ets direke": { lat: 4.0510564, lon: 9.7678687 }, // librairie
         "melrose book shop": { lat: 4.0175544, lon: 9.7834721 }, // librairie
         "kus bilingaul bookshop": { lat: 4.093028, lon: 9.7702949 }, // librairie
-        "centre biblique( bible et littérature biblique pour tous)": { lat: 4.0510564, lon: 9.7678687 }, // librairie
-        "nap-bookshop": { lat: 4.0465238, lon: 9.7315682 }, // librairie
         "la papeterie by impexteam": { lat: 4.0285209, lon: 9.696331 }, // papeterie
         "bureau vallée douala": { lat: 4.0435288, lon: 9.6877664 }, // papeterie
         "lg, general trading solution, à douala": { lat: 4.0495929, lon: 9.6970639 }, // magasin d'électroménager
-        "société ice meubles et electromenager - equipement": { lat: 4.0472105, lon: 9.695487 }, // magasin d'électroménager
+        "société ice meubles et electromenager - equipement (Akwa)": { lat: 4.0472105, lon: 9.695487 }, // magasin d'électroménager
         "ice meuble et electroménager - logpom": { lat: 4.0818012, lon: 9.7711467 }, // magasin d'électroménager
         "dd store": { lat: 4.0518867, lon: 9.7333976 }, // magasin d'électroménager
         "moinschers électroménager": { lat: 4.0733656, lon: 9.7270022 }, // magasin d'électroménager
         "new deal shop": { lat: 4.0731777, lon: 9.7166105 }, // magasin d'électroménager
-        "batobaye market": { lat: 4.0429811, lon: 9.7044547 }, // magasin d'électroménager
-        "tencim electroménager yaoundé": { lat: 4.0891849, lon: 9.7428407 }, // magasin d'électroménager
+        "batobaye market (Akwa)": { lat: 4.0429811, lon: 9.7044547 }, // magasin d'électroménager
         "f": { lat: 4.0305137, lon: 9.6944271 }, // magasin d'électroménager
         "multishop cameroun": { lat: 4.067462, lon: 9.7691844 }, // magasin d'électroménager
         "donald accessoires": { lat: 4.0258638, lon: 9.7351699 }, // magasin d'électroménager
-        "j&n shopping center": { lat: 4.0741199, lon: 9.6849813 }, // magasin d'électroménager
         "société ice electromenager - akwa - rue joffre": { lat: 4.0490691, lon: 9.6935475 }, // magasin d'électroménager
-        "datapark systems ltd": { lat: 4.0531334, lon: 9.6995773 }, // magasin d'électroménager
         "l'accessoire": { lat: 4.0515696, lon: 9.7376609 }, // magasin d'électroménager
         "ecodouche": { lat: 4.0453034, lon: 9.7039917 }, // magasin d'électroménager
         "the home": { lat: 4.0823467, lon: 9.7305547 }, // magasin d'électroménager
         "ets roli international": { lat: 4.0257946, lon: 9.7308397 }, // magasin d'électroménager
         "vivalvi market": { lat: 4.0360959, lon: 9.7115521 }, // magasin d'électroménager
-        "magasin zp cameroun": { lat: 4.0605537, lon: 9.7382479 }, // magasin d'électroménager
         "ets home electronique mini mboppi": { lat: 4.0257172, lon: 9.7353943 }, // magasin d'électroménager
-        "maison intelligente sarl": { lat: 4.0429405, lon: 9.70446 }, // magasin d'électroménager
+        "maison intelligente sarl (Akwa)": { lat: 4.0429405, lon: 9.70446 }, // magasin d'électroménager
         "oscar electromenager": { lat: 4.0466187, lon: 9.6971173 }, // magasin d'électroménager
-        "kandoo store": { lat: 4.0510564, lon: 9.7678687 }, // magasin d'électroménager
         "king trading company ltd": { lat: 4.0840174, lon: 9.7255325 }, // magasin d'électroménager
-        "azis froid": { lat: 4.0776926, lon: 9.6508559 }, // magasin d'électroménager
-        "carrefour des marques électronique": { lat: 4.0510564, lon: 9.7678687 }, // magasin d'électroménager
         "green technologie": { lat: 4.051104, lon: 9.698945 }, // magasin d'électroménager
         "light cameroun": { lat: 4.0579169, lon: 9.7140425 }, // magasin d'électroménager
-        "abe-market": { lat: 4.0451781, lon: 9.7541807 }, // magasin d'électroménager
+        "abe-market (PK8)": { lat: 4.0451781, lon: 9.7541807 }, // magasin d'électroménager
         "tematio multitech": { lat: 4.0504839, lon: 9.7000718 }, // magasin d'électroménager
         "shopping market p'tro": { lat: 4.0292134, lon: 9.7047605 }, // magasin d'électroménager
         "maïde corp": { lat: 4.0112937, lon: 9.7577836 }, // magasin d'électroménager
@@ -8356,31 +7691,23 @@ var configDouala = {
         "ets youbi menegue": { lat: 4.0184717, lon: 9.7615267 }, // magasin d'électroménager
         "arkays": { lat: 4.0498645, lon: 9.6936947 }, // magasin d'électroménager
         "couloir européen douala": { lat: 4.0950833, lon: 9.6503189 }, // magasin d'électroménager
-        "twins store": { lat: 4.0449412, lon: 9.7002788 }, // magasin d'électroménager
-        "petit. prix. boutique": { lat: 4.0439734, lon: 9.7079231 }, // magasin d'électroménager
-        "batonnier access": { lat: 4.0510564, lon: 9.7678687 }, // magasin d'électroménager
+        "petit. prix. boutique (Akwa)": { lat: 4.0439734, lon: 9.7079231 }, // magasin d'électroménager
         "vanele shop": { lat: 4.0563473, lon: 9.7295333 }, // magasin d'électroménager
         "admiral service": { lat: 4.0424203, lon: 9.7299577 }, // magasin d'électroménager
-        "precieux": { lat: 4.0510564, lon: 9.7678687 }, // magasin d'électroménager
         "spj électronique douala": { lat: 4.0474569, lon: 9.6938974 }, // magasin d'électroménager
         "électroménager à petit prix": { lat: 4.0180898, lon: 9.7248093 }, // magasin d'électroménager
-        "camershop": { lat: 4.0891849, lon: 9.7428407 }, // magasin d'électroménager
-        "julio library": { lat: 4.0510564, lon: 9.7678687 }, // magasin d'électroménager
-        "mani service": { lat: 4.0510564, lon: 9.7678687 }, // magasin d'électroménager
         "louis kastar": { lat: 4.0582318, lon: 9.736302 }, // magasin d'électroménager
         "phoenix mart sa": { lat: 4.0936617, lon: 9.64779 }, // magasin d'électroménager
-        "horizon multimédia": { lat: 4.0528952, lon: 9.6997851 }, // magasin d'électroménager
         "zavishop17": { lat: 4.0914826, lon: 9.6593865 }, // magasin d'électroménager
         "nt-distribution & services": { lat: 4.0759012, lon: 9.72234 }, // magasin d'électroménager
         "le bazar de bertille": { lat: 4.0593653, lon: 9.7678416 }, // magasin d'électroménager
         "chivic electromenager": { lat: 4.0417769, lon: 9.7028508 }, // magasin d'électroménager
         "kfka gadget store": { lat: 4.0779089, lon: 9.756867 }, // magasin d'électroménager
         "mboa hyper marché": { lat: 4.0924345, lon: 9.7305791 }, // magasin d'électroménager
-        "construction métal sarl": { lat: 4.0257416, lon: 9.7002771 }, // magasin d'électroménager
-        "da woo company": { lat: 4.0924844, lon: 9.659683 }, // magasin d'électroménager
-        "bright phones accessory": { lat: 4.089185, lon: 9.7427775 }, // magasin de téléphones
+        "construction métal sarl (Bonapriso)": { lat: 4.0257416, lon: 9.7002771 }, // magasin d'électroménager
+        "da woo company (Bonaberi)": { lat: 4.0924844, lon: 9.659683 }, // magasin d'électroménager
         "high store": { lat: 4.0510574, lon: 9.6942944 }, // magasin de téléphones
-        "zone market plus": { lat: 4.0508814, lon: 9.6956975 }, // magasin de téléphones
+        "zone market plus (Akwa)": { lat: 4.0508814, lon: 9.6956975 }, // magasin de téléphones
         "stanlustar electronics (google store)": { lat: 4.0758802, lon: 9.6733446 }, // magasin de téléphones
         "pasy phones": { lat: 4.0853827, lon: 9.6668103 }, // magasin de téléphones
         "ancien number one": { lat: 4.0431016, lon: 9.7006883 }, // magasin de téléphones
@@ -8392,11 +7719,8 @@ var configDouala = {
         "apple store 237 (douala)": { lat: 4.0839319, lon: 9.7478755 }, // magasin de téléphones
         "boutique orange douala grand mall": { lat: 4.022595, lon: 9.719844 }, // magasin de téléphones
         "iphone cameroun douala": { lat: 4.024766, lon: 9.7035571 }, // magasin de téléphones
-        "achille telecom": { lat: 4.0496027, lon: 9.6971198 }, // magasin de téléphones
-        "smart choise usa": { lat: 4.0531337, lon: 9.6995769 }, // magasin de téléphones
         "techno mobile experience store fotso electronic": { lat: 4.0423474, lon: 9.7002687 }, // magasin de téléphones
         "leslie’s gadget": { lat: 4.0932416, lon: 9.6473926 }, // magasin de téléphones
-        "clifboy telecom": { lat: 4.0510564, lon: 9.7678687 }, // magasin de téléphones
         "maison telecom douala": { lat: 4.0409384, lon: 9.7005868 }, // magasin de téléphones
         "smart gadgets": { lat: 4.0421696, lon: 9.7005814 }, // magasin de téléphones
         "tréèze télécom": { lat: 4.050694, lon: 9.6955901 }, // magasin de téléphones
@@ -8407,7 +7731,6 @@ var configDouala = {
         "ave maria shop": { lat: 4.0423462, lon: 9.7003336 }, // magasin de téléphones
         "fast business": { lat: 4.0628695, lon: 9.7136834 }, // magasin de téléphones
         "glotelho maroua": { lat: 4.0560384, lon: 9.6999259 }, // magasin de téléphones
-        "tech stores": { lat: 4.0510564, lon: 9.7678687 }, // magasin de téléphones
         "deal to deal": { lat: 4.0024131, lon: 9.7587165 }, // magasin de téléphones
         "sam business": { lat: 4.0168187, lon: 9.7607154 }, // magasin de téléphones
         "modes mobile electronics ltd": { lat: 4.042196, lon: 9.7005141 }, // magasin de téléphones
@@ -8425,10 +7748,10 @@ var configDouala = {
         "global sales&services": { lat: 4.0595869, lon: 9.7512482 }, // magasin de téléphones
         "the homies (237)": { lat: 4.0950609, lon: 9.7408602 }, // magasin de téléphones
         "3c hub ancien 3eme": { lat: 4.0421294, lon: 9.7005207 }, // magasin de téléphones
-        "boutique orange maképè": { lat: 4.084889, lon: 9.755968 }, // magasin de téléphones
+        "boutique orange maképè (Makepe)": { lat: 4.084889, lon: 9.755968 }, // magasin de téléphones
         "ma zone cameroun": { lat: 4.0511316, lon: 9.6949402 }, // magasin de téléphones
         "boutique orange pk 12": { lat: 4.063976, lon: 9.78756 }, // magasin de téléphones
-        "bluebright - carrefour des bons deals": { lat: 4.0408045, lon: 9.7013254 }, // magasin de téléphones
+        "bluebright - carrefour des bons deals (Akwa)": { lat: 4.0408045, lon: 9.7013254 }, // magasin de téléphones
         "mtn connect, douala": { lat: 4.008383, lon: 9.7466812 }, // magasin de téléphones
         "premium gadgets hub": { lat: 4.0698907, lon: 9.7292784 }, // magasin de téléphones
         "manfo store": { lat: 4.0419818, lon: 9.7009273 }, // magasin de téléphones
@@ -8437,11 +7760,10 @@ var configDouala = {
         "smart tech": { lat: 4.0539523, lon: 9.7050936 }, // magasin de téléphones
         "oliver t mobile (smartstores)": { lat: 4.042319, lon: 9.7003334 }, // magasin de téléphones
         "mich-telecom": { lat: 4.0631479, lon: 9.7320514 }, // magasin de téléphones
-        "univers mobile sarl": { lat: 4.0399901, lon: 9.7014414 }, // magasin de téléphones
+        "univers mobile sarl (Akwa)": { lat: 4.0399901, lon: 9.7014414 }, // magasin de téléphones
         "apple zone": { lat: 4.0605747, lon: 9.7457507 }, // magasin de téléphones
         "clinton city mobile": { lat: 4.0449491, lon: 9.7667815 }, // magasin de téléphones
         "boutique orange nylon": { lat: 4.0228026, lon: 9.7359801 }, // magasin de téléphones
-        "tchapi officiel": { lat: 4.0531334, lon: 9.6995773 }, // magasin de téléphones
         "soft touch mobile": { lat: 4.0867641, lon: 9.7655999 }, // magasin de téléphones
         "mr.solde": { lat: 4.0523249, lon: 9.7028768 }, // magasin de téléphones
         "hi tech electrionics": { lat: 4.054641, lon: 9.726467 }, // magasin de téléphones
@@ -8454,26 +7776,25 @@ var configDouala = {
         "boutique orange beedi": { lat: 4.0675414, lon: 9.7582243 }, // magasin de téléphones
         "boutique orange mboppi": { lat: 4.044669, lon: 9.713119 }, // magasin de téléphones
         "hitech": { lat: 4.0363319, lon: 9.6965073 }, // boutique informatique
-        "al'speed computer sarl": { lat: 4.0537969, lon: 9.6977457 }, // boutique informatique
+        "al'speed computer sarl (Akwa)": { lat: 4.0537969, lon: 9.6977457 }, // boutique informatique
         "lunga's computer & electronic shop": { lat: 4.0972829, lon: 9.6386551 }, // boutique informatique
         "wise computers": { lat: 4.0547453, lon: 9.69817 }, // boutique informatique
-        "kenvexx cameroun sas : ordinateurs - tablette - gadget , agence de douala": { lat: 4.0196791, lon: 9.7012318 }, // boutique informatique
+        "kenvexx cameroun sas : ordinateurs - tablette - gadget , agence de douala (Bonapriso)": { lat: 4.0196791, lon: 9.7012318 }, // boutique informatique
         "flex zone computers": { lat: 4.0609504, lon: 9.7229265 }, // boutique informatique
         "global-link computers": { lat: 4.0435106, lon: 9.7120298 }, // boutique informatique
-        "mac computers sarl": { lat: 4.0527819, lon: 9.7045614 }, // boutique informatique
+        "mac computers sarl (Akwa)": { lat: 4.0527819, lon: 9.7045614 }, // boutique informatique
         "douala it-tech solutions & innovations": { lat: 4.053143, lon: 9.699582 }, // boutique informatique
         "kdo store": { lat: 4.0466214, lon: 9.7007334 }, // boutique informatique
         "alpha z business center - vente dépannage laptop ordinateur et accessoire": { lat: 4.0549857, lon: 9.7328235 }, // boutique informatique
         "home electro makepe": { lat: 4.0800541, lon: 9.7545143 }, // boutique informatique
-        "intek sarl boutique douala": { lat: 4.0544137, lon: 9.6984924 }, // boutique informatique
+        "intek sarl boutique douala (Akwa)": { lat: 4.0544137, lon: 9.6984924 }, // boutique informatique
         "mediastore, douala": { lat: 4.0481071, lon: 9.7003903 }, // boutique informatique
         "digit co ltd": { lat: 4.0527553, lon: 9.7047413 }, // boutique informatique
-        "emico informatique": { lat: 4.0485324, lon: 9.6932329 }, // boutique informatique
-        "creative sarl": { lat: 4.0544245, lon: 9.7004979 }, // boutique informatique
+        "creative sarl (Akwa)": { lat: 4.0544245, lon: 9.7004979 }, // boutique informatique
         "mental.market": { lat: 4.0367859, lon: 9.7444487 }, // boutique informatique
         "irt solutions, douala": { lat: 4.0453216, lon: 9.6976449 }, // boutique informatique
         "world computers douala": { lat: 4.0991745, lon: 9.6370951 }, // boutique informatique
-        "numtek sarl": { lat: 4.0542379, lon: 9.7037816 }, // boutique informatique
+        "numtek sarl (Akwa)": { lat: 4.0542379, lon: 9.7037816 }, // boutique informatique
         "alpmega computer": { lat: 4.0929491, lon: 9.6583237 }, // boutique informatique
         "boutique le quotidien": { lat: 4.0314651, lon: 9.7878313 }, // boutique informatique
         "univers office computers": { lat: 4.0531508, lon: 9.6997638 }, // boutique informatique
@@ -8481,16 +7802,14 @@ var configDouala = {
         "global business": { lat: 4.0515613, lon: 9.6944787 }, // boutique informatique
         "pad market": { lat: 4.0710304, lon: 9.7557809 }, // boutique informatique
         "update plus": { lat: 4.0922026, lon: 9.7439189 }, // boutique informatique
-        "jr computer sarl": { lat: 4.0492176, lon: 9.7010672 }, // boutique informatique
-        "hardis : informatique et telecom": { lat: 4.0596915, lon: 9.7118174 }, // boutique informatique
+        "jr computer sarl (Akwa)": { lat: 4.0492176, lon: 9.7010672 }, // boutique informatique
         "triangle computer, douala": { lat: 4.0581051, lon: 9.7099898 }, // boutique informatique
         "af computer": { lat: 4.0572374, lon: 9.7031301 }, // boutique informatique
-        "kmerfx": { lat: 4.0891849, lon: 9.7428407 }, // boutique informatique
         "tatior": { lat: 4.0742335, lon: 9.7537674 }, // boutique informatique
         "sim-technologie": { lat: 4.081303, lon: 9.726431 }, // boutique informatique
-        "zoom informatique sarl": { lat: 4.053101, lon: 9.6979772 }, // boutique informatique
+        "zoom informatique sarl (Akwa)": { lat: 4.053101, lon: 9.6979772 }, // boutique informatique
         "virtual house": { lat: 4.0636272, lon: 9.7866115 }, // boutique informatique
-        "byte informatique sarl": { lat: 4.0496753, lon: 9.7014666 }, // boutique informatique
+        "byte informatique sarl (Akwa)": { lat: 4.0496753, lon: 9.7014666 }, // boutique informatique
         "new tech solution nts": { lat: 4.0566333, lon: 9.7393472 }, // boutique informatique
         "moyo informatique": { lat: 4.0005001, lon: 9.7600676 }, // boutique informatique
         "cogeicom boulevard": { lat: 4.0470581, lon: 9.6969331 }, // boutique informatique
@@ -8500,31 +7819,27 @@ var configDouala = {
         "nippon computer": { lat: 4.0582404, lon: 9.701617 }, // boutique informatique
         "bon comptoir(gsc)": { lat: 4.0518102, lon: 9.6985808 }, // boutique informatique
         "ikonnect group": { lat: 4.0918115, lon: 9.7461702 }, // boutique informatique
-        "digital world": { lat: 4.0531334, lon: 9.6995773 }, // boutique informatique
         "africa univ": { lat: 4.0486138, lon: 9.7409695 }, // boutique informatique
         "tout pour informatique, douala": { lat: 4.0518254, lon: 9.6989934 }, // boutique informatique
         "wintek electronic douala": { lat: 4.0844648, lon: 9.7547818 }, // boutique informatique
         "luna market": { lat: 4.0831113, lon: 9.7748263 }, // boutique informatique
         "white market computer": { lat: 4.0525042, lon: 9.7327347 }, // boutique informatique
         "mindili multi services": { lat: 4.0494033, lon: 9.7391079 }, // boutique informatique
-        "donald computers sarl": { lat: 4.0468973, lon: 9.6991772 }, // boutique informatique
-        "royal digital douala": { lat: 4.0434658, lon: 9.7424253 }, // boutique informatique
+        "donald computers sarl (Akwa)": { lat: 4.0468973, lon: 9.6991772 }, // boutique informatique
         "mega service": { lat: 4.0859357, lon: 9.7594293 }, // boutique informatique
-        "cogeicom douala-bar": { lat: 4.0469852, lon: 9.6996256 }, // boutique informatique
+        "cogeicom douala-bar (Akwa)": { lat: 4.0469852, lon: 9.6996256 }, // boutique informatique
         "ade computers": { lat: 4.0973589, lon: 9.638613 }, // boutique informatique
         "afrisoft-group": { lat: 4.0416653, lon: 9.688073 }, // boutique informatique
         "kgp smartech": { lat: 4.0514708, lon: 9.6945341 }, // boutique informatique
-        "commandant informatique douala bar": { lat: 4.0470578, lon: 9.6993564 }, // boutique informatique
-        "commandant informatique immeuble socar": { lat: 4.0510564, lon: 9.7678687 }, // boutique informatique
+        "commandant informatique douala bar (Akwa)": { lat: 4.0470578, lon: 9.6993564 }, // boutique informatique
         "macrotech": { lat: 4.0234222, lon: 9.6943691 }, // boutique informatique
-        "lcs sarl": { lat: 4.0540937, lon: 9.6986944 }, // boutique informatique
+        "lcs sarl (Akwa)": { lat: 4.0540937, lon: 9.6986944 }, // boutique informatique
         "eldoucinho computers": { lat: 4.0110169, lon: 9.7316239 }, // boutique informatique
-        "solo-code tech": { lat: 4.0510564, lon: 9.7678687 }, // boutique informatique
-        "media market informatique": { lat: 4.0680215, lon: 9.7239624 }, // boutique informatique
+        "media market informatique (Bepanda)": { lat: 4.0680215, lon: 9.7239624 }, // boutique informatique
         "advanced information capability (aic) experts": { lat: 4.0591976, lon: 9.7014286 }, // boutique informatique
-        "bonny informatique sarl": { lat: 4.0471307, lon: 9.6986559 }, // boutique informatique
-        "royal advanced services sarl": { lat: 4.0485159, lon: 9.6988459 }, // boutique informatique
-        "boutique resotel-telecom, douala": { lat: 4.0450216, lon: 9.6977093 }, // boutique informatique
+        "bonny informatique sarl (Akwa)": { lat: 4.0471307, lon: 9.6986559 }, // boutique informatique
+        "royal advanced services sarl (Akwa)": { lat: 4.0485159, lon: 9.6988459 }, // boutique informatique
+        "boutique resotel-telecom, douala (Akwa)": { lat: 4.0450216, lon: 9.6977093 }, // boutique informatique
         "obstine auto - pièces détachées automobiles neuves (douala)": { lat: 4.04039, lon: 9.7088011 }, // magasin de pièces détachées
         "varta magasin de pièces de rechange automobile": { lat: 4.0427693, lon: 9.7020442 }, // magasin de pièces détachées
         "speed auto cameroun": { lat: 4.0480123, lon: 9.699011 }, // magasin de pièces détachées
@@ -8541,8 +7856,7 @@ var configDouala = {
         "kala investment automobile": { lat: 4.1021521, lon: 9.6309238 }, // magasin de pièces détachées
         "john automobile (camps yabassi)": { lat: 4.0420532, lon: 9.7096399 }, // magasin de pièces détachées
         "varta carrefour casino": { lat: 4.0319022, lon: 9.7206235 }, // magasin de pièces détachées
-        "ets jeff auto - sales of auto car spare parts": { lat: 4.0510564, lon: 9.7678687 }, // magasin de pièces détachées
-        "autobase sarl": { lat: 4.0811512, lon: 9.7718986 }, // magasin de pièces détachées
+        "autobase sarl (Logpom)": { lat: 4.0811512, lon: 9.7718986 }, // magasin de pièces détachées
         "jeph auto sarl": { lat: 4.1040617, lon: 9.6245763 }, // magasin de pièces détachées
         "ngwicam auto": { lat: 4.0431095, lon: 9.7005011 }, // magasin de pièces détachées
         "noussi auto & fils": { lat: 4.0697192, lon: 9.7254596 }, // magasin de pièces détachées
@@ -8550,14 +7864,12 @@ var configDouala = {
         "speed oil": { lat: 4.0949007, lon: 9.6444105 }, // magasin de pièces détachées
         "ets ben cherif": { lat: 4.0020017, lon: 9.8131242 }, // magasin de pièces détachées
         "pièces détachées moto": { lat: 4.0238748, lon: 9.7147314 }, // magasin de pièces détachées
-        "marvin autos": { lat: 4.0247797, lon: 9.7002788 }, // magasin de pièces détachées
         "ets st royal auto": { lat: 4.0155827, lon: 9.7268142 }, // magasin de pièces détachées
-        "3ev sarl": { lat: 4.0464271, lon: 9.695172 }, // magasin de pièces détachées
+        "3ev sarl (Akwa)": { lat: 4.0464271, lon: 9.695172 }, // magasin de pièces détachées
         "gods time auto company": { lat: 4.046068, lon: 9.7687987 }, // magasin de pièces détachées
         "inevitable samples - car paint and accessories store. (automotive indomitable)": { lat: 4.0409907, lon: 9.7142675 }, // magasin de pièces détachées
-        "roland auto sarl": { lat: 4.0212013, lon: 9.7619555 }, // magasin de pièces détachées
+        "roland auto sarl (Ndogpassi)": { lat: 4.0212013, lon: 9.7619555 }, // magasin de pièces détachées
         "vintage automobile": { lat: 4.0321736, lon: 9.7262286 }, // magasin de pièces détachées
-        "pièces détachées camion douala": { lat: 3.9706862, lon: 9.8132672 }, // magasin de pièces détachées
         "rosi_shop and jewellery": { lat: 4.0043526, lon: 9.7573 }, // magasin de pièces détachées
         "ferrailleur et pièces détachées": { lat: 4.0032754, lon: 9.8047939 }, // magasin de pièces détachées
         "tnm cameroun": { lat: 4.066635, lon: 9.7095407 }, // magasin de pièces détachées
@@ -8565,23 +7877,18 @@ var configDouala = {
         "diana market": { lat: 3.9722214, lon: 9.7461106 }, // magasin de pièces détachées
         "pièces auto valantin": { lat: 4.042867, lon: 9.7160285 }, // magasin de pièces détachées
         "clovis auto accessories": { lat: 4.0871143, lon: 9.6651527 }, // magasin de pièces détachées
-        "gabriel automobile spares part": { lat: 4.0891849, lon: 9.7428407 }, // magasin de pièces détachées
         "enviro motors sarlu": { lat: 4.0147326, lon: 9.7286187 }, // magasin de pièces détachées
-        "asaftechnic": { lat: 4.0473278, lon: 9.711424 }, // magasin de pièces détachées
         "vicolink global": { lat: 4.0425853, lon: 9.709425 }, // magasin de pièces détachées
         "ets hydrofil": { lat: 4.0742119, lon: 9.6745684 }, // magasin de pièces détachées
         "sies auto": { lat: 4.069587, lon: 9.7130097 }, // magasin de pièces détachées
         "paulo automobile": { lat: 4.0027509, lon: 9.8126864 }, // magasin de pièces détachées
-        "camion spare parts": { lat: 4.0510564, lon: 9.7678687 }, // magasin de pièces détachées
-        "divine auto": { lat: 4.090287, lon: 9.6610134 }, // magasin de pièces détachées
-        "varta": { lat: 4.0322871, lon: 9.7206559 }, // magasin de pièces détachées
         "force tyre yassa": { lat: 4.0027494, lon: 9.8125968 }, // magasin de pièces détachées
-        "afcott cam sarl": { lat: 4.0550347, lon: 9.69507 }, // magasin de pièces détachées
+        "afcott cam sarl (Akwa)": { lat: 4.0550347, lon: 9.69507 }, // magasin de pièces détachées
         "truck care parts": { lat: 4.0058785, lon: 9.7962072 }, // magasin de pièces détachées
         "davum cameroun": { lat: 4.0496321, lon: 9.7047892 }, // magasin de pièces détachées
         "abro cameroun": { lat: 4.0430605, lon: 9.7078237 }, // magasin de pièces détachées
         "camer auto key": { lat: 4.0494763, lon: 9.7013123 }, // magasin de pièces détachées
-        "cocimecam sarl": { lat: 4.0634298, lon: 9.7139385 }, // magasin de pièces détachées
+        "cocimecam sarl (Deido)": { lat: 4.0634298, lon: 9.7139385 }, // magasin de pièces détachées
         "force tyre akwa nord": { lat: 4.0838735, lon: 9.7250178 }, // magasin de pièces détachées
         "kingdom cave": { lat: 4.0927766, lon: 9.7432477 }, // cave à vin
         "cave mb vino story": { lat: 4.0402161, lon: 9.6950372 }, // cave à vin
@@ -8592,19 +7899,15 @@ var configDouala = {
         "la cave royale": { lat: 4.0530602, lon: 9.7367547 }, // cave à vin
         "cave le magistère bepanda": { lat: 4.0683115, lon: 9.7220097 }, // cave à vin
         "cave le magistere de bonamoussadi": { lat: 4.0944888, lon: 9.7411863 }, // cave à vin
-        "o'noss 2 k-na cave à vin - vinothèque": { lat: 4.0510564, lon: 9.7678687 }, // cave à vin
         "domaine des grands chateaux": { lat: 4.0481829, lon: 9.6912338 }, // cave à vin
         "la cave de marco": { lat: 4.0545253, lon: 9.7004482 }, // cave à vin
         "cave le voumba": { lat: 4.0839643, lon: 9.7471784 }, // cave à vin
         "la cave": { lat: 4.0744875, lon: 9.7927031 }, // cave à vin
         "lajoh wine, ndogbong": { lat: 4.0552819, lon: 9.748555 }, // cave à vin
-        "la monégasque cave & grillades": { lat: 4.0515877, lon: 9.730496 }, // cave à vin
         "joseph mellot": { lat: 4.0922467, lon: 9.7416894 }, // cave à vin
         "la cave du bonheur": { lat: 4.0657021, lon: 9.7095922 }, // cave à vin
-        "o vin mart": { lat: 4.0891849, lon: 9.7428407 }, // cave à vin
         "alvi cave": { lat: 4.0761343, lon: 9.7490126 }, // cave à vin
         "la cave des bâtisseurs": { lat: 4.0239654, lon: 9.7004245 }, // cave à vin
-        "focali cité du vin crus et domaines": { lat: 4.0510564, lon: 9.7678687 }, // cave à vin
         "gironde plus": { lat: 4.0387501, lon: 9.6935333 }, // cave à vin
         "showroom vivir el vino": { lat: 4.0245173, lon: 9.7033574 }, // cave à vin
         "la cave de fammi": { lat: 4.0996844, lon: 9.7411926 }, // cave à vin
@@ -8616,12 +7919,11 @@ var configDouala = {
         "jc cave": { lat: 4.0880195, lon: 9.7436441 }, // cave à vin
         "cave don miguel": { lat: 4.0623337, lon: 9.7079895 }, // cave à vin
         "drink's galaxy cave": { lat: 4.0900648, lon: 9.7412123 }, // cave à vin
-        "la cave de bachuss": { lat: 4.0510564, lon: 9.7678687 }, // cave à vin
         "justin's wine bar": { lat: 4.0274426, lon: 9.7022886 }, // cave à vin
         "ma cave royale": { lat: 4.0724851, lon: 9.6723167 }, // cave à vin
-        "k-town cave-lounge-bar": { lat: 4.0898216, lon: 9.7437825 }, // cave à vin
+        "k-town cave-lounge-bar (Bonamoussadi)": { lat: 4.0898216, lon: 9.7437825 }, // cave à vin
         "manoka cave": { lat: 4.0759505, lon: 9.7636434 }, // cave à vin
-        "la c'kans | restaurant | cave à vins": { lat: 4.0429375, lon: 9.6953125 }, // cave à vin
+        "la c'kans | restaurant | cave à vins (Bali)": { lat: 4.0429375, lon: 9.6953125 }, // cave à vin
         "zim's cave": { lat: 4.0971755, lon: 9.749134 }, // cave à vin
         "naty cave": { lat: 4.0849642, lon: 9.7383952 }, // cave à vin
         "la cave blonde": { lat: 4.0157186, lon: 9.7275433 }, // cave à vin
@@ -8630,11 +7932,9 @@ var configDouala = {
         "germinal bali": { lat: 4.0418028, lon: 9.6932685 }, // cave à vin
         "l'or des vignes bepanda (cave à vin)": { lat: 4.0786056, lon: 9.7326155 }, // cave à vin
         "deido cave-snack-bar-café": { lat: 4.0689189, lon: 9.6589935 }, // cave à vin
-        "cave la tera casa": { lat: 4.0510564, lon: 9.7678687 }, // cave à vin
         "la cave du pouvoir chez l’empereur bokassa 1er": { lat: 4.0940071, lon: 9.7438631 }, // cave à vin
         "404 cave": { lat: 4.0849605, lon: 9.7671809 }, // cave à vin
         "club privé \" la cave \"": { lat: 4.0630884, lon: 9.7123586 }, // cave à vin
-        "système lounge cave": { lat: 4.0891849, lon: 9.7428407 }, // cave à vin
         "la cave le 4 magic": { lat: 4.0535958, lon: 9.7331374 }, // cave à vin
         "cave mr nghomsi": { lat: 4.0439254, lon: 9.6984514 }, // cave à vin
         "le nycet cave & grill": { lat: 4.0861308, lon: 9.7602642 }, // cave à vin
@@ -8649,7 +7949,6 @@ var configDouala = {
         "be soft cave": { lat: 4.0516029, lon: 9.6997646 }, // cave à vin
         "lapini cave": { lat: 4.0688076, lon: 9.7127442 }, // cave à vin
         "ledojo": { lat: 4.0675387, lon: 9.7121846 }, // cave à vin
-        "clavio akwa": { lat: 4.050925, lon: 9.6971917 }, // cave à vin
         "tir bouchon": { lat: 4.0871525, lon: 9.7400209 }, // cave à vin
         "osan": { lat: 4.088693, lon: 9.7466934 }, // cave à vin
         "the spark cave": { lat: 4.0898359, lon: 9.7467114 }, // cave à vin
@@ -8661,16 +7960,15 @@ var configDouala = {
         "glacier gelato": { lat: 4.063559, lon: 9.7068183 }, // glacier
         "cold stone creamery douala l'atrium": { lat: 4.0469424, lon: 9.689879 }, // glacier
         "lgm le glacier moderne yassa": { lat: 3.9919609, lon: 9.790181 }, // glacier
-        "moka ice cream - restaurant glacier pizzeria, dakar douala": { lat: 4.0248173, lon: 9.7329763 }, // glacier
+        "moka ice cream - restaurant glacier pizzeria, dakar douala (Madagascar)": { lat: 4.0248173, lon: 9.7329763 }, // glacier
         "taso lounge - restaurant bar glacier de bonaberi": { lat: 4.0765189, lon: 9.672922 }, // glacier
         "aurel - glacier de logpom/ ice cream": { lat: 4.0866966, lon: 9.7646204 }, // glacier
         "yassa ice cream, cold stone creamery": { lat: 3.9978848, lon: 9.8023989 }, // glacier
         "le glacier moderne italien elsabor": { lat: 4.0521882, lon: 9.7345892 }, // glacier
-        "freezcream glacier fast-food": { lat: 4.0891848, lon: 9.7428407 }, // glacier
         "granita distribution": { lat: 4.0424807, lon: 9.7549676 }, // glacier
         "glacier moderne les delices de lpf": { lat: 4.076934, lon: 9.748007 }, // glacier
         "le glacier moderne bonaberi": { lat: 4.0845848, lon: 9.6676887 }, // glacier
-        "café restaurant et glacier by oumar fashion": { lat: 4.0803763, lon: 9.7717696 }, // glacier
+        "café restaurant et glacier by oumar fashion (Logpom)": { lat: 4.0803763, lon: 9.7717696 }, // glacier
         "rony ice cream": { lat: 4.0138809, lon: 9.734459 }, // glacier
         "one rooftop": { lat: 4.0278397, lon: 9.6989483 }, // glacier
         "fertii gelato": { lat: 4.0810932, lon: 9.7562498 }, // glacier
@@ -8681,14 +7979,13 @@ var configDouala = {
         "bubbles bonamoussadi": { lat: 4.0847439, lon: 9.7330625 }, // glacier
         "sk complex": { lat: 4.0869418, lon: 9.6642438 }, // glacier
         "glacier moderne des alpes sic cacao": { lat: 4.0570125, lon: 9.7300781 }, // glacier
-        "bsct - entreprise de construction": { lat: 4.0704643, lon: 9.7241809 }, // entreprise de construction
-        "meg-construction": { lat: 4.0963278, lon: 9.7362972 }, // entreprise de construction
-        "smart building sarl": { lat: 4.0605835, lon: 9.7129737 }, // entreprise de construction
-        "bigc btp construction sarl": { lat: 4.0800068, lon: 9.754077 }, // entreprise de construction
-        "eco.construction btp sarl": { lat: 4.0620033, lon: 9.717619 }, // entreprise de construction
+        "bsct - entreprise de construction (Bepanda)": { lat: 4.0704643, lon: 9.7241809 }, // entreprise de construction
+        "smart building sarl (Deido)": { lat: 4.0605835, lon: 9.7129737 }, // entreprise de construction
+        "bigc btp construction sarl (Makepe)": { lat: 4.0800068, lon: 9.754077 }, // entreprise de construction
+        "eco.construction btp sarl (Deido)": { lat: 4.0620033, lon: 9.717619 }, // entreprise de construction
         "cambuild-btp": { lat: 4.0342905, lon: 9.7520083 }, // entreprise de construction
-        "kalfrelec sarl": { lat: 4.0303646, lon: 9.6993615 }, // entreprise de construction
-        "construct services btp sarl": { lat: 4.018449, lon: 9.7962206 }, // entreprise de construction
+        "kalfrelec sarl (Bonapriso)": { lat: 4.0303646, lon: 9.6993615 }, // entreprise de construction
+        "construct services btp sarl (Yassa)": { lat: 4.018449, lon: 9.7962206 }, // entreprise de construction
         "origin archi-construction": { lat: 4.0829904, lon: 9.7705236 }, // entreprise de construction
         "cameroon forage and construction (cd&c)": { lat: 4.0503936, lon: 9.701977 }, // entreprise de construction
         "routd'af sa": { lat: 4.0366487, lon: 9.7286669 }, // entreprise de construction
@@ -8697,65 +7994,53 @@ var configDouala = {
         "gemat sarl": { lat: 4.0497909, lon: 9.7508179 }, // entreprise de construction
         "besix cameroun": { lat: 4.0527988, lon: 9.7007833 }, // entreprise de construction
         "ets d.bobo construction": { lat: 4.1014507, lon: 9.6274514 }, // entreprise de construction
-        "koralys btp sarl": { lat: 4.0510564, lon: 9.7678687 }, // entreprise de construction
         "lando group cameroon": { lat: 4.0540536, lon: 9.7149093 }, // entreprise de construction
         "groupe multi services btp sarl": { lat: 4.0644768, lon: 9.7202473 }, // entreprise de construction
-        "tbm global construction company": { lat: 4.090287, lon: 9.6610134 }, // entreprise de construction
-        "t&t construction btp sarl": { lat: 4.0242542, lon: 9.7048862 }, // entreprise de construction
-        "westgate construction cameroon": { lat: 4.0510564, lon: 9.7678687 }, // entreprise de construction
+        "t&t construction btp sarl (Bonapriso)": { lat: 4.0242542, lon: 9.7048862 }, // entreprise de construction
         "kokitech group": { lat: 4.0579054, lon: 9.702591 }, // entreprise de construction
         "global bridge group cameroon": { lat: 4.0365321, lon: 9.7631177 }, // entreprise de construction
         "socatech cameroun": { lat: 4.0548068, lon: 9.7059925 }, // entreprise de construction
         "force constrcution company central a beton fcc": { lat: 4.0183642, lon: 9.693708 }, // entreprise de construction
-        "ngatsi btp sarl": { lat: 4.0173778, lon: 9.7963588 }, // entreprise de construction
-        "t-contractors sarl": { lat: 4.0719341, lon: 9.746253 }, // entreprise de construction
-        "bosco construction groupe sarl": { lat: 4.0496027, lon: 9.6971198 }, // entreprise de construction
-        "demaison services construction sarl cameroun": { lat: 4.0666822, lon: 9.7089805 }, // entreprise de construction
+        "ngatsi btp sarl (Yassa)": { lat: 4.0173778, lon: 9.7963588 }, // entreprise de construction
+        "t-contractors sarl (Makepe)": { lat: 4.0719341, lon: 9.746253 }, // entreprise de construction
+        "demaison services construction sarl cameroun (Deido)": { lat: 4.0666822, lon: 9.7089805 }, // entreprise de construction
         "bric s.a.": { lat: 4.1049715, lon: 9.6162316 }, // entreprise de construction
-        "ctti sarl": { lat: 4.0465238, lon: 9.7315682 }, // entreprise de construction
         "avenir construction sarl": { lat: 4.069549, lon: 9.7533567 }, // entreprise de construction
-        "3c btp sarl": { lat: 4.0809094, lon: 9.7720889 }, // entreprise de construction
-        "pams construction": { lat: 4.0393952, lon: 9.6947297 }, // entreprise de construction
+        "3c btp sarl (Logpom)": { lat: 4.0809094, lon: 9.7720889 }, // entreprise de construction
         "procomet services": { lat: 3.9709138, lon: 9.8132574 }, // entreprise de construction
-        "magil construction company": { lat: 4.0248022, lon: 9.7002936 }, // entreprise de construction
-        "lpv construction - vente de matériaux de construction à douala": { lat: 3.9706853, lon: 9.8132651 }, // entreprise de construction
         "asquini encorad": { lat: 4.0346645, lon: 9.7368743 }, // entreprise de construction
         "royal group": { lat: 4.0542777, lon: 9.7674074 }, // entreprise de construction
         "thalatha engineering company": { lat: 4.0985822, lon: 9.7466863 }, // entreprise de construction
-        "solid btp sarl": { lat: 4.0808474, lon: 9.7868661 }, // entreprise de construction
+        "solid btp sarl (Logbessou)": { lat: 4.0808474, lon: 9.7868661 }, // entreprise de construction
         "sococam sarl": { lat: 3.9951844, lon: 9.8135212 }, // entreprise de construction
         "enem": { lat: 4.0963044, lon: 9.637093 }, // entreprise de construction
         "socafer": { lat: 4.0483086, lon: 9.7247009 }, // entreprise de construction
-        "bati plus sarl": { lat: 4.0510564, lon: 9.7678687 }, // entreprise de construction
         "le batisseur camerounais - batiment et travaux publics - btp": { lat: 4.0925906, lon: 9.7522964 }, // entreprise de construction
-        "africa building company sarl": { lat: 4.0521855, lon: 9.7661714 }, // entreprise de construction
+        "africa building company sarl (Cité des Palmiers)": { lat: 4.0521855, lon: 9.7661714 }, // entreprise de construction
         "cmcc béton et construction": { lat: 3.9952674, lon: 9.8493223 }, // entreprise de construction
-        "brain construction sarl.": { lat: 4.0762622, lon: 9.7685588 }, // entreprise de construction
+        "brain construction sarl. (Logpom)": { lat: 4.0762622, lon: 9.7685588 }, // entreprise de construction
         "ocean btp": { lat: 4.0914395, lon: 9.7421517 }, // entreprise de construction
-        "al-constructionbtp": { lat: 4.0510564, lon: 9.7678687 }, // entreprise de construction
-        "e.co btp sarl": { lat: 4.0616808, lon: 9.7131919 }, // entreprise de construction
+        "e.co btp sarl (Deido)": { lat: 4.0616808, lon: 9.7131919 }, // entreprise de construction
         "sahel btp": { lat: 4.0634597, lon: 9.7204882 }, // entreprise de construction
-        "arabian construction company (acc)": { lat: 4.0247865, lon: 9.7003229 }, // entreprise de construction
+        "arabian construction company (acc) (Bonapriso)": { lat: 4.0247865, lon: 9.7003229 }, // entreprise de construction
         "actemium cameroun / omexom cameroun (cegelec s.a- vinci energies)": { lat: 4.0263766, lon: 9.720619 }, // entreprise de construction
         "method & engineering": { lat: 4.0451213, lon: 9.6966841 }, // entreprise de construction
         "ets global construction services": { lat: 4.1144099, lon: 9.7711887 }, // entreprise de construction
         "spark solution": { lat: 4.0747913, lon: 9.7451512 }, // entreprise de construction
-        "sm contractors sarl": { lat: 4.050291, lon: 9.6997991 }, // entreprise de construction
+        "sm contractors sarl (Akwa)": { lat: 4.050291, lon: 9.6997991 }, // entreprise de construction
         "global group s.a.r.l": { lat: 4.0540316, lon: 9.6999337 }, // entreprise de construction
         "ulrich enterprise ltd": { lat: 4.0749228, lon: 9.6741927 }, // entreprise de construction
-        "home building sarl": { lat: 4.0753458, lon: 9.7462258 }, // entreprise de construction
+        "home building sarl (Makepe)": { lat: 4.0753458, lon: 9.7462258 }, // entreprise de construction
         "bati service loungue": { lat: 4.0233837, lon: 9.6961577 }, // entreprise de construction
-        "protech btp sarl": { lat: 4.0681364, lon: 9.7107273 }, // entreprise de construction
         "cmts cameroun": { lat: 3.9932261, lon: 9.8024131 }, // entreprise de construction
         "africa modern building sarl": { lat: 4.084531, lon: 9.7238822 }, // entreprise de construction
         "siewouebtp": { lat: 4.0862528, lon: 9.7614452 }, // entreprise de construction
-        "espace sawa bat & tp sarl": { lat: 4.0473278, lon: 9.711424 }, // entreprise de construction
         "btp construction sarl douala cameroun": { lat: 4.0635911, lon: 9.7202549 }, // entreprise de construction
         "cabinet d'architecture kaloupe sarl": { lat: 4.025069, lon: 9.718273 }, // cabinet d'architecture
         "derrick soho_architecte": { lat: 4.089633, lon: 9.7378327 }, // cabinet d'architecture
-        "cabinet d'architecture diwouta": { lat: 4.0265823, lon: 9.6951985 }, // cabinet d'architecture
+        "cabinet d'architecture diwouta (Bonapriso)": { lat: 4.0265823, lon: 9.6951985 }, // cabinet d'architecture
         "cabinet d’architecte caw & partners. dr claude-alain wamba": { lat: 3.9896533, lon: 9.792939 }, // cabinet d'architecture
-        "cabinet d'architecture tayou (douala)": { lat: 4.0531126, lon: 9.6950911 }, // cabinet d'architecture
+        "cabinet d'architecture tayou (douala) (Akwa)": { lat: 4.0531126, lon: 9.6950911 }, // cabinet d'architecture
         "cabinet asfo architect": { lat: 4.0923641, lon: 9.7527992 }, // cabinet d'architecture
         "yambe architectes": { lat: 4.0251389, lon: 9.7182222 }, // cabinet d'architecture
         "dom'art studio": { lat: 4.0834597, lon: 9.7255529 }, // cabinet d'architecture
@@ -8764,51 +8049,47 @@ var configDouala = {
         "caw and partner's claude - alain wamba": { lat: 4.0026818, lon: 9.8134876 }, // cabinet d'architecture
         "cabinet d’architecture sw & associates": { lat: 4.048111, lon: 9.7287463 }, // cabinet d'architecture
         "cabinet d'architecture - cnapm": { lat: 4.0250601, lon: 9.7183896 }, // cabinet d'architecture
-        "faz architecte｜ cabinet d'architecture douala": { lat: 4.0282268, lon: 9.7017697 }, // cabinet d'architecture
+        "faz architecte｜ cabinet d'architecture douala (Bonapriso)": { lat: 4.0282268, lon: 9.7017697 }, // cabinet d'architecture
         "cabinet d'architecture n.b": { lat: 4.0192235, lon: 9.7064427 }, // cabinet d'architecture
-        "cabinet d'architecture ltc & partners": { lat: 4.0845915, lon: 9.7340634 }, // cabinet d'architecture
+        "cabinet d'architecture ltc & partners (Bonamoussadi)": { lat: 4.0845915, lon: 9.7340634 }, // cabinet d'architecture
         "ari design": { lat: 4.0573845, lon: 9.6995779 }, // cabinet d'architecture
-        "caiu — cabinet architecture ingénierie urbanisme": { lat: 4.0291916, lon: 9.7008152 }, // cabinet d'architecture
+        "caiu — cabinet architecture ingénierie urbanisme (Bonapriso)": { lat: 4.0291916, lon: 9.7008152 }, // cabinet d'architecture
         "achitecture bea concept": { lat: 4.0729643, lon: 9.7168223 }, // cabinet d'architecture
         "barlabarla architectes": { lat: 4.0282778, lon: 9.6975036 }, // cabinet d'architecture
         "art-chibell": { lat: 4.0251741, lon: 9.7354571 }, // cabinet d'architecture
-        "cabinet mbel' art design": { lat: 4.0983646, lon: 9.7394045 }, // cabinet d'architecture
+        "cabinet mbel' art design (Bonamoussadi)": { lat: 4.0983646, lon: 9.7394045 }, // cabinet d'architecture
         "topo universel sarl": { lat: 4.0176111, lon: 9.8088889 }, // géomètre
         "geomatech": { lat: 4.0830344, lon: 9.7482406 }, // géomètre
         "satec engineering": { lat: 4.0446235, lon: 9.6990124 }, // géomètre
         "geomerit.sarl": { lat: 4.0559008, lon: 9.7138825 }, // géomètre
-        "glosus sarl": { lat: 4.0558612, lon: 9.7636726 }, // géomètre
+        "glosus sarl (Cité des Palmiers)": { lat: 4.0558612, lon: 9.7636726 }, // géomètre
         "lotirmax": { lat: 3.9917188, lon: 9.7968395 }, // géomètre
         "okef topo": { lat: 4.0197202, lon: 9.7989673 }, // géomètre
         "le géomètre": { lat: 4.0835148, lon: 9.7528725 }, // géomètre
         "géomètre nenkam": { lat: 3.9990309, lon: 9.8044272 }, // géomètre
         "cbt geometre expert": { lat: 4.0458843, lon: 9.6951117 }, // géomètre
-        "geo pro solution": { lat: 4.0510564, lon: 9.7678687 }, // géomètre
-        "dmh sarl (agence de douala)": { lat: 4.0633955, lon: 9.7181985 }, // géomètre
+        "dmh sarl (agence de douala) (Deido)": { lat: 4.0633955, lon: 9.7181985 }, // géomètre
         "bureau etude topographique et immobilier -sarl": { lat: 4.0600066, lon: 9.7321519 }, // géomètre
         "topographie et cartographie": { lat: 4.0963324, lon: 9.7277907 }, // géomètre
-        "topodron": { lat: 4.0510564, lon: 9.7678687 }, // géomètre
         "temjer b.t.p": { lat: 4.1126647, lon: 9.6075371 }, // géomètre
         "solutions engineering": { lat: 4.1266448, lon: 9.7735657 }, // géomètre
         "thd ingenierie": { lat: 4.0563502, lon: 9.7811112 }, // géomètre
-        "the nyl company": { lat: 4.0415278, lon: 9.6947309 }, // géomètre
+        "the nyl company (Bali)": { lat: 4.0415278, lon: 9.6947309 }, // géomètre
         "japoma terrain": { lat: 4.0204768, lon: 9.8116302 }, // géomètre
         "wasmarine": { lat: 4.0820568, lon: 9.7296039 }, // géomètre
-        "land 4 sale ltd": { lat: 4.0776927, lon: 9.6508559 }, // géomètre
         "gpos-gie": { lat: 4.0226827, lon: 9.674563 }, // géomètre
         "global business kat": { lat: 4.0589299, lon: 9.7235261 }, // géomètre
         "groupe birock, entreprise btp, services et formation btp, conduite engins lourds": { lat: 4.0435212, lon: 9.7547757 }, // géomètre
         "gtpro-immo": { lat: 4.0794858, lon: 9.7236123 }, // géomètre
         "chez le géomètre": { lat: 4.0758603, lon: 9.7726488 }, // géomètre
         "camille travel b": { lat: 4.0631494, lon: 9.7190421 }, // géomètre
-        "sodip sarl": { lat: 4.0492325, lon: 9.6977758 }, // géomètre
-        "hydreausol forages sarl": { lat: 4.0531334, lon: 9.6995773 }, // entreprise de forage
-        "hydyam forages sarl": { lat: 4.0459526, lon: 9.7378426 }, // entreprise de forage
-        "action services sarl": { lat: 4.0565435, lon: 9.747431 }, // entreprise de forage
+        "sodip sarl (Akwa)": { lat: 4.0492325, lon: 9.6977758 }, // géomètre
+        "hydyam forages sarl (Ndokoti)": { lat: 4.0459526, lon: 9.7378426 }, // entreprise de forage
+        "action services sarl (Ndogbong)": { lat: 4.0565435, lon: 9.747431 }, // entreprise de forage
         "zamene aronel": { lat: 4.0445074, lon: 9.7459752 }, // entreprise de forage
         "hydroforage services": { lat: 4.0780931, lon: 9.7684424 }, // entreprise de forage
         "eau pure pour tous": { lat: 4.0454777, lon: 9.7516764 }, // entreprise de forage
-        "setma sarl": { lat: 4.0699671, lon: 9.7242357 }, // entreprise de forage
+        "setma sarl (Bepanda)": { lat: 4.0699671, lon: 9.7242357 }, // entreprise de forage
         "les specialiates de forage d'eau": { lat: 4.0348962, lon: 9.7649579 }, // entreprise de forage
         "z drilling & engineering ltd": { lat: 4.043744, lon: 9.708896 }, // entreprise de forage
         "eau pour tous sarl": { lat: 4.0161264, lon: 9.8197427 }, // entreprise de forage
@@ -8820,96 +8101,73 @@ var configDouala = {
         "abcamdrillco": { lat: 4.0536936, lon: 9.7005232 }, // entreprise de forage
         "raanium | energie solaire, forage et construction": { lat: 4.0821315, lon: 9.7277207 }, // entreprise de forage
         "ffa cameroun s.a": { lat: 4.0379704, lon: 9.6898312 }, // entreprise de forage
-        "protech services co sarl": { lat: 4.098629, lon: 9.7412827 }, // entreprise de forage
+        "protech services co sarl (Bonamoussadi)": { lat: 4.098629, lon: 9.7412827 }, // entreprise de forage
         "s.d.e.m sarl vente extincteurs à eau / co2, epi et fournisseur d'équipements petroliers": { lat: 4.0542152, lon: 9.7205644 }, // entreprise de forage
         "drilcon group": { lat: 4.0798642, lon: 9.772487 }, // entreprise de forage
         "forage nana": { lat: 4.0729223, lon: 9.7930884 }, // entreprise de forage
         "forage mr philippe paul": { lat: 4.0883196, lon: 9.78094 }, // entreprise de forage
-        "hydrobuilding sarl": { lat: 4.1056664, lon: 9.7606785 }, // entreprise de forage
+        "hydrobuilding sarl (Kotto)": { lat: 4.1056664, lon: 9.7606785 }, // entreprise de forage
         "ets le partenaire": { lat: 4.0704054, lon: 9.759629 }, // entreprise de forage
         "limitless sas": { lat: 4.0453951, lon: 9.6965716 }, // entreprise de forage
         "résidence nyemb": { lat: 4.025183, lon: 9.7793726 }, // entreprise de forage
         "ensky solar cameroun": { lat: 4.0335213, lon: 9.6961094 }, // énergie solaire
-        "global international energy sarl": { lat: 4.048221, lon: 9.7016818 }, // énergie solaire
+        "global international energy sarl (Akwa)": { lat: 4.048221, lon: 9.7016818 }, // énergie solaire
         "solergy solutions sarl": { lat: 4.0458087, lon: 9.7351366 }, // énergie solaire
         "mekui energy": { lat: 4.0534523, lon: 9.7042463 }, // énergie solaire
         "solar city": { lat: 4.0455047, lon: 9.6984765 }, // énergie solaire
         "boss power energy ltd": { lat: 4.0931718, lon: 9.6447633 }, // énergie solaire
         "énergie solaire": { lat: 4.0029681, lon: 9.7711868 }, // énergie solaire
         "africa solution energy": { lat: 4.0485407, lon: 9.7215341 }, // énergie solaire
-        "jp solaire sarl": { lat: 4.0498125, lon: 9.6974375 }, // énergie solaire
+        "jp solaire sarl (Akwa)": { lat: 4.0498125, lon: 9.6974375 }, // énergie solaire
         "meditec cameroun": { lat: 4.0506002, lon: 9.6955346 }, // énergie solaire
         "confidence solar power": { lat: 4.0427688, lon: 9.6996543 }, // énergie solaire
         "fadsol energy cmr": { lat: 4.0533246, lon: 9.6998602 }, // énergie solaire
-        "smart energy sarl": { lat: 4.0655682, lon: 9.7086026 }, // énergie solaire
+        "smart energy sarl (Deido)": { lat: 4.0655682, lon: 9.7086026 }, // énergie solaire
         "african energy developement": { lat: 4.1005041, lon: 9.7338371 }, // énergie solaire
         "soobaajo solar cameroon": { lat: 4.0507947, lon: 9.7022812 }, // énergie solaire
         "energy construction of africa": { lat: 4.0449939, lon: 9.7364614 }, // énergie solaire
-        "digit-solar-tech": { lat: 4.0681364, lon: 9.7107273 }, // énergie solaire
         "solarafrica co ltd": { lat: 4.0690335, lon: 9.6575977 }, // énergie solaire
         "aurora solar solutions and battery cameroon limited": { lat: 4.0456789, lon: 9.6994679 }, // énergie solaire
         "energy saving solutions co ltd": { lat: 4.055248, lon: 9.73687 }, // énergie solaire
         "maguysama technologies solaire": { lat: 4.0615839, lon: 9.7196403 }, // énergie solaire
-        "energ sarl": { lat: 4.0399556, lon: 9.6942898 }, // énergie solaire
-        "rue michel brunet-bali, douala": { lat: 4.0393952, lon: 9.6947297 }, // énergie solaire
+        "energ sarl (Bali)": { lat: 4.0399556, lon: 9.6942898 }, // énergie solaire
         "tc energie cameroun sarl": { lat: 4.0471649, lon: 9.7676189 }, // énergie solaire
         "german solar academy douala": { lat: 4.0796197, lon: 9.7204231 }, // énergie solaire
         "cworth energy national": { lat: 4.0866674, lon: 9.7514221 }, // énergie solaire
         "e&e cemac": { lat: 4.0784461, lon: 9.7484455 }, // énergie solaire
         "clean energy services douala": { lat: 4.066646, lon: 9.7160122 }, // énergie solaire
-        "srne cameroon pa": { lat: 4.0531334, lon: 9.6995773 }, // énergie solaire
         "siège sun king cameroon": { lat: 4.0487344, lon: 9.7006134 }, // énergie solaire
-        "nya's power&security solution": { lat: 4.0681364, lon: 9.7107273 }, // énergie solaire
         "nguè wè fíng - énergie solaire cameroun": { lat: 4.0529482, lon: 9.7010148 }, // énergie solaire
         "sun for all énergies solaire": { lat: 4.0724285, lon: 9.7170954 }, // énergie solaire
         "at_solarenergy": { lat: 4.0922361, lon: 9.6591461 }, // énergie solaire
-        "srne solar cameroon sarl": { lat: 4.051507, lon: 9.7011669 }, // énergie solaire
-        "gesac solar": { lat: 4.0510564, lon: 9.7678687 }, // énergie solaire
-        "must solarcameroon": { lat: 4.0531334, lon: 9.6995773 }, // énergie solaire
+        "srne solar cameroon sarl (Akwa)": { lat: 4.051507, lon: 9.7011669 }, // énergie solaire
         "solar energy": { lat: 4.047047, lon: 9.7108804 }, // énergie solaire
-        "cameroon solar energy corporation sarl": { lat: 4.0510564, lon: 9.7678687 }, // énergie solaire
         "global solar energy sells and installation": { lat: 4.0525506, lon: 9.6972181 }, // énergie solaire
         "jethro technology sarl": { lat: 4.0648881, lon: 9.7612675 }, // énergie solaire
         "gibson solar energy": { lat: 4.0515698, lon: 9.7305152 }, // énergie solaire
-        "eva.sa": { lat: 4.0523674, lon: 9.7636863 }, // énergie solaire
         "lumx energy": { lat: 4.0521329, lon: 9.7004 }, // énergie solaire
         "new visible energy service": { lat: 4.0178854, lon: 9.7971537 }, // énergie solaire
         "luc solaire": { lat: 4.0479902, lon: 9.6960814 }, // énergie solaire
         "solar service": { lat: 4.0845446, lon: 9.7238683 }, // énergie solaire
-        "new wave smart energy solution": { lat: 4.090287, lon: 9.6610134 }, // énergie solaire
         "evat solar sarl": { lat: 4.0501206, lon: 9.7315974 }, // énergie solaire
-        "energies centrale": { lat: 4.0891849, lon: 9.7428407 }, // énergie solaire
-        "newface sun energy": { lat: 4.090287, lon: 9.6610134 }, // énergie solaire
         "innovtech-solar energy": { lat: 4.084764, lon: 9.733894 }, // énergie solaire
         "teeka sarl douala akwa": { lat: 4.0439054, lon: 9.6987407 }, // énergie solaire
         "aric cameroun": { lat: 4.030783, lon: 9.6924457 }, // énergie solaire
         "nehtek e.d": { lat: 3.9882629, lon: 9.8068902 }, // énergie solaire
         "furthertech ltd": { lat: 4.1012694, lon: 9.6318507 }, // énergie solaire
-        "74 energies": { lat: 4.0891849, lon: 9.7428407 }, // énergie solaire
         "green energy services cameroun": { lat: 4.0484879, lon: 9.767697 }, // énergie solaire
         "alltop dc technology": { lat: 4.0356185, lon: 9.6937536 }, // énergie solaire
         "power solar cameroon": { lat: 4.0283062, lon: 9.7358243 }, // énergie solaire
         "entrepôt sun king cameroon": { lat: 4.066083, lon: 9.700886 }, // énergie solaire
-        "solar services sarl": { lat: 4.0516767, lon: 9.7006421 }, // énergie solaire
-        "general energy sarl (gener sarl)": { lat: 4.0833993, lon: 9.7565343 }, // énergie solaire
-        "nw-sarl/3ddesignpro academy": { lat: 4.0510564, lon: 9.7678687 }, // énergie solaire
+        "solar services sarl (Akwa)": { lat: 4.0516767, lon: 9.7006421 }, // énergie solaire
+        "general energy sarl (gener sarl) (Makepe)": { lat: 4.0833993, lon: 9.7565343 }, // énergie solaire
         "uplypht solar cameroon": { lat: 4.0938777, lon: 9.6582734 }, // énergie solaire
-        "green build solutions": { lat: 4.0510564, lon: 9.7678687 }, // énergie solaire
-        "éclipse énergies renouvelables": { lat: 4.0496027, lon: 9.6971198 }, // énergie solaire
-        "solar energy equipment supplier": { lat: 4.083834, lon: 9.770657 }, // énergie solaire
         "pro elec solar & equipment": { lat: 4.0130749, lon: 9.7985153 }, // énergie solaire
-        "ramses solar": { lat: 4.0540715, lon: 9.7260728 }, // énergie solaire
         "novasolarsaofficiel": { lat: 4.0349564, lon: 9.7783838 }, // énergie solaire
-        "douala bonapriso": { lat: 4.0891849, lon: 9.7428407 }, // énergie solaire
         "vision metal": { lat: 4.0818082, lon: 9.7294249 }, // menuiserie métallique
-        "jks métal mig": { lat: 4.090287, lon: 9.6610134 }, // soudure
         "est facom services": { lat: 4.0438575, lon: 9.7542342 }, // soudure
         "mikel luxury metal service": { lat: 4.1148968, lon: 9.6718325 }, // soudure
-        "metal works and other services": { lat: 4.090287, lon: 9.6610134 }, // soudure
-        "ulrich soudeur": { lat: 4.0510564, lon: 9.7678687 }, // soudure
-        "métal sarl": { lat: 4.0434658, lon: 9.7424253 }, // soudure
         "csm: christian soudure metal": { lat: 4.0540773, lon: 9.7261613 }, // soudure
-        "homologated welders assembly": { lat: 4.0776927, lon: 9.6508559 }, // soudure
         "soudure express hoparo et flis": { lat: 4.0234527, lon: 9.7256171 }, // soudure
         "etmc - entreprise de travaux mécaniques et de chaudronnerie, métallisation douala": { lat: 4.0427262, lon: 9.7144951 }, // soudure
         "l’art de fer soudeur metal": { lat: 4.0995968, lon: 9.812648 }, // soudure
@@ -8919,20 +8177,13 @@ var configDouala = {
         "chez cyril métal alu construction": { lat: 4.118777, lon: 9.839002 }, // soudure
         "ibrahim multi services douala": { lat: 4.0610226, lon: 9.7104625 }, // soudure
         "afrik-tech": { lat: 4.0650315, lon: 9.7161199 }, // soudure
-        "ste mec sarl": { lat: 4.051056, lon: 9.767869 }, // soudure
         "ets alu-métal": { lat: 4.0939809, lon: 9.8098584 }, // soudure
         "soudure métal fonwouo": { lat: 4.0076453, lon: 9.7469329 }, // soudure
         "franky metal": { lat: 4.0686602, lon: 9.7541132 }, // soudure
         "k.j.all services": { lat: 4.0213586, lon: 9.7926989 }, // soudure
         "freedom metal✅": { lat: 4.076611, lon: 9.7687122 }, // soudure
         "wafo steel art": { lat: 3.9798747, lon: 9.7647478 }, // soudure
-        "ndouo metal": { lat: 4.0510564, lon: 9.7678687 }, // soudure
-        "metal force service": { lat: 4.0510564, lon: 9.7678687 }, // soudure
-        "pipokaservicegénéralsarl": { lat: 4.0510564, lon: 9.7678687 }, // soudure
-        "njah man service": { lat: 4.0540716, lon: 9.7260727 }, // soudure
-        "richard art & metaux": { lat: 4.0510564, lon: 9.7678687 }, // soudure
         "borel métal": { lat: 4.1277078, lon: 9.772159 }, // soudure
-        "ngohseh metal": { lat: 4.090287, lon: 9.6610134 }, // soudure
         "bokametalu": { lat: 4.0060234, lon: 9.7579584 }, // soudure
         "ets tchakou metal": { lat: 4.0765305, lon: 9.7516171 }, // soudure
         "etablissement bernard. services multiples industrielle (g b.smi)": { lat: 4.0819085, lon: 9.7305776 }, // soudure
@@ -8940,32 +8191,23 @@ var configDouala = {
         "pavel qcs": { lat: 4.0782405, lon: 9.7843866 }, // soudure
         "ener industries sarl": { lat: 4.0669861, lon: 9.7821326 }, // soudure
         "ets technicien réunis": { lat: 4.0681625, lon: 9.7145469 }, // soudure
-        "les aciers": { lat: 4.0510564, lon: 9.7678687 }, // soudure
-        "alpha decord services": { lat: 4.0510564, lon: 9.7678687 }, // soudure
         "team leader industry": { lat: 4.0074636, lon: 9.7713173 }, // soudure
         "soudure yves": { lat: 4.0743057, lon: 9.789527 }, // soudure
         "carrefour bangam": { lat: 4.0753734, lon: 9.7815073 }, // soudure
         "ets emagion": { lat: 4.042651, lon: 9.696288 }, // soudure
         "chris métal construction": { lat: 4.0625798, lon: 9.7370317 }, // soudure
-        "cis metal sarl": { lat: 4.0493712, lon: 9.7775532 }, // soudure
         "metal construction": { lat: 4.0443655, lon: 9.7604186 }, // soudure
         "alu métal service": { lat: 4.0863002, lon: 9.771092 }, // soudure
         "vers carrefour soudeur kotto": { lat: 4.1020302, lon: 9.7599518 }, // soudure
-        "gradjou metal et servicce": { lat: 4.0510564, lon: 9.7678687 }, // soudure
         "ets fogap alu métal": { lat: 4.1036928, lon: 9.600102 }, // soudure
         "socalu": { lat: 4.0520518, lon: 9.7032222 }, // soudure
-        "flash sarl": { lat: 4.0787126, lon: 9.7691573 }, // soudure
-        "jm mettalurgie": { lat: 4.0510564, lon: 9.7678687 }, // soudure
-        "la camerounaise des realisations sarl": { lat: 4.0302938, lon: 9.7694569 }, // soudure
+        "flash sarl (Logpom)": { lat: 4.0787126, lon: 9.7691573 }, // soudure
+        "la camerounaise des realisations sarl (Ndogpassi)": { lat: 4.0302938, lon: 9.7694569 }, // soudure
         "jp metal makepe douala": { lat: 4.0766176, lon: 9.7515157 }, // soudure
         "base logistique sp2iconstructions sarl": { lat: 4.0159044, lon: 9.6752422 }, // soudure
-        "ets hermann welder's": { lat: 4.0510564, lon: 9.7678687 }, // soudure
-        "afanyiatrickmetal construction services s.a.r.l": { lat: 4.0359037, lon: 9.7418046 }, // soudure
         "groupe bernard services multiples industriel. \"gb.smi\"": { lat: 4.0627817, lon: 9.7861011 }, // soudure
         "ets okang metal": { lat: 4.0774942, lon: 9.678712 }, // soudure
-        "aurore metal industry": { lat: 4.0510564, lon: 9.7678687 }, // soudure
         "mechanics solutions cameroon ets.": { lat: 4.056446, lon: 9.7130992 }, // soudure
-        "primo": { lat: 4.056836, lon: 9.6964759 }, // soudure
         "metalium further design": { lat: 3.9731643, lon: 9.8137148 }, // soudure
         "cometal": { lat: 4.0682856, lon: 9.6877127 }, // soudure
         "sgs cameroun - douala (rue victoria)": { lat: 4.0406783, lon: 9.6862828 }, // soudure
@@ -8985,7 +8227,6 @@ var configDouala = {
         "ange raphaël cic cacaos": { lat: 4.0556625, lon: 9.7311094 }, // usine
         "prométal aciérie": { lat: 4.0313115, lon: 9.7487527 }, // usine
         "laboratoires biopharma - zone industrielle magzi, bassa'a douala": { lat: 4.0345184, lon: 9.7495172 }, // usine
-        "chococam": { lat: 4.0510564, lon: 9.7678687 }, // usine
         "cimencam, douala": { lat: 4.0674932, lon: 9.6894164 }, // usine
         "union camerounaise de brasseries": { lat: 4.035373, lon: 9.7345547 }, // usine
         "ibi sa": { lat: 4.0089692, lon: 9.8650712 }, // usine
@@ -8997,22 +8238,18 @@ var configDouala = {
         "sctb sa": { lat: 4.0398294, lon: 9.7299032 }, // usine
         "tec sarl , usine de production yassa": { lat: 3.9958515, lon: 9.8151529 }, // usine
         "usine semem": { lat: 4.0282169, lon: 9.7460333 }, // usine
-        "parlite foods sarl": { lat: 3.99406, lon: 9.7930982 }, // usine
+        "parlite foods sarl (Yassa)": { lat: 3.99406, lon: 9.7930982 }, // usine
         "global palm oil process- usine": { lat: 3.9967199, lon: 9.8145785 }, // usine
-        "amesc sarl": { lat: 4.0941399, lon: 9.7612733 }, // usine
+        "amesc sarl (Kotto)": { lat: 4.0941399, lon: 9.7612733 }, // usine
         "chantier naval et industriel du cameroun (cnic)": { lat: 4.0646845, lon: 9.7021112 }, // usine
         "panzani cameroun": { lat: 4.0398901, lon: 9.7291913 }, // usine
         "usine de fabrication parpaings (maison )": { lat: 4.0514625, lon: 9.7763906 }, // usine
-        "icrafon": { lat: 4.0510564, lon: 9.7678687 }, // usine
         "huilerie alimentaire et chimique du cameroun, hacc sarl": { lat: 4.0338951, lon: 9.6963439 }, // usine
         "usicam sa": { lat: 4.0376543, lon: 9.6813449 }, // usine
         "cinpharm": { lat: 4.0847123, lon: 9.756746 }, // usine
         "ok food": { lat: 4.0889407, lon: 9.6653225 }, // usine
         "esusu cameroun sarl": { lat: 4.0076617, lon: 9.8646267 }, // usine
-        "science business": { lat: 4.0510564, lon: 9.7678687 }, // usine
         "socapursel": { lat: 4.0656881, lon: 9.7009028 }, // usine
-        "usine placam - n3, yassa,douala 2": { lat: 4.0510564, lon: 9.7678687 }, // usine
-        "sano sa": { lat: 4.0374361, lon: 9.749734 }, // usine
         "usine fokou": { lat: 3.9651885, lon: 9.7562221 }, // usine
         "cadyst consumer group": { lat: 4.0433198, lon: 9.7357039 }, // usine
         "yassa usine de production carton": { lat: 3.9968995, lon: 9.792753 }, // usine
@@ -9028,7 +8265,6 @@ var configDouala = {
         "comicam sarl": { lat: 3.9931816, lon: 9.8374314 }, // usine
         "aquavita": { lat: 3.9916638, lon: 9.7834528 }, // usine
         "betcoins": { lat: 4.0773058, lon: 9.6637275 }, // usine
-        "usine cicb (carrefour agip) - ,douala 3": { lat: 4.0510564, lon: 9.7678687 }, // usine
         "carrière bangue": { lat: 4.0952365, lon: 9.7498529 }, // carrière
         "carrefour entrée carrière bonangang": { lat: 4.1052884, lon: 9.7432855 }, // carrière
         "carrière folepe": { lat: 4.0091371, lon: 9.8717586 }, // carrière
@@ -9037,30 +8273,23 @@ var configDouala = {
         "la carrier de boir de singes": { lat: 4.0026614, lon: 9.7107899 }, // carrière
         "razel": { lat: 4.0025292, lon: 9.8202579 }, // carrière
         "carrière emma": { lat: 4.0461849, lon: 9.8185191 }, // carrière
-        "carriere d'afrique s.a": { lat: 4.0510564, lon: 9.7678687 }, // carrière
         "carrière chinois dibamba": { lat: 4.03293, lon: 9.8061446 }, // carrière
         "entree carriere ndogpassi": { lat: 3.9976662, lon: 9.7586462 }, // carrière
         "carrefour deux carrières moutongo": { lat: 4.0597046, lon: 9.8177279 }, // carrière
         "chefferie centrale de boko carrière": { lat: 3.9876577, lon: 9.7613291 }, // carrière
-        "marché carrière": { lat: 4.0388928, lon: 9.7316282 }, // carrière
         "cimenterie medcem cameroun": { lat: 4.0228784, lon: 9.6763044 }, // carrière
         "carrière de bonangang": { lat: 4.1076638, lon: 9.7423836 }, // carrière
-        "carrière": { lat: 3.9646622, lon: 9.8182044 }, // carrière
+        "Carrière (secteur La Dibamba)": { lat: 3.9646622, lon: 9.8182044 }, // carrière
         "carrefour sa majesté paka 1er": { lat: 4.0766691, lon: 9.8023398 }, // carrière
         "la sableuse": { lat: 4.064579, lon: 9.7108489 }, // carrière
         "entrée ancienne carrière baden-baden": { lat: 4.0995921, lon: 9.7577588 }, // carrière
-        "industrial zone of douala bassa, cameroon": { lat: 4.0328483, lon: 9.7523012 }, // carrière
         "dibom1 (espoir)": { lat: 4.020713, lon: 9.747522 }, // carrière
         "kotto badem badem ancien carrière": { lat: 4.099883, lon: 9.7595752 }, // carrière
         "clinique les rois mages carrière": { lat: 4.0258475, lon: 9.7551689 }, // carrière
         "sogec": { lat: 4.0981978, lon: 9.7541687 }, // carrière
         "sous manguier bar carrière": { lat: 4.0250535, lon: 9.7543833 }, // carrière
         "jardin botanique ifp agrotech cameroun": { lat: 4.0856009, lon: 9.8468384 }, // pépinière
-        "jardin d'afrique": { lat: 4.0562974, lon: 9.765927 }, // pépinière
-        "semagri sarl direction generale": { lat: 4.0864282, lon: 9.7316786 }, // pépinière
-        "yata garden": { lat: 4.0359037, lon: 9.7418046 }, // pépinière
-        "papaya calina ip 89": { lat: 4.0510564, lon: 9.7678687 }, // pépinière
-        "ets rima trade and logistics": { lat: 4.0531425, lon: 9.6995823 }, // pépinière
+        "semagri sarl direction generale (Bonamoussadi)": { lat: 4.0864282, lon: 9.7316786 }, // pépinière
         "livraison de fleurs au cameroun (douala, yaoundé)": { lat: 4.0447735, lon: 9.7052042 }, // pépinière
         "christmas trees and stuff for sales": { lat: 4.0645005, lon: 9.7661611 }, // pépinière
         "la ferme lapca": { lat: 4.0748004, lon: 9.7356097 }, // ferme
@@ -9076,23 +8305,17 @@ var configDouala = {
         "poussins d'un jour au cameroun": { lat: 4.0928396, lon: 9.6593782 }, // ferme
         "ferme yonga": { lat: 4.0233169, lon: 9.8200037 }, // ferme
         "ferme avicole \"le poulet gapmo\"": { lat: 3.9849367, lon: 9.8279534 }, // ferme
-        "le petit éleveur sarl": { lat: 4.0359037, lon: 9.7418046 }, // ferme
         "ferme autour de l'élevage": { lat: 4.0663782, lon: 9.795826 }, // ferme
         "glory farm": { lat: 4.002853, lon: 9.7404029 }, // ferme
         "mavecam": { lat: 4.0567997, lon: 9.6962188 }, // ferme
         "nduiff ferme": { lat: 4.0166022, lon: 9.8107211 }, // ferme
-        "le fermier de douala": { lat: 4.0605537, lon: 9.7382479 }, // ferme
         "ferme bonchair logbessou": { lat: 4.078528, lon: 9.778142 }, // ferme
         "gifted hands farms": { lat: 4.0224519, lon: 9.7112204 }, // ferme
         "dkt vet farms": { lat: 4.0138566, lon: 9.8032372 }, // ferme
         "gladys fish sarl": { lat: 4.0607049, lon: 9.7844581 }, // ferme
-        "ferme raoul": { lat: 4.0537127, lon: 9.7501821 }, // ferme
-        "gic deven (ferme avicole et piscicole)": { lat: 4.0701683, lon: 9.7193411 }, // ferme
         "ferme aquacole la grace": { lat: 4.016038, lon: 9.8016335 }, // ferme
         "ferme de ngoma . rue scherubin": { lat: 4.1258195, lon: 9.7979861 }, // ferme
         "aquageniks sarl, beedi - douala et essos - yaoundé": { lat: 4.059952, lon: 9.7688804 }, // ferme
-        "ferme tangakou": { lat: 4.0510564, lon: 9.7678687 }, // ferme
-        "village": { lat: 4.0511, lon: 9.7679 }, // ferme
         "manaoo pisciculture": { lat: 4.0780454, lon: 9.753328 }, // ferme
         "allo farms": { lat: 4.0934274, lon: 9.6385831 }, // ferme
         "kadji fish & chicks": { lat: 4.0253687, lon: 9.8070646 }, // ferme
@@ -9103,17 +8326,13 @@ var configDouala = {
         "ferme ngoma": { lat: 4.1146329, lon: 9.8147603 }, // ferme
         "ferme japoma": { lat: 4.029561, lon: 9.79714 }, // ferme
         "la ferme du bonheur": { lat: 4.0224967, lon: 9.7199583 }, // ferme
-        "ferme": { lat: 3.9931919, lon: 9.761999 }, // ferme
+        "Ferme (Boko-Carrière)": { lat: 3.9931919, lon: 9.761999 }, // ferme
         "mystere agropastoral farm": { lat: 4.0210259, lon: 9.7726645 }, // ferme
         "la ferme bio": { lat: 4.0654993, lon: 9.7790893 }, // ferme
         "ferme amour du prochain": { lat: 4.1046637, lon: 9.6614392 }, // ferme
-        "kroro farm cameroon": { lat: 4.0510564, lon: 9.7678687 }, // ferme
-        "la maison du fermier": { lat: 4.0510564, lon: 9.7678687 }, // ferme
         "mboafish": { lat: 4.0807617, lon: 9.7631253 }, // ferme
         "reinefishfarm": { lat: 3.988774, lon: 9.7399191 }, // ferme
         "douala check": { lat: 4.0865773, lon: 9.7663629 }, // ferme
-        "agronova prestige": { lat: 4.090287, lon: 9.6610134 }, // ferme
-        "green falcon": { lat: 4.0510564, lon: 9.7678687 }, // ferme
         "ets fopro services": { lat: 4.0207737, lon: 9.786575 }, // ferme
         "ferme piscicole rdst sarl": { lat: 4.0055756, lon: 9.774886 }, // ferme
         "gic la ferme": { lat: 4.0600889, lon: 9.7467973 }, // ferme
@@ -9123,34 +8342,23 @@ var configDouala = {
         "ldn aqua fish - hot": { lat: 4.0638861, lon: 9.7846985 }, // ferme
         "les fermes riza": { lat: 4.051346, lon: 9.7677288 }, // ferme
         "ma'a flo'o — poulet & porc": { lat: 4.0140628, lon: 9.8222828 }, // ferme
-        "nmade sarl": { lat: 4.0510564, lon: 9.7678687 }, // ferme
-        "moon fish": { lat: 3.970778, lon: 9.813235 }, // ferme
-        "princessagroindustries": { lat: 4.0510564, lon: 9.7678687 }, // ferme
         "la ferme de mbap": { lat: 4.0599604, lon: 9.7514321 }, // ferme
         "dibamba poisson et crustacés": { lat: 3.9632776, lon: 9.7693653 }, // ferme
         "aqualegacy biotech. ai": { lat: 4.0713549, lon: 9.7193012 }, // ferme
         "société coopérative génie-agri": { lat: 4.0946794, lon: 9.7925117 }, // coopérative agricole
         "coopérative agricole cotonnière des anges": { lat: 4.0429538, lon: 9.6901832 }, // coopérative agricole
-        "agric workers co-operative credit union ltd. barombi -kang(mfe)": { lat: 4.0510564, lon: 9.7678687 }, // coopérative agricole
         "agrokonsulting": { lat: 4.0846796, lon: 9.7421343 }, // coopérative agricole
         "ets tm trading & consulting": { lat: 4.0256414, lon: 9.7040478 }, // coopérative agricole
         "sourceagro": { lat: 4.0984045, lon: 9.6240046 }, // coopérative agricole
-        "g.i.c - foods on the ground": { lat: 4.0510564, lon: 9.7678687 }, // coopérative agricole
         "société des provenderies du cameroun bonaberi": { lat: 4.0943859, lon: 9.6578132 }, // coopérative agricole
         "sopta agrotrans coop-ca": { lat: 4.0487478, lon: 9.7243123 }, // coopérative agricole
-        "african global trading ltd": { lat: 4.090287, lon: 9.6610134 }, // coopérative agricole
         "powerfarm": { lat: 4.0798706, lon: 9.7997832 }, // coopérative agricole
         "socoapec coop-ca": { lat: 4.0793422, lon: 9.7901318 }, // coopérative agricole
-        "awocam company limited": { lat: 4.090287, lon: 9.6610134 }, // coopérative agricole
-        "cenae coop ca": { lat: 4.0510564, lon: 9.7678687 }, // coopérative agricole
         "dia coop web": { lat: 4.0649375, lon: 9.7111835 }, // coopérative agricole
-        "institut agricole de douala": { lat: 4.0359037, lon: 9.7418046 }, // coopérative agricole
         "ader cameroun": { lat: 4.0678896, lon: 9.684393 }, // coopérative agricole
-        "cameroon coffee exporter": { lat: 4.090287, lon: 9.6610134 }, // coopérative agricole
         "scoops transagrip": { lat: 4.0435354, lon: 9.7124986 }, // coopérative agricole
-        "socotranscao sarl": { lat: 4.0484367, lon: 9.6977942 }, // coopérative agricole
+        "socotranscao sarl (Akwa)": { lat: 4.0484367, lon: 9.6977942 }, // coopérative agricole
         "provenderie la gloire des eleveurs": { lat: 3.99673, lon: 9.7769191 }, // provenderie
-        "provenderie tresor fokou": { lat: 4.0510564, lon: 9.7678687 }, // provenderie
         "retrouvailles provenderie sarl": { lat: 4.0658888, lon: 9.7886938 }, // provenderie
         "abattoirs de douala": { lat: 4.1116731, lon: 9.645351 }, // abattoir
         "entrée ancien abattoir mboppi ( camp yasbassi)": { lat: 4.0428125, lon: 9.7133594 }, // abattoir
@@ -9159,7 +8367,6 @@ var configDouala = {
         "kbm chicken": { lat: 4.113902, lon: 9.6507423 }, // abattoir
         "pss douala": { lat: 4.1112473, lon: 9.6474311 }, // abattoir
         "mbaka collins - sawmill bonaberi": { lat: 4.1039625, lon: 9.6363746 }, // abattoir
-        "marché des chèvres": { lat: 4.0337595, lon: 9.7039638 }, // abattoir
         "adamou dada": { lat: 4.0896501, lon: 9.7430775 }, // abattoir
         "nyatauto location voiture": { lat: 4.0856721, lon: 9.733408 }, // location de voitures
         "clos d’or auto": { lat: 4.0808317, lon: 9.7557814 }, // location de voitures
@@ -9170,31 +8377,27 @@ var configDouala = {
         "instadrive": { lat: 4.0530011, lon: 9.7012455 }, // location de voitures
         "makeda carsrent237 location auto": { lat: 4.0835442, lon: 9.732596 }, // location de voitures
         "royal car services": { lat: 4.0073225, lon: 9.7995544 }, // location de voitures
-        "first drive services sarl": { lat: 4.0381864, lon: 9.6969149 }, // location de voitures
+        "first drive services sarl (Bali)": { lat: 4.0381864, lon: 9.6969149 }, // location de voitures
         "location de voiture": { lat: 4.0863087, lon: 9.7246053 }, // location de voitures
         "mab's auto location": { lat: 4.0991116, lon: 9.7506152 }, // location de voitures
         "lion automobile": { lat: 4.0733125, lon: 9.7764375 }, // location de voitures
         "hilltopcars": { lat: 4.055048, lon: 9.7621335 }, // location de voitures
         "ninerentals auto": { lat: 4.0863452, lon: 9.66431 }, // location de voitures
-        "rodrigo services locations de véhicules": { lat: 4.0891849, lon: 9.7428407 }, // location de voitures
         "r&j auto service rental": { lat: 4.0974445, lon: 9.7399185 }, // location de voitures
         "gracia's auto": { lat: 4.0241409, lon: 9.7052403 }, // location de voitures
-        "elite company": { lat: 4.0869205, lon: 9.7376888 }, // location de voitures
+        "elite company (Bonamoussadi)": { lat: 4.0869205, lon: 9.7376888 }, // location de voitures
         "location prestige auto": { lat: 4.0107171, lon: 9.7333606 }, // location de voitures
         "car-loc": { lat: 4.0558636, lon: 9.7342622 }, // location de voitures
         "delta power partner": { lat: 4.0777596, lon: 9.7880104 }, // location de voitures
-        "t. car rental company": { lat: 4.0259195, lon: 9.6971326 }, // location de voitures
+        "t. car rental company (Bonapriso)": { lat: 4.0259195, lon: 9.6971326 }, // location de voitures
         "bn auto (location & vente véhicules )": { lat: 4.0892195, lon: 9.7464707 }, // location de voitures
         "obas auto": { lat: 4.0743536, lon: 9.7454368 }, // location de voitures
         "innovation auto": { lat: 4.0552046, lon: 9.7017154 }, // location de voitures
         "ngs motors": { lat: 4.0835752, lon: 9.732719 }, // location de voitures
         "mp motors": { lat: 4.0921088, lon: 9.7375347 }, // location de voitures
         "auto house sarl": { lat: 4.0746075, lon: 9.7634214 }, // location de voitures
-        "jd one": { lat: 4.0434658, lon: 9.7424253 }, // location de voitures
         "le 10 auto service": { lat: 4.0569454, lon: 9.7686484 }, // location de voitures
-        "robert auto service": { lat: 4.083834, lon: 9.770657 }, // location de voitures
-        "vision auto sarl": { lat: 4.077894, lon: 9.749962 }, // location de voitures
-        "joys auto location": { lat: 4.0665869, lon: 9.729188 }, // location de voitures
+        "vision auto sarl (Makepe)": { lat: 4.077894, lon: 9.749962 }, // location de voitures
         "givers auto service": { lat: 4.0414964, lon: 9.6950951 }, // location de voitures
         "elyon's driving services": { lat: 4.05415, lon: 9.6983281 }, // location de voitures
         "best cars auto rentals": { lat: 4.0450527, lon: 9.7091634 }, // location de voitures
@@ -9205,28 +8408,24 @@ var configDouala = {
         "first project auto": { lat: 4.086614, lon: 9.7304814 }, // location de voitures
         "vente & location de voitures occasion & neuve 237": { lat: 4.0491956, lon: 9.7635348 }, // location de voitures
         "fadel solution transport": { lat: 4.0391536, lon: 9.6966692 }, // location de voitures
-        "mercedes-benz (rue joffre) - douala": { lat: 4.0510564, lon: 9.7678687 }, // location de voitures
         "trip master service de taxi et location de véhicules douala cameroun": { lat: 4.0512279, lon: 9.7015158 }, // location de voitures
-        "saro sarl": { lat: 4.0510564, lon: 9.7678687 }, // location de voitures
         "parking simon désiré": { lat: 4.0887765, lon: 9.7425736 }, // location de voitures
         "premier enterprise": { lat: 4.0791109, lon: 9.753602 }, // location de voitures
         "bpo location des véhicules 4x4 prado -douala/cameroun": { lat: 4.0869619, lon: 9.744673 }, // location de voitures
         "car vanzare lt": { lat: 4.0363084, lon: 9.6944825 }, // location de voitures
         "angel’s autolocation": { lat: 4.0681585, lon: 9.7169572 }, // location de voitures
-        "f&g car rental": { lat: 4.0510564, lon: 9.7678687 }, // location de voitures
         "skyride yango partner": { lat: 4.0934375, lon: 9.7433125 }, // location de voitures
         "maxdrive": { lat: 4.0883932, lon: 9.735879 }, // location de voitures
         "voiture express": { lat: 4.0818598, lon: 9.7198428 }, // location de voitures
         "location prestige auto 237": { lat: 4.0400432, lon: 9.7045781 }, // location de voitures
         "love drive cameroun": { lat: 4.0504646, lon: 9.763153 }, // location de voitures
-        "bonapriso": { lat: 4.0510564, lon: 9.7678687 }, // location de voitures
         "ste grace transit international sarl": { lat: 4.0571764, lon: 9.7349529 }, // location de voitures
         "polzeon drive": { lat: 4.0605066, lon: 9.7661495 }, // location de voitures
         "next wave cabs and rentals": { lat: 4.0902162, lon: 9.7362856 }, // location de voitures
         "mess's limousine": { lat: 4.0812758, lon: 9.719769 }, // location de voitures
         "amaz car rent": { lat: 4.0583708, lon: 9.7463331 }, // location de voitures
         "neg auto location services": { lat: 4.0562268, lon: 9.700458 }, // location de voitures
-        "i'salam auto sarl": { lat: 4.0791271, lon: 9.7487571 }, // location de voitures
+        "i'salam auto sarl (Makepe)": { lat: 4.0791271, lon: 9.7487571 }, // location de voitures
         "association hope & help": { lat: 4.0488005, lon: 9.695885 }, // ong
         "ong santé le bon secour\"": { lat: 4.0416874, lon: 9.6998599 }, // ong
         "urgence plus monde": { lat: 4.0553008, lon: 9.7475455 }, // ong
@@ -9239,21 +8438,16 @@ var configDouala = {
         "ong clean cameroon": { lat: 4.0886178, lon: 9.7436256 }, // ong
         "codas, caritas douala": { lat: 4.0374853, lon: 9.725281 }, // ong
         "ong ybc/gen cameroon": { lat: 4.0513347, lon: 9.7407531 }, // ong
-        "agce international (agce-action globale caritative et economique-numérique)": { lat: 4.0537024, lon: 9.7005183 }, // ong
         "yel": { lat: 4.0710537, lon: 9.7141915 }, // ong
         "oim douala organisation internationale pour les migrations": { lat: 4.0217845, lon: 9.7061256 }, // ong
-        "association action humanitaire pour la santé et le bien-être.": { lat: 4.0510564, lon: 9.7678687 }, // ong
-        "elizabeth glaser pediatric aids foundation egpaf douala, bonandjo": { lat: 4.0428106, lon: 9.6919994 }, // ong
         "dkt international cameroon": { lat: 4.0820683, lon: 9.7275222 }, // ong
         "swaa littoral": { lat: 4.0552432, lon: 9.7019396 }, // ong
         "horizons femmes antenne littoral": { lat: 4.0119231, lon: 9.732881 }, // ong
         "global health systems solutions": { lat: 4.0900736, lon: 9.7295938 }, // ong
-        "alpc (assistance aux laissés pour compte)": { lat: 4.0510564, lon: 9.7678687 }, // ong
         "centre multifonctionnel de bepanda (cmb)": { lat: 4.059441, lon: 9.7244229 }, // ong
         "apave cameroun": { lat: 4.0411171, lon: 9.688764 }, // ong
         "striving for all": { lat: 4.0414562, lon: 9.6900488 }, // ong
         "voyance et conseils spirituelles": { lat: 4.0103353, lon: 9.8236174 }, // ong
-        "orphelinat main dans la main": { lat: 4.0893123, lon: 9.739344 }, // ong
         "centre \"son-ninka\" de swaa littoral": { lat: 4.0052571, lon: 9.7977853 }, // ong
         "fond national de l'emploi - fne - bali": { lat: 4.0365579, lon: 9.6922783 }, // ong
         "doualatour": { lat: 4.0586103, lon: 9.7261342 }, // ong
@@ -9264,70 +8458,23 @@ var configDouala = {
         "association des musulmans pour la coopération et le développement": { lat: 4.0551399, lon: 9.7720076 }, // association
         "association du bien-être des orphelins et enfants de la rue": { lat: 4.0352647, lon: 9.7132106 }, // association
         "académie de l'excellence douala, pôle humanitaire et développement": { lat: 4.0248125, lon: 9.7358281 }, // association
-        "divine love association": { lat: 4.086283, lon: 9.7585218 }, // association
         "association ajev 237 douala": { lat: 4.0841866, lon: 9.7582368 }, // association
-        "agape association": { lat: 4.0465238, lon: 9.7315682 }, // association
-        "we care foundation": { lat: 4.0776879, lon: 9.6508401 }, // association
         "claap-community for legal assistance and advocacy programmes": { lat: 4.0578003, lon: 9.7185956 }, // association
-        "unis par l'art": { lat: 4.0523674, lon: 9.7636863 }, // association
         "association de soutien psychologique aux personnes vulnérables": { lat: 4.0744189, lon: 9.7571215 }, // association
-        "capsyc — association camerounaise de psycholinguistique et de linguistique clinique": { lat: 4.0359037, lon: 9.7418046 }, // association
-        "creatok groupe sarl": { lat: 4.0510564, lon: 9.7678687 }, // association
-        "association friends 4 life": { lat: 4.0510564, lon: 9.7678687 }, // association
         "association des jeunes démunies du monde": { lat: 4.0458995, lon: 9.7679229 }, // association
-        "ajs (association des jeunes solidaires)": { lat: 4.0510564, lon: 9.7678687 }, // association
         "ageing community care": { lat: 4.0744833, lon: 9.6653467 }, // association
-        "jesse association": { lat: 4.0510564, lon: 9.7678687 }, // association
-        "association la perche": { lat: 4.0510564, lon: 9.7678687 }, // association
-        "association des frigoristes du cameroun (afc)": { lat: 4.0510564, lon: 9.7678687 }, // association
-        "association des pairs pour le suivi des adolescents positifs": { lat: 4.0523674, lon: 9.7636863 }, // association
-        "coidaf international": { lat: 4.0510564, lon: 9.7678687 }, // association
-        "association unas": { lat: 4.0510564, lon: 9.7678687 }, // association
-        "les dauphines": { lat: 4.0510564, lon: 9.7678687 }, // association
-        "drda cde - douala 1": { lat: 4.0510564, lon: 9.7678687 }, // association
         "association des etudiants gabonais de douala (aegd)": { lat: 4.06352, lon: 9.7604175 }, // association
-        "spi": { lat: 4.0510564, lon: 9.7678687 }, // association
-        "association tbnk": { lat: 4.0510564, lon: 9.7678687 }, // association
-        "association sportive évolution": { lat: 4.0523674, lon: 9.7636863 }, // association
-        "hope for kids bonalea": { lat: 4.0510564, lon: 9.7678687 }, // association
         "cercle national des consommateurs": { lat: 4.0492495, lon: 9.7684 }, // association
-        "eneo": { lat: 4.0510564, lon: 9.7678687 }, // association
-        "arcmhcameroun": { lat: 4.0510564, lon: 9.7678687 }, // association
-        "maisson généralice des soeurs servantes de marie de douala": { lat: 4.0523674, lon: 9.7636863 }, // association
         "community for legal assistance and advocacy programes": { lat: 4.0548256, lon: 9.722549 }, // association
-        "bonamoussadi 1rond point maetur - bonawang,douala 5": { lat: 4.0510564, lon: 9.7678687 }, // association
-        "idéal park - bangue,douala 5": { lat: 4.0510564, lon: 9.7678687 }, // association
         "aapa-tnd": { lat: 4.088902, lon: 9.666266 }, // association
-        "ancien camship - douala 1": { lat: 4.0510564, lon: 9.7678687 }, // association
-        "groupe scolaire bilingue anderson - bonamoussadi 6,douala 5": { lat: 4.0510564, lon: 9.7678687 }, // association
-        "ndokoti": { lat: 4.0510564, lon: 9.7678687 }, // association
         "assip cameroun": { lat: 4.013535, lon: 9.7815133 }, // association
-        "ajvad association des jeunes pour la promotion des arts et la reeducation a la vie": { lat: 4.0510564, lon: 9.7678687 }, // association
-        "coup de crayon": { lat: 4.0510564, lon: 9.7678687 }, // association
-        "ajsac club": { lat: 4.0510564, lon: 9.7678687 }, // association
-        "better future for all association(befa)": { lat: 4.0510564, lon: 9.7678687 }, // association
-        "institut privée polyvalent bonamoussadi - bonamoussadi 6,douala 5": { lat: 4.0510564, lon: 9.7678687 }, // association
-        "jamel creation": { lat: 4.0510564, lon: 9.7678687 }, // association
-        "association help children(cameroun)": { lat: 4.0359037, lon: 9.7418046 }, // association
-        "mpe logbessou bethel dla": { lat: 4.0510564, lon: 9.7678687 }, // association
         "apan cameroun": { lat: 4.0574562, lon: 9.7303392 }, // association
-        "maison arthur s.a": { lat: 4.0510564, lon: 9.7678687 }, // association
-        "solidarite sans frontieres": { lat: 4.0510564, lon: 9.7678687 }, // association
-        "galactique football association": { lat: 4.0510564, lon: 9.7678687 }, // association
-        "la maison de l'évangile pk14": { lat: 4.0510564, lon: 9.7678687 }, // association
         "pan african associates (p2a)": { lat: 4.0923098, lon: 9.732907 }, // association
-        "https://geekfeminism.fandom.com/wiki/user_talk:ayissijoachim": { lat: 4.051056, lon: 9.767869 }, // association
-        "eglise la revelation de tous les nations": { lat: 4.0510564, lon: 9.7678687 }, // association
-        "murphy stravenue littoral wouri communauté de douala": { lat: 4.0510564, lon: 9.7678687 }, // association
-        "association kongni de lt douala bassa": { lat: 4.0359037, lon: 9.7418046 }, // association
         "la voix des autistes (lvda)": { lat: 4.0066875, lon: 9.7981875 }, // association
-        "groupe lumiere": { lat: 4.0510564, lon: 9.7678687 }, // association
         "tâte association": { lat: 4.0513561, lon: 9.7731902 }, // association
         "fondation médicale mhurai": { lat: 4.0893263, lon: 9.7422794 }, // fondation
-        "fondation privé samuel eto'o fils": { lat: 4.0510564, lon: 9.7678687 }, // fondation
         "fondation africavenir international": { lat: 4.0797414, lon: 9.6699409 }, // fondation
         "fondation relâche": { lat: 4.0982711, lon: 9.746297 }, // fondation
-        "fondation bandjoun": { lat: 4.0537127, lon: 9.7501821 }, // fondation
         "francis ngannou foundation": { lat: 4.0899774, lon: 9.7282061 }, // fondation
         "fondation bobuin de douala": { lat: 4.0985258, lon: 9.8014066 }, // fondation
         "fondation sainte rachel": { lat: 4.0245424, lon: 9.7927774 }, // fondation
@@ -9342,14 +8489,11 @@ var configDouala = {
         "fondation step for the future": { lat: 4.0779613, lon: 9.774088 }, // fondation
         "shine thee light foundation": { lat: 4.0826875, lon: 9.7603125 }, // fondation
         "ecole de musique (fondation karma) logpom": { lat: 4.0865625, lon: 9.7611875 }, // fondation
-        "centre de formation des personnels de santé fondation \"bobuin\"": { lat: 4.0510564, lon: 9.7678687 }, // fondation
-        "fondation titalom raphaël": { lat: 4.0294386, lon: 9.7012899 }, // fondation
         "fondation médicale \"help\", bonaberi": { lat: 4.0724809, lon: 9.6695399 }, // fondation
         "fondation espoir santé": { lat: 4.024036, lon: 9.7277465 }, // fondation
         "eglise fondation mondiale des vainqueurs-global ministry": { lat: 4.0605733, lon: 9.7733917 }, // fondation
         "moussa aid foundation": { lat: 4.0399937, lon: 9.6869088 }, // fondation
         "ecole de formation des personnels sanitaires (efpsa) de douala": { lat: 4.0031462, lon: 9.8045902 }, // fondation
-        "fondation infif onana": { lat: 4.0247797, lon: 9.7002788 }, // fondation
         "fondation sgmc": { lat: 4.0621059, lon: 9.7176763 }, // fondation
         "fondation médicale b-gisel": { lat: 4.022655, lon: 9.8065008 }, // fondation
         "fondation kangourou cameroun": { lat: 4.0589139, lon: 9.7028795 }, // fondation
@@ -9359,22 +8503,16 @@ var configDouala = {
         "sasco foundation cameroon/ breath for life foundation": { lat: 4.0861562, lon: 9.6312508 }, // fondation
         "grace motherless foundation": { lat: 4.0314182, lon: 9.7671879 }, // fondation
         "emma foundation (efoundation)": { lat: 4.0409228, lon: 9.7605775 }, // fondation
-        "benediction foundation": { lat: 4.0510564, lon: 9.7678687 }, // fondation
         "complexe scolaire bilingue fondation du futur": { lat: 4.0709907, lon: 9.7773516 }, // fondation
-        "fondation ng": { lat: 4.0510564, lon: 9.7678687 }, // fondation
         "meridians life support foundation bonantone": { lat: 4.0604761, lon: 9.7077882 }, // fondation
         "fondation j. kouatche: centre d'appareillages orthopédiques et de reéducation fonctionnelle pour malades et handicapés physiques": { lat: 4.0339083, lon: 9.7715346 }, // fondation
-        "camedges foundation": { lat: 4.0933397, lon: 9.7382479 }, // fondation
         "fondation asn": { lat: 4.0280805, lon: 9.6826645 }, // fondation
-        "fondation massango": { lat: 4.0510564, lon: 9.7678687 }, // fondation
         "humanitarian health foundation le diascorn": { lat: 4.0516355, lon: 9.7644663 }, // fondation
         "yuwun elizabeth foundation": { lat: 4.0777828, lon: 9.6509348 }, // fondation
         "helping hands medical foundation, cameroon": { lat: 4.0552638, lon: 9.7317574 }, // fondation
         "fondation les anges du ciel": { lat: 4.0497845, lon: 9.7793341 }, // fondation
         "fondation médicale la rochelle": { lat: 4.1003258, lon: 9.7514119 }, // fondation
         "fondation médicale mylord": { lat: 4.0401031, lon: 9.7360667 }, // fondation
-        "stag fondation": { lat: 4.0510564, lon: 9.7678687 }, // fondation
-        "zion a hapoy home foundation": { lat: 4.038085, lon: 9.6940104 }, // fondation
         "the patcha foundation": { lat: 4.043685, lon: 9.6987301 }, // fondation
         "international legal foundation (representation)": { lat: 4.0433119, lon: 9.6975486 }, // fondation
         "orphelinat les amis de jésus": { lat: 4.0878375, lon: 9.7416719 }, // fondation
@@ -9382,13 +8520,10 @@ var configDouala = {
         "fondation massango cefop-pad": { lat: 4.0500537, lon: 9.7705256 }, // fondation
         "fondation inter-progress, bureau régional douala": { lat: 4.0414529, lon: 9.6919044 }, // fondation
         "a thousand smile foundation": { lat: 4.0966141, lon: 9.6511221 }, // fondation
-        "jevad.foundation": { lat: 4.0394288, lon: 9.6870459 }, // fondation
         "peace and comfort medical foundation": { lat: 4.0993557, lon: 9.6445341 }, // fondation
         "hope for vulnerable foundation": { lat: 4.054416, lon: 9.7696392 }, // fondation
         "fondation karma école de musique douala yassa": { lat: 4.019779, lon: 9.798923 }, // fondation
-        "tchana's foundation": { lat: 4.0510564, lon: 9.7678687 }, // fondation
         "point d'eau fondation activa logpom": { lat: 4.0811255, lon: 9.7689358 }, // fondation
-        "nony's fondation": { lat: 4.0361413, lon: 9.6982916 }, // fondation
         "golden heart foundation (wondje gweth esther yogo)": { lat: 3.9710213, lon: 9.813198 }, // fondation
         "samuel eto'o": { lat: 4.0374735, lon: 9.6875834 }, // fondation
         "fondation médicale liapoe": { lat: 4.0087247, lon: 9.6995689 }, // fondation
@@ -9408,7 +8543,6 @@ var configDouala = {
         "acavdh international": { lat: 4.0145371, lon: 9.7288026 }, // organisation internationale
         "pass237 - pass international sarl": { lat: 4.0567279, lon: 9.7353813 }, // organisation internationale
         "ministere international de la delivrance integrale (midi)": { lat: 4.0446203, lon: 9.7356657 }, // organisation internationale
-        "internationale personalvermittlung": { lat: 4.0510564, lon: 9.7678687 }, // organisation internationale
         "liberty ministry international cameroon": { lat: 3.9937467, lon: 9.831932 }, // organisation internationale
         "ministère international de la compassion du christ (micc)": { lat: 4.031637, lon: 9.7861839 }, // organisation internationale
         "lsa.global language service academy limited": { lat: 4.0155931, lon: 9.7355954 }, // organisation internationale
@@ -9418,65 +8552,53 @@ var configDouala = {
         "ogti services qhse - safety training center": { lat: 4.0560755, lon: 9.7137197 }, // organisation internationale
         "église de pentecôte internationale du cameroun": { lat: 4.0689183, lon: 9.7966283 }, // organisation internationale
         "centre de vaccination international de douala(cvid)": { lat: 4.0389914, lon: 9.6837713 }, // organisation internationale
-        "christian unity ministry international": { lat: 4.0776927, lon: 9.6508559 }, // organisation internationale
         "living word and life mission international": { lat: 4.092408, lon: 9.6542825 }, // organisation internationale
         "iyf ( international youht fellowship)": { lat: 4.0597208, lon: 9.7534129 }, // organisation internationale
-        "city of light ministry international": { lat: 4.0540715, lon: 9.7260728 }, // organisation internationale
         "grace of god mission international (head quarters)": { lat: 4.0400669, lon: 9.7110594 }, // organisation internationale
         "glory of god ministry international douala": { lat: 4.0577996, lon: 9.7236247 }, // organisation internationale
         "education breach consulting group inc": { lat: 4.0505202, lon: 9.7313278 }, // organisation internationale
         "misse international": { lat: 4.0703233, lon: 9.6600219 }, // organisation internationale
         "ivission": { lat: 4.0589752, lon: 9.711147 }, // organisation internationale
-        "gospel of christ ministries cameroun": { lat: 4.0681364, lon: 9.7107273 }, // organisation internationale
         "green space international": { lat: 4.044838, lon: 9.6965244 }, // organisation internationale
         "reconciliation ministries international village": { lat: 4.0288232, lon: 9.7316182 }, // organisation internationale
         "fountain of hope ministries international": { lat: 4.1050222, lon: 9.6573881 }, // organisation internationale
-        "international school of deliverance-isdh": { lat: 4.0434658, lon: 9.7424252 }, // organisation internationale
         "city of prosperity international": { lat: 4.0868174, lon: 9.7481289 }, // organisation internationale
         "the ambassadors of glory ministries int'l ^tagmi^": { lat: 4.0488996, lon: 9.737288 }, // organisation internationale
         "tesol africa": { lat: 4.0480828, lon: 9.7245735 }, // organisation internationale
-        "eglise nouvelle jérusalem internationale": { lat: 4.0277742, lon: 9.7135013 }, // organisation internationale
-        "chartered managers - experts associés sarl": { lat: 4.0096124, lon: 9.7413932 }, // organisation internationale
+        "chartered managers - experts associés sarl (Ndogpassi)": { lat: 4.0096124, lon: 9.7413932 }, // organisation internationale
         "ipos (ingénierie projets outsourcing)": { lat: 4.0458941, lon: 9.7012994 }, // organisation internationale
-        "ministère international parole de vie bethesda": { lat: 4.0510564, lon: 9.7678687 }, // organisation internationale
-        "alpha vision international": { lat: 4.0776879, lon: 9.6508401 }, // organisation internationale
         "aiesec in cameroon": { lat: 4.06735, lon: 9.7098213 }, // organisation internationale
-        "ficgba pro finance et mobilité internationale": { lat: 3.970778, lon: 9.813235 }, // organisation internationale
         "syndustricam (syndicat des industriels du cameroun)": { lat: 4.0507611, lon: 9.6968996 }, // syndicat
         "synafoc": { lat: 4.0011904, lon: 9.8226182 }, // syndicat
         "syndicat national des marins marchands du cameroun": { lat: 4.0570048, lon: 9.6958138 }, // syndicat
         "bureau national groupe solidaire": { lat: 4.0192983, lon: 9.7242233 }, // syndicat
         "camp carrefour grand canyon": { lat: 4.0377033, lon: 9.7230298 }, // syndicat
-        "cgt liberte": { lat: 4.0510564, lon: 9.7678687 }, // syndicat
         "services camerounais d assainissement": { lat: 4.0193255, lon: 9.7240447 }, // syndicat
-        "societe des produits nouveaux": { lat: 4.0405231, lon: 9.7344531 }, // syndicat
+        "societe des produits nouveaux (Ndogsimbi)": { lat: 4.0405231, lon: 9.7344531 }, // syndicat
         "syndicat départemental des industries chimiques du wouri": { lat: 4.057394, lon: 9.7259796 }, // syndicat
         "air liquide cameroun douala": { lat: 4.0412336, lon: 9.7417299 }, // syndicat
         "leclub14": { lat: 4.053961, lon: 9.698177 }, // syndicat
         "socatuc": { lat: 4.0435184, lon: 9.7377883 }, // syndicat
-        "dcctransit sarl": { lat: 4.0510564, lon: 9.7678687 }, // syndicat
         "syndicat des fondateurs de l’éducation de base": { lat: 4.0706218, lon: 9.7557148 }, // syndicat
         "ordre national des médecins du cameroun": { lat: 4.0519602, lon: 9.6931631 }, // ordre professionnel
         "bureau régional de l'opms littoral(provisoire)": { lat: 4.0473969, lon: 9.7675488 }, // ordre professionnel
         "dac pro - centre de formation professionnelle de douala - yassa": { lat: 4.0045948, lon: 9.8031334 }, // ordre professionnel
         "ordre national des conseils fiscaux du cameroun (oncfc)": { lat: 4.0382222, lon: 9.6946101 }, // ordre professionnel
         "odeci": { lat: 4.0512571, lon: 9.6949061 }, // ordre professionnel
-        "neg auto services sarl": { lat: 4.021725, lon: 9.704006 }, // ordre professionnel
+        "neg auto services sarl (Bonapriso)": { lat: 4.021725, lon: 9.704006 }, // ordre professionnel
         "centre de formalité de la création d'entreprise": { lat: 4.0333381, lon: 9.7000614 }, // ordre professionnel
-        "electro-plomb sarl": { lat: 4.0482652, lon: 9.7044577 }, // ordre professionnel
+        "electro-plomb sarl (Akwa)": { lat: 4.0482652, lon: 9.7044577 }, // ordre professionnel
         "centre de production des titres identitaires de douala ouvre ses portes": { lat: 4.0402002, lon: 9.6839765 }, // ordre professionnel
         "pwc cameroon": { lat: 4.0395115, lon: 9.6856401 }, // ordre professionnel
         "tss (technology&strategic solutions)": { lat: 4.0850818, lon: 9.7411961 }, // ordre professionnel
         "centre divisionnaire des impôts de bonadjo)": { lat: 4.0256149, lon: 9.7010105 }, // ordre professionnel
         "activspaces": { lat: 4.0542329, lon: 9.6983944 }, // ordre professionnel
-        "mtn cameroun, direction générale": { lat: 4.055822, lon: 9.7001426 }, // ordre professionnel
         "cfce douala": { lat: 4.0334357, lon: 9.6997889 }, // ordre professionnel
         "audifec conseil": { lat: 4.0537646, lon: 9.7048988 }, // ordre professionnel
         "cameroon lifesaving": { lat: 4.0839375, lon: 9.7356875 }, // ordre professionnel
         "perception de douala 3 bassa": { lat: 4.0366674, lon: 9.7556154 }, // ordre professionnel
         "elite offices": { lat: 4.0566012, lon: 9.6984413 }, // ordre professionnel
         "gecam": { lat: 4.0329964, lon: 9.689171 }, // ordre professionnel
-        "ideal project management": { lat: 4.0510564, lon: 9.7678687 }, // ordre professionnel
         "ugo-com": { lat: 4.0403728, lon: 9.7112496 }, // ordre professionnel
         "delegation d'arrondissement": { lat: 4.0460991, lon: 9.7138746 }, // ordre professionnel
         "media plus*": { lat: 4.0402169, lon: 9.6935751 }, // ordre professionnel
@@ -9497,7 +8619,7 @@ var configDouala = {
         "les gais lutins crèche, maternelle, primaire bilingue": { lat: 4.0247865, lon: 9.7027181 }, // crèche
         "garderie & crèche esther-elsa": { lat: 4.0851204, lon: 9.7675428 }, // crèche
         "garderie les nounours de beedi": { lat: 4.0627697, lon: 9.7735268 }, // crèche
-        "akamai kids - ateliers montessori": { lat: 4.0227459, lon: 9.6978782 }, // crèche
+        "akamai kids - ateliers montessori (Bonapriso)": { lat: 4.0227459, lon: 9.6978782 }, // crèche
         "crèche et halte garderie eden center": { lat: 4.0599654, lon: 9.7374618 }, // crèche
         "crèche-garderie le jardin des tout petits": { lat: 4.1001511, lon: 9.750909 }, // crèche
         "divine favour daycare": { lat: 4.05157, lon: 9.7695205 }, // crèche
@@ -9514,7 +8636,6 @@ var configDouala = {
         "garderie canaan": { lat: 4.0541552, lon: 9.7646188 }, // crèche
         "cocoon l’univers des enfants": { lat: 4.0154793, lon: 9.7030659 }, // crèche
         "kids haven": { lat: 4.0941131, lon: 9.7514144 }, // crèche
-        "creche/pré-maternelles les lilas": { lat: 4.038085, lon: 9.6940104 }, // crèche
         "groupe scolaire bilingue au crayon d'or": { lat: 4.0868616, lon: 9.7463747 }, // crèche
         "crèche-garderie et maternelle coeur d'enfant": { lat: 4.078524, lon: 9.7675817 }, // crèche
         "bingo santé sa": { lat: 4.0460542, lon: 9.6990816 }, // crèche
@@ -9529,7 +8650,6 @@ var configDouala = {
         "queen esther garden": { lat: 4.0354895, lon: 9.7768593 }, // crèche
         "centre d'éveil de la petite enfance": { lat: 4.1016547, lon: 9.7507441 }, // crèche
         "bwang bakoko": { lat: 3.9865125, lon: 9.8232995 }, // crèche
-        "creche babylove bonamoussadi denver": { lat: 4.0891849, lon: 9.7428407 }, // crèche
         "cyroland nursery & primary school": { lat: 4.016492, lon: 9.8246178 }, // crèche
         "crèche garderie groupe scolaire emmanuel et joseph": { lat: 4.0882874, lon: 9.7794937 }, // crèche
         "petite academy international school": { lat: 4.0883383, lon: 9.7345916 }, // crèche
@@ -9544,10 +8664,8 @@ var configDouala = {
         "abc academy": { lat: 4.0244106, lon: 9.7015255 }, // crèche
         "khadjidj évent's": { lat: 4.021661, lon: 9.7027973 }, // crèche
         "amity garedie": { lat: 4.0432306, lon: 9.6973007 }, // crèche
-        "crèche kamdem et fils": { lat: 3.9706853, lon: 9.8132651 }, // crèche
         "fun center logpom": { lat: 4.0799798, lon: 9.7742276 }, // crèche
         "ecole maternelle de deïdo, douala": { lat: 4.0590092, lon: 9.7107153 }, // crèche
-        "les minidoux": { lat: 4.0891849, lon: 9.7428407 }, // crèche
         "ecole maternelle publique de kassalafam, douala": { lat: 4.0416398, lon: 9.7204191 }, // crèche
         "vishi prestigious nursery and primary school": { lat: 4.1044126, lon: 9.6085316 }, // crèche
         "complexe scolaire la perle": { lat: 3.9931687, lon: 9.7847895 }, // crèche
@@ -9555,9 +8673,6 @@ var configDouala = {
         "école primaire bilingue. \"les metangs\"": { lat: 4.0496306, lon: 9.7398168 }, // crèche
         "po-mifang": { lat: 4.066585, lon: 9.781322 }, // crèche
         "école bilingue le bourgeois": { lat: 4.03055, lon: 9.6900795 }, // crèche
-        "kids & mums": { lat: 4.0510564, lon: 9.7678687 }, // crèche
-        "logbaba": { lat: 4.0372652, lon: 9.7608333 }, // crèche
-        "servantes de jesus de la charite": { lat: 4.083834, lon: 9.770657 }, // crèche
         "happy babies hub": { lat: 4.0792664, lon: 9.7558259 }, // crèche
         "groupe scolaire bilingue high five": { lat: 4.0181081, lon: 9.7498886 }, // crèche
         "the bridge international school, douala": { lat: 4.0916207, lon: 9.7347702 }, // crèche
@@ -9577,39 +8692,31 @@ var configDouala = {
         "groupe scolaire bilingue monoma, douala": { lat: 4.0060265, lon: 9.7951891 }, // école maternelle
         "école française, section maternelle, douala": { lat: 4.0369827, lon: 9.6831515 }, // école maternelle
         "école primaire et maternelle privée laïque bilingue la providence": { lat: 4.0172714, lon: 9.752206 }, // école maternelle
-        "école américaine de douala": { lat: 4.0232453, lon: 9.70374 }, // école maternelle
         "groupe scolaire bilingue céline franc": { lat: 4.0647114, lon: 9.7300456 }, // école maternelle
         "école primaire et maternelle bilingue leata": { lat: 4.0640486, lon: 9.7385466 }, // école maternelle
         "groupe scolaire bilingue \"ambition\"": { lat: 4.0820958, lon: 9.7529732 }, // école maternelle
         "école primaire et maternelle de l'excellence": { lat: 4.0497795, lon: 9.773837 }, // école maternelle
-        "la difference groupe scolaire bilingue": { lat: 4.0817834, lon: 9.7355821 }, // école maternelle
         "école maternelle maria goretti, deido": { lat: 4.0670407, lon: 9.7133306 }, // école maternelle
         "ecole bilingue de reference": { lat: 4.0687797, lon: 9.7116678 }, // école maternelle
-        "ecole primaire dominique savio - section elémentaire, douala": { lat: 4.0261821, lon: 9.6952483 }, // école maternelle
         "groupe scolaire bilingue l'aurore": { lat: 4.0594848, lon: 9.7041259 }, // école maternelle
         "kiddy joy - bilingual daycare": { lat: 4.0513953, lon: 9.7406827 }, // école maternelle
         "groupe scolaire bilingue magujes": { lat: 4.0102375, lon: 9.8302727 }, // école maternelle
         "les petits sages": { lat: 4.0714222, lon: 9.8065946 }, // école maternelle
-        "ecole maternelle et primaire bilingue yiewou": { lat: 4.0277742, lon: 9.7135013 }, // école maternelle
         "all bright children lay private bilingual nursery and primary school": { lat: 3.9970354, lon: 9.7273147 }, // école maternelle
         "école la mémoire, douala": { lat: 4.0791524, lon: 9.6709369 }, // école maternelle
-        "groupe scolaire primaire bilingue bercy, douala": { lat: 4.0043168, lon: 9.8033204 }, // école maternelle
         "laura bilingual school ndogbong": { lat: 4.0524708, lon: 9.747038 }, // école maternelle
         "groupe scolaire bilingue les repères /institut polyvalent le normalien": { lat: 4.0165834, lon: 9.7833151 }, // école maternelle
         "college bilingue l'orchidee, douala": { lat: 4.0737848, lon: 9.7489346 }, // école maternelle
         "enko bonanjo international school, douala": { lat: 4.0305919, lon: 9.6901378 }, // école maternelle
-        "groupe scolaire bilingue \"la roche\", douala": { lat: 4.0813551, lon: 9.7385596 }, // école maternelle
         "école missipo monney bernard": { lat: 4.0344866, lon: 9.6949596 }, // école maternelle
         "groupe scolaire bilingue herpil": { lat: 4.008224, lon: 9.7772304 }, // école maternelle
         "ecole les rameaux": { lat: 3.9873004, lon: 9.7695047 }, // école maternelle
         "du vaal bilingual school complex": { lat: 4.063522, lon: 9.7604197 }, // école maternelle
-        "cornerstone": { lat: 4.0548603, lon: 9.7753322 }, // école maternelle
         "ecole maternelle et primaire billingue l’etoile d’aurore": { lat: 4.0278229, lon: 9.7295231 }, // école maternelle
         "groupe scolaire bilingue godwin": { lat: 3.9807063, lon: 9.7567193 }, // école maternelle
         "ecole ste anne du littoral, douala": { lat: 4.034684, lon: 9.7351911 }, // école maternelle
         "école primaire nissi": { lat: 4.0234757, lon: 9.7891688 }, // école maternelle
         "anderson bilingual school": { lat: 4.0911402, lon: 9.7423753 }, // école maternelle
-        "groupe scolaire bilingue universel, douala": { lat: 4.002513, lon: 9.7978587 }, // école maternelle
         "école maternelle publique de massoumbou pk 21": { lat: 4.1283685, lon: 9.8247898 }, // école maternelle
         "commonwealth bilingual nursery and primary school": { lat: 4.1165625, lon: 9.6666875 }, // école maternelle
         "groupe scolaire bilingue new chrismarka, douala": { lat: 4.0845166, lon: 9.7800278 }, // école maternelle
@@ -9627,31 +8734,26 @@ var configDouala = {
         "ecole primaire palme d'or": { lat: 4.0772659, lon: 9.7234038 }, // école primaire
         "école primaire pilote, douala": { lat: 4.0936306, lon: 9.6615693 }, // école primaire
         "école maternelle et primaire la bergère, douala": { lat: 4.022833, lon: 9.7430393 }, // école primaire
-        "école maternelle et primaire": { lat: 4.0501665, lon: 9.7649258 }, // école primaire
+        "École maternelle et primaire (Cité des Palmiers)": { lat: 4.0501665, lon: 9.7649258 }, // école primaire
         "groupe scolaire bilingue les aiglons": { lat: 4.084342, lon: 9.7654642 }, // école primaire
         "école publique de deïdo, douala": { lat: 4.0619267, lon: 9.7175583 }, // école primaire
         "innovative international bilingual nursery and primary school douala,bonaberi-bojongo": { lat: 4.097508, lon: 9.6286471 }, // école primaire
-        "ecole publique de bonamoussadi, douala": { lat: 4.0943266, lon: 9.7408122 }, // école primaire
         "ecole primaire nal": { lat: 4.1023059, lon: 9.7501833 }, // école primaire
         "école primaire privée laïque bambino": { lat: 4.0430054, lon: 9.7548749 }, // école primaire
         "école bilingue la fraternité": { lat: 4.0645697, lon: 9.729175 }, // école primaire
         "derrière école publique de nkolmbong, douala": { lat: 4.0213234, lon: 9.8015534 }, // école primaire
-        "école primaire anglophone la conscience": { lat: 4.0510564, lon: 9.7678687 }, // école primaire
         "école saint kisito": { lat: 4.0524222, lon: 9.7226523 }, // école primaire
         "groupe scolaire bilingue les mareuils": { lat: 4.0593354, lon: 9.7451906 }, // école primaire
         "école bilingue martin luther king, douala": { lat: 4.0737249, lon: 9.7275782 }, // école primaire
         "école primaire le plateau": { lat: 4.0240376, lon: 9.7746462 }, // école primaire
         "bilingual primary school camp bertaud": { lat: 4.041591, lon: 9.7075243 }, // école primaire
         "papyrus, douala": { lat: 4.0826132, lon: 9.7691661 }, // école primaire
-        "brighter minds bonapriso douala cameroon": { lat: 4.0247797, lon: 9.7002788 }, // école primaire
         "groupe scolaire bilingue po'oe you'g": { lat: 4.083834, lon: 9.7706561 }, // école primaire
         "ecole primaire privée la starlette": { lat: 4.0323585, lon: 9.764392 }, // école primaire
         "lycée dominique savio": { lat: 4.0333035, lon: 9.6910143 }, // lycée
         "lycée de cité des palmiers, douala": { lat: 4.052151, lon: 9.7650349 }, // lycée
         "lycée mongo joseph, douala": { lat: 4.0303084, lon: 9.7017803 }, // lycée
         "lycée bilingue de new bell, douala": { lat: 4.0376541, lon: 9.7067975 }, // lycée
-        "lycée d'akwa": { lat: 4.0517125, lon: 9.7041102 }, // lycée
-        "lycee technique de nylon": { lat: 4.0073364, lon: 9.7631583 }, // lycée
         "lycée bilingue de ngodi bakoko": { lat: 3.9825137, lon: 9.7831529 }, // lycée
         "lycée d'oyack, douala": { lat: 4.0274218, lon: 9.7428805 }, // lycée
         "lycée d'akwa nord, douala bonamoussadi": { lat: 4.0952887, lon: 9.7369318 }, // lycée
@@ -9659,7 +8761,6 @@ var configDouala = {
         "lycée de logpom, douala": { lat: 4.0809459, lon: 9.7668833 }, // lycée
         "lycée de douala bassa": { lat: 4.0563435, lon: 9.7463027 }, // lycée
         "lycée technique de koumassi": { lat: 4.0360336, lon: 9.691942 }, // lycée
-        "lycée de ndogpassi, douala": { lat: 4.0035253, lon: 9.7697428 }, // lycée
         "lycée bilingue de bepanda": { lat: 4.0719474, lon: 9.7223914 }, // lycée
         "lycée de la cité-sic": { lat: 4.0550215, lon: 9.7322204 }, // lycée
         "lycée joss": { lat: 4.0339595, lon: 9.6869202 }, // lycée
@@ -9670,34 +8771,23 @@ var configDouala = {
         "lycee et collège/tchiemeni yonga": { lat: 4.062572, lon: 9.7918053 }, // lycée
         "lycée bilingue de douala 2ème": { lat: 4.0314419, lon: 9.7011654 }, // lycée
         "government bilingual high school deido": { lat: 4.065277, lon: 9.7154798 }, // lycée
-        "lycée de la cité des palmiers": { lat: 4.0521867, lon: 9.7656032 }, // lycée
         "lycée technique de bonadoumbe": { lat: 4.0248761, lon: 9.699438 }, // lycée
         "lycée bilingue de new-bell": { lat: 4.0382454, lon: 9.7068961 }, // lycée
-        "entree lycée de village": { lat: 4.0510564, lon: 9.7678687 }, // lycée
-        "collège kamtchoum-ndami, douala": { lat: 4.0375317, lon: 9.7595912 }, // lycée
-        "lycee bilingue de deido": { lat: 4.065085, lon: 9.7154296 }, // lycée
         "nyalla lycée": { lat: 4.0306427, lon: 9.7700746 }, // lycée
         "lycee joss": { lat: 4.0334471, lon: 9.6866977 }, // lycée
         "dg": { lat: 4.0821251, lon: 9.7576658 }, // lycée
-        "lycée de ndoghem.": { lat: 4.0510564, lon: 9.7678687 }, // lycée
         "camerhome lycee cité des palmiers": { lat: 4.0555516, lon: 9.7628986 }, // lycée
         "lycée technique de bassa": { lat: 4.0599944, lon: 9.7453908 }, // lycée
         "lycée bilingue de bonaberi": { lat: 4.082192, lon: 9.6689585 }, // lycée
         "collège libermann": { lat: 4.0454127, lon: 9.6923452 }, // lycée
-        "carrefour lycée douala": { lat: 4.0891849, lon: 9.7428407 }, // lycée
         "collège laval, douala": { lat: 4.081676, lon: 9.7525971 }, // lycée
-        "lycée mambanda (daril)": { lat: 4.0510564, lon: 9.7678687 }, // lycée
         "entrée lycée - ndogpassi village": { lat: 4.0019653, lon: 9.7609743 }, // lycée
         "carrefour du lycée bonamoussadi": { lat: 4.0969042, lon: 9.7367698 }, // lycée
         "entrée lycée pk12": { lat: 4.0662497, lon: 9.7886744 }, // lycée
         "collège cplan": { lat: 4.020052, lon: 9.7693677 }, // lycée
         "collège iesb, douala": { lat: 4.0632957, lon: 9.7174953 }, // lycée
-        "école publique de ndogbong, douala": { lat: 4.051659, lon: 9.7478573 }, // lycée
-        "cosami, collège saint michel douala": { lat: 4.0383596, lon: 9.7268504 }, // lycée
-        "institut saint louis, douala": { lat: 4.0563024, lon: 9.7834973 }, // lycée
         "lycée de nouvelle": { lat: 4.0502077, lon: 9.7078657 }, // lycée
         "king david comprehensive college": { lat: 4.0171894, lon: 9.7382664 }, // lycée
-        "lycée de makepe": { lat: 4.0605014, lon: 9.7381058 }, // lycée
         "lycée classique de messondo": { lat: 4.033376, lon: 9.8166492 }, // lycée
         "lycee d 'akwa-nord": { lat: 4.0825069, lon: 9.7356349 }, // lycée
         "lycée bilingue de bobongo petit paris": { lat: 4.0084471, lon: 9.7402948 }, // lycée
@@ -9711,15 +8801,11 @@ var configDouala = {
         "collège delasalle, douala": { lat: 4.05791, lon: 9.7036853 }, // collège
         "collège bilingue saint laurent, douala": { lat: 4.0124756, lon: 9.7547001 }, // collège
         "british isles international school": { lat: 4.0825986, lon: 9.7457009 }, // collège
-        "collège bilingue de l'agape, douala": { lat: 4.0486063, lon: 9.7361954 }, // collège
-        "collège polyvalent les prodiges": { lat: 4.0510564, lon: 9.7678687 }, // collège
         "collège la conquête": { lat: 4.0684348, lon: 9.7556867 }, // collège
         "college polyvalent bilingue de douala": { lat: 4.0023657, lon: 9.8048724 }, // collège
         "college chevreul, douala": { lat: 4.0354777, lon: 9.7331183 }, // collège
         "collège canadien international - douala, akwa": { lat: 4.0504386, lon: 9.6973167 }, // collège
         "college la cadenelle, douala": { lat: 4.0523918, lon: 9.7713729 }, // collège
-        "college prive ste marthe, douala": { lat: 4.027086, lon: 9.7291451 }, // collège
-        "collège les conquérants, douala": { lat: 4.0222112, lon: 9.7457145 }, // collège
         "college la roche, douala": { lat: 4.0376771, lon: 9.7516969 }, // collège
         "college emile saker, douala": { lat: 4.0541636, lon: 9.7020824 }, // collège
         "collège mère theresa, douala": { lat: 4.0814268, lon: 9.6437853 }, // collège
@@ -9732,7 +8818,6 @@ var configDouala = {
         "essec, douala": { lat: 4.0550104, lon: 9.7346709 }, // collège
         "le phénix bilingual college douala": { lat: 4.0946132, lon: 9.7653373 }, // collège
         "atlanta comprehensive high school douala": { lat: 4.0838727, lon: 9.6641871 }, // collège
-        "institut privé polyvalent de bonamoussadi": { lat: 4.0930735, lon: 9.7439396 }, // collège
         "college bilingue le quebecois": { lat: 4.0079942, lon: 9.8089693 }, // collège
         "collège bilingue la bergère, douala": { lat: 4.0229152, lon: 9.7427717 }, // collège
         "357 rue lévis gatineau": { lat: 4.0655119, lon: 9.7475714 }, // collège
@@ -9741,29 +8826,21 @@ var configDouala = {
         "collège polyvalent des filières opérationnelles de douala": { lat: 4.0796851, lon: 9.7203349 }, // collège
         "collège bilingue la grâce": { lat: 4.0648256, lon: 9.7443635 }, // collège
         "ecole royale bilingue de ndogbong, douala": { lat: 4.0529473, lon: 9.7475636 }, // collège
-        "collège andré malraux, douala": { lat: 4.0524272, lon: 9.7344712 }, // collège
         "est la salle": { lat: 4.0586712, lon: 9.7025324 }, // collège
         "collège nal": { lat: 4.048142, lon: 9.7695279 }, // collège
         "oxbridge international school douala": { lat: 4.0279009, lon: 9.7092144 }, // collège
-        "collège intac, douala": { lat: 4.0739417, lon: 9.7248906 }, // collège
         "collège adventiste de douala logpom": { lat: 4.0725578, lon: 9.7691484 }, // collège
-        "collège privé laïque la roche, douala": { lat: 4.0435311, lon: 9.7509412 }, // collège
         "collège catholique st charles borromée, douala": { lat: 4.0437442, lon: 9.7307162 }, // collège
         "école catholique st thomas, douala": { lat: 4.0437705, lon: 9.7615561 }, // collège
         "devine international school, douala": { lat: 4.060973, lon: 9.722901 }, // collège
         "digital college (ecole supérieure française)": { lat: 4.0473748, lon: 9.6937153 }, // collège
-        "collège bilingue le nil": { lat: 4.0510564, lon: 9.7678687 }, // collège
         "centre de recherche et de développement technologique": { lat: 4.0682578, lon: 9.6662099 }, // centre de recherche
         "crri-lt (centre régional de la recherche scientifique et de l'innovation du littoral)": { lat: 4.0297904, lon: 9.6896775 }, // centre de recherche
         "centre de recherche appliquée en sciences sociales et humaines (crassh)": { lat: 4.0627393, lon: 9.7636799 }, // centre de recherche
-        "ceros mkp – centre de recherche en optimisation stratégique": { lat: 4.0528952, lon: 9.6997851 }, // centre de recherche
         "the brains university institute campus a": { lat: 4.048222, lon: 9.7260882 }, // centre de recherche
-        "faculté des sciences de l'université de douala": { lat: 4.0510564, lon: 9.7678687 }, // centre de recherche
-        "creas": { lat: 4.0510564, lon: 9.7678687 }, // centre de recherche
         "icn: impact des chrétiens dans les nations": { lat: 4.0349669, lon: 9.8044854 }, // centre de recherche
         "faculté des sciences- campus pk17": { lat: 4.0978032, lon: 9.8026317 }, // centre de recherche
         "mendcorporation": { lat: 4.0617321, lon: 9.7633509 }, // centre de recherche
-        "saphirs salle by digicam-plus": { lat: 4.0518573, lon: 9.6959021 }, // salle de conférence
         "thelims coworking space": { lat: 4.0877832, lon: 9.7403463 }, // salle de conférence
         "cercle municipal de new bell": { lat: 4.0333763, lon: 9.7082503 }, // salle de conférence
         "vichy's hall": { lat: 4.1071976, lon: 9.7493464 }, // salle de conférence
@@ -9773,16 +8850,13 @@ var configDouala = {
         "pategou business center": { lat: 4.0340643, lon: 9.6956173 }, // salle de conférence
         "cowork.africa": { lat: 4.0427023, lon: 9.6953165 }, // salle de conférence
         "bma coworking center": { lat: 4.0414149, lon: 9.6921921 }, // salle de conférence
-        "hôtel royal palace": { lat: 4.0795851, lon: 9.6707854 }, // salle de conférence
         "smartwork - espace de coworking": { lat: 4.0453943, lon: 9.7370317 }, // salle de conférence
         "el mimosa complex": { lat: 4.0870201, lon: 9.7366267 }, // salle de conférence
         "top rank plaza complex - swim, drink, eat, dance & sleep": { lat: 4.0860793, lon: 9.666728 }, // salle de conférence
         "global bush co working space douala": { lat: 4.0868735, lon: 9.7417717 }, // salle de conférence
         "saphir group": { lat: 4.0809497, lon: 9.7521549 }, // salle de conférence
         "le dreams": { lat: 4.0537754, lon: 9.736876 }, // salle de conférence
-        "eva hôtel": { lat: 4.0465939, lon: 9.7547731 }, // salle de conférence
-        "relais hotel": { lat: 4.041526, lon: 9.7008591 }, // salle de conférence
-        "planet hotel": { lat: 4.0530833, lon: 9.6950842 }, // salle de conférence
+        "relais hotel (Akwa)": { lat: 4.041526, lon: 9.7008591 }, // salle de conférence
         "la conviviale": { lat: 4.0575932, lon: 9.7332177 }, // salle de conférence
         "shara coworking": { lat: 4.0915237, lon: 9.6607965 }, // salle de conférence
         "switch night-club": { lat: 4.0444055, lon: 9.6872378 }, // boîte de nuit
@@ -9798,32 +8872,31 @@ var configDouala = {
         "sun city": { lat: 4.0645191, lon: 9.7090431 }, // boîte de nuit
         "reign cmr": { lat: 4.0849534, lon: 9.7342601 }, // boîte de nuit
         "h-club reloaded": { lat: 4.0829961, lon: 9.726787 }, // boîte de nuit
-        "bodega snack - bar - billard - fast food douala": { lat: 4.089976, lon: 9.7388945 }, // boîte de nuit
+        "bodega snack - bar - billard - fast food douala (Bonamoussadi)": { lat: 4.089976, lon: 9.7388945 }, // boîte de nuit
         "le bourget, douala": { lat: 4.0508463, lon: 9.7383053 }, // boîte de nuit
         "le cocotier 🌴🥥vip lounge": { lat: 4.0655803, lon: 9.6607895 }, // boîte de nuit
         "myster lounge club": { lat: 4.0644101, lon: 9.7089596 }, // boîte de nuit
         "venus club bali": { lat: 4.0396125, lon: 9.6948529 }, // boîte de nuit
         "las vegas": { lat: 4.0884721, lon: 9.7398238 }, // boîte de nuit
-        "maxim's hotel and night club": { lat: 4.0634741, lon: 9.7057414 }, // boîte de nuit
+        "maxim's hotel and night club (Deido)": { lat: 4.0634741, lon: 9.7057414 }, // boîte de nuit
         "panamera lounge": { lat: 4.0897032, lon: 9.7447943 }, // boîte de nuit
         "les saints-pères night-club": { lat: 4.0489827, lon: 9.6955694 }, // boîte de nuit
         "sweet life": { lat: 4.0727243, lon: 9.7923606 }, // boîte de nuit
         "chez michel lounge & club": { lat: 4.0417078, lon: 9.7006799 }, // boîte de nuit
-        "snack-bar le hémlè": { lat: 4.0462334, lon: 9.7549883 }, // boîte de nuit
+        "snack-bar le hémlè (PK8)": { lat: 4.0462334, lon: 9.7549883 }, // boîte de nuit
         "marco polo, douala": { lat: 4.0510606, lon: 9.6984795 }, // boîte de nuit
         "first-t, douala": { lat: 4.0647532, lon: 9.7094337 }, // boîte de nuit
         "voodoo by mermo": { lat: 4.0922381, lon: 9.7473994 }, // boîte de nuit
         "titan night club": { lat: 4.0460087, lon: 9.6936641 }, // boîte de nuit
         "rouky la klass": { lat: 4.0872427, lon: 9.7414908 }, // boîte de nuit
-        "la folie douce": { lat: 4.0919966, lon: 9.7467275 }, // boîte de nuit
         "poconos lounge ltd": { lat: 4.0718835, lon: 9.6771603 }, // boîte de nuit
         "beverly’s lounge by states": { lat: 4.0922933, lon: 9.7483591 }, // boîte de nuit
         "pacha club, douala": { lat: 4.0523195, lon: 9.6976967 }, // boîte de nuit
-        "le blue lounge snack bar": { lat: 4.0475909, lon: 9.6994143 }, // boîte de nuit
+        "le blue lounge snack bar (Akwa)": { lat: 4.0475909, lon: 9.6994143 }, // boîte de nuit
         "la canne a sucre dla": { lat: 4.0670939, lon: 9.7120002 }, // boîte de nuit
         "club privé, douala": { lat: 4.0619967, lon: 9.7080773 }, // boîte de nuit
         "royal city night club": { lat: 4.0965425, lon: 9.6444305 }, // boîte de nuit
-        "le derby lounge-bar, douala": { lat: 4.0544619, lon: 9.7494456 }, // boîte de nuit
+        "le derby lounge-bar, douala (Ndogbong)": { lat: 4.0544619, lon: 9.7494456 }, // boîte de nuit
         "100 papiers ndogpassi": { lat: 4.0159251, lon: 9.7599366 }, // boîte de nuit
         "air force 1 disco, douala": { lat: 4.0473251, lon: 9.699437 }, // boîte de nuit
         "bubble bar, douala": { lat: 4.0859293, lon: 9.7538481 }, // boîte de nuit
@@ -9846,23 +8919,21 @@ var configDouala = {
         "boom lounge vip": { lat: 4.0875418, lon: 9.7461206 }, // boîte de nuit
         "wanted lounge": { lat: 4.0274346, lon: 9.697398 }, // boîte de nuit
         "opiom lounge bali": { lat: 4.0408796, lon: 9.6939657 }, // snack bar
-        "snack bar la finale, douala": { lat: 4.0641316, lon: 9.7085886 }, // snack bar
+        "snack bar la finale, douala (Deido)": { lat: 4.0641316, lon: 9.7085886 }, // snack bar
         "snack bar le fona, douala": { lat: 4.0580036, lon: 9.7691705 }, // snack bar
-        "le bakuss snack bar restaurant, douala": { lat: 4.0464542, lon: 9.694249 }, // snack bar
-        "supremo vip snack bar": { lat: 4.0933442, lon: 9.7369661 }, // snack bar
-        "oasis snack bar restaurant, douala": { lat: 4.0628108, lon: 9.7052793 }, // snack bar
-        "black legend snack bar": { lat: 4.0704486, lon: 9.6824459 }, // snack bar
-        "snack bar 420 lounge": { lat: 4.0979764, lon: 9.7390319 }, // snack bar
-        "snack-bar la difference": { lat: 4.0535507, lon: 9.7648263 }, // snack bar
-        "snack bar 2ème avenue, douala": { lat: 4.0622699, lon: 9.7227438 }, // snack bar
+        "le bakuss snack bar restaurant, douala (Akwa)": { lat: 4.0464542, lon: 9.694249 }, // snack bar
+        "supremo vip snack bar (Bonamoussadi)": { lat: 4.0933442, lon: 9.7369661 }, // snack bar
+        "oasis snack bar restaurant, douala (Deido)": { lat: 4.0628108, lon: 9.7052793 }, // snack bar
+        "black legend snack bar (Bonaberi)": { lat: 4.0704486, lon: 9.6824459 }, // snack bar
+        "snack bar 420 lounge (Bonamoussadi)": { lat: 4.0979764, lon: 9.7390319 }, // snack bar
+        "snack bar 2ème avenue, douala (Bepanda)": { lat: 4.0622699, lon: 9.7227438 }, // snack bar
         "snack bar kyria pk8": { lat: 4.0461889, lon: 9.7533515 }, // snack bar
         "100 papiers bonamoussadi": { lat: 4.089974, lon: 9.7389514 }, // snack bar
         "jeugoum palace snack bar, douala": { lat: 4.0471371, lon: 9.728526 }, // snack bar
-        "snack bar le miel": { lat: 4.0621133, lon: 9.709152 }, // snack bar
+        "snack bar le miel (Deido)": { lat: 4.0621133, lon: 9.709152 }, // snack bar
         "pulse": { lat: 4.0234938, lon: 9.700804 }, // snack bar
         "crystal vip douala": { lat: 4.0898454, lon: 9.7434239 }, // snack bar
-        "𝗬𝗲𝗲𝗹𝗲𝗻 company ltd": { lat: 4.0934622, lon: 9.7409231 }, // snack bar
-        "snack bar gucci club": { lat: 4.0510564, lon: 9.7678687 }, // snack bar
+        "𝗬𝗲𝗲𝗹𝗲𝗻 company ltd (Bonamoussadi)": { lat: 4.0934622, lon: 9.7409231 }, // snack bar
         "snack prolongation 5*vip": { lat: 4.0253524, lon: 9.7099957 }, // snack bar
         "snack bar le flamboyant, douala": { lat: 4.0291407, lon: 9.7084498 }, // snack bar
         "restaurant net & jet snack bar": { lat: 4.0062484, lon: 9.8203925 }, // snack bar
@@ -9873,24 +8944,21 @@ var configDouala = {
         "baron city snack bar": { lat: 4.1026176, lon: 9.6282674 }, // snack bar
         "le bambou snack bar pk9": { lat: 4.0476131, lon: 9.7640708 }, // snack bar
         "l'entrée lounge": { lat: 4.050986, lon: 9.738547 }, // snack bar
-        "snack bar le volcan": { lat: 4.0668063, lon: 9.7291658 }, // snack bar
-        "white lounge": { lat: 4.0496027, lon: 9.6971198 }, // snack bar
+        "snack bar le volcan (Bepanda)": { lat: 4.0668063, lon: 9.7291658 }, // snack bar
         "snack-bar 8eme merveille lounge, douala, cité des palmiers": { lat: 4.0559473, lon: 9.7652709 }, // snack bar
         "lively’s party snack bar": { lat: 4.083018, lon: 9.7454024 }, // snack bar
         "la croisière , snack, bar, herbegement": { lat: 4.0083434, lon: 9.7472188 }, // snack bar
         "mr. joy": { lat: 4.0063131, lon: 9.752856 }, // snack bar
-        "texas hookah lounge bar": { lat: 4.0960716, lon: 9.7388613 }, // snack bar
+        "texas hookah lounge bar (Bonamoussadi)": { lat: 4.0960716, lon: 9.7388613 }, // snack bar
         "strollaz snack bali": { lat: 4.0380292, lon: 9.6955297 }, // snack bar
-        "complexe snack bar filigramme douala nyalla": { lat: 4.031555, lon: 9.781791 }, // snack bar
-        "snack bar la mosaïque": { lat: 4.0590573, lon: 9.724194 }, // snack bar
+        "snack bar la mosaïque (Bepanda)": { lat: 4.0590573, lon: 9.724194 }, // snack bar
         "snack bar la défense": { lat: 4.0246617, lon: 9.7091915 }, // snack bar
         "plan b": { lat: 4.0499832, lon: 9.7314731 }, // snack bar
         "snack bar le régal": { lat: 4.0732556, lon: 9.7548643 }, // snack bar
-        "snack bar le rococo, douala": { lat: 4.0588411, lon: 9.7493501 }, // snack bar
-        "snack bar restaurant chez papa": { lat: 4.0785018, lon: 9.7456459 }, // snack bar
+        "snack bar le rococo, douala (Ndogbong)": { lat: 4.0588411, lon: 9.7493501 }, // snack bar
+        "snack bar restaurant chez papa (Makepe)": { lat: 4.0785018, lon: 9.7456459 }, // snack bar
         "paris food lounge": { lat: 4.0852236, lon: 9.7427974 }, // snack bar
-        "mama mia lounge": { lat: 4.0243414, lon: 9.6978923 }, // snack bar
-        "snack bar face cimetiere ndog bong": { lat: 4.049937, lon: 9.7476439 }, // snack bar
+        "snack bar face cimetiere ndog bong (Ndogbong)": { lat: 4.049937, lon: 9.7476439 }, // snack bar
         "complexe le qg snack bar": { lat: 4.1009818, lon: 9.791403 }, // snack bar
         "call box clovis_pro": { lat: 4.0902916, lon: 9.7330595 }, // call box
         "koralink call center": { lat: 4.0803462, lon: 9.7384679 }, // call box
@@ -9905,87 +8973,73 @@ var configDouala = {
         "mtn mobile money pos (noubiep_mich)": { lat: 4.022418, lon: 9.7387991 }, // kiosque mobile money
         "mtn mobile money pos (takou_rp)": { lat: 4.0324093, lon: 9.7117353 }, // kiosque mobile money
         "mtn touch bepanda americain": { lat: 4.0676146, lon: 9.7249838 }, // kiosque mobile money
-        "mtn mobile money pos (sesame sarl)": { lat: 4.0824966, lon: 9.7832088 }, // kiosque mobile money
+        "mtn mobile money pos (sesame sarl) (Logbessou)": { lat: 4.0824966, lon: 9.7832088 }, // kiosque mobile money
         "mtn mobile money pos (credit cooperatif et participatif du cameroun)": { lat: 4.0582234, lon: 9.7017498 }, // kiosque mobile money
         "ellytelecom in cameroon": { lat: 4.0958884, lon: 9.6540843 }, // téléboutique
         "telecom plus": { lat: 4.0896249, lon: 9.7958402 }, // téléboutique
-        "douglas store": { lat: 4.0531334, lon: 9.6995773 }, // téléboutique
-        "boutique orange soudanaise": { lat: 4.0477033, lon: 9.694564 }, // téléboutique
-        "global call center": { lat: 4.0510564, lon: 9.7678687 }, // téléboutique
+        "boutique orange soudanaise (Akwa)": { lat: 4.0477033, lon: 9.694564 }, // téléboutique
         "franck telecom": { lat: 4.100403, lon: 9.7508131 }, // téléboutique
         "boutique orange bonabéri": { lat: 4.08461, lon: 9.667219 }, // téléboutique
         "akwa mtn dubaï": { lat: 4.0533427, lon: 9.699508 }, // téléboutique
         "eko store": { lat: 4.050922, lon: 9.6947725 }, // téléboutique
-        "guest markets": { lat: 4.0559347, lon: 9.7016565 }, // téléboutique
+        "guest markets (Akwa)": { lat: 4.0559347, lon: 9.7016565 }, // téléboutique
         "boutique orange terminus km5": { lat: 4.0377269, lon: 9.7207653 }, // téléboutique
         "boutique orange newtown aéroport": { lat: 4.0172694, lon: 9.718913 }, // téléboutique
-        "canal +, la boutique": { lat: 4.0603922, lon: 9.6642549 }, // téléboutique
+        "canal +, la boutique (Mambanda)": { lat: 4.0603922, lon: 9.6642549 }, // téléboutique
         "boutique orange bali": { lat: 4.0372, lon: 9.6935 }, // téléboutique
-        "alto mobile sarl": { lat: 4.0721421, lon: 9.7267392 }, // téléboutique
+        "alto mobile sarl (Bepanda)": { lat: 4.0721421, lon: 9.7267392 }, // téléboutique
         "justo téléphonique mobile": { lat: 4.0429507, lon: 9.7041196 }, // téléboutique
         "online africa": { lat: 4.0184666, lon: 9.7056472 }, // téléboutique
         "delta electronique ndokoti": { lat: 4.0442696, lon: 9.7435333 }, // téléboutique
-        "wegocall": { lat: 4.0510564, lon: 9.7678687 }, // téléboutique
         "ris'bo sapologie's foresight": { lat: 4.0264555, lon: 9.7274977 }, // téléboutique
-        "cediane cameroun": { lat: 4.0891849, lon: 9.7428407 }, // téléboutique
         "boutique orange bonabéri 2": { lat: 4.0957304, lon: 9.6510024 }, // téléboutique
-        "boutique": { lat: 4.0155033, lon: 9.7669758 }, // téléboutique
+        "Boutique (Ndogpassi – secteur Stade Manioc)": { lat: 4.0155033, lon: 9.7669758 }, // téléboutique
         "djoolah": { lat: 4.0625693, lon: 9.7200452 }, // téléboutique
-        "brain360": { lat: 4.0510564, lon: 9.7678687 }, // téléboutique
         "douala akwa": { lat: 4.0534889, lon: 9.7009437 }, // téléboutique
         "mira cement": { lat: 4.0113722, lon: 9.6735637 }, // dépôt de ciment
-        "mira cimenterie": { lat: 4.0510564, lon: 9.7678687 }, // dépôt de ciment
-        "depot dangoté cement- essengue": { lat: 4.0394288, lon: 9.6869905 }, // dépôt de ciment
         "dangote cement depot": { lat: 4.0976964, lon: 9.6389466 }, // dépôt de ciment
         "adhele ciment": { lat: 4.0016401, lon: 9.8097478 }, // dépôt de ciment
         "cimaf cameroun": { lat: 4.0643857, lon: 9.676894 }, // dépôt de ciment
         "scdp dépôt de bessengue": { lat: 4.0500642, lon: 9.7164677 }, // dépôt de ciment
         "cité cicam, ancien dépôt de planches": { lat: 4.0504319, lon: 9.738909 }, // dépôt de ciment
-        "depot scdp": { lat: 4.0655246, lon: 9.7044063 }, // dépôt de ciment
+        "depot scdp (Deido)": { lat: 4.0655246, lon: 9.7044063 }, // dépôt de ciment
         "dépôt partenaire cimencam. regulier de bas prix.": { lat: 3.9945387, lon: 9.7859749 }, // dépôt de ciment
         "sci peres & isotrans sarl": { lat: 4.0269109, lon: 9.6684277 }, // dépôt de ciment
         "ks foods industries douala": { lat: 4.0571354, lon: 9.7616724 }, // dépôt de ciment
         "complexe chimique camerounais ccc": { lat: 4.0359323, lon: 9.7411357 }, // dépôt de ciment
         "direction perenco cameroun": { lat: 4.0666262, lon: 9.6983336 }, // dépôt de ciment
         "la maison des 0eufs": { lat: 4.0796539, lon: 9.7944675 }, // dépôt de ciment
-        "youm's distribution sarl- distributeur agréé sabc": { lat: 4.0504141, lon: 9.7616267 }, // dépôt de ciment
+        "youm's distribution sarl- distributeur agréé sabc (Cité des Palmiers)": { lat: 4.0504141, lon: 9.7616267 }, // dépôt de ciment
         "depot de bois elf douala": { lat: 4.0126875, lon: 9.7312969 }, // dépôt de ciment
         "lins ferraille": { lat: 4.0949106, lon: 9.6552323 }, // dépôt de ciment
-        "dépot guinness - douala 4": { lat: 4.0510564, lon: 9.7678687 }, // dépôt de ciment
         "bowen douala j": { lat: 4.0569754, lon: 9.700213 }, // dépôt de ciment
         "j2ds dépôt guinness - douala 3": { lat: 4.0483993, lon: 9.7412878 }, // dépôt de ciment
         "depot guiness , logbaba": { lat: 4.0379636, lon: 9.7592515 }, // dépôt de ciment
-        "kengni distribution": { lat: 4.0776926, lon: 9.6508559 }, // dépôt de ciment
         "glocal gaz depot de douala": { lat: 4.0983168, lon: 9.6367498 }, // dépôt de ciment
         "depot de macabo": { lat: 4.0132606, lon: 9.7304144 }, // dépôt de ciment
         "power sey": { lat: 4.0659485, lon: 9.7114946 }, // dépôt de ciment
         "éts pomema": { lat: 4.001261, lon: 9.7198923 }, // dépôt de ciment
         "business facilities corporation s.a (bfc)": { lat: 4.020336, lon: 9.7044842 }, // dépôt de ciment
-        "dépôt de planche": { lat: 4.087121, lon: 9.7659797 }, // dépôt de ciment
+        "dépôt de planche (Logpom)": { lat: 4.087121, lon: 9.7659797 }, // dépôt de ciment
         "ébène biz": { lat: 4.0891422, lon: 9.7410614 }, // dépôt de ciment
         "bania services": { lat: 4.0642622, lon: 9.7382373 }, // dépôt de ciment
-        "dépôt de planches logbaba": { lat: 4.0510564, lon: 9.7678687 }, // dépôt de ciment
         "alkavia cameroun": { lat: 4.0522784, lon: 9.7046936 }, // dépôt de ciment
-        "sorepco agence de beach": { lat: 4.0537649, lon: 9.6932205 }, // dépôt de ciment
+        "sorepco agence de beach (Akwa)": { lat: 4.0537649, lon: 9.6932205 }, // dépôt de ciment
         "mw trade sarl": { lat: 4.0309529, lon: 9.7119853 }, // dépôt de ciment
-        "adhimi": { lat: 4.0510564, lon: 9.7678687 }, // dépôt de ciment
-        "complexe hôtelière stelina": { lat: 4.0606453, lon: 9.7520148 }, // dépôt de ciment
+        "complexe hôtelière stelina (Ndogbong)": { lat: 4.0606453, lon: 9.7520148 }, // dépôt de ciment
         "diaspora shopping $ fly": { lat: 4.0480927, lon: 9.7410349 }, // dépôt de ciment
         "ets teki ice & service": { lat: 4.0666066, lon: 9.7148648 }, // dépôt de ciment
-        "riyonega sarl": { lat: 4.0510564, lon: 9.7678687 }, // dépôt de ciment
         "entrée dépôt guiness ari": { lat: 3.9957213, lon: 9.7818885 }, // dépôt de ciment
         "son hai exim sarl": { lat: 4.0950959, lon: 9.7324421 }, // scierie
         "ets daddy koko wood & sawmill mizer bonaberi": { lat: 4.0803182, lon: 9.6644995 }, // scierie
         "cameroon united forests c.u.f": { lat: 4.0227119, lon: 9.6857639 }, // scierie
-        "atlas group sarl": { lat: 4.038085, lon: 9.6940104 }, // scierie
         "beicc": { lat: 3.9862986, lon: 9.8312304 }, // scierie
         "scnb woodlink": { lat: 4.0519444, lon: 9.7002257 }, // scierie
         "kgi sarl": { lat: 4.005134, lon: 9.860524 }, // scierie
-        "societe forestiere wandji et transport sarl": { lat: 4.0510564, lon: 9.7678687 }, // scierie
         "scierie ndogbon": { lat: 4.0481819, lon: 9.7547875 }, // scierie
         "alpicam": { lat: 4.0667312, lon: 9.6534605 }, // scierie
         "entrée scierie yatchika": { lat: 3.9817952, lon: 9.8037123 }, // scierie
-        "scierie": { lat: 4.0946412, lon: 9.6437699 }, // scierie
+        "Scierie (Ndobo)": { lat: 4.0946412, lon: 9.6437699 }, // scierie
         "super trans": { lat: 3.9992367, lon: 9.8287395 }, // scierie
         "batibois": { lat: 4.0335521, lon: 9.7502469 }, // scierie
         "studio meublé aux couleurs boisées, scierie ndogbat, douala, cameroun.": { lat: 4.0500631, lon: 9.7337647 }, // scierie
@@ -10000,33 +9054,23 @@ var configDouala = {
         "dk rénovation": { lat: 4.0428051, lon: 9.7135593 }, // cordonnerie
         "maurice cordonnerie moderne clé fabrication et réparation des chaussures, reproduction et programmation des clés avec puce.": { lat: 4.0891982, lon: 9.7412147 }, // cordonnerie
         "9ine 9inety footwear clinic": { lat: 4.0607922, lon: 9.7150098 }, // cordonnerie
-        "cordonnerie binam": { lat: 4.0681364, lon: 9.7107273 }, // cordonnerie
-        "cleanup atelier": { lat: 4.0365553, lon: 9.6970777 }, // cordonnerie
-        "cordonnier raoul": { lat: 4.0954554, lon: 9.7497473 }, // cordonnerie
+        "cleanup atelier (Bali)": { lat: 4.0365553, lon: 9.6970777 }, // cordonnerie
         "cle minute": { lat: 4.0436228, lon: 9.7109943 }, // cordonnerie
-        "maroquinerie de cameroon-sainclair": { lat: 4.0359037, lon: 9.7418046 }, // cordonnerie
-        "maison idrissou -creation et cordonnerie": { lat: 4.0359037, lon: 9.7418046 }, // cordonnerie
         "chapentier et poseur de staff": { lat: 3.9709492, lon: 9.8152091 }, // cordonnerie
         "ndogbong": { lat: 4.0668778, lon: 9.7495911 }, // cordonnerie
-        "afrilineo group sarl": { lat: 4.0862061, lon: 9.7538745 }, // cordonnerie
+        "afrilineo group sarl (Makepe)": { lat: 4.0862061, lon: 9.7538745 }, // cordonnerie
         "petit terrain poisson braisé": { lat: 4.0855192, lon: 9.7383338 }, // cordonnerie
-        "garage prestige auto": { lat: 4.0510564, lon: 9.7678687 }, // cordonnerie
-        "d500 residence": { lat: 4.0848556, lon: 9.734192 }, // cordonnerie
+        "d500 residence (Bonamoussadi)": { lat: 4.0848556, lon: 9.734192 }, // cordonnerie
         "cordonnerie moderne et cles minute": { lat: 4.0816025, lon: 9.7561178 }, // cordonnerie
         "nehiyr shopping": { lat: 4.089185, lon: 9.742778 }, // horlogerie
         "horlogerie d’akwa": { lat: 4.0483156, lon: 9.6966418 }, // horlogerie
         "fashion montre shop": { lat: 4.0618966, lon: 9.7638848 }, // horlogerie
         "trésor caché": { lat: 4.0831511, lon: 9.7567496 }, // horlogerie
-        "db luxury market": { lat: 4.0891849, lon: 9.7428407 }, // horlogerie
         "ericktronik's": { lat: 4.0625761, lon: 9.7149824 }, // horlogerie
-        "watchmaster": { lat: 4.0510564, lon: 9.7678687 }, // horlogerie
         "horlogerie dia": { lat: 4.041404, lon: 9.7008705 }, // horlogerie
-        "flash fashion": { lat: 4.0335214, lon: 9.715676 }, // horlogerie
         "brandon provision store": { lat: 4.0452096, lon: 9.7124995 }, // horlogerie
-        "vente habit en ligne": { lat: 4.0510564, lon: 9.7678687 }, // horlogerie
         "studioxldouala": { lat: 4.0371157, lon: 9.6986665 }, // photographe
         "chrisalide photography": { lat: 4.0845747, lon: 9.725231 }, // photographe
-        "tycconcept": { lat: 4.0510564, lon: 9.7678687 }, // photographe
         "spart vision": { lat: 4.0833852, lon: 9.7555742 }, // photographe
         "kwakookoo studios 🧡📸 👼🏼🤰🏾🖐🏼": { lat: 4.0827176, lon: 9.7785953 }, // photographe
         "effex studios ltd": { lat: 4.0907663, lon: 9.7355669 }, // photographe
@@ -10044,7 +9088,6 @@ var configDouala = {
         "gradian pictures studios": { lat: 4.0445001, lon: 9.7529307 }, // photographe
         "kampii black": { lat: 4.0409593, lon: 9.6932231 }, // photographe
         "original studio photo douala": { lat: 4.040082, lon: 9.701153 }, // photographe
-        "kmer weddings (douala)": { lat: 4.0510564, lon: 9.7678687 }, // photographe
         "xmmedia": { lat: 4.0832632, lon: 9.7265103 }, // photographe
         "stainless m.e.n pictures": { lat: 4.0944742, lon: 9.7535607 }, // photographe
         "smarty's lens": { lat: 4.0915287, lon: 9.7615282 }, // photographe
@@ -10065,12 +9108,10 @@ var configDouala = {
         "dany beboua | photographe": { lat: 4.0648889, lon: 9.7412101 }, // photographe
         "photo geovani": { lat: 4.019273, lon: 9.7033141 }, // photographe
         "lamido adama": { lat: 4.0612206, lon: 9.722136 }, // photographe
-        "studio photo mka": { lat: 4.083834, lon: 9.7706569 }, // photographe
         "lolipop studio (studio photo et vidéo)": { lat: 4.0481511, lon: 9.7326716 }, // photographe
         "zeus imaging": { lat: 4.0885781, lon: 9.6659816 }, // photographe
         "studio delor photo": { lat: 4.05337, lon: 9.7363067 }, // photographe
         "ultime photography": { lat: 4.0648568, lon: 9.7101415 }, // photographe
-        "creat light": { lat: 4.0510564, lon: 9.7678687 }, // photographe
         "fabiano ultimate": { lat: 4.0983229, lon: 9.7491838 }, // photographe
         "akiba studio": { lat: 4.0928141, lon: 9.746663 }, // photographe
         "kpixel factory": { lat: 4.0701994, lon: 9.7253714 }, // photographe
@@ -10079,41 +9120,33 @@ var configDouala = {
         "vvip pic's": { lat: 4.0484243, lon: 9.7016582 }, // photographe
         "motion19": { lat: 4.052444, lon: 9.6967039 }, // photographe
         "studio photo reflex": { lat: 4.0437168, lon: 9.7455195 }, // photographe
-        "the smile studio": { lat: 4.0681364, lon: 9.7107273 }, // photographe
         "tubuntu": { lat: 4.0678251, lon: 9.7268111 }, // photographe
-        "dimodi creative hub": { lat: 4.0394288, lon: 9.6869906 }, // photographe
         "apolo-photo-expresse": { lat: 4.0638397, lon: 9.7179123 }, // photographe
         "e-studios": { lat: 4.0226591, lon: 9.7052568 }, // photographe
         "first studio africa wedding": { lat: 4.0685604, lon: 9.7296326 }, // photographe
-        "w pictures studio": { lat: 4.0891849, lon: 9.7428407 }, // photographe
         "etan studio": { lat: 4.0884962, lon: 9.7414028 }, // photographe
         "douala pk15": { lat: 4.0835962, lon: 9.7945999 }, // photographe
         "pizaro studios": { lat: 4.0751318, lon: 9.6740784 }, // photographe
-        "crea photographie": { lat: 4.0510564, lon: 9.7678687 }, // photographe
-        "dynasty studios": { lat: 4.090287, lon: 9.6610134 }, // photographe
         "mr flash kg studio photographie": { lat: 4.080168, lon: 9.7837943 }, // photographe
         "photo grand d": { lat: 4.0390037, lon: 9.7482361 }, // photographe
-        "skin flash boutique": { lat: 4.0422444, lon: 9.6951071 }, // photographe
+        "skin flash boutique (Bali)": { lat: 4.0422444, lon: 9.6951071 }, // photographe
         "lite studio": { lat: 4.0164659, lon: 9.7057612 }, // studio photo
         "otis studio": { lat: 4.0240072, lon: 9.7270604 }, // studio photo
         "studiocreative": { lat: 4.0650526, lon: 9.7696193 }, // studio photo
-        "digicam plus": { lat: 4.051919, lon: 9.6958495 }, // studio photo
+        "Digicam Plus – Studio photo & Salle Saphirs (Akwa)": { lat: 4.051919, lon: 9.6958495 }, // studio photo et salle d’événements
         "wakam-da studio": { lat: 4.0806738, lon: 9.771764 }, // studio photo
         "image kings studios": { lat: 4.075161, lon: 9.6743206 }, // studio photo
         "holy dreams studio": { lat: 4.0525272, lon: 9.7481387 }, // studio photo
         "bengs studio photo": { lat: 4.0437771, lon: 9.7541069 }, // studio photo
         "beta studio photography": { lat: 4.0080762, lon: 9.7556271 }, // studio photo
-        "hamedstudios-photographe & vidéaste à douala": { lat: 4.090287, lon: 9.6610134 }, // studio photo
-        "studio vt rentals": { lat: 4.0605537, lon: 9.7382479 }, // studio photo
         "delmag pictures": { lat: 4.090038, lon: 9.781741 }, // studio photo
         "max art graphics": { lat: 4.0662973, lon: 9.7280079 }, // studio photo
         "liberty shooting studio": { lat: 4.0837198, lon: 9.7699823 }, // studio photo
-        "five studio (agence de communication)": { lat: 4.0746215, lon: 9.6751117 }, // studio photo
+        "five studio (agence de communication) (Bonaberi)": { lat: 4.0746215, lon: 9.6751117 }, // studio photo
         "studio pro mystère de l'image": { lat: 4.0498312, lon: 9.7693639 }, // studio photo
         "golden studio plus": { lat: 4.0489653, lon: 9.7618404 }, // studio photo
         "créa studio pro": { lat: 4.0944331, lon: 9.770025 }, // studio photo
         "studio photo le bantu": { lat: 4.060151, lon: 9.7663567 }, // studio photo
-        "lenoir records": { lat: 4.0500999, lon: 9.6939603 }, // studio photo
         "lys pictures studio": { lat: 4.0336833, lon: 9.6961206 }, // studio photo
         "illusion house": { lat: 4.0515806, lon: 9.7647675 }, // studio photo
         "studio virtus": { lat: 4.0474263, lon: 9.6974843 }, // studio photo
@@ -10129,29 +9162,24 @@ var configDouala = {
         "dhl service point (cyber designer)": { lat: 4.0472501, lon: 9.6928376 }, // cyber
         "e-neoteck cyber jeux videos": { lat: 4.0822361, lon: 9.7802084 }, // cyber
         "maxwell technologies": { lat: 4.0414629, lon: 9.6887663 }, // cyber
-        "cyber de la monte de bangue": { lat: 4.0447534, lon: 9.7496629 }, // cyber
         "maxwell training and consultancy": { lat: 4.0399379, lon: 9.6887548 }, // cyber
-        "secrétariat bureautique et consommables": { lat: 4.0510564, lon: 9.7678687 }, // secrétariat bureautique
         "secretariat laetitia, sécretariat bureautique, fournitures bureautiques, enrolement.cni et.passport": { lat: 4.0666795, lon: 9.7592467 }, // secrétariat bureautique
         "secrétariat bureautique spc": { lat: 4.062103, lon: 9.815132 }, // secrétariat bureautique
         "gms consulting group": { lat: 4.0481929, lon: 9.7007655 }, // secrétariat bureautique
         "intel afrique": { lat: 4.0519745, lon: 9.7366186 }, // secrétariat bureautique
         "excel academy": { lat: 4.0872592, lon: 9.7367656 }, // secrétariat bureautique
-        "ticket kamer": { lat: 4.0510564, lon: 9.7678687 }, // billetterie
         "grena tickets : billetterie événementielle": { lat: 4.0454051, lon: 9.7369981 }, // billetterie
         "turkish airlines": { lat: 4.0473795, lon: 9.6937166 }, // billetterie
         "billets de mariage et accessoires 237": { lat: 4.0777106, lon: 9.6508441 }, // billetterie
         "cameroon airlines corporation (camair-co)": { lat: 4.0416325, lon: 9.6874594 }, // billetterie
         "royal air maroc": { lat: 4.0414581, lon: 9.6864247 }, // billetterie
-        "ticketroof": { lat: 4.0776926, lon: 9.6508559 }, // billetterie
         "wary voyages": { lat: 4.0361549, lon: 9.6956022 }, // billetterie
-        "rwandair ltd": { lat: 4.043145, lon: 9.6887677 }, // billetterie
         "syleric travels": { lat: 4.0842026, lon: 9.7325079 }, // billetterie
         "das automobile": { lat: 4.0637185, lon: 9.7394288 }, // billetterie
-        "o saveur restaurant 4 fourchettes": { lat: 4.0871641, lon: 9.7415669 }, // tourne dos
+        "o saveur restaurant 4 fourchettes (Bonamoussadi)": { lat: 4.0871641, lon: 9.7415669 }, // tourne dos
         "the wuri": { lat: 4.1084703, lon: 9.7477139 }, // tourne dos
         "les mangroves, douala": { lat: 4.0226742, lon: 9.6696845 }, // tourne dos
-        "restaurant coréen, douala": { lat: 4.0274716, lon: 9.6969294 }, // tourne dos
+        "restaurant coréen, douala (Bonapriso)": { lat: 4.0274716, lon: 9.6969294 }, // tourne dos
         "le porc braisé": { lat: 4.0649633, lon: 9.7514529 }, // tourne dos
         "tourbillon de saveurs": { lat: 4.0467936, lon: 9.6954017 }, // tourne dos
         "les palétuviers matanda": { lat: 4.0765939, lon: 9.685281 }, // tourne dos
@@ -10162,15 +9190,15 @@ var configDouala = {
         "resto chez réné": { lat: 4.0524702, lon: 9.7439639 }, // tourne dos
         "street chicken": { lat: 4.049234, lon: 9.7403117 }, // tourne dos
         "alex braise logpom": { lat: 4.086964, lon: 9.7370714 }, // tourne dos
-        "restaurant wandafood": { lat: 4.0485908, lon: 9.6997588 }, // tourne dos
+        "restaurant wandafood (Akwa)": { lat: 4.0485908, lon: 9.6997588 }, // tourne dos
         "k-rol-k": { lat: 4.0862212, lon: 9.738154 }, // tourne dos
         "escape douala": { lat: 4.0936179, lon: 9.7515133 }, // tourne dos
         "london grill": { lat: 4.0544564, lon: 9.749453 }, // grilladerie
         "grilladin ( cuisine camerounaise)": { lat: 4.0414249, lon: 9.6864239 }, // grilladerie
         "o grillades chez albertine": { lat: 4.0978593, lon: 9.7491921 }, // grilladerie
-        "b&b restaurant-grillades": { lat: 4.0512888, lon: 9.7016735 }, // grilladerie
+        "b&b restaurant-grillades (Akwa)": { lat: 4.0512888, lon: 9.7016735 }, // grilladerie
         "chill and grill": { lat: 4.0872108, lon: 9.7426534 }, // grilladerie
-        "restaurant deliciousgrill": { lat: 4.0863323, lon: 9.7412029 }, // grilladerie
+        "restaurant deliciousgrill (Bonamoussadi)": { lat: 4.0863323, lon: 9.7412029 }, // grilladerie
         "le patio 237": { lat: 4.0283835, lon: 9.6988738 }, // grilladerie
         "your place": { lat: 4.0762909, lon: 9.7475531 }, // grilladerie
         "let me grill": { lat: 4.0810704, lon: 9.7554961 }, // grilladerie
@@ -10191,32 +9219,30 @@ var configDouala = {
         "la référence restaurant grillades": { lat: 4.0681726, lon: 9.7166067 }, // grilladerie
         "mapamba grill": { lat: 4.0226703, lon: 9.7200386 }, // grilladerie
         "rôtisserie de bonapriso": { lat: 4.0248473, lon: 9.6981433 }, // grilladerie
-        "car wash grillades bar": { lat: 4.0167639, lon: 9.697894 }, // grilladerie
+        "car wash grillades bar (Youpwe)": { lat: 4.0167639, lon: 9.697894 }, // grilladerie
         "white smoke bar 237": { lat: 4.0817594, lon: 9.7466154 }, // grilladerie
         "the grill": { lat: 4.0462996, lon: 9.6945803 }, // grilladerie
         "table 31": { lat: 4.0994365, lon: 9.7439331 }, // grilladerie
-        "phoenix bar cabaret grillades": { lat: 4.064171, lon: 9.7429998 }, // grilladerie
+        "phoenix bar cabaret grillades (Makepe)": { lat: 4.064171, lon: 9.7429998 }, // grilladerie
         "restaurant le gibier": { lat: 4.0965038, lon: 9.7514881 }, // grilladerie
         "ô dia la ngonde": { lat: 4.0989224, lon: 9.7410105 }, // grilladerie
         "j.e's.m.food": { lat: 4.0863616, lon: 9.7383595 }, // grilladerie
         "la maison ninou (resto & grill)": { lat: 4.0238508, lon: 9.7045659 }, // grilladerie
         "gaya": { lat: 4.0294375, lon: 9.6947665 }, // grilladerie
         "restaurant bakari le dakere": { lat: 4.0511747, lon: 9.7383779 }, // grilladerie
-        "l'atelier bonapriso": { lat: 4.0174767, lon: 9.7061855 }, // grilladerie
         "délices du coin makepe": { lat: 4.0760431, lon: 9.7466843 }, // grilladerie
         "chez dorice": { lat: 4.0521694, lon: 9.7054351 }, // grilladerie
         "badan lounge": { lat: 4.0553728, lon: 9.7484602 }, // grilladerie
         "makepe ministère de soya": { lat: 4.0812765, lon: 9.7511374 }, // grilladerie
         "complexe la saladière, douala": { lat: 4.0508317, lon: 9.7325915 }, // grilladerie
         "chez kiki": { lat: 4.0382746, lon: 9.6957312 }, // grilladerie
-        "chez caly": { lat: 4.0194264, lon: 9.7050597 }, // grilladerie
         "série buvettes bars grillades": { lat: 4.0522423, lon: 9.7301336 }, // grilladerie
         "…beri restau-grill": { lat: 4.0851734, lon: 9.6680688 }, // grilladerie
         "chez deutch": { lat: 4.0942125, lon: 9.7464844 }, // grilladerie
         "le café de paris": { lat: 4.0248421, lon: 9.7008931 }, // braiserie
         "le shaq": { lat: 4.0561875, lon: 9.7499375 }, // braiserie
         "la bonjournaise": { lat: 4.0671552, lon: 9.7164543 }, // braiserie
-        "restaurant le lili marleen, douala": { lat: 4.0265114, lon: 9.7034569 }, // braiserie
+        "restaurant le lili marleen, douala (Bonapriso)": { lat: 4.0265114, lon: 9.7034569 }, // braiserie
         "be bop": { lat: 4.0250199, lon: 9.6984816 }, // braiserie
         "face rue brasserie koumassi": { lat: 4.0337941, lon: 9.6953655 }, // braiserie
         "checkpoint by global diversity": { lat: 4.0575536, lon: 9.7092268 }, // braiserie
@@ -10224,41 +9250,36 @@ var configDouala = {
         "okuko": { lat: 4.0879944, lon: 9.7438456 }, // braiserie
         "logoût du braisé": { lat: 3.9952077, lon: 9.7832498 }, // braiserie
         "la plazza": { lat: 4.0630587, lon: 9.7527878 }, // braiserie
-        "restaurant cave le système plus": { lat: 4.095531, lon: 9.7520962 }, // braiserie
+        "restaurant cave le système plus (Kotto)": { lat: 4.095531, lon: 9.7520962 }, // braiserie
         "brouss'meat": { lat: 4.0464902, lon: 9.694514 }, // braiserie
-        "restaurant laspatule": { lat: 4.0885563, lon: 9.7420378 }, // braiserie
+        "restaurant laspatule (Bonamoussadi)": { lat: 4.0885563, lon: 9.7420378 }, // braiserie
         "poisson braisé": { lat: 4.0904102, lon: 9.743671 }, // braiserie
         "havana room": { lat: 4.0245271, lon: 9.6990029 }, // braiserie
         "le ndomba": { lat: 4.0971573, lon: 9.738851 }, // braiserie
         "les délices de divine dora": { lat: 4.0698632, lon: 9.6853186 }, // braiserie
         "ks braise": { lat: 4.1011173, lon: 9.751619 }, // braiserie
         "ali braise": { lat: 4.0519147, lon: 9.6990321 }, // braiserie
-        "restaurant le général": { lat: 4.050645, lon: 9.6979062 }, // braiserie
-        "porc braisé dt": { lat: 4.0510564, lon: 9.7678687 }, // braiserie
+        "restaurant le général (Akwa)": { lat: 4.050645, lon: 9.6979062 }, // braiserie
         "reataurant de la laverie": { lat: 3.9918114, lon: 9.7832808 }, // braiserie
-        "restaurant le cercle": { lat: 4.0226118, lon: 9.7035737 }, // braiserie
+        "restaurant le cercle (Bonapriso)": { lat: 4.0226118, lon: 9.7035737 }, // braiserie
         "la camerounaise a la saladiere": { lat: 4.0509569, lon: 9.7325274 }, // braiserie
-        "677935900 restaurant senegalais chez khadidja, douala": { lat: 4.0487584, lon: 9.6956113 }, // braiserie
-        "resto le cristal": { lat: 4.0510564, lon: 9.7678687 }, // braiserie
-        "restaurant mazaj, douala": { lat: 4.0228179, lon: 9.6978824 }, // shawarma
-        "anatolia turkish restaurant": { lat: 4.023664, lon: 9.7010107 }, // shawarma
+        "677935900 restaurant senegalais chez khadidja, douala (Akwa)": { lat: 4.0487584, lon: 9.6956113 }, // braiserie
+        "restaurant mazaj, douala (Bonapriso)": { lat: 4.0228179, lon: 9.6978824 }, // shawarma
+        "anatolia turkish restaurant (Bonapriso)": { lat: 4.023664, lon: 9.7010107 }, // shawarma
         "mm's shawarma": { lat: 4.0316918, lon: 9.7866639 }, // shawarma
         "jorel shawarma": { lat: 4.078369, lon: 9.6747596 }, // shawarma
         "chez doris": { lat: 4.0757757, lon: 9.7689452 }, // shawarma
-        "phenicia restaurant": { lat: 4.0296683, lon: 9.6999205 }, // shawarma
-        "mbag shawarma": { lat: 4.0510564, lon: 9.7678687 }, // shawarma
+        "phenicia restaurant (Bonapriso)": { lat: 4.0296683, lon: 9.6999205 }, // shawarma
         "manisa al-yemen restaurant": { lat: 4.0430656, lon: 9.6965227 }, // shawarma
         "shawarma conteneur rouge": { lat: 4.092734, lon: 9.802237 }, // shawarma
         "maestro , shawarma": { lat: 4.068136, lon: 9.710727 }, // shawarma
-        "b12 restaurant": { lat: 4.0368461, lon: 9.6956858 }, // shawarma
+        "b12 restaurant (Bali)": { lat: 4.0368461, lon: 9.6956858 }, // shawarma
         "niaf": { lat: 4.0491458, lon: 9.7309332 }, // shawarma
-        "jarida chawarma": { lat: 4.0479762, lon: 9.7428453 }, // shawarma
         "kmc deïdo": { lat: 4.0985342, lon: 9.7619939 }, // shawarma
         "la crêperie": { lat: 4.0927344, lon: 9.7469616 }, // shawarma
         "maroquiya": { lat: 4.0251681, lon: 9.7011292 }, // shawarma
         "restaurant les cèdres,bonapriso": { lat: 4.0263889, lon: 9.6988889 }, // shawarma
         "abou de bangui": { lat: 4.0847887, lon: 9.7512519 }, // shawarma
-        "nelson's golden supreme shawarma": { lat: 4.090287, lon: 9.6610134 }, // shawarma
         "les cèdres (bonamoussadi) :": { lat: 4.0899737, lon: 9.7447801 }, // shawarma
         "super dakere moderne": { lat: 4.0487761, lon: 9.6955796 }, // shawarma
         "le persil": { lat: 4.0896813, lon: 9.7462365 }, // shawarma
@@ -10266,32 +9287,27 @@ var configDouala = {
         "chicken king": { lat: 4.0458589, lon: 9.6933454 }, // shawarma
         "foodies bonamoussadi": { lat: 4.0937932, lon: 9.7411705 }, // shawarma
         "terrific coffee": { lat: 4.0845657, lon: 9.7249245 }, // cafétéria
-        "the seven restaurant & lounge": { lat: 4.0872406, lon: 9.7413906 }, // cafétéria
-        "root café": { lat: 4.0542352, lon: 9.6983906 }, // cafétéria
+        "the seven restaurant & lounge (Bonamoussadi)": { lat: 4.0872406, lon: 9.7413906 }, // cafétéria
         "xania's laundry-café": { lat: 4.0838359, lon: 9.7485653 }, // cafétéria
         "sora resto lounge": { lat: 4.0362603, lon: 9.6907457 }, // cafétéria
         "cascades st david": { lat: 4.018228, lon: 9.6994897 }, // cafétéria
         "cafetaria": { lat: 4.0170002, lon: 9.7398481 }, // cafétéria
-        "cafétéria": { lat: 4.0510564, lon: 9.7678687 }, // cafétéria
         "terracotta": { lat: 4.0857806, lon: 9.7411759 }, // cafétéria
         "k-price": { lat: 4.0857316, lon: 9.7496802 }, // cafétéria
         "makepe fast food restaurant": { lat: 4.0789787, lon: 9.7528222 }, // cafétéria
         "kooker": { lat: 4.0861874, lon: 9.7505607 }, // cafétéria
         "couleur café": { lat: 4.0276737, lon: 9.6971289 }, // cafétéria
         "le quatro": { lat: 4.0859018, lon: 9.7334096 }, // cafétéria
-        "restaurant diet santé, douala": { lat: 4.0403592, lon: 9.6942346 }, // cafétéria
         "tisane ou thé artemisia 237": { lat: 4.0573063, lon: 9.7696712 }, // salon de thé
-        "coffee house oncc": { lat: 4.0551225, lon: 9.6984034 }, // salon de thé
         "illy coffe shop": { lat: 4.0253316, lon: 9.6972706 }, // salon de thé
-        "salon de the lounge": { lat: 4.0239049, lon: 9.7931562 }, // salon de thé
+        "salon de the lounge (Yassa)": { lat: 4.0239049, lon: 9.7931562 }, // salon de thé
         "cosycoffee": { lat: 4.0329004, lon: 9.691971 }, // salon de thé
         "le carino bistrot": { lat: 4.0924273, lon: 9.6591676 }, // salon de thé
         "cocon de fée": { lat: 4.0191811, lon: 9.7062325 }, // salon de thé
-        "the au gingembre sarl": { lat: 4.0649305, lon: 9.7112182 }, // salon de thé
         "the nail studio, bonapriso": { lat: 4.0233565, lon: 9.7008255 }, // salon de thé
         "tati’s empire": { lat: 4.0871769, lon: 9.7459843 }, // salon de thé
         "deluxe room douala": { lat: 4.018237, lon: 9.7969897 }, // salon de thé
-        "gnb sarl": { lat: 4.0084098, lon: 9.7999694 }, // salon de thé
+        "gnb sarl (Yassa)": { lat: 4.0084098, lon: 9.7999694 }, // salon de thé
         "touch by o'mich, douala , cité des palmiers": { lat: 4.0554625, lon: 9.7652344 }, // salon de thé
         "garçonhomme": { lat: 4.0552441, lon: 9.7368853 }, // salon de thé
         "the boss empire": { lat: 4.0850221, lon: 9.7230972 }, // salon de thé
@@ -10304,21 +9320,17 @@ var configDouala = {
         "sn of dinho": { lat: 4.0516045, lon: 9.7306352 }, // piscine
         "the place": { lat: 4.1138287, lon: 9.7704618 }, // piscine
         "magic piscine": { lat: 4.0553003, lon: 9.7008641 }, // piscine
-        "piscine planete njeka": { lat: 4.0510564, lon: 9.7678687 }, // piscine
         "hotel pool garden": { lat: 4.0489884, lon: 9.7501311 }, // piscine
-        "afrique hôtel beach": { lat: 4.0253912, lon: 9.7322677 }, // piscine
+        "afrique hôtel beach (Madagascar)": { lat: 4.0253912, lon: 9.7322677 }, // piscine
         "paja center makepe": { lat: 4.0670985, lon: 9.7508514 }, // piscine
-        "belavie hôtel & spa": { lat: 4.090287, lon: 9.6610134 }, // piscine
-        "hôtel ibis": { lat: 4.0393346, lon: 9.6878026 }, // piscine
-        "piscine": { lat: 3.9938196, lon: 9.8190214 }, // piscine
+        "Piscine (Yassa – secteur Splash Park)": { lat: 3.9938196, lon: 9.8190214 }, // piscine
         "sky wave club": { lat: 4.0897744, lon: 9.6597904 }, // piscine
         "ngueclo center": { lat: 4.0920659, lon: 9.7661709 }, // piscine
         "peponland piscine et loisirs": { lat: 3.9994935, lon: 9.8136188 }, // piscine
-        "piscine happy sports ndogbong": { lat: 4.0599609, lon: 9.7453953 }, // piscine
         "terminus cité cic": { lat: 4.0517221, lon: 9.7327528 }, // piscine
-        "zanzibar resort": { lat: 4.0837775, lon: 9.7328669 }, // piscine
+        "zanzibar resort (Bonamoussadi)": { lat: 4.0837775, lon: 9.7328669 }, // piscine
         "hôtel libertis": { lat: 4.0162489, lon: 9.7282065 }, // piscine
-        "the dreams hotel": { lat: 4.0248125, lon: 9.7914375 }, // piscine
+        "the dreams hotel (Yassa)": { lat: 4.0248125, lon: 9.7914375 }, // piscine
         "appart duplex chic avec piscine à bali": { lat: 4.0367092, lon: 9.6978122 }, // piscine
         "all pro united & aqua piscines": { lat: 4.0387651, lon: 9.6945963 }, // piscine
         "happi sport": { lat: 4.0076139, lon: 9.7492169 }, // piscine
@@ -10326,18 +9338,13 @@ var configDouala = {
         "piscine yassa": { lat: 4.0106131, lon: 9.8055775 }, // piscine
         "la dibamba des marais": { lat: 3.9899241, lon: 9.8032336 }, // piscine
         "résidence clos d'anthony": { lat: 4.0242688, lon: 9.691376 }, // piscine
-        "cour de natation-cn237 - bonamoussadi, douala": { lat: 4.089185, lon: 9.7427775 }, // piscine
         "complexe meublé pepon": { lat: 3.9971584, lon: 9.8142306 }, // piscine
-        "siloe pool": { lat: 4.0510564, lon: 9.7678687 }, // piscine
-        "hôtel résidence la falaise - akwa": { lat: 4.0470714, lon: 9.6936279 }, // piscine
         "hopital les merveille logpom": { lat: 4.0851533, lon: 9.7557096 }, // piscine
-        "dk hotel": { lat: 4.0759969, lon: 9.6733273 }, // piscine
         "st-piscine sarl": { lat: 4.0822468, lon: 9.7302889 }, // piscine
-        "aqua store sarl": { lat: 4.0520308, lon: 9.7029927 }, // piscine
-        "piscine de la cité-sic": { lat: 4.0515877, lon: 9.730496 }, // piscine
+        "aqua store sarl (Akwa)": { lat: 4.0520308, lon: 9.7029927 }, // piscine
         "foyer du marin": { lat: 4.0481756, lon: 9.6920465 }, // piscine
         "trésor hotel": { lat: 4.0504666, lon: 9.7556064 }, // piscine
-        "immeuble kadji 🏽‍ ️": { lat: 4.0247614, lon: 9.6957179 }, // piscine
+        "immeuble kadji 🏽‍ ️ (Bonapriso)": { lat: 4.0247614, lon: 9.6957179 }, // piscine
         "megagym fitness": { lat: 4.0908408, lon: 9.7404211 }, // salle de sport
         "ecotofitness club": { lat: 4.0994943, lon: 9.7403115 }, // salle de sport
         "fitness club center": { lat: 4.0847032, lon: 9.7238459 }, // salle de sport
@@ -10355,7 +9362,6 @@ var configDouala = {
         "- vitaly fit logpom - fitness & bien-être pour adultes et enfants": { lat: 4.0788846, lon: 9.7691777 }, // salle de sport
         "complexe global sport": { lat: 4.0372973, lon: 9.7587636 }, // salle de sport
         "standard fitness center": { lat: 4.1125957, lon: 9.6406384 }, // salle de sport
-        "the mat'joe place": { lat: 4.0891849, lon: 9.7428407 }, // salle de sport
         "raudyed & oxygen gym": { lat: 4.0067223, lon: 9.7978956 }, // salle de sport
         "cmsk (complexe multi-sport kotto)": { lat: 4.0965988, lon: 9.7661022 }, // salle de sport
         "neonfit studio": { lat: 4.0635068, lon: 9.7140276 }, // salle de sport
@@ -10368,18 +9374,12 @@ var configDouala = {
         "easy sport center": { lat: 4.0995557, lon: 9.7495664 }, // salle de sport
         "ora wellness & café": { lat: 4.0295484, lon: 9.6929727 }, // salle de sport
         "c2.sam fitness le trophet": { lat: 3.9902582, lon: 9.7833034 }, // salle de sport
-        "acasdopa vision fitness gym": { lat: 4.0510564, lon: 9.7678687 }, // salle de sport
-        "sport vital de bojongo": { lat: 4.0510564, lon: 9.7678687 }, // salle de sport
         "complexe m'sport": { lat: 4.0588802, lon: 9.7815306 }, // salle de sport
-        "waxa fitness": { lat: 4.0540716, lon: 9.7260727 }, // salle de sport
         "salle 2 sport": { lat: 4.1250689, lon: 9.7747602 }, // salle de sport
-        "orchidée fitness club": { lat: 4.0605537, lon: 9.7382479 }, // salle de sport
         "complete wellness & fitness center": { lat: 4.095977, lon: 9.6530643 }, // salle de sport
-        "le gentleman club privé & restaurant": { lat: 4.0247797, lon: 9.7002788 }, // salle de sport
         "aj academy": { lat: 4.096944, lon: 9.7524781 }, // salle de sport
         "o’sport bonaberi": { lat: 4.0709219, lon: 9.6835085 }, // salle de sport
         "maison de bonnel": { lat: 3.9978114, lon: 9.7572156 }, // salle de sport
-        "complexe camtel bepanda": { lat: 4.0620841, lon: 9.7248611 }, // salle de sport
         "magik-fit": { lat: 4.0521121, lon: 9.6992197 }, // salle de sport
         "dream force": { lat: 4.0565372, lon: 9.7538811 }, // salle de sport
         "smart fits": { lat: 4.0244306, lon: 9.6990787 }, // salle de sport
@@ -10392,11 +9392,9 @@ var configDouala = {
         "the fitness by flora": { lat: 4.0814572, lon: 9.7428177 }, // fitness
         "golden fit": { lat: 4.0524102, lon: 9.6974637 }, // fitness
         "body by olivia": { lat: 4.0899031, lon: 9.7431369 }, // fitness
-        "grind core fitness": { lat: 4.0891849, lon: 9.7428407 }, // fitness
         "prysm fit gym": { lat: 4.0154911, lon: 9.8170767 }, // fitness
         "elvira gym": { lat: 4.0838344, lon: 9.7311817 }, // fitness
         "sportlive": { lat: 4.1041859, lon: 9.7539282 }, // fitness
-        "gabigrapha": { lat: 4.0510564, lon: 9.7678687 }, // fitness
         "patson fitness center": { lat: 4.0765509, lon: 9.6779803 }, // fitness
         "tango fitness gym": { lat: 4.0519872, lon: 9.7702774 }, // fitness
         "judo et fitness ️": { lat: 4.0209824, lon: 9.7735967 }, // fitness
@@ -10408,7 +9406,6 @@ var configDouala = {
         "step fitness club nde": { lat: 4.0267195, lon: 9.7320942 }, // fitness
         "douala intellectual sport club (disc)": { lat: 4.0411408, lon: 9.6989821 }, // fitness
         "aime torres": { lat: 4.032265, lon: 9.7785023 }, // fitness
-        "healthy life": { lat: 4.0510564, lon: 9.7678687 }, // fitness
         "académie africaine des arts martiaux": { lat: 4.0911244, lon: 9.7656897 }, // arts martiaux
         "association sportive yoshinao karaté": { lat: 4.065834, lon: 9.7337147 }, // arts martiaux
         "carrefour mam. m'fit kamer judo club": { lat: 4.0596221, lon: 9.7330942 }, // arts martiaux
@@ -10417,9 +9414,6 @@ var configDouala = {
         "ecole des champions judo": { lat: 4.0531917, lon: 9.7382228 }, // arts martiaux
         "jjb boni sport": { lat: 4.0183957, lon: 9.7030331 }, // arts martiaux
         "aïkido shoshin dojo": { lat: 4.0533211, lon: 9.7585896 }, // arts martiaux
-        "be sport center": { lat: 4.0510564, lon: 9.7678687 }, // arts martiaux
-        "dream taekwondo club": { lat: 4.089185, lon: 9.7427775 }, // arts martiaux
-        "academie de boxe cuba": { lat: 4.0510564, lon: 9.7678687 }, // arts martiaux
         "pepito arena stadium p.a.s": { lat: 4.0171443, lon: 9.6975919 }, // terrain de football
         "yansoki stadium": { lat: 3.9691025, lon: 9.7918898 }, // terrain de football
         "divine football academy- academie de football pour enfant à bonamoussadi": { lat: 4.0907955, lon: 9.7330048 }, // terrain de football
@@ -10430,9 +9424,8 @@ var configDouala = {
         "club de football": { lat: 4.055985, lon: 9.7187837 }, // terrain de football
         "mifcam": { lat: 4.0061762, lon: 9.7024237 }, // terrain de football
         "dtr football académie": { lat: 4.0758727, lon: 9.747455 }, // terrain de football
-        "entrée principal parcours vita de douala": { lat: 4.083828, lon: 9.744329 }, // terrain de football
+        "entrée principal parcours vita de douala (Bonamoussadi)": { lat: 4.083828, lon: 9.744329 }, // terrain de football
         "soccer stadium (futsal)": { lat: 4.0837287, lon: 9.7370014 }, // terrain de football
-        "royal lions academy cmr": { lat: 4.043488, lon: 9.7424291 }, // terrain de football
         "voge football academy": { lat: 4.096646, lon: 9.766268 }, // terrain de football
         "relève football académie": { lat: 4.02511, lon: 9.7929312 }, // terrain de football
         "academy foot henri bedimo": { lat: 4.0849547, lon: 9.7487084 }, // terrain de football
@@ -10442,19 +9435,15 @@ var configDouala = {
         "mojas basket ball playground": { lat: 4.0965491, lon: 9.7392042 }, // terrain de football
         "complexe multisport guinness cameroun": { lat: 4.0490915, lon: 9.7421151 }, // terrain de football
         "petit terrain bangos": { lat: 4.0699332, lon: 9.7691098 }, // terrain de football
-        "douala 5": { lat: 4.0896446, lon: 9.7406433 }, // terrain de football
         "terrain jeffersons group 1 douala": { lat: 4.017656, lon: 9.6978405 }, // terrain de football
         "sports field": { lat: 4.0463803, lon: 9.7050676 }, // terrain de football
         "club pad court de tennis": { lat: 4.0466812, lon: 9.6883908 }, // terrain de football
-        "ecole de football yongne sport academie": { lat: 4.0776879, lon: 9.6508401 }, // terrain de football
         "petit terrain bonamoussadi": { lat: 4.0892, lon: 9.7428 }, // terrain de football
         "terrain tatchà franck": { lat: 4.0138957, lon: 9.7621315 }, // terrain de football
         "notre terrain yassa , douala": { lat: 3.9744112, lon: 9.8348425 }, // terrain de football
         "carefour roger milla ngangue": { lat: 4.0222015, lon: 9.7105139 }, // terrain de football
         "petit terrain ngo njoh": { lat: 4.0581131, lon: 9.7912584 }, // terrain de football
         "k-side hoopers": { lat: 4.0359591, lon: 9.6919483 }, // terrain de football
-        "pk21 terrain": { lat: 4.0510564, lon: 9.7678687 }, // terrain de football
-        "soccer professionals": { lat: 4.0531425, lon: 9.6995823 }, // terrain de football
         "terrain cno yassa": { lat: 4.0105122, lon: 9.8138505 }, // terrain de football
         "vikings basketball academy douala": { lat: 4.0824977, lon: 9.72643 }, // terrain de basket
         "terrain de basket": { lat: 4.0806761, lon: 9.7521422 }, // terrain de basket
@@ -10465,10 +9454,8 @@ var configDouala = {
         "complexe ck": { lat: 4.0362667, lon: 9.7998341 }, // terrain de basket
         "flux-academy basketball": { lat: 4.0826359, lon: 9.7343522 }, // terrain de basket
         "tennis club": { lat: 4.0348048, lon: 9.6860623 }, // tennis
-        "tennis club de douala - bonanjo": { lat: 4.0394288, lon: 9.6870459 }, // tennis
         "mpanjo tennis club": { lat: 4.0950025, lon: 9.6685322 }, // tennis
         "tennis sports pro - douala-cameroon": { lat: 4.0362409, lon: 9.6912078 }, // tennis
-        "parc de kondi": { lat: 4.0474875, lon: 9.7613281 }, // parc d'attractions
         "loisiland": { lat: 4.053606, lon: 9.7672729 }, // parc d'attractions
         "ls empire": { lat: 4.0637342, lon: 9.762218 }, // zoo
         "toumbi safety douala": { lat: 4.0542372, lon: 9.7146903 }, // protection civile
@@ -10481,7 +9468,6 @@ var configDouala = {
         "sainte charite": { lat: 4.0523714, lon: 9.7215557 }, // dispensaire
         "centre medical solidarite": { lat: 4.0386329, lon: 9.6940169 }, // dispensaire
         "dispensaires saint joseph": { lat: 4.0705091, lon: 9.7918554 }, // dispensaire
-        "centre médico-social cite sic": { lat: 4.0523326, lon: 9.7311398 }, // dispensaire
         "centre medical arrondissement kotto": { lat: 4.0934507, lon: 9.7608503 }, // dispensaire
         "centre de santé la patience": { lat: 4.0452572, lon: 9.7278481 }, // dispensaire
         "centre médical de la trinité": { lat: 4.0643042, lon: 9.7200917 }, // dispensaire
@@ -10490,16 +9476,13 @@ var configDouala = {
         "cemessaf douala ( bucco-dentaire & ophtalmologie )": { lat: 4.0900039, lon: 9.7460212 }, // dispensaire
         "centre médical de la mairie": { lat: 4.0937472, lon: 9.7366385 }, // dispensaire
         "centre médical de santé reproductive \"la compassion\"": { lat: 4.0344109, lon: 9.6967355 }, // dispensaire
-        "cdca – centre de coordination des ambulances": { lat: 4.0891849, lon: 9.7428407 }, // dispensaire
-        "cabinet de soins de la foi": { lat: 4.0060345, lon: 9.7562816 }, // dispensaire
+        "cabinet de soins de la foi (Ndogpassi)": { lat: 4.0060345, lon: 9.7562816 }, // dispensaire
         "centre de santé social de nylon douala 3e": { lat: 4.0301664, lon: 9.7268339 }, // dispensaire
         "centre médical polyvalent de bonadibong": { lat: 4.0439109, lon: 9.6969837 }, // dispensaire
         "centre médical la trinité": { lat: 4.0923794, lon: 9.7699866 }, // dispensaire
-        "clinique la patience": { lat: 4.0442027, lon: 9.7277756 }, // dispensaire
         "centre de sante la foie bonaberi": { lat: 4.1215892, lon: 9.6296242 }, // dispensaire
         "centre des maladies de l'appareil digestif": { lat: 4.0861821, lon: 9.7538333 }, // dispensaire
         "cabinet médical le bergeron": { lat: 4.0051454, lon: 9.7955651 }, // dispensaire
-        "centre médical des capucines": { lat: 4.0216034, lon: 9.7024207 }, // centre médical
         "centre médical et de promotion de la santé de douala v - cmpsd": { lat: 4.0508307, lon: 9.7706319 }, // centre médical
         "centre médical les rois mages pk14": { lat: 4.0776374, lon: 9.7940751 }, // centre médical
         "centre medical immaculée conception de douala": { lat: 4.0822717, lon: 9.7222662 }, // centre médical
@@ -10509,7 +9492,7 @@ var configDouala = {
         "centre medical la perle": { lat: 4.0647514, lon: 9.7300269 }, // centre médical
         "centre médical la sentinelle": { lat: 4.0813002, lon: 9.7722639 }, // centre médical
         "premier health centre douala": { lat: 4.0232583, lon: 9.7195042 }, // centre médical
-        "cabinet medical camera": { lat: 4.0536221, lon: 9.699362 }, // centre médical
+        "cabinet medical camera (Akwa)": { lat: 4.0536221, lon: 9.699362 }, // centre médical
         "centre de santé la rose": { lat: 4.1082564, lon: 9.6394267 }, // centre médical
         "centre médical de la police": { lat: 4.0419062, lon: 9.7064994 }, // centre médical
         "centre medical inter entreprise": { lat: 4.0406824, lon: 9.6827401 }, // centre médical
@@ -10520,61 +9503,53 @@ var configDouala = {
         "centre médical focus": { lat: 4.053754, lon: 9.7384178 }, // centre médical
         "centre médical de neuilly": { lat: 4.0308176, lon: 9.7031545 }, // centre médical
         "centre de diagnostic médical la floraison": { lat: 4.0953713, lon: 9.7463895 }, // centre médical
-        "centre médical ngueco": { lat: 4.0510564, lon: 9.7678687 }, // centre médical
         "centre médical de la médecine du travail, cmmt.": { lat: 4.0374577, lon: 9.6959831 }, // centre médical
         "centre médical sainte marie": { lat: 4.0983646, lon: 9.6575427 }, // centre médical
-        "cabinet médical saint maurice": { lat: 4.0427469, lon: 9.7075989 }, // cabinet médical
-        "cabinet medical valnet": { lat: 4.0507861, lon: 9.6982467 }, // cabinet médical
-        "cabinet medical dr chendjou brice": { lat: 4.0248022, lon: 9.7002936 }, // cabinet médical
-        "cabinet medical bordeaux douala": { lat: 4.0366355, lon: 9.6933772 }, // cabinet médical
-        "cabinet médical gold": { lat: 4.0818104, lon: 9.7543593 }, // cabinet médical
-        "cabinet médical isis": { lat: 4.0267639, lon: 9.6951245 }, // cabinet médical
+        "cabinet médical saint maurice (Akwa)": { lat: 4.0427469, lon: 9.7075989 }, // cabinet médical
+        "cabinet medical valnet (Akwa)": { lat: 4.0507861, lon: 9.6982467 }, // cabinet médical
+        "cabinet medical bordeaux douala (Bali)": { lat: 4.0366355, lon: 9.6933772 }, // cabinet médical
+        "cabinet médical gold (Makepe)": { lat: 4.0818104, lon: 9.7543593 }, // cabinet médical
+        "cabinet médical isis (Bonapriso)": { lat: 4.0267639, lon: 9.6951245 }, // cabinet médical
         "cabinet medical dr dombeu": { lat: 4.0643496, lon: 9.7190737 }, // cabinet médical
-        "cabinet medihealth clinic": { lat: 4.0295273, lon: 9.6861108 }, // cabinet médical
-        "cabinet medical l'espoir": { lat: 4.0393232, lon: 9.6918857 }, // cabinet médical
+        "cabinet medihealth clinic (Bonanjo)": { lat: 4.0295273, lon: 9.6861108 }, // cabinet médical
+        "cabinet medical l'espoir (Bali)": { lat: 4.0393232, lon: 9.6918857 }, // cabinet médical
         "cabinet médical le relais": { lat: 3.994231, lon: 9.7801273 }, // cabinet médical
-        "cabinet medical cardioplus": { lat: 4.0899732, lon: 9.735622 }, // cabinet médical
-        "cabinet i’doc": { lat: 4.0283561, lon: 9.7006362 }, // cabinet médical
-        "cabinet médical- vaincoeur": { lat: 4.0227911, lon: 9.7057705 }, // cabinet médical
+        "cabinet medical cardioplus (Bonamoussadi)": { lat: 4.0899732, lon: 9.735622 }, // cabinet médical
+        "cabinet i’doc (Bonapriso)": { lat: 4.0283561, lon: 9.7006362 }, // cabinet médical
+        "cabinet médical- vaincoeur (Bonapriso)": { lat: 4.0227911, lon: 9.7057705 }, // cabinet médical
         "centre médical la colombe": { lat: 4.0829434, lon: 9.7462494 }, // cabinet médical
         "centre médical la persévérance": { lat: 4.0963551, lon: 9.6462308 }, // cabinet médical
-        "cabinet medical dr nkweleko": { lat: 4.0367922, lon: 9.6955202 }, // cabinet médical
-        "cabinet medical de l'or- dr jean levis malake gynecologue-obstetricien": { lat: 4.0395134, lon: 9.6968991 }, // cabinet médical
-        "cabinet d'urologie saint-cyr": { lat: 4.0182691, lon: 9.7026662 }, // cabinet médical
-        "cabinet medical bondeko": { lat: 4.0569113, lon: 9.7030632 }, // cabinet médical
-        "cabinet medical dr. dakam": { lat: 4.040981, lon: 9.6947023 }, // cabinet médical
+        "cabinet medical dr nkweleko (Bali)": { lat: 4.0367922, lon: 9.6955202 }, // cabinet médical
+        "cabinet medical de l'or- dr jean levis malake gynecologue-obstetricien (Bali)": { lat: 4.0395134, lon: 9.6968991 }, // cabinet médical
+        "cabinet d'urologie saint-cyr (Bonapriso)": { lat: 4.0182691, lon: 9.7026662 }, // cabinet médical
+        "cabinet medical bondeko (Akwa)": { lat: 4.0569113, lon: 9.7030632 }, // cabinet médical
+        "cabinet medical dr. dakam (Bali)": { lat: 4.040981, lon: 9.6947023 }, // cabinet médical
         "cabinet medical abajong": { lat: 4.0895988, lon: 9.7618659 }, // cabinet médical
-        "cabinet medical 4l imagerie": { lat: 3.9998783, lon: 9.7647105 }, // cabinet médical
+        "cabinet medical 4l imagerie (Ndogpassi)": { lat: 3.9998783, lon: 9.7647105 }, // cabinet médical
         "cabinet médical charly": { lat: 4.0647298, lon: 9.7519672 }, // cabinet médical
         "joss medi clinic": { lat: 4.0413902, lon: 9.6891224 }, // cabinet médical
         "centre hospitalier sts pierre & paul": { lat: 3.9777177, lon: 9.7684147 }, // cabinet médical
-        "cabinet médical sociale la confiance": { lat: 4.0645829, lon: 9.7409844 }, // cabinet médical
-        "cabinet médical el-piel": { lat: 4.0720864, lon: 9.7451435 }, // cabinet médical
+        "cabinet médical sociale la confiance (Makepe)": { lat: 4.0645829, lon: 9.7409844 }, // cabinet médical
+        "cabinet médical el-piel (Makepe)": { lat: 4.0720864, lon: 9.7451435 }, // cabinet médical
         "centre medical 3m & f": { lat: 4.056021, lon: 9.7016055 }, // cabinet médical
         "cabinet de diagnostic médical prestige": { lat: 4.0563882, lon: 9.7809547 }, // cabinet médical
         "e-santé cameroun": { lat: 4.0867699, lon: 9.7524437 }, // cabinet médical
         "centre médical d'ophtalmologie de douala-nord (cmodn)": { lat: 4.0818365, lon: 9.7511713 }, // cabinet médical
         "centre médical v. kouo ngamby": { lat: 4.0575565, lon: 9.7041439 }, // cabinet médical
-        "cabinet medical rehoboth": { lat: 4.0380714, lon: 9.6921977 }, // cabinet médical
-        "clinique du dr adamu": { lat: 4.0533034, lon: 9.7608088 }, // cabinet médical
-        "cabinet medical le big bang , dr emile toukam": { lat: 4.0515613, lon: 9.6988313 }, // cabinet médical
+        "cabinet medical rehoboth (Bali)": { lat: 4.0380714, lon: 9.6921977 }, // cabinet médical
+        "clinique du dr adamu (Cité des Palmiers)": { lat: 4.0533034, lon: 9.7608088 }, // cabinet médical
+        "cabinet medical le big bang , dr emile toukam (Akwa)": { lat: 4.0515613, lon: 9.6988313 }, // cabinet médical
         "cabinet médical la charité": { lat: 4.0170762, lon: 9.7395235 }, // cabinet médical
-        "sage-femme social": { lat: 4.054485, lon: 9.6984259 }, // sage-femme
-        "femme de ménage": { lat: 4.038085, lon: 9.6940104 }, // sage-femme
         "école des sages femmes de douala": { lat: 4.110294, lon: 9.6474387 }, // sage-femme
-        "médecine naturelle laurita": { lat: 4.0681364, lon: 9.7107273 }, // sage-femme
-        "association voix parole bégaiement du cameroun": { lat: 4.054485, lon: 9.6984259 }, // orthophoniste
         "dr. toguem psy": { lat: 4.0863808, lon: 9.7592736 }, // psychologue
-        "cabinet psychologique de douala": { lat: 4.0201075, lon: 9.7052149 }, // psychologue
-        "centre de psychologie clinique et de psychoéducation": { lat: 4.0510564, lon: 9.7678687 }, // psychologue
-        "cabinet santé-psy (csp)": { lat: 4.0634226, lon: 9.7181897 }, // psychologue
+        "cabinet psychologique de douala (Bonapriso)": { lat: 4.0201075, lon: 9.7052149 }, // psychologue
+        "cabinet santé-psy (csp) (Deido)": { lat: 4.0634226, lon: 9.7181897 }, // psychologue
         "mon psy online": { lat: 4.0656563, lon: 9.7087408 }, // psychologue
         "emo pb - guérison des blessures émotionnelles": { lat: 4.0490705, lon: 9.7243327 }, // psychologue
         "perf's & care": { lat: 4.0458125, lon: 9.6861875 }, // psychologue
         "mind matters": { lat: 4.1095177, lon: 9.6064088 }, // psychologue
-        "cabinet saï": { lat: 4.0855182, lon: 9.7457469 }, // psychologue
+        "cabinet saï (Bonamoussadi)": { lat: 4.0855182, lon: 9.7457469 }, // psychologue
         "ifpe institut de formation professionnelle pour l'emploi": { lat: 4.0134025, lon: 9.8027072 }, // institut de formation
-        "i.a.t.f: institut africain de trading et de la finance": { lat: 4.0896446, lon: 9.7406433 }, // institut de formation
         "institut de formation professionnelle pour l’emploi akwa": { lat: 4.0469618, lon: 9.695656 }, // institut de formation
         "stolz academy (institut de formation professionelle stolz - ifps/ stolz academy)": { lat: 4.0741339, lon: 9.6762091 }, // institut de formation
         "institut de formation professionnelle sohmonac": { lat: 4.0562152, lon: 9.7476052 }, // institut de formation
@@ -10590,8 +9565,7 @@ var configDouala = {
         "institut de formation international des experts bancaired": { lat: 4.0250375, lon: 9.7364531 }, // institut de formation
         "ifp-hes": { lat: 4.0205657, lon: 9.7841637 }, // institut de formation
         "eiec infa douala makepe": { lat: 4.0771713, lon: 9.7472048 }, // institut de formation
-        "stolz academy (hotel & restaurant management dpt). institut de formation professionnelle stolz": { lat: 4.0742195, lon: 9.6759672 }, // institut de formation
-        "iad cameroun": { lat: 4.0510564, lon: 9.7678687 }, // institut de formation
+        "stolz academy (hotel & restaurant management dpt). institut de formation professionnelle stolz (Bonaberi)": { lat: 4.0742195, lon: 9.6759672 }, // institut de formation
         "sabena flight academy africa": { lat: 4.0233972, lon: 9.7018291 }, // institut de formation
         "ifp mesotech academy": { lat: 4.0146238, lon: 9.7589773 }, // institut de formation
         "bright horizon bilingual nursery and primary school": { lat: 3.9889963, lon: 9.8118431 }, // école bilingue
@@ -10609,10 +9583,8 @@ var configDouala = {
         "groupe scolaire bilingue la dynamique": { lat: 4.0594458, lon: 9.740796 }, // école bilingue
         "groupe scolaire bilingue les chérubins": { lat: 4.0176036, lon: 9.774384 }, // école bilingue
         "destiny lay private bilingual nursery and primary school": { lat: 4.0942085, lon: 9.8017237 }, // école bilingue
-        "groupe scolaire bilingue briquiny": { lat: 4.0921613, lon: 9.755541 }, // école bilingue
         "groupe scolaire bilingue les stars": { lat: 4.0950348, lon: 9.7835549 }, // école bilingue
         "groupe scolaire bilingue la perche": { lat: 4.0290831, lon: 9.7644455 }, // école bilingue
-        "groupe scolaire bilingue camara laye": { lat: 4.0765258, lon: 9.7686976 }, // école bilingue
         "rapha bilingual school complex (campus francophone)": { lat: 4.0992196, lon: 9.8010251 }, // école bilingue
         "horizon bilingual educational complex(hobec)": { lat: 4.1072339, lon: 9.6365714 }, // école bilingue
         "groupe scolaire bilingue le creuset du savoir": { lat: 3.9923293, lon: 9.7696964 }, // école bilingue
@@ -10620,30 +9592,24 @@ var configDouala = {
         "college bilingue sapiens logbessou": { lat: 4.0964111, lon: 9.7723817 }, // école bilingue
         "dignity bilingual school": { lat: 4.0891898, lon: 9.637524 }, // école bilingue
         "école privée bilingue les metzng": { lat: 4.0620466, lon: 9.7228776 }, // école bilingue
-        "groupe scolaire bilingue la providence christina": { lat: 4.0510564, lon: 9.7678687 }, // école bilingue
         "groupe scolaire bilingue joss": { lat: 4.0997782, lon: 9.7470627 }, // école bilingue
         "groupe scolaire bilingue la fierte": { lat: 4.0947456, lon: 9.7556656 }, // école bilingue
         "complexe scolaire bilingue prive laïc mt djuidjeu": { lat: 3.9959839, lon: 9.7674657 }, // école bilingue
         "complexe scolaire bilingue la providence ngongang": { lat: 4.0041507, lon: 9.8158711 }, // école bilingue
         "groupe scolaire bilingue la royauté": { lat: 3.9784695, lon: 9.7785489 }, // école bilingue
-        "ecole bilingue motue philomène": { lat: 4.0224229, lon: 9.7469269 }, // école bilingue
         "ecole privé bilingue la solidarité, douala": { lat: 4.0607333, lon: 9.7477499 }, // école bilingue
         "papyrus bilingual high school": { lat: 4.0995955, lon: 9.7714493 }, // école bilingue
         "groupe scolaire bilingue kid's house": { lat: 3.9958785, lon: 9.772308 }, // école bilingue
-        "maarwin bilingual college": { lat: 4.0510564, lon: 9.7678687 }, // école bilingue
         "groupe scolaire bilingue les colombes, douala": { lat: 4.0722431, lon: 9.7860046 }, // école bilingue
         "groupe scolaire bilingue sylvia": { lat: 4.103661, lon: 9.7411344 }, // école bilingue
         "orphelinat main charitable": { lat: 4.0079551, lon: 9.7284318 }, // orphelinat
-        "orphelinat mains charitables": { lat: 4.0510564, lon: 9.7678687 }, // orphelinat
         "orphelinat de la miséricorde divine sainte faustine": { lat: 4.0059895, lon: 9.7451044 }, // orphelinat
-        "orphelinat st jean de deido": { lat: 4.0662501, lon: 9.7132432 }, // orphelinat
         "orphelinat notre dame des victoire": { lat: 4.0546827, lon: 9.7963544 }, // orphelinat
         "orphelinat maranatha": { lat: 4.1062538, lon: 9.7447718 }, // orphelinat
         "orphelinat omc afrad": { lat: 3.9757205, lon: 9.8087621 }, // orphelinat
         "orphelinat coeur de jesus": { lat: 4.1037879, lon: 9.7553508 }, // orphelinat
         "orphelinat mere teresa la venerable": { lat: 4.069613, lon: 9.759771 }, // orphelinat
         "happy kids foster home and orphanage": { lat: 4.0742537, lon: 9.7390315 }, // orphelinat
-        "orphelinat l'arche de mummy": { lat: 4.0336377, lon: 9.7120224 }, // orphelinat
         "el-jireh orphelinat": { lat: 4.0563556, lon: 9.7586441 }, // orphelinat
         "orphelinat nouvelle destinée": { lat: 4.1003334, lon: 9.73792 }, // orphelinat
         "orphelinat refuge meinrad hebga pour handicapés et nécessiteux": { lat: 4.0538104, lon: 9.7773775 }, // orphelinat
@@ -10658,8 +9624,6 @@ var configDouala = {
         "centre d'accueil pour personnes âgées a.p.a.c": { lat: 4.0396525, lon: 9.8135454 }, // maison de retraite
         "dobo herve cyrille": { lat: 4.0389328, lon: 9.68877 }, // maison de retraite
         "greenfield bonamoussadi": { lat: 4.092535, lon: 9.740258 }, // maison de retraite
-        "la maison des genies": { lat: 4.0510564, lon: 9.7678687 }, // maison de retraite
-        "apac": { lat: 4.0510564, lon: 9.7678687 }, // maison de retraite
         "maryline médical center": { lat: 3.9794394, lon: 9.7730975 }, // maison de retraite
         "logbessou maison de prière": { lat: 4.0885992, lon: 9.7923123 }, // maison de retraite
         "yupi santé": { lat: 4.0263791, lon: 9.7432062 }, // maison de retraite
@@ -10667,132 +9631,105 @@ var configDouala = {
         "constant meuble": { lat: 4.0435261, lon: 9.7728247 }, // maison de retraite
         "didacweb": { lat: 4.0852765, lon: 9.7582981 }, // agence web
         "netpub agency": { lat: 4.0545326, lon: 9.7049745 }, // agence web
-        "th web agence": { lat: 4.0891849, lon: 9.7428407 }, // agence web
         "localhost digital": { lat: 4.048537, lon: 9.7299121 }, // agence web
-        "royalex digital marketing & web design douala": { lat: 4.023635, lon: 9.7004228 }, // agence web
+        "royalex digital marketing & web design douala (Bonapriso)": { lat: 4.023635, lon: 9.7004228 }, // agence web
         "web spectron": { lat: 4.0327611, lon: 9.6951395 }, // agence web
         "dilan.dev.web – création de sites web et applications mobiles à douala": { lat: 4.0750265, lon: 9.807757 }, // agence web
-        "fotetsa- agence de développement web & mobile": { lat: 4.036951, lon: 9.6942903 }, // agence web
+        "fotetsa- agence de développement web & mobile (Bali)": { lat: 4.036951, lon: 9.6942903 }, // agence web
         "dnimas creative agence de création de site web": { lat: 4.0563167, lon: 9.7355729 }, // agence web
         "weblim -web design agency, cameroon": { lat: 4.0978725, lon: 9.6261378 }, // agence web
         "linweb agency": { lat: 4.048677, lon: 9.7359174 }, // agence web
-        "agence digitale nzodax": { lat: 4.0510564, lon: 9.7678687 }, // agence web
         "protai-in": { lat: 4.067379, lon: 9.7585891 }, // agence web
-        "optimizer agency sarl": { lat: 4.0877099, lon: 9.7543057 }, // agence web
-        "goliat web (bureau cameroun) - agence de marketing digital à douala": { lat: 4.0986665, lon: 9.7369093 }, // agence web
+        "optimizer agency sarl (Makepe)": { lat: 4.0877099, lon: 9.7543057 }, // agence web
+        "goliat web (bureau cameroun) - agence de marketing digital à douala (Bonamoussadi)": { lat: 4.0986665, lon: 9.7369093 }, // agence web
         "blue digital agency": { lat: 4.0930109, lon: 9.7619129 }, // agence web
         "camerdesign - digital marketing training e-commerce and web development at bessengue, douala": { lat: 4.0562497, lon: 9.7119424 }, // agence web
-        "mevo teams - agence marketing digital / sites web / seo / sea / design": { lat: 4.0359037, lon: 9.7418046 }, // agence web
-        "aliyu web designing agency": { lat: 4.0247797, lon: 9.7002788 }, // agence web
         "seven digital media agency (sevendma)": { lat: 4.0901797, lon: 9.7366444 }, // agence web
         "danol group": { lat: 4.0558018, lon: 9.7022308 }, // agence web
-        "agence atelier douala": { lat: 4.044433, lon: 9.6857496 }, // agence web
+        "agence atelier douala (Bonanjo)": { lat: 4.044433, lon: 9.6857496 }, // agence web
         "techsoft web agency": { lat: 4.0453598, lon: 9.7369961 }, // agence web
-        "opium digital sarl": { lat: 4.089664, lon: 9.7427326 }, // agence web
+        "opium digital sarl (Bonamoussadi)": { lat: 4.089664, lon: 9.7427326 }, // agence web
         "rankuptoday web agency": { lat: 4.0239375, lon: 9.7047541 }, // agence web
-        "ebriweb - agence web & digitale douala": { lat: 4.0542652, lon: 9.6988395 }, // agence web
+        "ebriweb - agence web & digitale douala (Akwa)": { lat: 4.0542652, lon: 9.6988395 }, // agence web
         "digitalyze marketing agency": { lat: 4.083267, lon: 9.7255582 }, // agence web
-        "mediaxper": { lat: 4.0531425, lon: 9.6995823 }, // agence web
-        "digital x sarl": { lat: 4.0950553, lon: 9.752254 }, // agence web
+        "digital x sarl (Kotto)": { lat: 4.0950553, lon: 9.752254 }, // agence web
         "nuse digital": { lat: 4.0476471, lon: 9.7580104 }, // agence web
         "alpha hot webs": { lat: 4.0515699, lon: 9.7305153 }, // agence web
-        "mw cameroon (mw marketing services)": { lat: 4.0475039, lon: 9.6940113 }, // agence web
+        "mw cameroon (mw marketing services) (Akwa)": { lat: 4.0475039, lon: 9.6940113 }, // agence web
         "leku dave": { lat: 4.0191692, lon: 9.7020155 }, // agence web
         "maduixaberry": { lat: 4.0483546, lon: 9.7003376 }, // agence web
         "world of digital agency": { lat: 4.0250286, lon: 9.7322946 }, // agence web
         "lux web services": { lat: 4.0819231, lon: 9.7683705 }, // agence web
-        "spektralsoft (web development and network company)": { lat: 4.0600581, lon: 9.7239813 }, // agence web
-        "numérix média": { lat: 4.083834, lon: 9.770657 }, // agence web
+        "spektralsoft (web development and network company) (Bepanda)": { lat: 4.0600581, lon: 9.7239813 }, // agence web
         "kamerhosting": { lat: 4.0693399, lon: 9.7566728 }, // agence web
         "digital excellence academy": { lat: 4.0097455, lon: 9.7398909 }, // agence web
         "agence bamboo cameroun": { lat: 4.0615343, lon: 9.763006 }, // agence web
-        "mantra media 360": { lat: 4.0605537, lon: 9.7382479 }, // agence web
         "jainli consulting": { lat: 4.0329671, lon: 9.7254965 }, // agence web
         "digital revolution": { lat: 4.0285406, lon: 9.7352721 }, // agence web
-        "wima technologies and services": { lat: 4.0510564, lon: 9.7678687 }, // agence web
         "flexend solutions": { lat: 4.0797796, lon: 9.7744017 }, // agence web
         "hlt.digit business": { lat: 4.0437134, lon: 9.7490813 }, // agence web
-        "agence web & marketing digital": { lat: 4.0776356, lon: 9.7520274 }, // agence web
-        "theplug communication - agence de communication au cameroun": { lat: 4.0865088, lon: 9.7612705 }, // agence web
-        "adk digital marketing agency douala, cameroon": { lat: 4.0523254, lon: 9.7634589 }, // agence web
-        "agence x": { lat: 4.0949556, lon: 9.7642808 }, // agence web
+        "agence web & marketing digital (Makepe)": { lat: 4.0776356, lon: 9.7520274 }, // agence web
+        "theplug communication - agence de communication au cameroun (Logpom)": { lat: 4.0865088, lon: 9.7612705 }, // agence web
+        "adk digital marketing agency douala, cameroon (Cité des Palmiers)": { lat: 4.0523254, lon: 9.7634589 }, // agence web
+        "agence x (Kotto)": { lat: 4.0949556, lon: 9.7642808 }, // agence web
         "slone consulting": { lat: 4.0652241, lon: 9.7186218 }, // agence web
-        "amoda global marketing": { lat: 4.0792041, lon: 9.7496573 }, // agence web
-        "linkupmarketing": { lat: 4.0531337, lon: 9.6995769 }, // agence web
-        "bickdrim": { lat: 4.0510564, lon: 9.7678687 }, // agence web
-        "lanca communication": { lat: 4.0510564, lon: 9.7678687 }, // agence web
-        "rank firstline ( studio photo - vidéo ) sarl": { lat: 4.049189, lon: 9.7618123 }, // agence web
-        "lakeflo media": { lat: 4.0649304, lon: 9.7112183 }, // agence web
-        "ibms - agence marketing digital & développement web douala": { lat: 4.0510564, lon: 9.7678687 }, // agence web
+        "amoda global marketing (Makepe)": { lat: 4.0792041, lon: 9.7496573 }, // agence web
+        "rank firstline ( studio photo - vidéo ) sarl (Cité des Palmiers)": { lat: 4.049189, lon: 9.7618123 }, // agence web
         "bobga digital agency ltd": { lat: 4.0867956, lon: 9.7655072 }, // agence web
         "accent com": { lat: 4.023299, lon: 9.702042 }, // agence web
-        "imediatis sarl": { lat: 4.0850354, lon: 9.7514297 }, // agence web
-        "agence muse": { lat: 4.0460625, lon: 9.6945625 }, // agence web
+        "imediatis sarl (Makepe)": { lat: 4.0850354, lon: 9.7514297 }, // agence web
+        "agence muse (Akwa)": { lat: 4.0460625, lon: 9.6945625 }, // agence web
         "digicommunicate": { lat: 4.0419218, lon: 9.7658198 }, // agence web
-        "mindup digital": { lat: 4.0510564, lon: 9.7678687 }, // agence web
         "agence web digitale | growkom": { lat: 4.0548574, lon: 9.7269398 }, // agence web
         "wale web development": { lat: 4.0775067, lon: 9.6715407 }, // agence web
         "flashart": { lat: 4.0996582, lon: 9.7417231 }, // agence de communication
         "jerry kamgang": { lat: 4.0374996, lon: 9.6956857 }, // agence de communication
         "progressiv communication": { lat: 4.0685005, lon: 9.7555726 }, // agence de communication
         "ascèse conseil": { lat: 4.0474889, lon: 9.6940573 }, // agence de communication
-        "nice communication": { lat: 4.0518039, lon: 9.699044 }, // agence de communication
         "ag partners cameroun": { lat: 4.0287095, lon: 9.6994275 }, // agence de communication
         "group m.a.o agence de communication": { lat: 4.046151, lon: 9.7625177 }, // agence de communication
-        "innov'ent agence conseil communication marketing": { lat: 4.0386097, lon: 9.697086 }, // agence de communication
+        "innov'ent agence conseil communication marketing (Bali)": { lat: 4.0386097, lon: 9.697086 }, // agence de communication
         "matanga agency": { lat: 4.0555753, lon: 9.7003165 }, // agence de communication
         "cs communications sarl": { lat: 4.0373473, lon: 9.7228654 }, // agence de communication
         "optimo - agence de communication": { lat: 4.0615212, lon: 9.7042652 }, // agence de communication
-        "nj marketing & communication agency": { lat: 4.0501288, lon: 9.700691 }, // agence de communication
+        "nj marketing & communication agency (Akwa)": { lat: 4.0501288, lon: 9.700691 }, // agence de communication
         "interima": { lat: 4.056292, lon: 9.696019 }, // agence de communication
         "accent media sa": { lat: 4.050838, lon: 9.6952173 }, // agence de communication
         "publicity and design": { lat: 4.0828973, lon: 9.7288603 }, // agence de communication
         "vision pub": { lat: 4.0743858, lon: 9.7940121 }, // agence de communication
-        "aa upgrade group - agence de communication": { lat: 4.0744396, lon: 9.743139 }, // agence de communication
+        "aa upgrade group - agence de communication (Makepe)": { lat: 4.0744396, lon: 9.743139 }, // agence de communication
         "lotin corp.": { lat: 4.055767, lon: 9.70056 }, // agence de communication
         "global service agency of communication": { lat: 4.0913059, lon: 9.7432618 }, // agence de communication
         "groupe bbp": { lat: 4.0466212, lon: 9.7511303 }, // agence de communication
-        "la maison du digital 237": { lat: 4.0510564, lon: 9.7678687 }, // agence de communication
-        "dibaro agency": { lat: 4.0510564, lon: 9.7678687 }, // agence de communication
         "nkonsamba hip-hop magazine": { lat: 4.0568794, lon: 9.7109441 }, // agence de communication
-        "manda marketing": { lat: 4.0283757, lon: 9.6962254 }, // agence de communication
-        "revolt - agence de communication": { lat: 4.0876107, lon: 9.7360626 }, // agence de communication
+        "manda marketing (Bonapriso)": { lat: 4.0283757, lon: 9.6962254 }, // agence de communication
+        "revolt - agence de communication (Bonamoussadi)": { lat: 4.0876107, lon: 9.7360626 }, // agence de communication
         "media contact cameroun": { lat: 4.048697, lon: 9.7006976 }, // agence de communication
         "square marketing group s.a": { lat: 4.0125104, lon: 9.7236627 }, // agence de communication
-        "flashcom - agence de communication digitale": { lat: 4.0816841, lon: 9.7710828 }, // agence de communication
+        "flashcom - agence de communication digitale (Logpom)": { lat: 4.0816841, lon: 9.7710828 }, // agence de communication
         "oracle media consulting": { lat: 4.0532662, lon: 9.694219 }, // agence de communication
         "voodoo cameroun": { lat: 4.0539041, lon: 9.7019483 }, // agence de communication
-        "knews24": { lat: 4.0510564, lon: 9.7678687 }, // agence de communication
-        "promo mboa": { lat: 4.0510564, lon: 9.7678687 }, // agence de communication
         "la plume sarl": { lat: 4.0827153, lon: 9.7255775 }, // agence de communication
-        "well'done s.a": { lat: 4.0510564, lon: 9.7678687 }, // agence de communication
         "cameroon digital ads": { lat: 4.0032416, lon: 9.7987364 }, // agence de communication
-        "multi communication center": { lat: 4.0510564, lon: 9.7678687 }, // agence de communication
         "africa digital company": { lat: 4.0643024, lon: 9.7624414 }, // agence de communication
-        "egraphique": { lat: 4.0510564, lon: 9.7678687 }, // agence de communication
         "afrik'in": { lat: 4.0902141, lon: 9.7464618 }, // agence de communication
-        "alain web-creator agency": { lat: 4.0510564, lon: 9.7678687 }, // agence de communication
-        "bisijoy digital agency": { lat: 4.0776926, lon: 9.6508559 }, // agence de communication
         "paness conseil": { lat: 4.0509446, lon: 9.7001245 }, // cabinet de conseil
-        "mkm cameroun ( cabinet conseil de relation et expérience client)": { lat: 4.0500968, lon: 9.7023058 }, // cabinet de conseil
+        "mkm cameroun ( cabinet conseil de relation et expérience client) (Akwa)": { lat: 4.0500968, lon: 9.7023058 }, // cabinet de conseil
         "cabinet de conseil de l'excellence sarl douala": { lat: 4.0121862, lon: 9.7328283 }, // cabinet de conseil
         "oceanic conseil": { lat: 4.0484512, lon: 9.7614648 }, // cabinet de conseil
         "cabinet belkal consulting sarlu (cabecs)": { lat: 3.9706853, lon: 9.8132652 }, // cabinet de conseil
         "mahol consulting": { lat: 4.0250381, lon: 9.7019373 }, // cabinet de conseil
         "cabinet praxova advisory sarl": { lat: 4.0541278, lon: 9.71483 }, // cabinet de conseil
-        "cabinet de conseil de l'excellence sarl": { lat: 4.0122285, lon: 9.7326996 }, // cabinet de conseil
         "cac international": { lat: 4.0285788, lon: 9.697065 }, // cabinet de conseil
-        "stradel cabinet conseil": { lat: 4.0485992, lon: 9.698059 }, // cabinet de conseil
+        "stradel cabinet conseil (Akwa)": { lat: 4.0485992, lon: 9.698059 }, // cabinet de conseil
         "es ecolosante consulting (cabinet d'ingénierie conseil en management qhse)": { lat: 4.054687, lon: 9.7332866 }, // cabinet de conseil
-        "cabinet sfor consulting": { lat: 4.0580025, lon: 9.712283 }, // cabinet de conseil
+        "cabinet sfor consulting (Deido)": { lat: 4.0580025, lon: 9.712283 }, // cabinet de conseil
         "alcyon consulting": { lat: 4.0846418, lon: 9.7240826 }, // cabinet de conseil
         "kps consulting": { lat: 4.047094, lon: 9.7514089 }, // cabinet de conseil
         "privileges plus conseils": { lat: 4.0455161, lon: 9.6949164 }, // cabinet de conseil
-        "dkic consulting": { lat: 4.0510564, lon: 9.7678687 }, // cabinet de conseil
         "ecima consulting": { lat: 4.0523401, lon: 9.6976395 }, // cabinet de conseil
         "account's consulting": { lat: 4.0554385, lon: 9.7003692 }, // cabinet de conseil
         "success consults": { lat: 4.0520834, lon: 9.76442 }, // cabinet de conseil
-        "agence cofa": { lat: 4.0596916, lon: 9.7118176 }, // cabinet de conseil
         "cabinet rh leconquérant": { lat: 4.0736095, lon: 9.7208915 }, // cabinet de conseil
         "qhse consulting": { lat: 4.0151442, lon: 9.807081 }, // cabinet de conseil
         "amsco - cabinet panafricain de recrutement, de formation et de consulting": { lat: 4.0228783, lon: 9.7014712 }, // cabinet de conseil
@@ -10804,50 +9741,46 @@ var configDouala = {
         "hkapital": { lat: 4.0836684, lon: 9.7200098 }, // cabinet de conseil
         "franchise conseils cameroun": { lat: 4.0849832, lon: 9.7412188 }, // cabinet de conseil
         "cible etudes & conseil": { lat: 4.0498483, lon: 9.7011737 }, // cabinet de conseil
-        "cabinet chrome": { lat: 4.05704, lon: 9.7004267 }, // cabinet de conseil
+        "cabinet chrome (Akwa)": { lat: 4.05704, lon: 9.7004267 }, // cabinet de conseil
         "cabinet medou - bureau d’etude technique - expertise - formation et conseils": { lat: 4.0920359, lon: 9.7483098 }, // bureau d'études
-        "cabinet d'etude teuma & associes": { lat: 4.0518806, lon: 9.767197 }, // bureau d'études
+        "cabinet d'etude teuma & associes (Cité des Palmiers)": { lat: 4.0518806, lon: 9.767197 }, // bureau d'études
         "bureau d'étude d'ingénierie": { lat: 4.0440272, lon: 9.7034675 }, // bureau d'études
         "bureau d'étude fascination architecture et associés": { lat: 4.0322499, lon: 9.6962836 }, // bureau d'études
         "bureau d'etude": { lat: 4.0812268, lon: 9.7820897 }, // bureau d'études
-        "2t engineering group btp sarl": { lat: 4.0181841, lon: 9.7965113 }, // bureau d'études
+        "2t engineering group btp sarl (Yassa)": { lat: 4.0181841, lon: 9.7965113 }, // bureau d'études
         "educonsulting": { lat: 4.0744191, lon: 9.7536456 }, // bureau d'études
         "siège creaconsult": { lat: 4.0508628, lon: 9.702315 }, // bureau d'études
         "green consulting bet sarl": { lat: 4.0468005, lon: 9.7673638 }, // bureau d'études
         "alivaon": { lat: 4.0868081, lon: 9.7655957 }, // société informatique
         "devcam(entreprise informatique située à douala cameroun)🇨🇲": { lat: 4.0385815, lon: 9.7988679 }, // société informatique
-        "2si-inc société d'ingénierie en systèmes d'information": { lat: 4.09048, lon: 9.7362337 }, // société informatique
+        "2si-inc société d'ingénierie en systèmes d'information (Bonamoussadi)": { lat: 4.09048, lon: 9.7362337 }, // société informatique
         "i2s(informatique & solutions de services)": { lat: 4.0510797, lon: 9.7001128 }, // société informatique
         "univers solutions sarl": { lat: 4.0341612, lon: 9.6956157 }, // société informatique
         "alpha-solutions": { lat: 4.0535363, lon: 9.6966251 }, // société informatique
-        "dreams smart it services sarl": { lat: 4.061893, lon: 9.7852385 }, // société informatique
         "perfitcom": { lat: 4.0499043, lon: 9.6984282 }, // société informatique
         "itgstore sa": { lat: 4.0595226, lon: 9.7042133 }, // société informatique
-        "wandatech sarl": { lat: 4.0830398, lon: 9.7570796 }, // société informatique
+        "wandatech sarl (Makepe)": { lat: 4.0830398, lon: 9.7570796 }, // société informatique
         "ets helep": { lat: 4.055513, lon: 9.721575 }, // société informatique
-        "startuper business center": { lat: 4.0510564, lon: 9.7678687 }, // société informatique
         "service informatique": { lat: 4.058038, lon: 9.7025542 }, // société informatique
         "groupe tache": { lat: 4.0458429, lon: 9.7012952 }, // société informatique
         "gessiia sarl": { lat: 4.0467334, lon: 9.7559079 }, // société informatique
         "smartcode group": { lat: 4.0697856, lon: 9.732096 }, // société informatique
-        "innovations sarl groups": { lat: 4.0441341, lon: 9.7089439 }, // société informatique
+        "innovations sarl groups (Akwa)": { lat: 4.0441341, lon: 9.7089439 }, // société informatique
         "multi-tech infos": { lat: 4.0282402, lon: 9.7710951 }, // société informatique
         "the net cameroon": { lat: 4.0482595, lon: 9.7614521 }, // société informatique
         "iplans s.a.": { lat: 4.0941008, lon: 9.7365667 }, // société informatique
         "pinto company (direction g)": { lat: 4.0464849, lon: 9.7326209 }, // société informatique
         "keyce informatique et intelligence artificielle - campus douala": { lat: 4.0240448, lon: 9.6936354 }, // société informatique
-        "tecacom sarl": { lat: 4.0896713, lon: 9.7390032 }, // société informatique
-        "maxtronique solutions inc.": { lat: 4.0510564, lon: 9.7678687 }, // société informatique
+        "tecacom sarl (Bonamoussadi)": { lat: 4.0896713, lon: 9.7390032 }, // société informatique
         "sossolutions": { lat: 4.0819739, lon: 9.7576018 }, // société informatique
         "vyconsulting": { lat: 3.9990102, lon: 9.7649632 }, // société informatique
         "mimshach technologies enterprise": { lat: 4.0113951, lon: 9.732656 }, // société informatique
         "mages informatique": { lat: 4.0659379, lon: 9.7298934 }, // société informatique
-        "amh consulting group - direction générale": { lat: 4.0556563, lon: 9.7005082 }, // société informatique
         "fgcl, douala": { lat: 4.0376901, lon: 9.6897716 }, // société informatique
         "holmetech cameroun": { lat: 4.0962011, lon: 9.7448584 }, // société informatique
         "marisa cameroun": { lat: 4.0437661, lon: 9.7900562 }, // société informatique
         "ets x-tech": { lat: 4.0535455, lon: 9.731454 }, // société informatique
-        "lf company": { lat: 4.0558278, lon: 9.6958515 }, // société informatique
+        "lf company (Akwa)": { lat: 4.0558278, lon: 9.6958515 }, // société informatique
         "labscenter & co. sarl": { lat: 4.0338531, lon: 9.7123912 }, // société informatique
         "solutions informatiques": { lat: 4.0879819, lon: 9.6543207 }, // société informatique
         "extrem it": { lat: 4.0466984, lon: 9.6957178 }, // société informatique
@@ -10855,33 +9788,24 @@ var configDouala = {
         "ets otto datasolution": { lat: 4.0463652, lon: 9.7720278 }, // société informatique
         "engie soft": { lat: 4.0936241, lon: 9.7408921 }, // développeur logiciel
         "bao technologies": { lat: 4.0915179, lon: 9.7464629 }, // développeur logiciel
-        "mankis digital": { lat: 4.0510564, lon: 9.7678687 }, // développeur logiciel
         "prince softtech group": { lat: 4.0926741, lon: 9.7517785 }, // développeur logiciel
         "mbemnova": { lat: 4.0180454, lon: 9.7495357 }, // développeur logiciel
-        "gracify technologies": { lat: 4.0891849, lon: 9.7428407 }, // développeur logiciel
         "softitech": { lat: 4.0814539, lon: 9.7806486 }, // développeur logiciel
         "einort solutions": { lat: 4.053951, lon: 9.6970816 }, // développeur logiciel
         "smavso: création site web au cameroun, devéloppement d'application mobile:(android & ios), logiciels métier, yaoundé, douala": { lat: 4.058705, lon: 9.711877 }, // développeur logiciel
         "innovative clan": { lat: 4.0842502, lon: 9.7252428 }, // développeur logiciel
-        "felix warano": { lat: 4.0531334, lon: 9.6995773 }, // développeur logiciel
-        "dme systems": { lat: 4.0544441, lon: 9.6984975 }, // développeur logiciel
-        "ova consulting sarl": { lat: 4.0852517, lon: 9.7412025 }, // développeur logiciel
+        "ova consulting sarl (Bonamoussadi)": { lat: 4.0852517, lon: 9.7412025 }, // développeur logiciel
         "vivyrium": { lat: 4.0787999, lon: 9.7679613 }, // développeur logiciel
-        "dikalo sarl": { lat: 4.0295359, lon: 9.6872414 }, // développeur logiciel
+        "dikalo sarl (Bonanjo)": { lat: 4.0295359, lon: 9.6872414 }, // développeur logiciel
         "it cloud consulting": { lat: 4.0820926, lon: 9.7294687 }, // développeur logiciel
         "jeunes mentors sarl": { lat: 4.0546686, lon: 9.7238918 }, // développeur logiciel
         "androidcorpo": { lat: 4.0518719, lon: 9.7374203 }, // développeur logiciel
-        "akivas inc": { lat: 4.0834394, lon: 9.7561597 }, // développeur logiciel
-        "tebu technology création de marque": { lat: 4.0542352, lon: 9.6983906 }, // développeur logiciel
         "didacsoft": { lat: 4.0852961, lon: 9.7585469 }, // développeur logiciel
         "dora mpeh tech solutions": { lat: 4.0818341, lon: 9.7500076 }, // développeur logiciel
         "upsylone": { lat: 4.0816266, lon: 9.7580644 }, // développeur logiciel
         "nkonghosoft": { lat: 4.0913338, lon: 9.7711669 }, // développeur logiciel
-        "penelope sarl": { lat: 4.0896446, lon: 9.7406433 }, // développeur logiciel
-        "net-it.dev": { lat: 4.083834, lon: 9.770657 }, // développeur logiciel
         "digitalia inc": { lat: 4.0498721, lon: 9.7679387 }, // développeur logiciel
         "web concept & design": { lat: 4.0665756, lon: 9.7479342 }, // développeur logiciel
-        "fomax technologies": { lat: 4.0605537, lon: 9.7382479 }, // développeur logiciel
         "m@g consulting": { lat: 4.0492788, lon: 9.7378487 }, // développeur logiciel
         "iguavaa": { lat: 4.0724358, lon: 9.7434754 }, // développeur logiciel
         "marc design solutions": { lat: 4.0659793, lon: 9.7120791 }, // développeur logiciel
@@ -10890,7 +9814,7 @@ var configDouala = {
         "tech world solutions": { lat: 4.103115, lon: 9.7533989 }, // développeur logiciel
         "stillforce ltd": { lat: 4.0837243, lon: 9.7247324 }, // développeur logiciel
         "ets cm media group": { lat: 4.0585553, lon: 9.7255645 }, // développeur logiciel
-        "lao sarl": { lat: 4.0793943, lon: 9.7718754 }, // développeur logiciel
+        "lao sarl (Logpom)": { lat: 4.0793943, lon: 9.7718754 }, // développeur logiciel
         "tirla technologies ltd": { lat: 4.081009, lon: 9.7468115 }, // développeur logiciel
         "bridge technologies solutions": { lat: 4.0890296, lon: 9.7377058 }, // développeur logiciel
         "afrolight tech": { lat: 4.0582816, lon: 9.7098866 }, // développeur logiciel
@@ -10899,10 +9823,8 @@ var configDouala = {
         "interface s.a.": { lat: 4.0362161, lon: 9.6902476 }, // développeur logiciel
         "login": { lat: 4.0845179, lon: 9.7385214 }, // développeur logiciel
         "seed120 ltd.": { lat: 4.0173284, lon: 9.7049618 }, // développeur logiciel
-        "open way studio": { lat: 4.0510564, lon: 9.7678687 }, // développeur logiciel
         "wave digitals": { lat: 4.0924712, lon: 9.7458043 }, // développeur logiciel
         "douala data center(cnaou)": { lat: 4.0623593, lon: 9.728759 }, // data center
-        "bigdata center s.a.r.l.u": { lat: 4.0510564, lon: 9.7678687 }, // data center
         "orange digital center": { lat: 4.0476476, lon: 9.6947039 }, // data center
         "immeuble entrelec": { lat: 4.0382688, lon: 9.6957618 }, // data center
         "big data center & ia": { lat: 4.0625455, lon: 9.7638973 }, // data center
@@ -10914,7 +9836,6 @@ var configDouala = {
         "wifi mtn technologie oxygène": { lat: 4.1015784, lon: 9.750289 }, // opérateur télécom
         "matrix telecoms, douala": { lat: 4.0504707, lon: 9.7018259 }, // opérateur télécom
         "irma télécom": { lat: 4.0539416, lon: 9.6993763 }, // opérateur télécom
-        "direction générale orange cameroun": { lat: 4.0558298, lon: 9.6989171 }, // opérateur télécom
         "résotel-télécom": { lat: 4.0462782, lon: 9.6978372 }, // opérateur télécom
         "mtn cameroun, direction commerciale": { lat: 4.0506668, lon: 9.695167 }, // opérateur télécom
         "s.k.e mobile": { lat: 3.994592, lon: 9.767558 }, // opérateur télécom
@@ -10925,9 +9846,8 @@ var configDouala = {
         "mtn, bonamoussadi": { lat: 4.0922983, lon: 9.7389169 }, // opérateur télécom
         "mtn switch": { lat: 4.0599815, lon: 9.7021129 }, // opérateur télécom
         "bosslife electronics": { lat: 4.0783, lon: 9.7735138 }, // opérateur télécom
-        "comi&telecom sarl": { lat: 4.0528952, lon: 9.6997851 }, // opérateur télécom
         "maison yoomee": { lat: 4.0463744, lon: 9.6975815 }, // opérateur télécom
-        "dewine sarl": { lat: 4.0557256, lon: 9.7604977 }, // opérateur télécom
+        "dewine sarl (Cité des Palmiers)": { lat: 4.0557256, lon: 9.7604977 }, // opérateur télécom
         "new apple": { lat: 4.083722, lon: 9.7255559 }, // opérateur télécom
         "sandiren": { lat: 4.043648, lon: 9.7511825 }, // opérateur télécom
         "tnt africa": { lat: 4.0478374, lon: 9.6976485 }, // opérateur télécom
@@ -10936,25 +9856,22 @@ var configDouala = {
         "mtn mobile money pos (lielo_giva)": { lat: 4.0479173, lon: 9.7775263 }, // opérateur télécom
         "mtn mobile money pos (ngayap_smp)": { lat: 4.0840146, lon: 9.7948702 }, // opérateur télécom
         "mtn antenna bonangang baobab": { lat: 4.1046251, lon: 9.7438525 }, // opérateur télécom
-        "boutique canal+ - akwa": { lat: 4.0461875, lon: 9.6935625 }, // opérateur télécom
-        "agence orange vip": { lat: 4.0360191, lon: 9.693854 }, // opérateur télécom
+        "agence orange vip (Bali)": { lat: 4.0360191, lon: 9.693854 }, // opérateur télécom
         "newtelnet cameroun s.a.s.": { lat: 4.0247015, lon: 9.7020124 }, // opérateur télécom
         "fernand telecom": { lat: 4.0506883, lon: 9.6955908 }, // opérateur télécom
         "tnt africa agence akwa - direction commerciale": { lat: 4.0524262, lon: 9.6966996 }, // opérateur télécom
         "télé sphère": { lat: 4.0842684, lon: 9.7451872 }, // opérateur télécom
         "boldgains international cameroon": { lat: 4.074928, lon: 9.6496663 }, // opérateur télécom
-        "atlas networks sarl": { lat: 4.0875109, lon: 9.7551605 }, // opérateur télécom
+        "atlas networks sarl (Makepe)": { lat: 4.0875109, lon: 9.7551605 }, // opérateur télécom
         "omniacom": { lat: 4.0378498, lon: 9.6980719 }, // opérateur télécom
         "vhillz mobile": { lat: 4.0475023, lon: 9.7623604 }, // opérateur télécom
         "bureau swecom nkongmondo": { lat: 4.0336016, lon: 9.6979692 }, // opérateur télécom
         "mtn mobile money pos (bonamoussadi service centre mtnc)": { lat: 4.087567, lon: 9.7420797 }, // opérateur télécom
         "mtn mobile money pos (chebou_mich)": { lat: 4.0109231, lon: 9.7485746 }, // opérateur télécom
         "afr-ix telecom cameroun": { lat: 4.0375015, lon: 9.695684 }, // opérateur télécom
-        "agence orange shop": { lat: 4.0500498, lon: 9.7022755 }, // opérateur télécom
+        "agence orange shop (Akwa)": { lat: 4.0500498, lon: 9.7022755 }, // opérateur télécom
         "immeuble général itel": { lat: 4.0408316, lon: 9.7010144 }, // opérateur télécom
-        "mboaiptv": { lat: 4.0523674, lon: 9.7636863 }, // opérateur télécom
         "kakotel grand mall": { lat: 4.0235136, lon: 9.719844 }, // opérateur télécom
-        "bruno le pacha telecom": { lat: 4.0531334, lon: 9.6995773 }, // opérateur télécom
         "multisatplus": { lat: 4.0717764, lon: 9.7246897 }, // opérateur télécom
         "boutique canal+ - yassa": { lat: 4.02299, lon: 9.794522 }, // opérateur télécom
         "kakotel": { lat: 4.0941877, lon: 9.7365056 }, // opérateur télécom
@@ -10969,11 +9886,10 @@ var configDouala = {
         "brocante": { lat: 4.036274, lon: 9.7031081 }, // opérateur télécom
         "reseau et télécommunication d'urgence": { lat: 4.0902598, lon: 9.6615088 }, // opérateur télécom
         "vodacom business cameroon s.a": { lat: 4.053993, lon: 9.698378 }, // opérateur télécom
-        "cpe télévision": { lat: 4.0891849, lon: 9.7428407 }, // opérateur télécom
         "mtn wifi technorium": { lat: 4.0524603, lon: 9.7439155 }, // agence mtn
         "mtn mobile money pos (ets le content)": { lat: 4.0760125, lon: 9.7304749 }, // agence mtn
         "mtn office akwa": { lat: 4.0245962, lon: 9.6920985 }, // agence mtn
-        "mtn cameroon, carrefour service center": { lat: 4.0958333, lon: 9.736595 }, // agence mtn
+        "mtn cameroon, carrefour service center (Bonamoussadi)": { lat: 4.0958333, lon: 9.736595 }, // agence mtn
         "mtn dubaï": { lat: 4.0545646, lon: 9.6985774 }, // agence mtn
         "mtn mobile money pos (tounounga smp)": { lat: 4.0555198, lon: 9.7501932 }, // agence mtn
         "mtn antenna pk17": { lat: 4.0913974, lon: 9.8087149 }, // agence mtn
@@ -10985,21 +9901,18 @@ var configDouala = {
         "orange money": { lat: 4.0757035, lon: 9.7929588 }, // agence orange
         "boutique orange youpwe": { lat: 4.00824, lon: 9.70871 }, // agence orange
         "direction générale nexttel": { lat: 4.0584767, lon: 9.7006467 }, // agence nexttel
-        "agence blue - geospace": { lat: 4.0891849, lon: 9.7428407 }, // agence blue
         "tu": { lat: 4.0900995, lon: 9.7364758 }, // fournisseur accès internet
         "spectacularnetwork": { lat: 4.0105614, lon: 9.8273815 }, // fournisseur accès internet
         "emaldos consulting": { lat: 4.0866673, lon: 9.7647312 }, // fournisseur accès internet
         "y'ello shop pk11": { lat: 4.0579316, lon: 9.781926 }, // fournisseur accès internet
         "yoomee bonamoussadi kado": { lat: 4.0889482, lon: 9.7427447 }, // fournisseur accès internet
-        "camtel makepe": { lat: 4.0827494, lon: 9.7463005 }, // fournisseur accès internet
         "digitech telecom": { lat: 4.005875, lon: 9.782667 }, // fournisseur accès internet
         "le réseau plus": { lat: 4.063232, lon: 9.7386496 }, // fournisseur accès internet
         "toshitec group": { lat: 4.0918305, lon: 9.6499598 }, // fournisseur accès internet
         "base technique tv creolink": { lat: 3.9718043, lon: 9.8013677 }, // fournisseur accès internet
         "mtn wifi global télécommunication house": { lat: 4.0482825, lon: 9.6938008 }, // fournisseur accès internet
-        "camtel akwa": { lat: 4.0453355, lon: 9.6938799 }, // fournisseur accès internet
         "a-link télécom": { lat: 4.0572618, lon: 9.7124759 }, // fournisseur accès internet
-        "3m services sarl": { lat: 4.0537276, lon: 9.7037695 }, // fournisseur accès internet
+        "3m services sarl (Akwa)": { lat: 4.0537276, lon: 9.7037695 }, // fournisseur accès internet
         "lec cameroun": { lat: 4.0463271, lon: 9.6942256 }, // fournisseur accès internet
         "ubts cameroon s.a.": { lat: 4.037498, lon: 9.6957157 }, // fournisseur accès internet
         "mtn connect ndobo": { lat: 4.0994962, lon: 9.6353689 }, // fournisseur accès internet
@@ -11008,32 +9921,28 @@ var configDouala = {
         "yoomee mobile bicec bonamoussadi": { lat: 4.0932562, lon: 9.7382557 }, // fournisseur accès internet
         "root it cameroon": { lat: 4.0935225, lon: 9.7405162 }, // fournisseur accès internet
         "yoomee mobile akwa city sport": { lat: 4.0533774, lon: 9.6991869 }, // fournisseur accès internet
-        "yoomee mobile bonanjo montée ancien dhl": { lat: 4.0429939, lon: 9.6889675 }, // fournisseur accès internet
         "jetetrouveadouala": { lat: 4.02777, lon: 9.7037421 }, // fournisseur accès internet
         "yoomee mobile carrefour bonamoussadi": { lat: 4.0879622, lon: 9.7409746 }, // fournisseur accès internet
         "nuran wireless cameroon": { lat: 4.0242036, lon: 9.7025848 }, // fournisseur accès internet
-        "camer software sarl": { lat: 4.0449764, lon: 9.6986541 }, // fournisseur accès internet
+        "camer software sarl (Akwa)": { lat: 4.0449764, lon: 9.6986541 }, // fournisseur accès internet
         "african information & telecommunication company": { lat: 4.041686, lon: 9.686803 }, // fournisseur accès internet
         "justrememberstarlink": { lat: 4.0504389, lon: 9.6957968 }, // fournisseur accès internet
         "infinity pro networks solutions": { lat: 4.086759, lon: 9.6451048 }, // fournisseur accès internet
         "agence commerciale camtel akwa-nord": { lat: 4.0827768, lon: 9.7463748 }, // fournisseur accès internet
         "ses consulting sarl": { lat: 4.0486805, lon: 9.7413791 }, // fournisseur accès internet
         "visio câble": { lat: 4.0904752, lon: 9.7546474 }, // fournisseur accès internet
-        "vente de matériel électronique": { lat: 4.0359037, lon: 9.7418046 }, // fournisseur accès internet
         "lendi": { lat: 4.0878966, lon: 9.7412243 }, // fournisseur accès internet
         "afites sarl (astuces fibre et tech solutions)": { lat: 4.0621999, lon: 9.764727 }, // fournisseur accès internet
         "mtn wifi avg media ltd": { lat: 4.0653923, lon: 9.714548 }, // fournisseur accès internet
         "creolink communications": { lat: 4.0427125, lon: 9.6879219 }, // fournisseur accès internet
-        "totalenergies marketing cameroun sa": { lat: 4.0478548, lon: 9.6939929 }, // fournisseur accès internet
+        "totalenergies marketing cameroun sa (Akwa)": { lat: 4.0478548, lon: 9.6939929 }, // fournisseur accès internet
         "webvi": { lat: 4.063444, lon: 9.762528 }, // fournisseur accès internet
-        "tractcam sarl": { lat: 4.0026513, lon: 9.8109318 }, // fournisseur accès internet
-        "netryx sarl": { lat: 4.039552, lon: 9.685621 }, // fournisseur accès internet
-        "camtel bonabéri": { lat: 4.0964872, lon: 9.6537316 }, // fournisseur accès internet
+        "tractcam sarl (Yassa)": { lat: 4.0026513, lon: 9.8109318 }, // fournisseur accès internet
+        "netryx sarl (Bonanjo)": { lat: 4.039552, lon: 9.685621 }, // fournisseur accès internet
         "connection cameroon": { lat: 4.0524382, lon: 9.6975854 }, // fournisseur accès internet
         "sopic plus - vente de fils et câbles électriques": { lat: 4.0824559, lon: 9.7281126 }, // fournisseur accès internet
         "soffo l": { lat: 4.0876357, lon: 9.7550738 }, // fournisseur accès internet
-        "mister lee home box": { lat: 4.0359037, lon: 9.7418046 }, // fournisseur accès internet
-        "metrocase sarl": { lat: 4.0643788, lon: 9.7106858 }, // fournisseur accès internet
+        "metrocase sarl (Deido)": { lat: 4.0643788, lon: 9.7106858 }, // fournisseur accès internet
         "tout pour apple": { lat: 4.0533244, lon: 9.7001451 }, // réparation téléphone
         "the genius 237 phone sale and repair": { lat: 4.0421327, lon: 9.7005248 }, // réparation téléphone
         "carlcare service": { lat: 4.04381, lon: 9.6986363 }, // réparation téléphone
@@ -11045,21 +9954,16 @@ var configDouala = {
         "arc computer": { lat: 4.0707382, lon: 9.7938243 }, // réparation téléphone
         "𝕄𝕠𝕟𝕤𝕚𝕖𝕦𝕣 𝔸𝕡𝕡𝕝𝕖 𝕊𝕥𝕠𝕣𝕖": { lat: 4.0515317, lon: 9.6998557 }, // réparation téléphone
         "yaya telecom": { lat: 4.074157, lon: 9.6598494 }, // réparation téléphone
-        "paco electronics": { lat: 4.0531334, lon: 9.6995773 }, // réparation téléphone
         "c. mobiles unlock phone": { lat: 4.093006, lon: 9.6583795 }, // réparation téléphone
         "xtigi douala": { lat: 4.0413851, lon: 9.7010744 }, // réparation téléphone
         "point technique carrefour market bonamoussadi": { lat: 4.0964822, lon: 9.7360826 }, // réparation téléphone
-        "maximus telecom": { lat: 4.0510564, lon: 9.7678687 }, // réparation téléphone
         "viable-tech": { lat: 4.0948868, lon: 9.6468744 }, // réparation téléphone
-        "rigo telecom": { lat: 4.0384389, lon: 9.7169971 }, // réparation téléphone
         "wao telcom": { lat: 4.0440405, lon: 9.6979375 }, // réparation téléphone
         "fixrepaire iphone": { lat: 4.0952696, lon: 9.7494229 }, // réparation téléphone
         "le vatticcan smartphone master": { lat: 4.0440086, lon: 9.7440072 }, // réparation téléphone
         "flexend gadgets": { lat: 4.0928693, lon: 9.7522078 }, // réparation téléphone
         "vital unlock (gsm)": { lat: 4.1100018, lon: 9.6405403 }, // réparation téléphone
-        "seredigital_store📱💻": { lat: 4.0531334, lon: 9.6995773 }, // réparation téléphone
         "nova electronics": { lat: 4.0431012, lon: 9.7006863 }, // réparation téléphone
-        "iphone sales and repairs douala cameroon": { lat: 4.0531334, lon: 9.6995773 }, // réparation téléphone
         "maxime's info telecom complex": { lat: 4.0892857, lon: 9.6429502 }, // réparation téléphone
         "pola store makepe": { lat: 4.0646304, lon: 9.7395237 }, // réparation téléphone
         "手机维修": { lat: 4.043593, lon: 9.6985168 }, // réparation téléphone
@@ -11067,7 +9971,6 @@ var configDouala = {
         "itech cameroun": { lat: 4.0434935, lon: 9.6971907 }, // réparation téléphone
         "douala gadgets sold by legend": { lat: 4.0976115, lon: 9.63541 }, // réparation téléphone
         "carlcare_tecno infinix itel phone repair service douala": { lat: 4.03967, lon: 9.670127 }, // réparation téléphone
-        "tbf digital": { lat: 4.0510564, lon: 9.7678687 }, // réparation ordinateur
         "docteur laptop douala": { lat: 4.0544533, lon: 9.7031745 }, // réparation ordinateur
         "tangang integrated services": { lat: 4.0949244, lon: 9.6558136 }, // réparation ordinateur
         "hp solution, douala": { lat: 4.0562607, lon: 9.6997955 }, // réparation ordinateur
@@ -11080,36 +9983,32 @@ var configDouala = {
         "entrée basilique": { lat: 4.0314524, lon: 9.7663961 }, // basilique
         "notre dame des victoires de new-bell": { lat: 4.0307236, lon: 9.7068256 }, // basilique
         "basilic bar": { lat: 4.0308102, lon: 9.7655743 }, // basilique
-        "the temple of the lord's church": { lat: 4.0915714, lon: 9.6475577 }, // temple
+        "the temple of the lord's church (Bonaberi)": { lat: 4.0915714, lon: 9.6475577 }, // temple
         "temple de la gloire douala": { lat: 4.0856874, lon: 9.79455 }, // temple
-        "temple uebc nazareth": { lat: 4.0649305, lon: 9.7112182 }, // temple
         "monastère des sœurs dominicaines pk10 douala": { lat: 4.056735, lon: 9.7737484 }, // temple
         "beauty temple l": { lat: 4.0710923, lon: 9.726545 }, // temple
         "assemblée des temples glorieux de christ": { lat: 4.0495236, lon: 9.7563341 }, // temple
         "temple des carreaux": { lat: 4.035902, lon: 9.7183904 }, // temple
-        "manogla": { lat: 4.0506704, lon: 9.7752813 }, // temple
         "christ embassy campus douala": { lat: 4.0580376, lon: 9.7353876 }, // temple
-        "église sans dénomination": { lat: 4.0427716, lon: 9.7530551 }, // temple
+        "Église sans dénomination (Ndogbong – secteur IUG)": { lat: 4.0427716, lon: 9.7530551 }, // temple
         "vraie église de dieu du cameroun assemblée de bloc 9": { lat: 3.994428, lon: 9.7493715 }, // temple
         "vraie église de dieu du cameroun assemblée de nkolmbong": { lat: 4.011792, lon: 9.8002489 }, // temple
         "mission du plein evangile kotto": { lat: 4.0894272, lon: 9.755986 }, // temple
         "oui le temple": { lat: 4.0370199, lon: 9.7489108 }, // temple
         "église adventiste du 7ème jour communauté de bali": { lat: 4.0374483, lon: 9.6934531 }, // temple
-        "église orthodoxe sts. constantin et hélène": { lat: 4.0431299, lon: 9.7066584 }, // temple
+        "église orthodoxe sts. constantin et hélène (Akwa)": { lat: 4.0431299, lon: 9.7066584 }, // temple
         "mont essec derrière église catholique entrée bac a ordure tout droit école privé les petits champions du campus": { lat: 4.0200971, lon: 9.7658533 }, // temple
         "tech temple it solutions services.": { lat: 4.0414726, lon: 9.7397087 }, // temple
         "église de réveille": { lat: 4.0517555, lon: 9.7520785 }, // temple
         "jamal banous": { lat: 4.0465314, lon: 9.766423 }, // temple
-        "salle du royaume des témoins de jéhovah, entrée ecole la roche, douala, cameroon": { lat: 4.0838726, lon: 9.7376759 }, // temple
+        "salle du royaume des témoins de jéhovah, entrée ecole la roche, douala, cameroon (Bonamoussadi)": { lat: 4.0838726, lon: 9.7376759 }, // temple
         "vraie église de dieu du cameroun ( assemblée de logbaba plateau)": { lat: 4.0294055, lon: 9.759993 }, // temple
         "jerusalem united methodist church cameroon douala": { lat: 4.0764359, lon: 9.681154 }, // temple
-        "eglise orthodoxe": { lat: 4.0510564, lon: 9.7678687 }, // temple
         "temple du cheveux": { lat: 4.0365279, lon: 9.7028056 }, // temple
         "la vrai église de dieu du cameroun mboppi": { lat: 4.0419927, lon: 9.7172843 }, // temple
         "berean baptist church kotto douala": { lat: 4.1007159, lon: 9.7496758 }, // temple
         "église world wide missions": { lat: 4.0464653, lon: 9.7809475 }, // temple
         "epc douala bedsaïda": { lat: 4.0398797, lon: 9.7306464 }, // temple
-        "japoma église orthodoxe": { lat: 4.0091541, lon: 9.8277405 }, // temple
         "vrai église de dieu kondi": { lat: 4.0473026, lon: 9.7667109 }, // temple
         "église source de vie esv logbessou": { lat: 4.0951204, lon: 9.7806182 }, // temple
         "presbyterian church kuwait douala": { lat: 3.9935412, lon: 9.7220587 }, // temple
@@ -11133,11 +10032,9 @@ var configDouala = {
         "cbc chapelle de la foi": { lat: 4.0847125, lon: 9.7546262 }, // chapelle
         "chapelle catholique de beach japoma": { lat: 4.0371564, lon: 9.825669 }, // chapelle
         "chapelle saint matthieu de song-nkot": { lat: 4.0415546, lon: 9.7678401 }, // chapelle
-        "chapel of glory": { lat: 4.0510564, lon: 9.7678687 }, // chapelle
         "chapelle catholique notre dame du perpétuel secours de makepe missoke": { lat: 4.0740226, lon: 9.7419937 }, // chapelle
         "chapelle maliga. pk 12": { lat: 4.0626305, lon: 9.7815468 }, // chapelle
         "grâce divine": { lat: 4.0515012, lon: 9.7260513 }, // chapelle
-        "chapelle des renouvelés": { lat: 4.0922564, lon: 9.7494938 }, // chapelle
         "chapelle de la puissance de dieu": { lat: 4.0664578, lon: 9.7891285 }, // chapelle
         "winner's chapel int'l bepanda": { lat: 4.0668293, lon: 9.7274451 }, // chapelle
         "chapelle catholique sainte famille de pk 9": { lat: 4.0450923, lon: 9.7671773 }, // chapelle
@@ -11157,27 +10054,21 @@ var configDouala = {
         "world wide mission-true life bible chapel assemblée de bonabo": { lat: 4.07179, lon: 9.7202167 }, // chapelle
         "procures des missions": { lat: 4.0541636, lon: 9.697205 }, // chapelle
         "immeuble aurore estate, logbaba-chapelle": { lat: 4.0328112, lon: 9.760688 }, // chapelle
-        "uebc eglise de bonalembe": { lat: 4.0525595, lon: 9.6972969 }, // chapelle
-        "bonadibong": { lat: 4.0449412, lon: 9.7002788 }, // chapelle
-        "église protestante uebc de bonadibon": { lat: 4.0416238, lon: 9.7013445 }, // chapelle
+        "église protestante uebc de bonadibon (Akwa)": { lat: 4.0416238, lon: 9.7013445 }, // chapelle
         "couvent saint joseph de kotto": { lat: 4.0998605, lon: 9.7484246 }, // couvent
         "congrégation des soeurs servantes de marie de douala": { lat: 4.0415376, lon: 9.7610138 }, // couvent
         "jésuite aoc": { lat: 4.0378579, lon: 9.6952468 }, // couvent
         "couvent petites servantes du coeur de jésus": { lat: 4.0973538, lon: 9.7493808 }, // couvent
-        "couvent saint joseph de douala /kotto": { lat: 4.0649304, lon: 9.7112183 }, // couvent
         "monastère": { lat: 4.0410719, lon: 9.7657604 }, // monastère
         "grand séminaire provincial paul vi - théologat de douala pk 27 nkong-bodol": { lat: 4.164344, lon: 9.8432918 }, // séminaire
         "grand séminaire redemptoris mater douala": { lat: 4.1202264, lon: 9.8280876 }, // séminaire
-        "séminaire digital et communication-sdc": { lat: 4.0681364, lon: 9.7107273 }, // séminaire
         "academic corporation": { lat: 4.0088433, lon: 9.7435434 }, // séminaire
         "seminaire st paul de nylon": { lat: 4.0393951, lon: 9.7261851 }, // séminaire
-        "melanie wabo weddings by sammec sarl": { lat: 4.0401526, lon: 9.6941046 }, // séminaire
+        "melanie wabo weddings by sammec sarl (Bali)": { lat: 4.0401526, lon: 9.6941046 }, // séminaire
         "cité universitaire de iuc": { lat: 4.0809804, lon: 9.7821337 }, // cité universitaire
         "cité universitaire marshall": { lat: 4.0839725, lon: 9.8084427 }, // cité universitaire
         "cité bien s'loger": { lat: 4.0969456, lon: 9.8039972 }, // cité universitaire
-        "université catholique saint jérôme de douala": { lat: 4.0428106, lon: 9.6919994 }, // cité universitaire
         "smart city 1 pk17": { lat: 4.096715, lon: 9.8038087 }, // cité universitaire
-        "faculté de médecine et des sciences pharmaceutiques, douala": { lat: 4.0903044, lon: 9.802221 }, // cité universitaire
         "catholic university institute of buea (cuib) douala campus": { lat: 4.0877527, lon: 9.6735277 }, // cité universitaire
         "résidence universitaire mbie'fo": { lat: 4.0912029, lon: 9.8062054 }, // résidence universitaire
         "regina home": { lat: 4.0848395, lon: 9.7370121 }, // résidence universitaire
@@ -11185,13 +10076,12 @@ var configDouala = {
         "ucac-icam residential zone, douala": { lat: 3.9709743, lon: 9.7913288 }, // résidence universitaire
         "résidence universitaire de pk17": { lat: 4.0965581, lon: 9.8038448 }, // résidence universitaire
         "residences md": { lat: 4.085521, lon: 9.7498866 }, // résidence universitaire
-        "résidence isabella": { lat: 4.0733387, lon: 9.7455628 }, // résidence universitaire
+        "résidence isabella (Makepe)": { lat: 4.0733387, lon: 9.7455628 }, // résidence universitaire
         "tk residence": { lat: 4.1091019, lon: 9.7730623 }, // résidence universitaire
-        "résidence la grâce": { lat: 4.0751957, lon: 9.7670798 }, // résidence universitaire
+        "résidence la grâce (Logpom)": { lat: 4.0751957, lon: 9.7670798 }, // résidence universitaire
         "237residency": { lat: 4.0803457, lon: 9.7736813 }, // résidence universitaire
         "victoire rose city": { lat: 4.0444432, lon: 9.7546336 }, // résidence universitaire
         "cité le palace": { lat: 3.9719502, lon: 9.7977158 }, // résidence universitaire
-        "studio meublé à douala (aude's home)": { lat: 4.0096999, lon: 9.7002573 }, // résidence universitaire
         "maison blanche (cité pour étudiants)": { lat: 3.9739323, lon: 9.7977866 }, // résidence universitaire
         "immeuble madzou": { lat: 4.0580347, lon: 9.735492 }, // résidence universitaire
         "cité chirac, maille 3/4": { lat: 4.0118338, lon: 9.7943155 }, // résidence universitaire
@@ -11202,8 +10092,7 @@ var configDouala = {
         "residence 2jge": { lat: 4.0993082, lon: 9.6620114 }, // résidence universitaire
         "smart city 2 carrefour madelon pk17": { lat: 4.0966902, lon: 9.8023253 }, // résidence universitaire
         "mini cité djomatchoua": { lat: 4.0870612, lon: 9.7934237 }, // résidence universitaire
-        "nyalla pariso": { lat: 4.0902707, lon: 9.8019934 }, // résidence universitaire
-        "résidence manga bozard": { lat: 4.0919176, lon: 9.7418475 }, // résidence universitaire
+        "résidence manga bozard (Bonamoussadi)": { lat: 4.0919176, lon: 9.7418475 }, // résidence universitaire
         "auberge de la cote": { lat: 4.0537486, lon: 9.7002124 }, // auberge
         "auberge la cachouterie": { lat: 4.0527287, lon: 9.7393741 }, // auberge
         "✨️résidence la perle douala-logbessou ( appartement meublé)": { lat: 4.0869432, lon: 9.7746221 }, // appartement meublé
@@ -11218,7 +10107,6 @@ var configDouala = {
         "appartement meublé": { lat: 4.0954742, lon: 9.742244 }, // appartement meublé
         "bel appartement meuble en plein centre-ville (akwa, douala)": { lat: 4.0514681, lon: 9.6944131 }, // appartement meublé
         "appartement meublé douala - kmerguest": { lat: 4.0937619, lon: 9.730544 }, // appartement meublé
-        "appartement meublé vip douala bonapriso": { lat: 4.0248022, lon: 9.7002936 }, // appartement meublé
         "appartements meublés – douala bonamoussadi - residence prestige": { lat: 4.0982139, lon: 9.737341 }, // appartement meublé
         "meublés le petit paris": { lat: 4.0545399, lon: 9.7624981 }, // appartement meublé
         "appartement meublé ange raphaël": { lat: 4.0589206, lon: 9.7349598 }, // appartement meublé
@@ -11239,19 +10127,18 @@ var configDouala = {
         "appartement meublé citadelle": { lat: 4.0628788, lon: 9.7527229 }, // appartement meublé
         "appartement meublé k.home": { lat: 4.0826557, lon: 9.7491428 }, // appartement meublé
         "homeeroom (appartement meublé)": { lat: 4.0651772, lon: 9.7211493 }, // appartement meublé
-        "appartement & studio meublé et nin meublé": { lat: 4.0247797, lon: 9.7002788 }, // appartement meublé
         "magnifique appartement meublé douala kotto avec groupe electrogène et wifi, calme et securisé - two-bedroom apartment": { lat: 4.0939898, lon: 9.7646398 }, // appartement meublé
         "express logement cameroun": { lat: 4.0537155, lon: 9.7047789 }, // appartement meublé
         "appartement meublé / douala - one-bedroom apartment": { lat: 4.0992899, lon: 9.7420797 }, // appartement meublé
         "résidence citypi": { lat: 4.0944411, lon: 9.7459471 }, // appartement meublé
         "résidence damah city - appartements & studios meublés et non meublés": { lat: 4.0978514, lon: 9.659905 }, // appartement meublé
-        "résidence les balcons rouges": { lat: 4.0903488, lon: 9.7341113 }, // appartement meublé
+        "résidence les balcons rouges (Bonamoussadi)": { lat: 4.0903488, lon: 9.7341113 }, // appartement meublé
         "reina appartement meublé": { lat: 4.0517542, lon: 9.7071154 }, // appartement meublé
         "résidence meublée 1ère classe douala pk 15": { lat: 4.0863195, lon: 9.7953345 }, // appartement meublé
         "appartements lou": { lat: 4.026596, lon: 9.694578 }, // appartement meublé
         "appartement meublé à douala akwa - one-bedroom apartment": { lat: 4.0531401, lon: 9.6995697 }, // appartement meublé
         "logements meublés fustel city": { lat: 4.0908312, lon: 9.7470725 }, // appartement meublé
-        "appart meuble mzebaze fernand a cote du dépôt": { lat: 4.0980605, lon: 9.7535177 }, // appartement meublé
+        "appart meuble mzebaze fernand a cote du dépôt (Kotto)": { lat: 4.0980605, lon: 9.7535177 }, // appartement meublé
         "apparts meublés ymj bonapriso": { lat: 4.0316323, lon: 9.701772 }, // appartement meublé
         "mel house bonamoussadi denver, appartement meublé": { lat: 4.0898445, lon: 9.7289058 }, // appartement meublé
         "appartement meublé douala bonapriso savio - one-bedroom apartment": { lat: 4.0272102, lon: 9.6950998 }, // appartement meublé
@@ -11263,15 +10150,13 @@ var configDouala = {
         "meublé modon nyalla": { lat: 4.0165491, lon: 9.7842444 }, // appartement meublé
         "bitga home appartement meublés": { lat: 4.0596452, lon: 9.786761 }, // appartement meublé
         "appart meublé": { lat: 4.0839662, lon: 9.7197017 }, // appartement meublé
-        "appart mama louise": { lat: 4.0891849, lon: 9.7428407 }, // appartement meublé
         "appartement meublé bonanjo douala cameroun - one-bedroom apartment": { lat: 4.0386601, lon: 9.6845999 }, // appartement meublé
         "residence belmann bali": { lat: 4.0417071, lon: 9.6988172 }, // appartement meublé
         "superbe appartement meublé cité des palmiers douala - two-bedroom apartment": { lat: 4.0523701, lon: 9.76369 }, // appartement meublé
         "studio meublé à douala, bonapriso": { lat: 4.0242302, lon: 9.7004998 }, // appartement meublé
-        "résidence folépé": { lat: 4.0395855, lon: 9.6948314 }, // appartement meublé
+        "résidence folépé (Bali)": { lat: 4.0395855, lon: 9.6948314 }, // appartement meublé
         "apparemment meublé de luxe": { lat: 4.0872841, lon: 9.737011 }, // appartement meublé
         "magnifique appartement meublé 1 chambre, cuisine, salon, 2 toilets - douala logpom - one-bedroom apartment": { lat: 4.08321, lon: 9.7673502 }, // appartement meublé
-        "résidence hôtelière belmann bonapriso": { lat: 4.0247797, lon: 9.7002788 }, // appartement meublé
         "yoel’s home - appartement meublé & studio de standing -": { lat: 4.0604781, lon: 9.7382263 }, // appartement meublé
         "clos d'or appartement": { lat: 4.0808767, lon: 9.755794 }, // appartement meublé
         "douala yassa maetur": { lat: 4.0157477, lon: 9.7969087 }, // appartement meublé
@@ -11282,31 +10167,31 @@ var configDouala = {
         "ft-residence": { lat: 4.1012328, lon: 9.7514357 }, // résidence hôtelière
         "jpn square appart'hôtel": { lat: 4.0794226, lon: 9.7634258 }, // résidence hôtelière
         "the samouraï residence": { lat: 4.0806603, lon: 9.7295671 }, // résidence hôtelière
-        "residence hoteliere samba": { lat: 4.0892791, lon: 9.7397538 }, // résidence hôtelière
-        "jtc résidence": { lat: 4.0594073, lon: 9.7137916 }, // résidence hôtelière
+        "residence hoteliere samba (Bonamoussadi)": { lat: 4.0892791, lon: 9.7397538 }, // résidence hôtelière
+        "jtc résidence (Deido)": { lat: 4.0594073, lon: 9.7137916 }, // résidence hôtelière
         "voak home": { lat: 4.0175823, lon: 9.7064023 }, // résidence hôtelière
         "hôtel résidence saint james marguerita": { lat: 4.0732799, lon: 9.7170165 }, // résidence hôtelière
-        "hôtel le printemps": { lat: 4.0547257, lon: 9.7597681 }, // résidence hôtelière
+        "hôtel le printemps (Cité des Palmiers)": { lat: 4.0547257, lon: 9.7597681 }, // résidence hôtelière
         "residence le carat blue sky": { lat: 4.0591967, lon: 9.7108884 }, // résidence hôtelière
         "couba club hebergement": { lat: 4.085168, lon: 9.7418832 }, // résidence hôtelière
         "justina guest house": { lat: 4.0314028, lon: 9.7655137 }, // résidence hôtelière
-        "elu hotel diamant": { lat: 4.0965166, lon: 9.7381684 }, // résidence hôtelière
-        "hôtel joana": { lat: 4.0651178, lon: 9.7182556 }, // résidence hôtelière
+        "elu hotel diamant (Bonamoussadi)": { lat: 4.0965166, lon: 9.7381684 }, // résidence hôtelière
+        "hôtel joana (Deido)": { lat: 4.0651178, lon: 9.7182556 }, // résidence hôtelière
         "sunrise center": { lat: 4.0275375, lon: 9.6987969 }, // résidence hôtelière
         "residence hmr": { lat: 4.1144284, lon: 9.7700548 }, // résidence hôtelière
         "hotel le palace des rois (nouvelle route km5)": { lat: 4.0402317, lon: 9.7176605 }, // résidence hôtelière
-        "résidence hôtelière loumia": { lat: 4.0264641, lon: 9.7032069 }, // résidence hôtelière
+        "résidence hôtelière loumia (Bonapriso)": { lat: 4.0264641, lon: 9.7032069 }, // résidence hôtelière
         "hotel la negresse": { lat: 4.05106, lon: 9.76787 }, // résidence hôtelière
         "residence life house makepe bm": { lat: 4.0805753, lon: 9.7562733 }, // résidence hôtelière
         "icon douala": { lat: 4.0554692, lon: 9.6991898 }, // résidence hôtelière
         "hotel famigni": { lat: 3.9987111, lon: 9.7692405 }, // résidence hôtelière
-        "résidence lux": { lat: 4.0851517, lon: 9.7513665 }, // résidence hôtelière
-        "hotel-y": { lat: 4.024612, lon: 9.7055393 }, // résidence hôtelière
-        "amsterdam hôtel": { lat: 4.0016926, lon: 9.8070505 }, // résidence hôtelière
-        "cityzen hotel": { lat: 4.0903041, lon: 9.7490875 }, // résidence hôtelière
-        "hotel la misericorde": { lat: 4.0744672, lon: 9.7463238 }, // résidence hôtelière
+        "résidence lux (Makepe)": { lat: 4.0851517, lon: 9.7513665 }, // résidence hôtelière
+        "hotel-y (Bonapriso)": { lat: 4.024612, lon: 9.7055393 }, // résidence hôtelière
+        "amsterdam hôtel (Yassa)": { lat: 4.0016926, lon: 9.8070505 }, // résidence hôtelière
+        "cityzen hotel (Bonamoussadi)": { lat: 4.0903041, lon: 9.7490875 }, // résidence hôtelière
+        "hotel la misericorde (Makepe)": { lat: 4.0744672, lon: 9.7463238 }, // résidence hôtelière
         "bonamousadi": { lat: 4.0732473, lon: 9.726144 }, // résidence hôtelière
-        "soft hotel": { lat: 4.0463824, lon: 9.6992162 }, // résidence hôtelière
+        "soft hotel (Akwa)": { lat: 4.0463824, lon: 9.6992162 }, // résidence hôtelière
         "foyer batié": { lat: 4.033799, lon: 9.7148662 }, // foyer
         "foyer social zem-zimkop": { lat: 4.0736839, lon: 9.7624788 }, // foyer
         "foyer bamengou": { lat: 4.0580769, lon: 9.7364727 }, // foyer
@@ -11314,7 +10199,6 @@ var configDouala = {
         "foyer bandjoun ndopassi 2, douala": { lat: 4.0226126, lon: 9.7669681 }, // foyer
         "foyer bamenda de douala": { lat: 4.0905502, lon: 9.7843521 }, // foyer
         "foyer bayangam": { lat: 4.0276524, lon: 9.7133819 }, // foyer
-        "foyer haut nkam": { lat: 4.0728207, lon: 9.7255098 }, // foyer
         "restaurant foyer foka": { lat: 4.0332072, lon: 9.6830004 }, // foyer
         "foyer des femmes njo-njo": { lat: 4.0277924, lon: 9.6987203 }, // foyer
         "foyer st nicodem": { lat: 4.1455083, lon: 9.8324348 }, // foyer
@@ -11347,9 +10231,8 @@ var configDouala = {
         "foyer cehacico": { lat: 4.0403356, lon: 9.8011238 }, // foyer
         "foyer bansoa de boko": { lat: 3.9860416, lon: 9.7611376 }, // foyer
         "foyer du groupement": { lat: 4.045338, lon: 9.6898023 }, // foyer
-        "foyer babouantou new bell": { lat: 4.0335214, lon: 9.715676 }, // foyer
         "foyer haut -kam": { lat: 4.0773202, lon: 9.787358 }, // foyer
-        "inconnu": { lat: 3.9924935, lon: 9.7640032 }, // foyer
+        "Point non identifié (Boko-Carrière)": { lat: 3.9924935, lon: 9.7640032 }, // foyer
         "foyer baham": { lat: 4.0224827, lon: 9.7396995 }, // foyer
         "foyer social bana de mabanda": { lat: 4.0699683, lon: 9.6715311 }, // foyer
         "foyer fotouni de bonaberi": { lat: 4.0733203, lon: 9.6597354 }, // foyer
@@ -11360,25 +10243,18 @@ var configDouala = {
         "foyer des pandores - pandores room": { lat: 4.0000998, lon: 9.7657309 }, // foyer
         "foyer bangam de ndogpassi": { lat: 4.0239948, lon: 9.7630554 }, // foyer
         "foyer bamedou": { lat: 4.0704066, lon: 9.7208237 }, // foyer
-        "rue kdd foyer culturel et social tyo": { lat: 4.0239746, lon: 9.7149071 }, // foyer
-        "entrée foyer culturel bayangam": { lat: 4.0239746, lon: 9.7149071 }, // foyer
-        "foyer mutuelle banka": { lat: 4.0337595, lon: 9.7039638 }, // foyer
         "foyer social et culturel baham": { lat: 4.0338627, lon: 9.7126294 }, // foyer
         "foyer des saveurs": { lat: 4.0551071, lon: 9.7638956 }, // foyer
-        "foyer culturel bangoumka bepanda axe lourd": { lat: 4.0701625, lon: 9.7197656 }, // foyer
-        "complexe": { lat: 4.0293576, lon: 9.741151 }, // foyer
-        "foyer culturel bandjoun": { lat: 4.0239746, lon: 9.7149071 }, // foyer
-        "centre social": { lat: 4.0590493, lon: 9.7108796 }, // centre social
-        "centre social camps yabassi(terre d'accueil)": { lat: 4.0438797, lon: 9.7111843 }, // centre social
+        "Complexe (Oyak)": { lat: 4.0293576, lon: 9.741151 }, // foyer
+        "Centre social (Bessengué)": { lat: 4.0590493, lon: 9.7108796 }, // centre social
         "service social akwa": { lat: 4.0501965, lon: 9.7032951 }, // centre social
         "centre social de new-bell bassa": { lat: 4.0294244, lon: 9.7044317 }, // centre social
         "centre médico social newlife": { lat: 3.9766181, lon: 9.7678052 }, // centre social
         "fnl": { lat: 4.0896335, lon: 9.7822655 }, // centre social
-        "centre agape japoma": { lat: 4.0091541, lon: 9.8277405 }, // centre social
         "centre medico social pierre et paul": { lat: 4.0742433, lon: 9.76437 }, // centre social
         "centre social polyvalente de bonaberi": { lat: 4.0806686, lon: 9.6765843 }, // centre social
         "centre d'etat civil secondaire de pk 20-": { lat: 4.1117661, lon: 9.814289 }, // centre social
-        "dubai center sarl": { lat: 4.0416282, lon: 9.7008409 }, // centre social
+        "dubai center sarl (Akwa)": { lat: 4.0416282, lon: 9.7008409 }, // centre social
         "chefferie yatchika": { lat: 3.9773783, lon: 9.8015022 }, // centre social
         "site minefop": { lat: 3.9776781, lon: 9.8076554 }, // centre social
         "mutuelle de solidarité familiale et communautaire": { lat: 4.0531655, lon: 9.7366609 }, // centre social
@@ -11400,30 +10276,25 @@ var configDouala = {
         "brigade de bepanda_gendarmerie nationale douala 2ème": { lat: 4.0708007, lon: 9.7235994 }, // centre social
         "centre medico-social gracias cite sic": { lat: 4.0511927, lon: 9.7325235 }, // centre social
         "reso-builders": { lat: 4.0471609, lon: 9.7665812 }, // centre social
-        "tchoupi": { lat: 4.0510564, lon: 9.7678687 }, // centre social
         "cd services douala-cameroun": { lat: 4.0795705, lon: 9.7513166 }, // centre social
         "centre d'etat civil de logpom": { lat: 4.0849849, lon: 9.7678669 }, // centre social
         "centre médico-social le nkong-ni": { lat: 4.0244703, lon: 9.762139 }, // centre social
         "centre d'acceuil pour mineurs de bepanda": { lat: 4.0585832, lon: 9.7217936 }, // centre social
         "secours social de douala": { lat: 4.0296204, lon: 9.7061816 }, // centre social
-        "ism (ma'ahad)": { lat: 4.0510564, lon: 9.7678687 }, // centre social
         "lgc": { lat: 4.0457986, lon: 9.7350847 }, // centre social
         "logpom carrefour basson": { lat: 4.0378931, lon: 9.6963261 }, // centre social
         "centre medico social notre père": { lat: 3.9951916, lon: 9.781243 }, // centre social
         "service social de new bell": { lat: 4.0341371, lon: 9.7119336 }, // centre social
         "centre médical st josé de ngodi bakoko": { lat: 3.9839427, lon: 9.7851231 }, // centre social
         "centre d'etat civil babylone": { lat: 4.0234532, lon: 9.7058512 }, // centre social
-        "centre médical islamique de l'union": { lat: 4.0312274, lon: 9.7116559 }, // centre social
-        "wafac": { lat: 4.0510564, lon: 9.7678687 }, // centre social
         "centre d'etat civil secondaire de sobikago pk10": { lat: 4.0594524, lon: 9.7833928 }, // centre social
-        "gic camer diaspora": { lat: 4.0510564, lon: 9.7678687 }, // centre social
         "centre multifonctionnel de promotion des jeunes du wouri": { lat: 4.0381504, lon: 9.7557854 }, // centre de jeunesse
         "maison des jeunes et cultures bonamoussadi": { lat: 4.0928387, lon: 9.7397819 }, // centre de jeunesse
         "king house david": { lat: 4.0670507, lon: 9.763961 }, // centre de jeunesse
         "centre de la jeunesse - marché cité sic de bassa'a": { lat: 4.0533978, lon: 9.7324963 }, // centre de jeunesse
         "yamamoto house": { lat: 4.1183098, lon: 9.6567053 }, // centre de jeunesse
         "1xbet agence centre de jeunesse": { lat: 4.0341159, lon: 9.7055624 }, // centre de jeunesse
-        "maison": { lat: 4.0806949, lon: 9.7603878 }, // centre de jeunesse
+        "Maison (Makepe – secteur Baho)": { lat: 4.0806949, lon: 9.7603878 }, // centre de jeunesse
         "les parents d'adolescents": { lat: 4.0964005, lon: 9.7521184 }, // centre de jeunesse
         "piol": { lat: 4.084945, lon: 9.7429479 }, // centre de jeunesse
         "mimpa": { lat: 4.0548502, lon: 9.7563257 }, // centre de jeunesse
@@ -11431,7 +10302,6 @@ var configDouala = {
         "pique service la maison du plaisir h&f": { lat: 4.0642183, lon: 9.7649983 }, // centre de jeunesse
         "ngom priso house": { lat: 4.0590598, lon: 9.7142102 }, // centre de jeunesse
         "famille behalal": { lat: 4.0955164, lon: 9.8003234 }, // centre de jeunesse
-        "résidence douggy premier": { lat: 4.0510564, lon: 9.7678687 }, // centre de jeunesse
         "abdourah": { lat: 4.0337563, lon: 9.7147001 }, // centre de jeunesse
         "maman elvira": { lat: 4.0148471, lon: 9.7522628 }, // centre de jeunesse
         "résidence sokoutchop victor": { lat: 3.9853464, lon: 9.7706758 }, // centre de jeunesse
@@ -11440,20 +10310,17 @@ var configDouala = {
         "deviseo fret douala": { lat: 4.052914, lon: 9.7029709 }, // fret
         "planète fret": { lat: 4.0243374, lon: 9.7054199 }, // fret
         "mta": { lat: 4.0531322, lon: 9.7134999 }, // fret
-        "régal shipping sarl": { lat: 4.0534022, lon: 9.7620243 }, // fret
+        "régal shipping sarl (Cité des Palmiers)": { lat: 4.0534022, lon: 9.7620243 }, // fret
         "depa fret": { lat: 4.0716466, lon: 9.7167529 }, // fret
-        "bureau national de fret terrestre": { lat: 4.0531334, lon: 9.6995773 }, // fret
         "joe cargo ndogsimbi": { lat: 4.0400625, lon: 9.7333125 }, // fret
-        "trans logistic company": { lat: 4.0464874, lon: 9.6988562 }, // fret
+        "trans logistic company (Akwa)": { lat: 4.0464874, lon: 9.6988562 }, // fret
         "prince cargo maritime": { lat: 4.0419292, lon: 9.7271081 }, // fret
         "jfi express": { lat: 4.0527501, lon: 9.6987033 }, // fret
         "giant logistics solution": { lat: 4.0388684, lon: 9.6942858 }, // fret
         "magasin sim fret cargo douala": { lat: 4.0080806, lon: 9.7447246 }, // fret
         "fret afrika-express": { lat: 4.061093, lon: 9.7082618 }, // fret
         "douala air": { lat: 4.0109816, lon: 9.7216299 }, // fret
-        "guichet unique du commerce extérieur": { lat: 4.0450599, lon: 9.6853642 }, // fret
-        "ecotrade united sarl": { lat: 4.0468167, lon: 9.7412613 }, // fret
-        "general maritime company sarl (gemaco)": { lat: 4.0540715, lon: 9.7260728 }, // fret
+        "ecotrade united sarl (Ndokoti)": { lat: 4.0468167, lon: 9.7412613 }, // fret
         "fn logistics": { lat: 4.0437924, lon: 9.7051629 }, // fret
         "dhl service point (good logistics)": { lat: 4.0114575, lon: 9.7209471 }, // fret
         "unitrans cameroun": { lat: 4.0547791, lon: 9.7010307 }, // fret
@@ -11462,9 +10329,7 @@ var configDouala = {
         "customs clearance at the douala sea port cameroon in to the hinterland (rca, bangui and chad": { lat: 4.0456972, lon: 9.6858404 }, // fret
         "csm logistique cargo sarl": { lat: 4.0117258, lon: 9.7219381 }, // fret
         "transagep": { lat: 4.0427855, lon: 9.687353 }, // fret
-        "cotex cameroon, entreprise de logistique spécialisée au départ de l'inde": { lat: 4.0463072, lon: 9.6957127 }, // fret
-        "dhl service point (po excell logistics)": { lat: 4.0134386, lon: 9.7170073 }, // fret
-        "livraison express": { lat: 4.0510564, lon: 9.7678687 }, // coursier
+        "cotex cameroon, entreprise de logistique spécialisée au départ de l'inde (Akwa)": { lat: 4.0463072, lon: 9.6957127 }, // fret
         "bill le coursier": { lat: 4.0746871, lon: 9.7285751 }, // coursier
         "tnt douala": { lat: 4.0549775, lon: 9.699043 }, // coursier
         "vitesse delivery": { lat: 4.0598232, lon: 9.7730154 }, // coursier
@@ -11474,7 +10339,6 @@ var configDouala = {
         "inter course": { lat: 4.0631144, lon: 9.7059875 }, // coursier
         "lazoto direct company limited": { lat: 4.0727133, lon: 9.7158861 }, // coursier
         "quick delivery": { lat: 4.0713422, lon: 9.7441757 }, // coursier
-        "wakavite": { lat: 4.0359037, lon: 9.7418046 }, // coursier
         "errand services": { lat: 4.0512661, lon: 9.723224 }, // coursier
         "dhl express (douala cameroun)": { lat: 4.0407211, lon: 9.6881449 }, // coursier
         "dhl douala": { lat: 4.041445, lon: 9.692137 }, // coursier
@@ -11484,7 +10348,7 @@ var configDouala = {
         "dhl service point (express union tonnere)": { lat: 4.0722022, lon: 9.7264691 }, // coursier
         "dhl service point (cyberlink chococho)": { lat: 4.028168, lon: 9.6978319 }, // coursier
         "dhl service point (express union bonamoussadi lycee)": { lat: 4.0952806, lon: 9.7369469 }, // coursier
-        "dhl service point (trinity corporation travel company)": { lat: 4.0967587, lon: 9.7379853 }, // coursier
+        "dhl service point (trinity corporation travel company) (Bonamoussadi)": { lat: 4.0967587, lon: 9.7379853 }, // coursier
         "dhl service point (express union ndokoti sa)": { lat: 4.044434, lon: 9.740377 }, // coursier
         "dhl service point (speed mail services douala ndogsimbi)": { lat: 4.045426, lon: 9.732531 }, // coursier
         "dhl service point (instant transfer ndogbong)": { lat: 4.05433, lon: 9.74899 }, // coursier
@@ -11502,16 +10366,14 @@ var configDouala = {
         "dhl service point (iuget)": { lat: 4.0846087, lon: 9.7341268 }, // coursier
         "dhl service point (educassist sarl)": { lat: 4.050249, lon: 9.76979 }, // coursier
         "dhl service point (icbs education)": { lat: 4.042363, lon: 9.6919693 }, // coursier
-        "dhl service point (instant transfer camp yabassi)": { lat: 4.0438797, lon: 9.7111843 }, // coursier
         "dhl service point (celest shop bessengue)": { lat: 4.0558172, lon: 9.7078077 }, // coursier
         "dhl service point (partners cameroon campany ltd)": { lat: 4.0405937, lon: 9.6866047 }, // coursier
         "dhl service point (express union marche congo)": { lat: 4.04001, lon: 9.70158 }, // coursier
         "dhl service point (nomadis travels)": { lat: 4.0350432, lon: 9.6941734 }, // coursier
         "savetime services": { lat: 4.0866486, lon: 9.7384145 }, // coursier
-        "dhl service point (cash express union 3 boutiques)": { lat: 4.0658326, lon: 9.7081932 }, // coursier
+        "dhl service point (cash express union 3 boutiques) (Deido)": { lat: 4.0658326, lon: 9.7081932 }, // coursier
         "dhl service point - fosso desiree ( lindon express service)": { lat: 4.0055943, lon: 9.7566786 }, // coursier
-        "ct express livraison": { lat: 4.0605014, lon: 9.7381058 }, // coursier
-        "dhl service point (pharmacie de douala)": { lat: 4.045808, lon: 9.699508 }, // coursier
+        "dhl service point (pharmacie de douala) (Akwa)": { lat: 4.045808, lon: 9.699508 }, // coursier
         "dhl service point (foreign exchange finance sa - anatole)": { lat: 4.0334033, lon: 9.7406303 }, // coursier
         "dhl service point (cash united credit mboppi)": { lat: 4.0466344, lon: 9.7148976 }, // coursier
         "dhl service point (cash new wave cite des palmiers)": { lat: 4.055815, lon: 9.761959 }, // coursier
@@ -11520,13 +10382,13 @@ var configDouala = {
         "dhl service point (bk)": { lat: 4.037178, lon: 9.705756 }, // coursier
         "dhl service point (kiosque kamsiham)": { lat: 4.0442495, lon: 9.7437438 }, // coursier
         "dhl service point (njeghang global sarl)": { lat: 4.0729697, lon: 9.6635776 }, // coursier
-        "dhl service point (ste jeffery travels sarl)": { lat: 4.0569314, lon: 9.6999127 }, // coursier
+        "dhl service point (ste jeffery travels sarl) (Akwa)": { lat: 4.0569314, lon: 9.6999127 }, // coursier
         "dhl service point (cash bk business pk 14)": { lat: 4.0437871, lon: 9.7000778 }, // coursier
-        "dhl service point (first services sarl)": { lat: 4.0572875, lon: 9.7469531 }, // coursier
+        "dhl service point (first services sarl) (Ndogbong)": { lat: 4.0572875, lon: 9.7469531 }, // coursier
         "dhl service point (vitashop bonamoussadi)": { lat: 4.042031, lon: 9.69221 }, // coursier
-        "dhl service point (hbk consulting sarl)": { lat: 4.059455, lon: 9.711413 }, // coursier
+        "dhl service point (hbk consulting sarl) (Deido)": { lat: 4.059455, lon: 9.711413 }, // coursier
         "sms messagerie ndogsimbi": { lat: 4.0414375, lon: 9.7301875 }, // coursier
-        "dhl service point (tito market)": { lat: 4.0534322, lon: 9.6979435 }, // coursier
+        "dhl service point (tito market) (Akwa)": { lat: 4.0534322, lon: 9.6979435 }, // coursier
         "dhl service point (instant transfer dakar)": { lat: 4.0290399, lon: 9.7355906 }, // coursier
         "dhl service point (instant transfer cite des palmiers)": { lat: 4.0521514, lon: 9.7616101 }, // coursier
         "dhl service point (le voyageur shopping)": { lat: 4.047624, lon: 9.694122 }, // coursier
@@ -11537,59 +10399,50 @@ var configDouala = {
         "go livraison express": { lat: 4.0952927, lon: 9.7361357 }, // livraison
         "cooltchop - livraison de repas à domicile & bureau": { lat: 4.0907415, lon: 9.7417512 }, // livraison
         "plats de chez nous": { lat: 4.070077, lon: 9.686991 }, // livraison
-        "quick eat!": { lat: 4.0510564, lon: 9.7678687 }, // livraison
         "sieko livraisons": { lat: 4.0511576, lon: 9.7244585 }, // livraison
         "miel": { lat: 4.0680142, lon: 9.791565 }, // livraison
         "chop237 — livraison de repas & restaurant saas": { lat: 3.9929827, lon: 9.7834795 }, // livraison
         "rushour delivery": { lat: 4.046777, lon: 9.6939154 }, // livraison
         "flash transport et livraison": { lat: 4.0897005, lon: 9.7460563 }, // livraison
         "le- commissionnaire achats commandes et livraisons": { lat: 4.0269751, lon: 9.7707891 }, // livraison
-        "hypergaz service de livraison de gaz à domicile dans la ville de douala": { lat: 4.0510564, lon: 9.7678687 }, // livraison
-        "africa market bags 🛍️💰": { lat: 4.0763905, lon: 9.7288026 }, // livraison
+        "africa market bags 🛍️💰 (Bepanda)": { lat: 4.0763905, lon: 9.7288026 }, // livraison
         "njeiforbi chick'n burger 690160887": { lat: 4.0885969, lon: 9.7409517 }, // livraison
         "vmax transport & livraison": { lat: 4.0089779, lon: 9.7866941 }, // livraison
         "will delivery service": { lat: 4.0308621, lon: 9.7330554 }, // livraison
-        "jb livraison": { lat: 4.0510564, lon: 9.7678687 }, // livraison
         "gros bras douala": { lat: 4.0952634, lon: 9.7468974 }, // livraison
         "apt livraison express": { lat: 4.0020009, lon: 9.7609667 }, // livraison
         "aio services douala": { lat: 4.0307206, lon: 9.809221 }, // livraison
-        "chrono foods": { lat: 4.0605537, lon: 9.7382479 }, // livraison
-        "digital mobility sarl": { lat: 4.0497813, lon: 9.696647 }, // livraison
+        "digital mobility sarl (Akwa)": { lat: 4.0497813, lon: 9.696647 }, // livraison
         "spider enterprises": { lat: 4.0935759, lon: 9.7519274 }, // livraison
         "alpha plus gaz": { lat: 4.0336387, lon: 9.7817143 }, // livraison
-        "univers services sarl": { lat: 4.0000329, lon: 9.8056761 }, // livraison
+        "univers services sarl (Yassa)": { lat: 4.0000329, lon: 9.8056761 }, // livraison
         "lazato direct": { lat: 4.0533129, lon: 9.7001258 }, // livraison
-        "solex sarl": { lat: 4.0477649, lon: 9.6993057 }, // livraison
+        "solex sarl (Akwa)": { lat: 4.0477649, lon: 9.6993057 }, // livraison
         "esico direction générale": { lat: 4.0547074, lon: 9.6989157 }, // livraison
         "allready": { lat: 4.0327174, lon: 9.7835167 }, // livraison
         "banana express": { lat: 4.0473199, lon: 9.6990584 }, // livraison
         "gozem cameroun": { lat: 4.0443713, lon: 9.7397109 }, // livraison
-        "ekoflash": { lat: 4.0605014, lon: 9.7381058 }, // livraison
         "dhl service point (united credit akwa)": { lat: 4.051716, lon: 9.696054 }, // livraison
         "malewa food - cameroon": { lat: 4.0576131, lon: 9.709171 }, // livraison
-        "jumia deals cameroun": { lat: 4.0510564, lon: 9.7678687 }, // livraison
         "colis poste": { lat: 4.0115111, lon: 9.7207204 }, // livraison
         "dhl service point (express union shell new-bell)": { lat: 4.0285302, lon: 9.7115878 }, // livraison
         "catramp sa douala office": { lat: 4.0169613, lon: 9.6813821 }, // livraison
         "royal intercity express douala (jes group)": { lat: 4.0565725, lon: 9.7100038 }, // livraison
-        "easymove global": { lat: 4.0359037, lon: 9.7418046 }, // livraison
-        "bonaberi 2 g hangar - n3, douala 4": { lat: 4.0510564, lon: 9.7678687 }, // livraison
         "move one – douala, cameroon | moving, relocations, logistics & pet shipping": { lat: 4.0381079, lon: 9.6935272 }, // livraison
         "ags déménagements internationaux - cameroun, douala": { lat: 4.0708496, lon: 9.6753876 }, // déménagement
         "viananel group": { lat: 4.0100005, lon: 9.7359144 }, // déménagement
-        "stimex sarl": { lat: 4.0487414, lon: 9.6991897 }, // déménagement
-        "le demenageur pro - camlog sarl": { lat: 4.0529025, lon: 9.7488465 }, // déménagement
+        "stimex sarl (Akwa)": { lat: 4.0487414, lon: 9.6991897 }, // déménagement
+        "le demenageur pro - camlog sarl (Ndogbong)": { lat: 4.0529025, lon: 9.7488465 }, // déménagement
         "sotrac sarl": { lat: 4.0231737, lon: 9.7188166 }, // déménagement
         "gonagoo": { lat: 4.0324548, lon: 9.6949978 }, // déménagement
         "hlogistics douala": { lat: 4.0536234, lon: 9.6967578 }, // déménagement
         "sodetrans": { lat: 4.0248784, lon: 9.6725917 }, // déménagement
         "3t cameroun": { lat: 4.0587602, lon: 9.6971557 }, // déménagement
         "félicité brocante": { lat: 4.0656037, lon: 9.7291351 }, // déménagement
-        "aqua cargo and freight ltd": { lat: 4.0531425, lon: 9.6995823 }, // déménagement
         "parking maersk pad": { lat: 4.0241072, lon: 9.6881779 }, // déménagement
         "nbzof": { lat: 4.0331454, lon: 9.7332172 }, // déménagement
         "mourakoze moov group": { lat: 4.1002281, lon: 9.7498985 }, // déménagement
-        "sonedis sarl": { lat: 4.0428132, lon: 9.7016655 }, // déménagement
+        "sonedis sarl (Akwa)": { lat: 4.0428132, lon: 9.7016655 }, // déménagement
         "high clean center cameroun": { lat: 4.0522457, lon: 9.7365891 }, // déménagement
         "optimus logistics": { lat: 4.0577092, lon: 9.7029952 }, // déménagement
         "mit africa sarl": { lat: 4.0239798, lon: 9.6890976 }, // déménagement
@@ -11600,13 +10453,11 @@ var configDouala = {
         "logis africa": { lat: 4.0355181, lon: 9.6901566 }, // déménagement
         "douanes camerounaises": { lat: 4.0385679, lon: 9.6841826 }, // douane
         "secteur des douanes littoral ii": { lat: 4.0489447, lon: 9.6896303 }, // douane
-        "entrée direction des douanes bonajo": { lat: 4.0485625, lon: 9.6902969 }, // douane
+        "entrée direction des douanes bonajo (Bonanjo)": { lat: 4.0485625, lon: 9.6902969 }, // douane
         "base navale douane": { lat: 4.0273185, lon: 9.6725412 }, // douane
         "division informatique des douanes du cameroun": { lat: 4.0390506, lon: 9.6842981 }, // douane
         "centre d'exposition et de vente de véhicules sous douane": { lat: 3.9994989, lon: 9.7670634 }, // douane
         "régie du terminal à conteneurs": { lat: 4.0361957, lon: 9.6869056 }, // consignation
-        "cncc": { lat: 4.0510564, lon: 9.7678687 }, // consignation
-        "direction générale conseil national des chargeurs du cameroun": { lat: 4.0394288, lon: 9.6869906 }, // consignation
         "socomar": { lat: 4.0308767, lon: 9.6839096 }, // consignation
         "centrale à gaz ndogpassi2": { lat: 4.0219704, lon: 9.7565702 }, // dépôt de gaz
         "gaz du cameroun head office": { lat: 4.0274534, lon: 9.7019662 }, // dépôt de gaz
@@ -11614,12 +10465,10 @@ var configDouala = {
         "impec gaz": { lat: 4.0811272, lon: 9.7555587 }, // dépôt de gaz
         "pleingaz douala": { lat: 4.0514778, lon: 9.7059123 }, // dépôt de gaz
         "magni gaz": { lat: 4.0912522, lon: 9.7387721 }, // dépôt de gaz
-        "afrigaz, bonaberi": { lat: 4.0862272, lon: 9.6660728 }, // dépôt de gaz
-        "tank'oil company s.a": { lat: 4.0477503, lon: 9.6942391 }, // dépôt de gaz
+        "tank'oil company s.a (Akwa)": { lat: 4.0477503, lon: 9.6942391 }, // dépôt de gaz
         "atlantic gaz": { lat: 4.0966348, lon: 9.656162 }, // dépôt de gaz
         "dôvv ipd": { lat: 4.0405082, lon: 9.7323501 }, // dépôt de gaz
         "depot petrolier": { lat: 4.0473799, lon: 9.7197424 }, // dépôt de gaz
-        "ndoungha services douala": { lat: 4.0510564, lon: 9.7678687 }, // dépôt de gaz
         "totalenergies": { lat: 4.0507176, lon: 9.715818 }, // dépôt de gaz
         "sc2r-recyclage": { lat: 4.0690447, lon: 9.6768578 }, // dépôt de gaz
         "top-cup's": { lat: 4.0969006, lon: 9.7367733 }, // dépôt de gaz
@@ -11629,22 +10478,18 @@ var configDouala = {
         "laverie pro": { lat: 4.0751891, lon: 9.7217756 }, // station de lavage
         "station gulfin akwa nord": { lat: 4.0839467, lon: 9.7212535 }, // station de lavage
         "station gulfin nyalla": { lat: 4.0329962, lon: 9.7660437 }, // station de lavage
-        "reference parking": { lat: 4.0510564, lon: 9.7678687 }, // parking
         "parking simon désiré (dla - b'ssadi, face st james hôtel)": { lat: 4.0891224, lon: 9.7530967 }, // parking
-        "parking marché 14": { lat: 4.076078, lon: 9.7935833 }, // parking
+        "Parking du marché PK14 (Douala III)": { lat: 4.076078, lon: 9.7935833 }, // parking
         "parking communal payant": { lat: 4.0925126, lon: 9.7395428 }, // parking
         "parking sous manguier": { lat: 4.076087, lon: 9.7935504 }, // parking
         "car park": { lat: 4.066729, lon: 9.7038621 }, // parking
         "parking automobile sécurisé": { lat: 4.081682, lon: 9.7824901 }, // parking
-        "total bonaberi 1 - douala 4": { lat: 4.0510564, lon: 9.7678687 }, // parking
-        "faucon services": { lat: 4.0510564, lon: 9.7678687 }, // parking
         "parking kotto carrefour des immeubles": { lat: 4.0916875, lon: 9.7513594 }, // parking
         "parking le pavillon d'elisee au compte scl beedi": { lat: 4.0605625, lon: 9.7660469 }, // parking
         "parking ecole nationale supérieure polytechnique de douala": { lat: 4.0920218, lon: 9.8032891 }, // parking
-        "parking": { lat: 4.023044, lon: 9.7207741 }, // parking
+        "Parking (Douala Grand Mall)": { lat: 4.023044, lon: 9.7207741 }, // parking
         "parking bus iug, douala": { lat: 4.0407698, lon: 9.7528774 }, // parking
         "deido south-west park": { lat: 4.0637862, lon: 9.7085418 }, // parking
-        "club eneo bassa ,parking axe 1": { lat: 4.0388928, lon: 9.7316282 }, // parking
         "parking moto (rue maeché new deido)": { lat: 4.0603969, lon: 9.7184452 }, // parking
         "parking auto nyenty": { lat: 4.1113637, lon: 9.6162363 }, // parking
         "parking de wat, fin goudron ,omnisport": { lat: 4.0531504, lon: 9.7252413 }, // parking
@@ -11653,13 +10498,10 @@ var configDouala = {
         "maison des batteries aéroports douala": { lat: 4.0197125, lon: 9.7217031 }, // parking
         "cœur de douala: appartement 120m2+ parking+wifi": { lat: 4.0905599, lon: 9.7330198 }, // parking
         "stationnement bonabberi axe lourd village elf": { lat: 4.0128625, lon: 9.7310156 }, // parking
-        "parking africa global logistics cameroun": { lat: 4.0394288, lon: 9.6869906 }, // parking
         "parking laquintinie": { lat: 4.0475584, lon: 9.7029918 }, // parking
         "five star parking car sales and car rentals": { lat: 4.0862633, lon: 9.665363 }, // parking
         "olympic gaming douala": { lat: 4.042569, lon: 9.691168 }, // parking
-        "immeuble ibanne": { lat: 4.0457956, lon: 9.6866718 }, // parking
-        "agence eneo de koumassi ,parking axe 1": { lat: 4.0349421, lon: 9.6933451 }, // parking
-        "cosmos bar": { lat: 4.0510564, lon: 9.7678687 }, // parking
+        "immeuble ibanne (Bonanjo)": { lat: 4.0457956, lon: 9.6866718 }, // parking
         "facebook night club": { lat: 4.0525466, lon: 9.7370665 }, // parking
         "el gibbor suites - elegant modern home with private parking in douala city center - one-bedroom apartment": { lat: 4.0510898, lon: 9.7374601 }, // parking
         "dreams house bonamoussadi": { lat: 4.098988, lon: 9.7475499 }, // parking
@@ -11673,8 +10515,8 @@ var configDouala = {
         "urbandrive by yango": { lat: 4.0198915, lon: 9.7979524 }, // agence de taxi
         "yango partenaire principal": { lat: 4.0896322, lon: 9.7488717 }, // agence de taxi
         "nayo - book a ride": { lat: 4.0805121, lon: 9.6697289 }, // agence de taxi
-        "easycar express agence de bafia": { lat: 4.0623368, lon: 9.7085486 }, // agence de taxi
-        "fretsur transport - société de gestion de taxi au cameroun": { lat: 4.0507447, lon: 9.7011096 }, // agence de taxi
+        "easycar express agence de bafia (Deido)": { lat: 4.0623368, lon: 9.7085486 }, // agence de taxi
+        "fretsur transport - société de gestion de taxi au cameroun (Akwa)": { lat: 4.0507447, lon: 9.7011096 }, // agence de taxi
         "yango partener": { lat: 4.0740379, lon: 9.7912124 }, // agence de taxi
         "claxi cameroon": { lat: 4.0951226, lon: 9.736512 }, // agence de taxi
         "taxi aeroport id services": { lat: 4.0135101, lon: 9.7171186 }, // agence de taxi
@@ -11682,26 +10524,18 @@ var configDouala = {
         "idoine solutions - yango partner": { lat: 4.0866986, lon: 9.7506002 }, // agence de taxi
         "cerise express douala": { lat: 4.0534245, lon: 9.7003886 }, // agence de taxi
         "cycy invest partnaire yango": { lat: 4.0861565, lon: 9.7408678 }, // agence de taxi
-        "navio.cam": { lat: 4.0510564, lon: 9.7678687 }, // agence de taxi
         "fieldsgrass - yango partner": { lat: 4.0497752, lon: 9.6924213 }, // agence de taxi
-        "tutra-cameroun": { lat: 4.0531425, lon: 9.6995823 }, // agence de taxi
         "afrijet": { lat: 4.0456827, lon: 9.693147 }, // agence de taxi
-        "hallelujah world": { lat: 4.0891849, lon: 9.7428407 }, // agence de taxi
         "sp2i douala": { lat: 4.071572, lon: 9.715909 }, // agence de taxi
-        "moto taxi": { lat: 4.0510564, lon: 9.7678687 }, // agence de taxi
         "leadex s. a.": { lat: 4.0428268, lon: 9.6999226 }, // bureau de change
-        "naabi finance sarl": { lat: 4.0539794, lon: 9.6991846 }, // bureau de change
+        "naabi finance sarl (Akwa)": { lat: 4.0539794, lon: 9.6991846 }, // bureau de change
         "sb capital ltd": { lat: 4.0556806, lon: 9.7002432 }, // bureau de change
         "camex (cameroun échange)": { lat: 4.0377098, lon: 9.7028244 }, // bureau de change
         "moneytrans - bali": { lat: 4.0364406, lon: 9.6954748 }, // bureau de change
         "bosecx fx ltd": { lat: 4.0566421, lon: 9.7007926 }, // bureau de change
         "bvmac bourse des valeurs mobilieres de l'afrique": { lat: 4.0540816, lon: 9.6982848 }, // société de bourse
-        "bourse bvmac": { lat: 4.05039, lon: 9.6953651 }, // société de bourse
         "asca (attijari securities central africa)": { lat: 4.0303275, lon: 9.6950378 }, // société de bourse
         "emrald securities services bourse": { lat: 4.0421992, lon: 9.6862563 }, // société de bourse
-        "groupe mbs sarl( invest4you)": { lat: 4.0510564, lon: 9.7678687 }, // société de bourse
-        "bvmac": { lat: 4.0510564, lon: 9.7678687 }, // société de bourse
-        "bourse des valeurs mobilières d'afrique centrale": { lat: 4.0443335, lon: 9.7038021 }, // société de bourse
         "fedhen capital": { lat: 4.0232741, lon: 9.7010821 }, // société de bourse
         "harvest asset management": { lat: 4.0354591, lon: 9.6885795 }, // société de bourse
         "beko capital advisory sa": { lat: 4.0355029, lon: 9.688497 }, // société de bourse
@@ -11710,49 +10544,42 @@ var configDouala = {
         "patrimo": { lat: 4.0486398, lon: 9.7000121 }, // gestion de patrimoine
         "emrald securities services asset management": { lat: 4.04198, lon: 9.6861998 }, // gestion de patrimoine
         "sci bodiman investment": { lat: 4.0094243, lon: 9.7013851 }, // gestion de patrimoine
-        "abri de paix - cabinet de gestion de stress et du bien-être": { lat: 4.0867343, lon: 9.7419948 }, // gestion de patrimoine
+        "abri de paix - cabinet de gestion de stress et du bien-être (Bonamoussadi)": { lat: 4.0867343, lon: 9.7419948 }, // gestion de patrimoine
         "global asset cameroon": { lat: 4.041654, lon: 9.6919674 }, // gestion de patrimoine
         "sci fragiliko": { lat: 4.0360375, lon: 9.6982947 }, // gestion de patrimoine
         "me franck dirane e. djolla": { lat: 4.0592018, lon: 9.7101953 }, // gestion de patrimoine
-        "cabinet d'enquêtes et d'expertise criminelle": { lat: 4.0642781, lon: 9.7131163 }, // gestion de patrimoine
+        "cabinet d'enquêtes et d'expertise criminelle (Deido)": { lat: 4.0642781, lon: 9.7131163 }, // gestion de patrimoine
         "elevate nation": { lat: 4.0841724, lon: 9.7325394 }, // gestion de patrimoine
-        "cabinet dongmo&partners": { lat: 4.0510564, lon: 9.7678687 }, // gestion de patrimoine
         "djagueu advisory for your greatness": { lat: 4.0590706, lon: 9.7184215 }, // gestion de patrimoine
-        "neneng law office": { lat: 4.0531334, lon: 9.6995773 }, // gestion de patrimoine
         "sci home me": { lat: 4.08454, lon: 9.7238731 }, // gestion de patrimoine
         "groupe kedi build": { lat: 4.0659979, lon: 9.7121913 }, // gestion de patrimoine
         "testaments.tech": { lat: 4.035059, lon: 9.7354491 }, // gestion de patrimoine
         "business and finance international": { lat: 4.0446184, lon: 9.6990163 }, // gestion de patrimoine
         "kayavi": { lat: 4.0900834, lon: 9.7584973 }, // gestion de patrimoine
-        "monté bm makèpè": { lat: 4.0510564, lon: 9.7678687 }, // montée
         "fgm bependa montée lycée": { lat: 4.0683547, lon: 9.7241968 }, // montée
         "montée ancienne": { lat: 4.0972593, lon: 9.7503566 }, // montée
-        "ancien siège de la woermann linie": { lat: 4.0453504, lon: 9.6862196 }, // montée
         "monté saker rond point": { lat: 4.064766, lon: 9.7074813 }, // montée
         "descente sagacité bar": { lat: 4.0398867, lon: 9.6998837 }, // descente
         "descente collège cplan avant terrasse": { lat: 4.022823, lon: 9.769251 }, // descente
         "entrée chinois": { lat: 4.0681344, lon: 9.7907325 }, // entrée
-        "rond point entrée bille": { lat: 4.00857, lon: 9.7505636 }, // entrée
+        "rond point entrée bille (Ndogpassi)": { lat: 4.00857, lon: 9.7505636 }, // entrée
         "entrée damas, lendi douala": { lat: 4.1157312, lon: 9.7724711 }, // entrée
         "entrée maetur mbanga bakoko yassa douala cameroun": { lat: 4.0095125, lon: 9.8003594 }, // entrée
         "entrée bepanda": { lat: 4.0615616, lon: 9.7220818 }, // entrée
         "entrée saint thomas": { lat: 4.0470167, lon: 9.7592283 }, // entrée
         "entrée sous préfecture kotto": { lat: 4.0923375, lon: 9.7497656 }, // entrée
-        "entrée face scb cite des palmier": { lat: 4.0556875, lon: 9.7638594 }, // entrée
-        "entree école": { lat: 4.0336015, lon: 9.7839064 }, // entrée
+        "entrée face scb cite des palmier (Cité des Palmiers)": { lat: 4.0556875, lon: 9.7638594 }, // entrée
+        "Entrée de l’École primaire maternelle mixte La Paix (Nyalla)": { lat: 4.0336015, lon: 9.7839064 }, // entrée
         "entrée le libanais": { lat: 4.0616125, lon: 9.7850781 }, // entrée
         "entrée chefferie": { lat: 4.0736375, lon: 9.7925469 }, // entrée
         "douala kotto entree chéfferie": { lat: 4.0889509, lon: 9.7648041 }, // entrée
         "entrée chefferie kotto": { lat: 4.0953523, lon: 9.7568111 }, // entrée
         "douala (entrée hôte saffana": { lat: 4.0165443, lon: 9.728589 }, // entrée
-        "entrée céleste plateau": { lat: 4.0372652, lon: 9.7608333 }, // entrée
         "entrée johannesburg": { lat: 4.0983446, lon: 9.7492598 }, // entrée
-        "entrée marché": { lat: 4.0092088, lon: 9.6984395 }, // entrée
-        "entrée les leaders": { lat: 4.0737125, lon: 9.7926406 }, // entrée
-        "entrée quartier administratif": { lat: 4.0510564, lon: 9.7678687 }, // entrée
-        "première entrée chefferie mbanga-bakoko,douala cameroun": { lat: 4.0067875, lon: 9.8019531 }, // entrée
+        "entrée marché (Youpwe)": { lat: 4.0092088, lon: 9.6984395 }, // entrée
+        "première entrée chefferie mbanga-bakoko,douala cameroun (Yassa)": { lat: 4.0067875, lon: 9.8019531 }, // entrée
         "entrée mboa": { lat: 4.0814175, lon: 9.7234415 }, // entrée
-        "entrée casa": { lat: 3.9931118, lon: 9.7904243 }, // entrée
+        "entrée casa (Yassa)": { lat: 3.9931118, lon: 9.7904243 }, // entrée
         "entrée de la gare bessengue": { lat: 4.0558104, lon: 9.7136334 }, // entrée
         "entrée collège saint louis": { lat: 4.0580136, lon: 9.782116 }, // entrée
         "entrée plateau ndogbong": { lat: 4.0630853, lon: 9.7528831 }, // entrée
@@ -11760,23 +10587,18 @@ var configDouala = {
         "ngoma plateau (entrée décharge )": { lat: 4.1043263, lon: 9.8084826 }, // entrée
         "entrée sodikombo hôpital rea": { lat: 4.0671875, lon: 9.7898125 }, // entrée
         "entré unalor": { lat: 4.0719552, lon: 9.7922623 }, // entrée
-        "entrée commissaire": { lat: 4.0510564, lon: 9.7678687 }, // entrée
         "entrée logements sociaux yassa douala cameroun": { lat: 4.0082875, lon: 9.8009531 }, // entrée
         "entrée des soeur": { lat: 4.0495375, lon: 9.7737031 }, // entrée
         "entrée hôpital bonamoussadi": { lat: 4.0911257, lon: 9.7412008 }, // entrée
         "entrée santa rosa": { lat: 4.0603625, lon: 9.7663906 }, // entrée
-        "entrée nyalla kambo": { lat: 4.0902707, lon: 9.8019934 }, // entrée
-        "entrée jouhanesbourg": { lat: 4.098338, lon: 9.7493753 }, // entrée
         "entrée asa": { lat: 4.049021, lon: 9.7730195 }, // entrée
         "entrée marie lumière de makepe": { lat: 4.0719748, lon: 9.7440546 }, // entrée
         "entrée eglise bilongue": { lat: 4.0155228, lon: 9.7434287 }, // entrée
         "entrée salle de royaume de bonamoussadi": { lat: 4.0985791, lon: 9.7439347 }, // entrée
-        "deuxième entrée source": { lat: 4.016413, lon: 9.760299 }, // entrée
+        "deuxième entrée source (Ndogpassi)": { lat: 4.016413, lon: 9.760299 }, // entrée
         "entrée kotto camtel": { lat: 4.0935875, lon: 9.7519219 }, // entrée
         "entrée mbanya": { lat: 4.0834534, lon: 9.726059 }, // entrée
-        "beedi entrée charlie": { lat: 4.0605537, lon: 9.7382479 }, // entrée
         "entrée ess bonanjo": { lat: 4.0488875, lon: 9.6907969 }, // entrée
-        "entrée charles helena": { lat: 4.0510564, lon: 9.7678687 }, // entrée
         "pk11 entrée vallée des cocotiers": { lat: 4.0541365, lon: 9.7826541 }, // entrée
         "entrée fokou elf": { lat: 4.0104659, lon: 9.7345868 }, // entrée
         "entrée chefferie pk17": { lat: 4.0936151, lon: 9.8075616 }, // entrée
@@ -11784,7 +10606,7 @@ var configDouala = {
         "entrée promesse de ndogpassi 2": { lat: 4.0179339, lon: 9.7616926 }, // entrée
         "entrée cocotier besengue": { lat: 4.0568339, lon: 9.7083604 }, // entrée
         "entrée bloc uni": { lat: 4.0897426, lon: 9.8021295 }, // entrée
-        "entrée élève collège étoile": { lat: 4.0867425, lon: 9.7643064 }, // entrée
+        "entrée élève collège étoile (Logpom)": { lat: 4.0867425, lon: 9.7643064 }, // entrée
         "entrée hôtel hibiscus bonamoussadi": { lat: 4.0985433, lon: 9.7366519 }, // entrée
         "entrée cocotiers kotto bangue": { lat: 4.0983377, lon: 9.753547 }, // entrée
         "entrée cicaba": { lat: 4.0741125, lon: 9.7928281 }, // entrée
@@ -11792,9 +10614,7 @@ var configDouala = {
         "entrée sawaland de bonamoussadi": { lat: 4.0939625, lon: 9.7367344 }, // entrée
         "carrefour nyalla rail": { lat: 4.0341493, lon: 9.7768906 }, // rail
         "laverie du rail": { lat: 4.0346117, lon: 9.7793645 }, // rail
-        "nyalla-rail": { lat: 4.031555, lon: 9.781791 }, // rail
         "rail km5": { lat: 4.0426124, lon: 9.7212877 }, // rail
-        "hotel du rail": { lat: 4.0946508, lon: 9.6456227 }, // rail
         "rail bonaberi": { lat: 4.0987853, lon: 9.6430326 }, // rail
         "deuxième passage à niveau rail": { lat: 4.0355474, lon: 9.8133687 }, // rail
         "tunnel ndokoti": { lat: 4.0425904, lon: 9.742677 }, // tunnel
@@ -11802,31 +10622,20 @@ var configDouala = {
         "bocom logbaba tunnel logbaba.": { lat: 4.0357858, lon: 9.7524573 }, // tunnel
         "tunnel bois des singes": { lat: 4.0133272, lon: 9.7073231 }, // tunnel
         "explore jebale": { lat: 4.1298429, lon: 9.7269323 }, // esplanade
-        "place du gouvernement": { lat: 4.0430584, lon: 9.6865236 }, // esplanade
         "résidence le progrès": { lat: 4.095254, lon: 9.7286994 }, // esplanade
         "carrefour matango": { lat: 4.0151436, lon: 9.8224814 }, // esplanade
-        "juline restaurant & bar by stolz": { lat: 4.0742053, lon: 9.6759561 }, // esplanade
+        "juline restaurant & bar by stolz (Bonaberi)": { lat: 4.0742053, lon: 9.6759561 }, // esplanade
         "boby vietnam hair": { lat: 4.0466392, lon: 9.7150019 }, // esplanade
-        "terrain": { lat: 4.0769303, lon: 9.7752589 }, // terrain
+        "Terrain (Logpom – secteur Carrefour Taby)": { lat: 4.0769303, lon: 9.7752589 }, // terrain
         "sous préfecture de douala 3ieme": { lat: 4.0366182, lon: 9.7558731 }, // sous-préfecture
         "sous-prefecture, douala 5": { lat: 4.0918557, lon: 9.7500079 }, // sous-préfecture
-        "totalenergies bonamoudourou": { lat: 4.0595374, lon: 9.7114025 }, // station total
-        "totalenergies jamot": { lat: 4.042537, lon: 9.706443 }, // station total
-        "totalenergies kassalafam": { lat: 4.036453, lon: 9.711203 }, // station total
+        "totalenergies jamot (Akwa)": { lat: 4.042537, lon: 9.706443 }, // station total
         "totalenergies bonaberi 2": { lat: 4.0868612, lon: 9.6608495 }, // station total
-        "totalenergies laquintinie": { lat: 4.04937, lon: 9.704322 }, // station total
-        "total besseke - douala": { lat: 4.0510564, lon: 9.7678687 }, // station total
-        "totalenergies bonalembe": { lat: 4.043415, lon: 9.7107738 }, // station total
-        "totalenergies ngodi": { lat: 4.043241, lon: 9.68887 }, // station total
-        "totalenergies wouri 2": { lat: 4.063674, lon: 9.706862 }, // station total
-        "totalenergies manga bell": { lat: 4.036672, lon: 9.701359 }, // station total
-        "totalenergies bonateki 2": { lat: 4.070723, lon: 9.714198 }, // station total
+        "totalenergies ngodi (Bonanjo)": { lat: 4.043241, lon: 9.68887 }, // station total
+        "totalenergies wouri 2 (Deido)": { lat: 4.063674, lon: 9.706862 }, // station total
         "total energies pad": { lat: 4.0219414, lon: 9.6832286 }, // station total
-        "total kassalafam": { lat: 4.0510564, lon: 9.7678687 }, // station total
         "station total": { lat: 3.9849519, lon: 9.8128937 }, // station total
-        "total yabassi": { lat: 4.0510564, lon: 9.7678687 }, // station total
         "pk10": { lat: 4.0484387, lon: 9.7710779 }, // station total
-        "station total mbanga bakoko - kambo,douala 2": { lat: 4.0510564, lon: 9.7678687 }, // station total
         "centre enfutage total": { lat: 4.0283975, lon: 9.7200965 }, // station total
         "tradex bonadouma i, douala": { lat: 4.0200838, lon: 9.6948425 }, // station tradex
         "tradex yassa": { lat: 4.0015379, lon: 9.8050856 }, // station tradex
@@ -11840,7 +10649,6 @@ var configDouala = {
         "ola energy bepanda": { lat: 4.072012, lon: 9.726495 }, // station ola
         "ola energy bassa": { lat: 4.048106, lon: 9.720867 }, // station ola
         "ola energy new deido": { lat: 4.063675, lon: 9.717522 }, // station ola
-        "station ola": { lat: 4.0394288, lon: 9.6870459 }, // station ola
         "station bocom lendi": { lat: 4.1120687, lon: 9.7701778 }, // station bocom
         "bocom aéroport": { lat: 4.0174804, lon: 9.715763 }, // station bocom
         "bocom youpwe": { lat: 4.0160784, lon: 9.6980708 }, // station bocom
@@ -11851,17 +10659,16 @@ var configDouala = {
         "bocom cogefar": { lat: 3.9967528, lon: 9.7766364 }, // station bocom
         "bocom bepanda safari": { lat: 4.0759783, lon: 9.7288006 }, // station bocom
         "bocom bepanda ambiance": { lat: 4.0624152, lon: 9.7296668 }, // station bocom
-        "direction groupe bocom": { lat: 4.0495012, lon: 9.7016871 }, // station bocom
+        "direction groupe bocom (Akwa)": { lat: 4.0495012, lon: 9.7016871 }, // station bocom
         "bocom petroleum s.a (direction générale en charge des produits spécialisés)": { lat: 4.0640625, lon: 9.6795625 }, // station bocom
-        "entre bocom akwa nord": { lat: 4.0792993, lon: 9.7260542 }, // station bocom
         "station bocom": { lat: 4.1198411, lon: 9.7821309 }, // station bocom
         "holding groupe bocom": { lat: 4.0240932, lon: 9.6903293 }, // station bocom
         "bocom village, marche ndogpassi iii": { lat: 4.0062066, lon: 9.756487 }, // station bocom
-        "station bocom, mabanda": { lat: 4.0711475, lon: 9.6670457 }, // station bocom
-        "station mrs njo-njo": { lat: 4.0277888, lon: 9.6986083 }, // station mrs
-        "station mrs": { lat: 4.0474535, lon: 9.6996198 }, // station mrs
+        "station bocom, mabanda (Mambanda)": { lat: 4.0711475, lon: 9.6670457 }, // station bocom
+        "station mrs njo-njo (Bonapriso)": { lat: 4.0277888, lon: 9.6986083 }, // station mrs
+        "station mrs (Akwa)": { lat: 4.0474535, lon: 9.6996198 }, // station mrs
         "mrs kotto": { lat: 4.0965792, lon: 9.7490392 }, // station mrs
-        "station mrs bonebong, douala": { lat: 4.0560368, lon: 9.6956599 }, // station mrs
+        "station mrs bonebong, douala (Akwa)": { lat: 4.0560368, lon: 9.6956599 }, // station mrs
         "mrs new bell": { lat: 4.0263534, lon: 9.7062613 }, // station mrs
         "station mrs corlay , ange raphael": { lat: 4.0509945, lon: 9.7382131 }, // station mrs
         "mrs entrée bepanda": { lat: 4.0620256, lon: 9.7216052 }, // station mrs
@@ -11885,47 +10692,43 @@ var configDouala = {
         "afriland first bank pos - aes sonel agence de logpom": { lat: 4.0823371, lon: 9.7670147 }, // afriland first bank
         "afriland first bank - bonaberi": { lat: 4.0878083, lon: 9.6605863 }, // afriland first bank
         "afriland first bank pos - belavie ndogpassi 3 (superette)": { lat: 4.0220209, lon: 9.7693935 }, // afriland first bank
-        "afriland first bank pos - fokou beach": { lat: 4.0547244, lon: 9.6941627 }, // afriland first bank
-        "afriland first bank pos - socint": { lat: 4.0665146, lon: 9.7094384 }, // afriland first bank
-        "afriland first bank pos - pharmacie la patience": { lat: 4.0366298, lon: 9.7609199 }, // afriland first bank
+        "afriland first bank pos - fokou beach (Akwa)": { lat: 4.0547244, lon: 9.6941627 }, // afriland first bank
+        "afriland first bank pos - socint (Deido)": { lat: 4.0665146, lon: 9.7094384 }, // afriland first bank
+        "afriland first bank pos - pharmacie la patience (Logbaba)": { lat: 4.0366298, lon: 9.7609199 }, // afriland first bank
         "afriland first bank pos - fokou akwa": { lat: 4.0424242, lon: 9.6861559 }, // afriland first bank
-        "afriland first bank pos - aes sonel agence de ndog passi": { lat: 4.0234626, lon: 9.7689796 }, // afriland first bank
+        "afriland first bank pos - aes sonel agence de ndog passi (Ndogpassi)": { lat: 4.0234626, lon: 9.7689796 }, // afriland first bank
         "afrikland first bank logpom": { lat: 4.0849336, lon: 9.7691517 }, // afriland first bank
         "le régal du plateau, douala": { lat: 4.0409426, lon: 9.7066593 }, // afriland first bank
         "afriland first bank pos - tendo pharmacy mondial": { lat: 4.0469488, lon: 9.7121984 }, // afriland first bank
-        "restaurant la fourchette, douala": { lat: 4.0354573, lon: 9.6980369 }, // afriland first bank
+        "restaurant la fourchette, douala (Bali)": { lat: 4.0354573, lon: 9.6980369 }, // afriland first bank
         "mrs aéroport, douala": { lat: 4.0343475, lon: 9.7349082 }, // afriland first bank
-        "afriland first bank pos - pharmacie st. james": { lat: 4.046464, lon: 9.6952815 }, // afriland first bank
+        "afriland first bank pos - pharmacie st. james (Akwa)": { lat: 4.046464, lon: 9.6952815 }, // afriland first bank
         "afriland first bank pos - aes sonel agence de bepanda": { lat: 4.055093, lon: 9.7257704 }, // afriland first bank
-        "afriland first bank pos - somatel hotel": { lat: 4.0386658, lon: 9.6948374 }, // afriland first bank
+        "afriland first bank pos - somatel hotel (Bali)": { lat: 4.0386658, lon: 9.6948374 }, // afriland first bank
         "afriland first bank pos - oilibya universite": { lat: 4.0416667, lon: 9.7285581 }, // afriland first bank
         "afriland first bank pos - seht jet hotel": { lat: 4.0364551, lon: 9.7306709 }, // afriland first bank
         "afriland first bank pos - majestic free time": { lat: 4.0486852, lon: 9.7098096 }, // afriland first bank
-        "afriland first bank pos - newton": { lat: 4.04226, lon: 9.6942794 }, // afriland first bank
+        "afriland first bank pos - newton (Bali)": { lat: 4.04226, lon: 9.6942794 }, // afriland first bank
         "afriland first bank pos - soquicam agence d'akwa": { lat: 4.0430639, lon: 9.7025076 }, // afriland first bank
-        "afriland first bank pos - bricolux": { lat: 4.0440758, lon: 9.7018243 }, // afriland first bank
-        "société générale cameroun": { lat: 4.0940851, lon: 9.7365667 }, // société générale
+        "afriland first bank pos - bricolux (Akwa)": { lat: 4.0440758, lon: 9.7018243 }, // afriland first bank
         "sgc bali, douala": { lat: 4.0363906, lon: 9.6939819 }, // société générale
         "societe general cameroun": { lat: 4.0749938, lon: 9.7933363 }, // société générale
         "société générale bessengue": { lat: 4.0592154, lon: 9.7115956 }, // société générale
         "uba, bonaberi": { lat: 4.0891931, lon: 9.6631094 }, // uba
-        "king boris uba atm/gab": { lat: 4.0543184, lon: 9.6982455 }, // uba
         "uba dab/atm": { lat: 4.089667, lon: 9.736197 }, // uba
-        "uba atm": { lat: 4.0584568, lon: 9.7115448 }, // uba
         "uba gab/atm tradex yassa": { lat: 4.0008073, lon: 9.8048844 }, // uba
         "gab uba deido": { lat: 4.06085, lon: 9.7130282 }, // uba
         "ecobank akwa liberté": { lat: 4.0502831, lon: 9.6949005 }, // ecobank
-        "ecobank": { lat: 4.0277751, lon: 9.698466 }, // ecobank
-        "ecobank - agence de bonabéri": { lat: 4.0776927, lon: 9.6508559 }, // ecobank
-        "ecobank la rotonde": { lat: 4.0453981, lon: 9.6932257 }, // ecobank
+        "ecobank (Bonapriso)": { lat: 4.0277751, lon: 9.698466 }, // ecobank
+        "ecobank la rotonde (Akwa)": { lat: 4.0453981, lon: 9.6932257 }, // ecobank
         "agence ecobank mboppi": { lat: 4.0446248, lon: 9.7120844 }, // ecobank
-        "ecobank ancien dalip": { lat: 4.0455421, lon: 9.6985631 }, // ecobank
-        "ecobank, agence ellever": { lat: 4.0366986, lon: 9.6868464 }, // ecobank
+        "ecobank ancien dalip (Akwa)": { lat: 4.0455421, lon: 9.6985631 }, // ecobank
+        "ecobank, agence ellever (Bonanjo)": { lat: 4.0366986, lon: 9.6868464 }, // ecobank
         "ecobank nkoulouloun": { lat: 4.0369734, lon: 9.7130252 }, // ecobank
-        "distributeur ecobank": { lat: 4.0495879, lon: 9.7615413 }, // ecobank
-        "agence ecobank": { lat: 4.0428062, lon: 9.699486 }, // ecobank
+        "distributeur ecobank (Cité des Palmiers)": { lat: 4.0495879, lon: 9.7615413 }, // ecobank
+        "agence ecobank (Akwa)": { lat: 4.0428062, lon: 9.699486 }, // ecobank
         "scb cameroun filiale du groupe attijariwafa bank": { lat: 4.0566163, lon: 9.7728974 }, // scb cameroun
-        "scb, agence liberté": { lat: 4.0526087, lon: 9.6973426 }, // scb cameroun
+        "scb, agence liberté (Akwa)": { lat: 4.0526087, lon: 9.6973426 }, // scb cameroun
         "scb bonamikengue, douala": { lat: 4.0460353, lon: 9.6990294 }, // scb cameroun
         "scb bessengue": { lat: 4.0603946, lon: 9.712281 }, // scb cameroun
         "scb cameroun dab/atm": { lat: 4.0418099, lon: 9.6871223 }, // scb cameroun
@@ -11936,13 +10739,11 @@ var configDouala = {
         "cca-bank marche congo": { lat: 4.0510573, lon: 9.767874 }, // cca bank
         "cca bank sa bepanda tonnerre": { lat: 4.0714278, lon: 9.7267048 }, // cca bank
         "bicec bonamoussadi": { lat: 4.092087, lon: 9.7375471 }, // bicec
-        "bicec ndokotti, douala": { lat: 4.0448187, lon: 9.746131 }, // bicec
-        "bicec bali": { lat: 4.0363888, lon: 9.6934806 }, // bicec
         "agence bicec madagascar": { lat: 4.0273641, lon: 9.7350924 }, // bicec
         "bicec, bonaberi": { lat: 4.0700532, lon: 9.6845366 }, // bicec
-        "bgfibank agence quartz": { lat: 4.0608614, lon: 9.7126254 }, // bgfibank
-        "bgfibank agence citrine": { lat: 4.0863148, lon: 9.7622293 }, // bgfibank
-        "bgfi bank agence jade": { lat: 4.0917993, lon: 9.7370829 }, // bgfibank
+        "bgfibank agence quartz (Deido)": { lat: 4.0608614, lon: 9.7126254 }, // bgfibank
+        "bgfibank agence citrine (Logpom)": { lat: 4.0863148, lon: 9.7622293 }, // bgfibank
+        "bgfi bank agence jade (Bonamoussadi)": { lat: 4.0917993, lon: 9.7370829 }, // bgfibank
         "bgfi bank bonamoussadi": { lat: 4.0963334, lon: 9.7362256 }, // bgfibank
         "cash point bgfibank dgm": { lat: 4.0235241, lon: 9.719822 }, // bgfibank
         "centre de santé intégré de bonangang": { lat: 4.1039344, lon: 9.7433744 }, // centre de santé intégré
@@ -11956,7 +10757,6 @@ var configDouala = {
         "centre de santé le bien être": { lat: 4.0895185, lon: 9.7696396 }, // centre de santé intégré
         "centre de santé mount zion": { lat: 4.0008069, lon: 9.7821994 }, // centre de santé intégré
         "centre de santé sainte elisabeth": { lat: 4.0775217, lon: 9.7928507 }, // centre de santé intégré
-        "centre de sante al salam": { lat: 4.0510564, lon: 9.7678687 }, // centre de santé intégré
         "centre de santé christ-roi": { lat: 4.1067495, lon: 9.757925 }, // centre de santé intégré
         "centre de santé opscom plus": { lat: 4.0550252, lon: 9.7253798 }, // centre de santé intégré
         "centre de santé espérance logbessou": { lat: 4.088586, lon: 9.7851991 }, // centre de santé intégré
@@ -11983,40 +10783,31 @@ var configDouala = {
         "centre médical d'arrondissement de nyalla": { lat: 4.026849, lon: 9.7841641 }, // centre médical d'arrondissement
         "centre médical d'arrondissement de soboum": { lat: 4.0172718, lon: 9.7337807 }, // centre médical d'arrondissement
         "siap pharma": { lat: 4.0586778, lon: 9.7009066 }, // dépôt pharmaceutique
-        "spc (société pharmaceutique du cameroun)": { lat: 4.06166, lon: 9.713577 }, // dépôt pharmaceutique
-        "welox pharma": { lat: 4.0510564, lon: 9.7678687 }, // dépôt pharmaceutique
+        "spc (société pharmaceutique du cameroun) (Deido)": { lat: 4.06166, lon: 9.713577 }, // dépôt pharmaceutique
         "ubipharm cameroun - douala": { lat: 4.0347877, lon: 9.7359013 }, // dépôt pharmaceutique
         "sloy pharma": { lat: 4.0366604, lon: 9.7240413 }, // dépôt pharmaceutique
         "afripharma cameroun": { lat: 4.0861589, lon: 9.7674845 }, // dépôt pharmaceutique
         "pharma health distribution sarl": { lat: 4.0537533, lon: 9.7397162 }, // dépôt pharmaceutique
         "pharmadisc sarl": { lat: 4.0420458, lon: 9.7208493 }, // dépôt pharmaceutique
-        "polypharma sarl": { lat: 4.0567522, lon: 9.7127361 }, // dépôt pharmaceutique
+        "polypharma sarl (Deido)": { lat: 4.0567522, lon: 9.7127361 }, // dépôt pharmaceutique
         "aphad": { lat: 4.0548158, lon: 9.6998677 }, // dépôt pharmaceutique
         "pharmaroc": { lat: 4.0670607, lon: 9.7391689 }, // dépôt pharmaceutique
-        "extranet uc pharm, grossiste répartiteur en produits pharmaceutiques": { lat: 4.0596915, lon: 9.7118174 }, // dépôt pharmaceutique
-        "synergie groupe pharmaceutique": { lat: 4.0510564, lon: 9.7678687 }, // dépôt pharmaceutique
         "pharmezon": { lat: 4.056054, lon: 9.7036487 }, // dépôt pharmaceutique
         "globex pharma sarl": { lat: 4.0541071, lon: 9.7361223 }, // dépôt pharmaceutique
         "bapharma plc": { lat: 4.0484912, lon: 9.6985353 }, // dépôt pharmaceutique
         "denk pharma": { lat: 4.0419668, lon: 9.6987116 }, // dépôt pharmaceutique
         "ad pharma": { lat: 4.0482863, lon: 9.7207256 }, // dépôt pharmaceutique
-        "pharmacie de l'alliance, douala": { lat: 4.0435532, lon: 9.7098742 }, // dépôt pharmaceutique
+        "pharmacie de l'alliance, douala (Akwa)": { lat: 4.0435532, lon: 9.7098742 }, // dépôt pharmaceutique
         "novartis bonanjo": { lat: 4.0289418, lon: 9.6895175 }, // dépôt pharmaceutique
-        "pharma express": { lat: 4.0891849, lon: 9.7428407 }, // dépôt pharmaceutique
         "pharmaco cameroon": { lat: 4.0587887, lon: 9.7231178 }, // dépôt pharmaceutique
-        "pharmacie joss, douala": { lat: 4.0421797, lon: 9.6871157 }, // dépôt pharmaceutique
-        "parapharmacie de douala": { lat: 4.090861, lon: 9.7466901 }, // dépôt pharmaceutique
-        "camphardis": { lat: 4.0510564, lon: 9.7678687 }, // dépôt pharmaceutique
-        "pharmacie la marine": { lat: 4.0635151, lon: 9.7061355 }, // dépôt pharmaceutique
+        "parapharmacie de douala (Bonamoussadi)": { lat: 4.090861, lon: 9.7466901 }, // dépôt pharmaceutique
         "pharmacie express": { lat: 4.0375269, lon: 9.7185093 }, // dépôt pharmaceutique
         "laboratoire odilia lab": { lat: 4.078828, lon: 9.7975251 }, // laboratoire médical
         "beaconpasteur labo": { lat: 4.0695797, lon: 9.7581388 }, // laboratoire médical
         "afrique labo": { lat: 4.0592064, lon: 9.7116353 }, // laboratoire médical
-        "plateforme de diagnostic médical de douala (pdmd)": { lat: 4.082619, lon: 9.726464 }, // laboratoire médical
-        "diagmed laboratoire danalyses de biologie medicale": { lat: 4.0710068, lon: 9.6825847 }, // laboratoire médical
+        "diagmed laboratoire danalyses de biologie medicale (Bonaberi)": { lat: 4.0710068, lon: 9.6825847 }, // laboratoire médical
         "laboratoire de biologie medicale de reference de yassa (labmry)": { lat: 4.0322105, lon: 9.7704911 }, // laboratoire médical
         "nkolbong clinique-consulting": { lat: 4.019281, lon: 9.8026669 }, // laboratoire médical
-        "laboratoires lumière": { lat: 4.090287, lon: 9.6610134 }, // laboratoire médical
         "total cameroun labo": { lat: 4.050436, lon: 9.7158572 }, // laboratoire médical
         "lamma-douala": { lat: 4.056625, lon: 9.7436531 }, // laboratoire médical
         "centre medical et d'ophtalmologie sainte therese": { lat: 4.0831731, lon: 9.7256506 }, // cabinet d'ophtalmologie
@@ -12024,40 +10815,34 @@ var configDouala = {
         "centre médical d'ophtalmologie jolinom": { lat: 4.0641403, lon: 9.7187101 }, // cabinet d'ophtalmologie
         "destiny eye clinic douala / clinique des yeux logpom douala": { lat: 4.085843, lon: 9.7593431 }, // cabinet d'ophtalmologie
         "la cerisaie eye clinic": { lat: 4.024403, lon: 9.6931708 }, // cabinet d'ophtalmologie
-        "cabinet d'ophtalmologie eye care": { lat: 4.0359867, lon: 9.6941263 }, // cabinet d'ophtalmologie
-        "dr titalom": { lat: 4.0294386, lon: 9.7012899 }, // cabinet d'ophtalmologie
+        "cabinet d'ophtalmologie eye care (Bali)": { lat: 4.0359867, lon: 9.6941263 }, // cabinet d'ophtalmologie
         "douala international eye center": { lat: 4.0293667, lon: 9.7013839 }, // cabinet d'ophtalmologie
         "manna eye clinic": { lat: 4.0879752, lon: 9.7410599 }, // cabinet d'ophtalmologie
-        "cabinet d’ophtalmologie du dr titalom": { lat: 4.0292429, lon: 9.7016072 }, // cabinet d'ophtalmologie
+        "cabinet d’ophtalmologie du dr titalom (Bonapriso)": { lat: 4.0292429, lon: 9.7016072 }, // cabinet d'ophtalmologie
         "presbyterian church bassa douala(pcc)": { lat: 4.031593, lon: 9.766151 }, // église presbytérienne
-        "presbyterian church cité de la paix": { lat: 4.0437763, lon: 9.732725 }, // église presbytérienne
+        "presbyterian church cité de la paix (Ndogsimbi)": { lat: 4.0437763, lon: 9.732725 }, // église presbytérienne
         "presbyterian church new town airport": { lat: 4.0122392, lon: 9.730701 }, // église presbytérienne
         "e.p.c eglise presbyterienne camerounaise antioche bonamoussadi": { lat: 4.0903085, lon: 9.7409517 }, // église presbytérienne
         "église presbytérienne de bonaberi": { lat: 4.0803349, lon: 9.6659889 }, // église presbytérienne
         "eglise presbytérienne de bonamoutongo": { lat: 4.0632944, lon: 9.8023989 }, // église presbytérienne
         "eglise epc newbell bassanguen": { lat: 4.0333413, lon: 9.7079786 }, // église presbytérienne
-        "eglise presbytérienne du cameroun": { lat: 4.0510564, lon: 9.7678687 }, // église presbytérienne
         "presbyterian church youpwe": { lat: 4.0077127, lon: 9.7010407 }, // église presbytérienne
-        "presbyterian church": { lat: 4.0928742, lon: 9.7440841 }, // église presbytérienne
-        "eglise évangélique pasteur tchakounte": { lat: 4.00896, lon: 9.6981267 }, // église évangélique
-        "union des églises évangélique au cameroun (ueec) de ndogpassi": { lat: 4.0035253, lon: 9.7697428 }, // église évangélique
+        "presbyterian church (Bonamoussadi)": { lat: 4.0928742, lon: 9.7440841 }, // église presbytérienne
+        "eglise évangélique pasteur tchakounte (Youpwe)": { lat: 4.00896, lon: 9.6981267 }, // église évangélique
         "eec de newbell bandjoun": { lat: 4.028145, lon: 9.7112489 }, // église évangélique
         "e.e.c. (eglise evangelique) ,paroisse de nyalla": { lat: 4.0348355, lon: 9.7745784 }, // église évangélique
-        "eec (eglise evangélique du cameroun) direction": { lat: 4.0502621, lon: 9.692453 }, // église évangélique
-        "mission de l’église évangélique camerounaise": { lat: 4.0024772, lon: 9.7632886 }, // église évangélique
-        "église évangélique du cameroun, paroisse de bonamoundourou": { lat: 4.0652046, lon: 9.7075649 }, // église évangélique
+        "eec (eglise evangélique du cameroun) direction (Akwa)": { lat: 4.0502621, lon: 9.692453 }, // église évangélique
+        "mission de l’église évangélique camerounaise (Ndogpassi)": { lat: 4.0024772, lon: 9.7632886 }, // église évangélique
+        "église évangélique du cameroun, paroisse de bonamoundourou (Deido)": { lat: 4.0652046, lon: 9.7075649 }, // église évangélique
         "cathedral évangélique cité des rois/ city of kings": { lat: 4.0493233, lon: 9.7367141 }, // église évangélique
         "eec ndogpassi 2": { lat: 4.0280556, lon: 9.7716667 }, // église évangélique
         "eec logpom (eglise evangelique cameroun)": { lat: 4.0822221, lon: 9.7677278 }, // église évangélique
         "eglise évangélique du cameroun paroisse bonateki deido": { lat: 4.0713119, lon: 9.7129334 }, // église évangélique
-        "eglise evangelique missionnaire": { lat: 4.0451882, lon: 9.7095074 }, // église évangélique
-        "eglise evangélique du cameroun, paroisse de mambanda 1, bamoun": { lat: 4.0776926, lon: 9.6508559 }, // église évangélique
+        "eglise evangelique missionnaire (Akwa)": { lat: 4.0451882, lon: 9.7095074 }, // église évangélique
         "eec de ndogbong": { lat: 4.0547739, lon: 9.74906 }, // église évangélique
-        "eglise évangélique de bonateki": { lat: 4.0542125, lon: 9.6952046 }, // église évangélique
+        "eglise évangélique de bonateki (Akwa)": { lat: 4.0542125, lon: 9.6952046 }, // église évangélique
         "uebc eglise bethel akwa": { lat: 4.0426897, lon: 9.7061423 }, // église évangélique
-        "eglise évangélique du cameroun": { lat: 4.0891849, lon: 9.7428407 }, // église évangélique
         "eglise evangélique du cameroun, paroisse de bepanda omnisports": { lat: 4.0549467, lon: 9.7212098 }, // église évangélique
-        "eglise evangelique impact du salut nkolmbong douala yassa": { lat: 4.0510564, lon: 9.7678687 }, // église évangélique
         "eec paroisse de la zr": { lat: 4.0030925, lon: 9.7701597 }, // église évangélique
         "eec new-deido": { lat: 4.0581525, lon: 9.71115 }, // église évangélique
         "eec de mbela jedu": { lat: 4.100528, lon: 9.7390063 }, // église évangélique
@@ -12078,11 +10863,10 @@ var configDouala = {
         "eec, annexe de logbessou antenne": { lat: 4.0887515, lon: 9.7833281 }, // église évangélique
         "miderec-nyalla": { lat: 4.0246477, lon: 9.7845622 }, // église évangélique
         "dlcf esg douala (ccuvp esg douala)": { lat: 4.0396533, lon: 9.7521503 }, // église évangélique
-        "église évangélique, bonassama": { lat: 4.0733825, lon: 9.6853377 }, // église évangélique
+        "église évangélique, bonassama (Bonaberi)": { lat: 4.0733825, lon: 9.6853377 }, // église évangélique
         "uebc église galilée de lendi": { lat: 4.126669, lon: 9.7749222 }, // église évangélique
         "eec grand hangar": { lat: 4.0822096, lon: 9.6562647 }, // église évangélique
-        "cecres (centre chrétien de reveil spirituel)": { lat: 4.0510564, lon: 9.7678687 }, // église évangélique
-        "église protestante": { lat: 4.0581137, lon: 9.7112435 }, // église évangélique
+        "église protestante (Deido)": { lat: 4.0581137, lon: 9.7112435 }, // église évangélique
         "église presbytérienne camerounaise orthodoxe paroisse de douala pk8": { lat: 4.0447806, lon: 9.7539879 }, // église évangélique
         "eec paroisse de mioume": { lat: 4.0350781, lon: 9.7995198 }, // église évangélique
         "mission de la vie eternelle": { lat: 4.0583, lon: 9.71 }, // église évangélique
@@ -12090,46 +10874,38 @@ var configDouala = {
         "eec makepe tonerre": { lat: 4.0739717, lon: 9.7272957 }, // église évangélique
         "eec paroisse de nkolmitag": { lat: 4.0371801, lon: 9.7202333 }, // église évangélique
         "mission evangelique vie et paix du cameroun": { lat: 4.0381875, lon: 9.7656875 }, // église évangélique
-        "ciap piwc l'église de pentecôte internationale cameroun": { lat: 4.0965999, lon: 9.7559768 }, // église pentecôtiste
+        "ciap piwc l'église de pentecôte internationale cameroun (Kotto)": { lat: 4.0965999, lon: 9.7559768 }, // église pentecôtiste
         "prophète ngogang alain christian": { lat: 4.0173052, lon: 9.7349749 }, // église pentecôtiste
         "église évangélique du cameroun cité - berge a": { lat: 3.9971796, lon: 9.7473417 }, // église pentecôtiste
-        "tabernacle of peace ministries int'l": { lat: 4.0510564, lon: 9.7678687 }, // église pentecôtiste
         "fgm assemblée de yassa": { lat: 3.9940938, lon: 9.7904315 }, // église pentecôtiste
         "assemblée de makepe ( vallée bocom)": { lat: 4.0674979, lon: 9.7421224 }, // église pentecôtiste
         "vraie église de dieu du cameroun assemblée de boko": { lat: 3.9880952, lon: 9.7575746 }, // assemblée de dieu
         "assemblée de dieu du réveil au cameroun": { lat: 4.0766521, lon: 9.7534709 }, // assemblée de dieu
         "vraie église de dieu du cameroun assemblée de yatchika": { lat: 3.9776529, lon: 9.8013496 }, // assemblée de dieu
-        "bethel des témoins de jéhovah": { lat: 4.0821753, lon: 9.7773429 }, // témoins de jéhovah
-        "salle d'assemblée des témoins de jéhovah": { lat: 4.0817914, lon: 9.7783111 }, // témoins de jéhovah
         "salle du royaume des témoins de jéhovah, bonadibong": { lat: 4.0410813, lon: 9.6989893 }, // témoins de jéhovah
         "salle du royaume des témoins de jéhovah logbessou": { lat: 4.0411091, lon: 9.760735 }, // témoins de jéhovah
-        "salle du royaume des temoins de jehovah de kambo pariso": { lat: 4.0252253, lon: 9.790295 }, // témoins de jéhovah
+        "salle du royaume des temoins de jehovah de kambo pariso (Yassa)": { lat: 4.0252253, lon: 9.790295 }, // témoins de jéhovah
         "salle du royaume des témoins de jehovah brazzaville": { lat: 4.0290833, lon: 9.7246038 }, // témoins de jéhovah
         "salle du royaume des témoins de jéhovah": { lat: 3.9830537, lon: 9.7864518 }, // témoins de jéhovah
-        "salle du royaume des témoins de jéhovah pk13": { lat: 4.0510564, lon: 9.7678687 }, // témoins de jéhovah
         "salle du royaume des témoins de jéhovah bilongue": { lat: 4.015638, lon: 9.7411268 }, // témoins de jéhovah
         "salle du royaume des témoins de jéhovah, cité des palmiers": { lat: 4.0511602, lon: 9.7620512 }, // témoins de jéhovah
         "salle du royaume des témoins de jéhovah de bonabassem": { lat: 4.0696242, lon: 9.7209283 }, // témoins de jéhovah
         "salle du royaume des témoins de jéhovah, branche kotto": { lat: 4.0928789, lon: 9.7557324 }, // témoins de jéhovah
         "salle du royaume des témoins de jéhovah de madagascar": { lat: 4.0330236, lon: 9.7399049 }, // témoins de jéhovah
-        "salle du royaume de témoins de jéhovah": { lat: 4.0705217, lon: 9.6635375 }, // témoins de jéhovah
         "salle du royaume des témoins de jéhovah de yassa": { lat: 3.9882053, lon: 9.8101865 }, // témoins de jéhovah
-        "salle du royaume": { lat: 4.0856312, lon: 9.7609481 }, // témoins de jéhovah
+        "salle du royaume (Logpom)": { lat: 4.0856312, lon: 9.7609481 }, // témoins de jéhovah
         "jw kingdom hall mobile guiness": { lat: 4.0505492, lon: 9.7417629 }, // témoins de jéhovah
         "kingdom hall of jehovah's witnesses": { lat: 4.0437608, lon: 9.7553588 }, // témoins de jéhovah
         "salle du royaume des témoins de jéhovah de ndokoti": { lat: 4.0438609, lon: 9.7346729 }, // témoins de jéhovah
-        "kingdom hall of jehovah’s witnesses salle du royaume des témoins de jéhovah, bonadibong": { lat: 4.0409586, lon: 9.699033 }, // témoins de jéhovah
         "salle du royaume des temoins de jehovah à logbessou": { lat: 4.0967915, lon: 9.7558265 }, // témoins de jéhovah
-        "salle de réunion temoins de jehovah": { lat: 4.0329833, lon: 9.709491 }, // témoins de jéhovah
         "logbessou (fin barrière des témoins de jehovah)": { lat: 4.078547, lon: 9.7781402 }, // témoins de jéhovah
         "salle de royaume des témoins de jéhovah bepanda omnisport": { lat: 4.0522048, lon: 9.7242485 }, // témoins de jéhovah
-        "salle du royaume de bonambape": { lat: 4.0771319, lon: 9.6740327 }, // témoins de jéhovah
+        "salle du royaume de bonambape (Bonaberi)": { lat: 4.0771319, lon: 9.6740327 }, // témoins de jéhovah
         "behind mobile guinness": { lat: 4.07909, lon: 9.754241 }, // témoins de jéhovah
         "alu confort cameroun": { lat: 4.0839236, lon: 9.725622 }, // menuiserie aluminium
         "world wide aluminum metal": { lat: 4.0387196, lon: 9.7152786 }, // menuiserie aluminium
         "lionsalu": { lat: 4.0134807, lon: 9.6728005 }, // menuiserie aluminium
         "vitrerie douala /roi des finition": { lat: 4.0223115, lon: 9.7442233 }, // vitrerie
-        "chateau des vitres": { lat: 4.0510564, lon: 9.7678687 }, // vitrerie
         "s.t diamond alluminium": { lat: 4.1008924, lon: 9.8080844 }, // vitrerie
         "ets fags (fokou alu glass service)": { lat: 4.1183312, lon: 9.8213958 }, // vitrerie
         "ken alu": { lat: 4.1046128, lon: 9.6224457 }, // vitrerie
@@ -12138,26 +10914,20 @@ var configDouala = {
         "ets kodjo alu": { lat: 4.0339973, lon: 9.7956215 }, // vitrerie
         "luxury glass man": { lat: 4.0947738, lon: 9.6556913 }, // vitrerie
         "ets dunlo alu &services": { lat: 4.0947159, lon: 9.6645669 }, // vitrerie
-        "golden service sarl": { lat: 4.0838213, lon: 9.7706998 }, // vitrerie
+        "golden service sarl (Logpom)": { lat: 4.0838213, lon: 9.7706998 }, // vitrerie
         "ets professionnel glass and aluminium": { lat: 4.0407883, lon: 9.7206681 }, // vitrerie
-        "alu verre": { lat: 4.0510564, lon: 9.7678687 }, // vitrerie
         "maison verre co ltd": { lat: 4.0497895, lon: 9.7187088 }, // vitrerie
         "génir alu": { lat: 4.0822512, lon: 9.7851055 }, // vitrerie
         "alu fer verre co. ltd": { lat: 4.0270591, lon: 9.7147448 }, // vitrerie
         "embs group e-market": { lat: 4.0677086, lon: 9.7901847 }, // vitrerie
-        "ets king djalu": { lat: 4.0359037, lon: 9.7418046 }, // vitrerie
         "ministre de l'emploi et de la formation professionelle": { lat: 4.037115, lon: 9.6866168 }, // ministère
         "ministère arbre de vie douala": { lat: 4.075246, lon: 9.7771934 }, // ministère
         "délégation de l'enseignement supérieur public de douala cameroun": { lat: 4.0909451, lon: 9.7466833 }, // ministère
         "ministere montagne de priere prophete elie saphnat": { lat: 4.0751198, lon: 9.7484363 }, // ministère
         "ministère prophétique de délivrance": { lat: 4.0695534, lon: 9.7957027 }, // ministère
-        "service du gouverneur du littoral": { lat: 4.0404288, lon: 9.6853216 }, // ministère
         "délégation de transport douala": { lat: 4.0972979, lon: 9.6372732 }, // ministère
         "ministère de la parole et de la délivrance du mont sion": { lat: 4.0889018, lon: 9.7670061 }, // ministère
-        "ministère du commerce": { lat: 4.0394288, lon: 9.6869906 }, // ministère
         "ministère par la parole prophétique": { lat: 4.0411138, lon: 9.7401547 }, // ministère
-        "eglise primitive du ministere prophetique de guerisons et de restauration": { lat: 4.0510564, lon: 9.7678687 }, // ministère
-        "ministère réveil pour les nations": { lat: 4.0891849, lon: 9.7428407 }, // ministère
         "ministère de la montagne de feu et de miracles": { lat: 4.046121, lon: 9.7121557 }, // ministère
         "ministère de la nouvelle fondation": { lat: 4.0272899, lon: 9.7317989 }, // ministère
         "ministère de la joie": { lat: 4.069668, lon: 9.7139646 }, // ministère
@@ -12168,39 +10938,30 @@ var configDouala = {
         "ministère par la parole prophétique mppp": { lat: 4.0686155, lon: 9.7509851 }, // ministère
         "délégation provinciale de l'information et de la culture": { lat: 4.0390274, lon: 9.6843909 }, // ministère
         "ministère de soya": { lat: 4.0998876, lon: 9.6354426 }, // ministère
-        "agence de contractualisation et de vérification du littoral": { lat: 4.083417, lon: 9.7550079 }, // ministère
-        "esc.ministere web tv": { lat: 4.0776926, lon: 9.6508559 }, // ministère
+        "agence de contractualisation et de vérification du littoral (Makepe)": { lat: 4.083417, lon: 9.7550079 }, // ministère
         "light world mission internatonal douala branch": { lat: 4.1007172, lon: 9.6363427 }, // ministère
         "consulat général de france": { lat: 4.0359934, lon: 9.6828999 }, // ministère
-        "mairie douala 2ème": { lat: 4.0657869, lon: 9.714611 }, // mairie
         "mairie de douala 2e": { lat: 4.0342238, lon: 9.7065858 }, // mairie
-        "hôtel de ville de douala - communauté urbaine de douala": { lat: 4.0415644, lon: 9.6852786 }, // mairie
+        "hôtel de ville de douala - communauté urbaine de douala (Bonanjo)": { lat: 4.0415644, lon: 9.6852786 }, // mairie
         "hotel de ville de douala 2ième": { lat: 4.0342975, lon: 9.7063512 }, // mairie
-        "hôtel de ville - douala 1": { lat: 4.0510564, lon: 9.7678687 }, // mairie
-        "mairie de bonamoussadi": { lat: 4.0510564, lon: 9.7678687 }, // mairie
         "mairie de grand moulin": { lat: 4.0662249, lon: 9.7202941 }, // mairie
         "carrefour ancien mairie bonamoussadi": { lat: 4.0898125, lon: 9.7410469 }, // mairie
         "times square": { lat: 4.0894493, lon: 9.7423301 }, // mairie
-        "mairie de souza": { lat: 4.0510564, lon: 9.7678687 }, // mairie
         "prefecture du wouri": { lat: 4.0405834, lon: 9.6835075 }, // préfecture
         "commissariat central n° 2 de la ville de douala": { lat: 4.0376249, lon: 9.7548656 }, // commissariat
         "commissariat du 1er arrondissement": { lat: 4.049604, lon: 9.6913211 }, // commissariat
         "commissariat du 10ème arrondissement, douala": { lat: 4.0600452, lon: 9.7462453 }, // commissariat
         "commissariat central n3, douala": { lat: 4.0703322, lon: 9.686023 }, // commissariat
-        "commissariat 8ème": { lat: 4.0284229, lon: 9.7355078 }, // commissariat
         "commissariat du 2ième arrondissement": { lat: 4.0335015, lon: 9.7063029 }, // commissariat
         "commissariat de 3iéme arrondissement de douala": { lat: 4.0410236, lon: 9.7066899 }, // commissariat
         "commissariat du 4e arrondissement": { lat: 4.0604903, lon: 9.7038495 }, // commissariat
         "commissariat du 14e arrondissement, douala": { lat: 4.0272229, lon: 9.7710095 }, // commissariat
-        "commissariat 11ième de logbaba": { lat: 4.0386401, lon: 9.7642341 }, // commissariat
         "commissariat de sécurité publique du 16ème arrondissement de la ville de douala": { lat: 4.030774, lon: 9.7704559 }, // commissariat
         "commissariat 12 arrondissement": { lat: 4.0992954, lon: 9.7420846 }, // commissariat
         "commissariat de police": { lat: 4.0880073, lon: 9.7709763 }, // commissariat
-        "commissariat du 9ème à deido": { lat: 4.0653722, lon: 9.7146499 }, // commissariat
         "commissariat 6eme de douala": { lat: 4.0384546, lon: 9.7113642 }, // commissariat
         "commissariat central no 2 douala": { lat: 4.0513587, lon: 9.7176472 }, // commissariat
         "commissariat central n°2 14è arrondissement": { lat: 4.0038376, lon: 9.7572843 }, // commissariat
-        "commissariat central n4": { lat: 4.0829675, lon: 9.7776952 }, // commissariat
         "commissariat central n°1 de douala": { lat: 4.0500369, lon: 9.6911285 }, // commissariat
         "brigade de gendarmerie de ndogbong (commissariat 10ème)": { lat: 4.0539335, lon: 9.7494181 }, // commissariat
         "commissariat du 13ieme arrondissement": { lat: 4.0653699, lon: 9.7881787 }, // commissariat
@@ -12209,7 +10970,6 @@ var configDouala = {
         "brigade de gendarmerie de bakoko": { lat: 4.0010031, lon: 9.805545 }, // gendarmerie
         "légion du littoral (groupement de gendarmerie)": { lat: 4.0459375, lon: 9.6896875 }, // gendarmerie
         "gendarmerie 2nd legion, douala": { lat: 4.0348214, lon: 9.687298 }, // gendarmerie
-        "poste de gendarmerie de mambanda": { lat: 4.0510564, lon: 9.7678687 }, // gendarmerie
         "gendarmerie youpwe": { lat: 4.0135846, lon: 9.6989772 }, // gendarmerie
         "camp de gendarmerie mboppi": { lat: 4.0442596, lon: 9.7166968 }, // gendarmerie
         "gendarmerie nationale brigade de nylon": { lat: 4.000172, lon: 9.7661316 }, // gendarmerie
@@ -12219,11 +10979,8 @@ var configDouala = {
         "brigade - gendarmerie de sodikombo - logbessou": { lat: 4.07028, lon: 9.783025 }, // gendarmerie
         "gendarmerie pk14": { lat: 4.0776375, lon: 9.7940749 }, // gendarmerie
         "compagnie de gendarmerie de ndogbong": { lat: 4.0655572, lon: 9.7530451 }, // gendarmerie
-        "gendarmerie de nylon": { lat: 4.0394288, lon: 9.6870459 }, // gendarmerie
         "poste de gendarmerie de mbanga pongo": { lat: 3.9823779, lon: 9.7659542 }, // gendarmerie
         "tribunal de grande instance du wouri": { lat: 4.0414628, lon: 9.6852933 }, // tribunal
-        "tribunal de première instance de bonanjo": { lat: 4.0393755, lon: 9.6832337 }, // tribunal
-        "palais de justice grande instance bonanjo": { lat: 4.0437663, lon: 9.6866248 }, // tribunal
         "douala military court": { lat: 4.0349905, lon: 9.687295 }, // tribunal
         "tpi de ndokoti": { lat: 4.0458646, lon: 9.7442525 }, // tribunal
         "états-unis d'amérique": { lat: 4.0360368, lon: 9.6874812 }, // ambassade
@@ -12241,12 +10998,10 @@ var configDouala = {
         "consulate of india, douala": { lat: 4.056299, lon: 9.6957659 }, // ambassade
         "consulat honoraire d'italie": { lat: 4.0497825, lon: 9.7045893 }, // ambassade
         "consulat général du mali": { lat: 4.0199838, lon: 9.7074584 }, // ambassade
-        "ambassade la rd-congo (bureau de liaison de douala)": { lat: 4.0891849, lon: 9.7428407 }, // ambassade
         "ambassade du saint esprit": { lat: 4.0429653, lon: 9.7511326 }, // ambassade
         "christ embassy douala, akwa douala": { lat: 4.0534858, lon: 9.6987432 }, // ambassade
         "british consulate": { lat: 4.0512766, lon: 9.6960096 }, // ambassade
         "consulat de la hongrie": { lat: 4.0845426, lon: 9.751916 }, // ambassade
-        "consulat honoraire du niger": { lat: 4.0248022, lon: 9.7002936 }, // ambassade
         "consulat du bénin": { lat: 4.0714913, lon: 9.7309933 }, // ambassade
         "consulat honoraire de la corée du sud": { lat: 4.0440947, lon: 9.6853363 }, // ambassade
         "consulat du gabon au cameroun (douala)": { lat: 4.0634214, lon: 9.7613265 }, // ambassade
@@ -12255,8 +11010,6 @@ var configDouala = {
         "consulat honoraire d' indonesie": { lat: 4.0264375, lon: 9.7040625 }, // ambassade
         "honorary consulate of turkey": { lat: 4.0283595, lon: 9.6912109 }, // ambassade
         "consulat du liban": { lat: 4.0270122, lon: 9.6983977 }, // ambassade
-        "consulat de l'inde": { lat: 4.0531334, lon: 9.6995773 }, // ambassade
-        "france visa": { lat: 4.0510564, lon: 9.7678687 }, // ambassade
         "consulat du congo": { lat: 4.0281993, lon: 9.701767 }, // ambassade
         "consulat de la république centrafricaine": { lat: 4.0192208, lon: 9.7064847 }, // ambassade
         "ambassade du bien être et accomplissement": { lat: 4.1019592, lon: 9.7522611 }, // ambassade
@@ -12271,31 +11024,25 @@ var configDouala = {
         "africa global logistics cameroun": { lat: 4.0338926, lon: 9.6821702 }, // ambassade
         "russian embassy": { lat: 4.0960689, lon: 9.7439574 }, // ambassade
         "power embassy": { lat: 4.1148125, lon: 9.6169375 }, // ambassade
-        "christ embassy cameroon main chruch": { lat: 4.0531334, lon: 9.6995773 }, // ambassade
         "salvation praise embassy": { lat: 4.0479474, lon: 9.7811774 }, // ambassade
         "embassy bar and restaurant": { lat: 4.0505901, lon: 9.7198293 }, // ambassade
-        "consul d espagne": { lat: 4.0389859, lon: 9.6866332 }, // ambassade
-        "consulat de suède": { lat: 4.0518039, lon: 9.699044 }, // ambassade
         "fbz": { lat: 4.0422364, lon: 9.6887366 }, // ambassade
         "enysem global": { lat: 4.0454594, lon: 9.7239996 }, // ambassade
         "salvation embassy church": { lat: 4.0196675, lon: 9.7335345 }, // ambassade
         "immeuble delph's": { lat: 4.0261584, lon: 9.7041449 }, // ambassade
         "lvm house": { lat: 4.0840527, lon: 9.7518755 }, // ambassade
-        "eglise christ embassy": { lat: 4.0680674, lon: 9.7108402 }, // ambassade
-        "ambassadeur longrich officiel": { lat: 4.0510564, lon: 9.7678687 }, // ambassade
+        "eglise christ embassy (Deido)": { lat: 4.0680674, lon: 9.7108402 }, // ambassade
         "consulat du sénégal": { lat: 4.0370767, lon: 9.6881178 }, // consulat
         "consulat centrafrique": { lat: 4.0490079, lon: 9.698262 }, // consulat
         "centre régional des impôts du littoral": { lat: 4.0450585, lon: 9.6866587 }, // centre des impôts
-        "centre des impots des moyennes entreprises": { lat: 4.0468379, lon: 9.6929219 }, // centre des impôts
+        "centre des impots des moyennes entreprises (Akwa)": { lat: 4.0468379, lon: 9.6929219 }, // centre des impôts
         "centre divisionnaire des impots pilote 2": { lat: 4.0445087, lon: 9.6987693 }, // centre des impôts
         "direction générale des impôts": { lat: 4.0324644, lon: 9.6886392 }, // centre des impôts
-        "cnps bassa": { lat: 4.0447534, lon: 9.7496629 }, // cnps
         "cnps - nsiif de makepe": { lat: 4.077289, lon: 9.752404 }, // cnps
-        "camwater (cameroon water utilities corporation)": { lat: 4.0318715, lon: 9.6902789 }, // camwater
         "direction générale camwater": { lat: 4.0319431, lon: 9.6903639 }, // camwater
         "camwater": { lat: 4.0235011, lon: 9.79334 }, // camwater
         "camwater koumassi": { lat: 4.0315914, lon: 9.691542 }, // camwater
-        "agence camwater deïdo": { lat: 4.0660739, lon: 9.7154103 }, // camwater
+        "agence camwater deïdo (Deido)": { lat: 4.0660739, lon: 9.7154103 }, // camwater
         "camwater agence bijou makepe": { lat: 4.0805279, lon: 9.7471067 }, // camwater
         "château d'eau camwater kotto": { lat: 4.0941623, lon: 9.752329 }, // camwater
         "eneo koumassi": { lat: 4.0359908, lon: 9.6912908 }, // eneo
@@ -12309,22 +11056,13 @@ var configDouala = {
         "base logistique eneo bassa": { lat: 4.045627, lon: 9.738852 }, // eneo
         "eneo bonamousadi": { lat: 4.0884428, lon: 9.7411875 }, // eneo
         "eneo grand mall": { lat: 4.0235335, lon: 9.7198015 }, // eneo
-        "agence eneo de brazzaville ,parking axe 1": { lat: 4.0510564, lon: 9.7678687 }, // eneo
         "eneo power plant": { lat: 4.0350811, lon: 9.7610863 }, // eneo
         "eneo bepanda tonnerre": { lat: 4.0716327, lon: 9.7276201 }, // eneo
-        "direction regulation eneo ,parking axe 1": { lat: 4.0510564, lon: 9.7678687 }, // eneo
-        "sécurité eneo bali,douala1,": { lat: 4.0510564, lon: 9.7678687 }, // eneo
-        "eneo kssi sortie dominique savio ,parking axe 1": { lat: 4.0349421, lon: 9.6933451 }, // eneo
-        "eneo bepanda": { lat: 4.0540716, lon: 9.7260727 }, // eneo
         "eneo ancienne route": { lat: 4.0775917, lon: 9.6723379 }, // eneo
         "galerie de guichets automatiques eneo": { lat: 4.0353165, lon: 9.6915956 }, // eneo
-        "eneo poste ngodi,douala 2": { lat: 4.0510564, lon: 9.7678687 }, // eneo
         "agent eneo": { lat: 4.0815364, lon: 9.8055549 }, // eneo
-        "base technique eneo dakar": { lat: 4.0510564, lon: 9.7678687 }, // eneo
-        "poste eneo de deido ,parking axe 2": { lat: 4.0681364, lon: 9.7107273 }, // eneo
         "centre d'accueil camtel douala": { lat: 4.0583815, lon: 9.7229288 }, // camtel
-        "camtel office makepe": { lat: 4.0605537, lon: 9.7382479 }, // camtel
-        "ktpe group sarl": { lat: 4.0600176, lon: 9.726225 }, // camtel
+        "ktpe group sarl (Bepanda)": { lat: 4.0600176, lon: 9.726225 }, // camtel
         "camtel agence deido": { lat: 4.0642584, lon: 9.7142212 }, // camtel
         "agence commercial camtel bonanjo": { lat: 4.0431128, lon: 9.6853473 }, // camtel
         "camtel cité des palmiers": { lat: 4.0507543, lon: 9.7616453 }, // camtel
@@ -12332,35 +11070,26 @@ var configDouala = {
         "camtel akwa-centre💙🤍": { lat: 4.0453145, lon: 9.6943343 }, // camtel
         "camtel watehouse": { lat: 4.0312918, lon: 9.7048944 }, // camtel
         "agence camtel yassa": { lat: 4.000053, lon: 9.803896 }, // camtel
-        "carrefour dakar": { lat: 4.0281853, lon: 9.7358608 }, // camtel
+        "carrefour dakar (Madagascar)": { lat: 4.0281853, lon: 9.7358608 }, // camtel
         "poste centrale de bonanjo": { lat: 4.0430588, lon: 9.6852289 }, // poste
         "campost ndokoti": { lat: 4.044479, lon: 9.7416719 }, // poste
         "bureau de poste de new-bell": { lat: 4.0375441, lon: 9.7058083 }, // poste
-        "campost d'akwa": { lat: 4.0452841, lon: 9.6934733 }, // poste
         "bureau de poste de deido": { lat: 4.0654786, lon: 9.7107627 }, // poste
         "bureau de poste bassa": { lat: 4.0444405, lon: 9.7416852 }, // poste
         "poste marché central": { lat: 4.037367, lon: 9.7057628 }, // poste
-        "bureau de poste centrale - n4, bafoussam,": { lat: 4.0510564, lon: 9.7678687 }, // poste
-        "campost": { lat: 4.0681364, lon: 9.7107273 }, // poste
-        "world com - douala 1": { lat: 4.0510564, lon: 9.7678687 }, // poste
-        "total bonamoudourou - ,douala 1": { lat: 4.0510564, lon: 9.7678687 }, // poste
         "magzi bassa industrial zone": { lat: 4.0342893, lon: 9.7516422 }, // zone industrielle
         "zone industrielle magzi": { lat: 4.0346711, lon: 9.7456245 }, // zone industrielle
-        "carrefour biopharma zone industrielle": { lat: 4.0510564, lon: 9.7678687 }, // zone industrielle
-        "agro industrie cameroun sarl": { lat: 4.0523674, lon: 9.7636863 }, // zone industrielle
-        "isas sarl": { lat: 4.0726321, lon: 9.6748423 }, // zone industrielle
+        "isas sarl (Bonaberi)": { lat: 4.0726321, lon: 9.6748423 }, // zone industrielle
         "complexe multi industriel du cameroun": { lat: 4.0014082, lon: 9.8095556 }, // zone industrielle
         "sous-manguier zone industrielle": { lat: 4.0340998, lon: 9.7548512 }, // zone industrielle
-        "austin cameroon company ltd": { lat: 4.0431081, lon: 9.7427402 }, // zone industrielle
+        "austin cameroon company ltd (Ndokoti)": { lat: 4.0431081, lon: 9.7427402 }, // zone industrielle
         "nexa industries": { lat: 4.0554851, lon: 9.7141446 }, // zone industrielle
-        "afrique centrale fluides systèmes solutions & produits": { lat: 4.0891849, lon: 9.7428407 }, // zone industrielle
         "zone kendeck": { lat: 4.0110542, lon: 9.8737978 }, // zone industrielle
         "ste acero metal sarl": { lat: 4.0623154, lon: 9.6760821 }, // zone industrielle
         "multi services & matériel industriel": { lat: 4.0370921, lon: 9.7483063 }, // zone industrielle
         "falocam sarl .": { lat: 4.036358, lon: 9.7489061 }, // zone industrielle
         "alubassa sa": { lat: 4.0375218, lon: 9.7375226 }, // zone industrielle
         "solevo": { lat: 4.0643177, lon: 9.6862745 }, // zone industrielle
-        "soticam, bonaberi": { lat: 4.06783, lon: 9.6853676 }, // zone industrielle
         "friedlander cameroun": { lat: 4.0670787, lon: 9.701298 }, // zone industrielle
         "seigneurie,z.i. magzi, bassa": { lat: 4.0298072, lon: 9.7466823 }, // zone industrielle
         "1ère entrée zone industrielle bonaberie": { lat: 4.0696209, lon: 9.6852248 }, // zone industrielle
@@ -12373,41 +11102,37 @@ var configDouala = {
         "wilmacmultiservice": { lat: 4.0566784, lon: 9.7452032 }, // zone industrielle
         "famadis sarl": { lat: 3.9980033, lon: 9.8075553 }, // zone industrielle
         "cameroon maritime logistics ltd": { lat: 4.0667377, lon: 9.7014732 }, // zone industrielle
-        "sociéte des parfumeries skm sarl": { lat: 4.0058159, lon: 9.8031093 }, // zone industrielle
+        "sociéte des parfumeries skm sarl (Yassa)": { lat: 4.0058159, lon: 9.8031093 }, // zone industrielle
         "smt cameroun - douala": { lat: 4.0339111, lon: 9.746635 }, // zone industrielle
         "agrocam": { lat: 4.0949317, lon: 9.6225174 }, // zone industrielle
-        "d&m service industrie": { lat: 4.090287, lon: 9.6610134 }, // zone industrielle
         "centre des handicapés zone industrielle": { lat: 4.0370125, lon: 9.7488477 }, // zone industrielle
         "mit chimie s.a": { lat: 4.0437706, lon: 9.7367827 }, // zone industrielle
         "la pasta sa": { lat: 4.0934833, lon: 9.6448249 }, // zone industrielle
         "cogeni bonaberi": { lat: 4.0936461, lon: 9.6574276 }, // zone industrielle
         "société d'ingénierie et services industriels d'afrique (sisia sarl)": { lat: 3.9807784, lon: 9.7888409 }, // zone industrielle
         "omnium service": { lat: 4.032125, lon: 9.7481882 }, // zone industrielle
-        "sbf engeneering sarl": { lat: 4.0273303, lon: 9.7696727 }, // zone industrielle
+        "sbf engeneering sarl (Ndogpassi)": { lat: 4.0273303, lon: 9.7696727 }, // zone industrielle
         "unalor union allumettiere equatoriale": { lat: 4.0383046, lon: 9.7331651 }, // zone industrielle
-        "tri-tac iindustry": { lat: 4.0328483, lon: 9.7523012 }, // zone industrielle
         "cnic": { lat: 4.0407393, lon: 9.6762212 }, // chantier naval
         "underwater professionals s.a": { lat: 4.0499023, lon: 9.7550633 }, // chantier naval
         "chantier ngodi bakoko": { lat: 3.9893073, lon: 9.7845741 }, // chantier naval
-        "chantier": { lat: 4.016477, lon: 9.705015 }, // chantier naval
+        "Chantier (secteur Camp ASECNA – Bonapriso)": { lat: 4.016477, lon: 9.705015 }, // chantier naval
         "nouvelle raffinerie du cameroun (douala)": { lat: 4.0263648, lon: 9.7011328 }, // raffinerie
-        "total e&p": { lat: 4.045413, lon: 9.7448409 }, // raffinerie
+        "total e&p (Ndokoti)": { lat: 4.045413, lon: 9.7448409 }, // raffinerie
         "novia industries": { lat: 4.0690597, lon: 9.6739454 }, // raffinerie
-        "quality palm oil sarl": { lat: 4.0595015, lon: 9.6988396 }, // raffinerie
+        "quality palm oil sarl (Akwa)": { lat: 4.0595015, lon: 9.6988396 }, // raffinerie
         "saagry": { lat: 4.0823505, lon: 9.7335571 }, // raffinerie
         "geofor cameroun sa group fugro": { lat: 4.023755, lon: 9.6709699 }, // raffinerie
         "complexe industriel du littoral": { lat: 4.0746487, lon: 9.6509254 }, // raffinerie
         "entrepôt sous douane bangué repère": { lat: 4.1036202, lon: 9.7509929 }, // entrepôt sous douane
         "afrimar sa": { lat: 4.0280744, lon: 9.6770135 }, // commissionnaire en douane
         "captain istransit (istllc)": { lat: 4.0414771, lon: 9.691865 }, // commissionnaire en douane
-        "ttp sarl": { lat: 4.0463789, lon: 9.6925105 }, // commissionnaire en douane
-        "atal-line sarl": { lat: 4.0484353, lon: 9.6964117 }, // commissionnaire en douane
+        "ttp sarl (Akwa)": { lat: 4.0463789, lon: 9.6925105 }, // commissionnaire en douane
+        "atal-line sarl (Akwa)": { lat: 4.0484353, lon: 9.6964117 }, // commissionnaire en douane
         "point de vue base navale": { lat: 4.0267453, lon: 9.6662283 }, // base navale
         "plage artificille de la base naval": { lat: 4.026935, lon: 9.6660138 }, // base navale
         "marché poisson base naval": { lat: 4.024338, lon: 9.6685166 }, // base navale
-        "restaurant la baleine bleue de massa": { lat: 4.0249002, lon: 9.6680431 }, // base navale
-        "base": { lat: 4.1068354, lon: 9.7485799 }, // base navale
-        "immeuble de la communauté urbaine de douala-service des marchés": { lat: 4.0389859, lon: 9.6866332 }, // communauté urbaine
+        "Base (Bangué – secteur Bonangang)": { lat: 4.1068354, lon: 9.7485799 }, // base navale
         "direction des etudes de la communauté urbaine de douala": { lat: 4.050283, lon: 9.7032102 }, // communauté urbaine
         "communauté urbaine de douala toilette publique": { lat: 4.043247, lon: 9.68673 }, // communauté urbaine
         "china mall ndokoti": { lat: 4.0358741, lon: 9.7411126 }, // centre commercial
@@ -12415,15 +11140,12 @@ var configDouala = {
         "food square grand mall": { lat: 4.0226515, lon: 9.7199798 }, // centre commercial
         "pretty luxury": { lat: 4.0950609, lon: 9.7366812 }, // centre commercial
         "centre commercial de dakar douala": { lat: 4.0273566, lon: 9.7350871 }, // centre commercial
-        "centre commercial le chicago": { lat: 4.0510564, lon: 9.7678687 }, // centre commercial
         "douala shop center": { lat: 4.0605257, lon: 9.7181458 }, // centre commercial
         "rue marche centrl douala cameroon newbell 17474": { lat: 4.0239803, lon: 9.7148963 }, // centre commercial
         "b.c.i douala": { lat: 4.0063256, lon: 9.7560982 }, // centre commercial
-        "centre commercial by ng": { lat: 4.090287, lon: 9.6610134 }, // centre commercial
         "inter shopping fashion": { lat: 4.0033178, lon: 9.770412 }, // centre commercial
         "avenir mall": { lat: 4.0460392, lon: 9.700334 }, // centre commercial
         "camstech technologies sarl": { lat: 4.0429912, lon: 9.7727765 }, // centre commercial
-        "centre commercial saligny": { lat: 4.0510564, lon: 9.7678687 }, // centre commercial
         "apocalypse shopping": { lat: 4.0903356, lon: 9.746677 }, // centre commercial
         "babe shopping center": { lat: 4.0826452, lon: 9.7746444 }, // centre commercial
         "immeuble centre commercial kotto": { lat: 4.1034583, lon: 9.7546233 }, // centre commercial
@@ -12434,56 +11156,43 @@ var configDouala = {
         "maison mère": { lat: 4.0465983, lon: 9.7152258 }, // centre commercial
         "uccao douala": { lat: 4.0503968, lon: 9.695917 }, // centre commercial
         "hotel mon voisin": { lat: 4.0388673, lon: 9.7029354 }, // centre commercial
-        "global market center": { lat: 4.050505, lon: 9.7015319 }, // centre commercial
-        "top star hôtel": { lat: 4.027108, lon: 9.7706691 }, // centre commercial
-        "immeuble la finale": { lat: 4.0500788, lon: 9.6939462 }, // centre commercial
-        "douala bonatone": { lat: 4.0641994, lon: 9.7068745 }, // centre commercial
-        "olive shopping": { lat: 4.0510564, lon: 9.7678687 }, // centre commercial
+        "global market center (Akwa)": { lat: 4.050505, lon: 9.7015319 }, // centre commercial
+        "top star hôtel (Ndogpassi)": { lat: 4.027108, lon: 9.7706691 }, // centre commercial
+        "immeuble la finale (Akwa)": { lat: 4.0500788, lon: 9.6939462 }, // centre commercial
         "lujys douala": { lat: 4.0520862, lon: 9.7681029 }, // centre commercial
-        "kira market place": { lat: 4.0510564, lon: 9.7678687 }, // centre commercial
-        "boulevard de la liberte": { lat: 4.0544441, lon: 9.6984975 }, // boulevard
         "hôtel du boulevard": { lat: 4.0270094, lon: 9.7304042 }, // boulevard
         "marché de la gare new-bell": { lat: 4.0369185, lon: 9.707421 }, // boulevard
         "marché douche": { lat: 4.043881, lon: 9.7021 }, // boulevard
         "boulangerie de boulevard": { lat: 4.0375995, lon: 9.7199349 }, // boulevard
         "star boulevard": { lat: 4.0764373, lon: 9.7469815 }, // boulevard
-        "boulevard des star": { lat: 4.0776926, lon: 9.6508559 }, // boulevard
-        "complexe 18e boulevard": { lat: 4.0372652, lon: 9.7608333 }, // boulevard
         "immeuble cominada": { lat: 4.0380724, lon: 9.7211694 }, // boulevard
-        "tantrahome massages douala-cameroun": { lat: 4.0543184, lon: 9.6982455 }, // boulevard
-        "akwa boulevard amadou ahidjo": { lat: 4.0290694, lon: 9.6786977 }, // boulevard
         "hôtel cjc douala": { lat: 4.0582438, lon: 9.7099291 }, // boulevard
         "bel air, boulevard des nobles": { lat: 4.0005981, lon: 9.7762445 }, // boulevard
         "tmc s.a": { lat: 4.0574931, lon: 9.700008 }, // boulevard
         "ems course cameroun douala": { lat: 4.0452212, lon: 9.6934868 }, // boulevard
-        "douala trade center sarl": { lat: 4.059761, lon: 9.7120964 }, // boulevard
+        "douala trade center sarl (Deido)": { lat: 4.059761, lon: 9.7120964 }, // boulevard
         "hôtel tontana": { lat: 4.0551128, lon: 9.7140571 }, // boulevard
         "5ème avenue": { lat: 4.0686085, lon: 9.7761894 }, // avenue
-        "complexe hôtelier avenue oasis co": { lat: 4.0858525, lon: 9.7402919 }, // avenue
+        "complexe hôtelier avenue oasis co (Bonamoussadi)": { lat: 4.0858525, lon: 9.7402919 }, // avenue
         "7ème avenue": { lat: 4.0674602, lon: 9.7759661 }, // avenue
         "sabc, direction generale": { lat: 4.0370364, lon: 9.6932954 }, // avenue
         "douala 2178 avenue du doctor jamot": { lat: 4.055529, lon: 9.7033087 }, // avenue
         "la. galerie": { lat: 4.0363318, lon: 9.6983431 }, // avenue
         "avenue de la friperie chez lpf": { lat: 4.0770078, lon: 9.748078 }, // avenue
         "avenue loïc premier": { lat: 4.0977546, lon: 9.7519929 }, // avenue
-        "bonapriso avenue ndjo-ndjó": { lat: 4.0510564, lon: 9.7678687 }, // avenue
         "botan btp": { lat: 4.0688613, lon: 9.7173123 }, // axe lourd
-        "1xbet agence axe lourd bepanda": { lat: 4.0701683, lon: 9.7193411 }, // axe lourd
         "ola energy axe lourd 02": { lat: 4.051062, lon: 9.767909 }, // axe lourd
         "bwang axe lourd": { lat: 3.9949783, lon: 9.8261783 }, // axe lourd
-        "agence axe lourd bepanda": { lat: 4.0510564, lon: 9.7678687 }, // axe lourd
         "kami auto nsv axe lourd village": { lat: 4.0139144, lon: 9.7286941 }, // axe lourd
         "centre de visite technique axe lourd aéroport": { lat: 4.0290176, lon: 9.7221555 }, // axe lourd
         "vounaper lounge axe lourd bonateki": { lat: 4.0680625, lon: 9.7167344 }, // axe lourd
         "général voyage ndogpassi": { lat: 4.0066668, lon: 9.7525672 }, // axe lourd
-        "laboratoire jji axe lourd bepanda deux cocotiers": { lat: 4.0701625, lon: 9.7197656 }, // axe lourd
         "rue des pavés": { lat: 4.0458749, lon: 9.7059586 }, // corniche
         "cité de palmiers": { lat: 4.0543464, lon: 9.767444 }, // corniche
         "sonia sarl, fabrication de chapiteaux et de tentes": { lat: 4.0400875, lon: 9.7418594 }, // corniche
         "limadecor": { lat: 4.0847216, lon: 9.7604539 }, // corniche
         "cité des palmiers douala": { lat: 4.0522489, lon: 9.7640414 }, // corniche
         "kmc bonamoussadi": { lat: 4.0930341, lon: 9.7438962 }, // corniche
-        "passage à niveau mbanga": { lat: 4.0510564, lon: 9.7678687 }, // passage à niveau
         "marché congo secteur mercerie": { lat: 4.0412781, lon: 9.7024023 }, // secteur
         "le secteur ( cave-chicha-thé)": { lat: 4.0896639, lon: 9.7448038 }, // secteur
         "brazzaville, douala": { lat: 4.0214461, lon: 9.7289297 }, // secteur
@@ -12492,12 +11201,9 @@ var configDouala = {
         "fin goudron douala afrique du sud": { lat: 4.0990311, lon: 9.7474845 }, // secteur
         "marché congo secteur bijoux": { lat: 4.0398499, lon: 9.7044581 }, // secteur
         "sable bar, douala": { lat: 4.0791585, lon: 9.7287399 }, // secteur
-        "derrière mobil guinness": { lat: 4.0388928, lon: 9.7316282 }, // secteur
         "socarto direction": { lat: 4.0507858, lon: 9.6969856 }, // secteur
         "direction générale cecic madagascar": { lat: 4.0265203, lon: 9.7313586 }, // secteur
         "douala cameroon": { lat: 4.0539794, lon: 9.7260979 }, // secteur
-        "agence régionale du littoral de l'institut national de la statistique": { lat: 4.0394315, lon: 9.6837753 }, // secteur
-        "cap cameroun": { lat: 4.0510564, lon: 9.7678687 }, // secteur
         "fin goudron bassong": { lat: 4.0807917, lon: 9.7717129 }, // secteur
         "camp yabassi": { lat: 4.0435586, lon: 9.70995 }, // camp
         "camp mariés génie militaire dla": { lat: 4.0355572, lon: 9.781555 }, // camp
@@ -12507,10 +11213,9 @@ var configDouala = {
         "camp militaire bonabo": { lat: 4.07361, lon: 9.720891 }, // camp
         "blooming camp ac-vedes (sport vacance)": { lat: 4.0020779, lon: 9.7692382 }, // camp
         "camp bbr": { lat: 4.0288131, lon: 9.7316282 }, // camp
-        "génie militaire": { lat: 4.0493712, lon: 9.7775532 }, // camp
         "complexe googgle": { lat: 4.0504871, lon: 9.7292898 }, // camp
         "entrée uebc camp yabassi": { lat: 4.0429625, lon: 9.7122344 }, // camp
-        "entrée thomson camp yabassi": { lat: 4.0430625, lon: 9.7113906 }, // camp
+        "entrée thomson camp yabassi (Akwa)": { lat: 4.0430625, lon: 9.7113906 }, // camp
         "camp asecna": { lat: 4.0158379, lon: 9.70672 }, // camp
         "motel eba douala camp yabassi": { lat: 4.040348, lon: 9.709502 }, // camp
         "bizcamp": { lat: 4.0442963, lon: 9.6877073 }, // camp
@@ -12524,52 +11229,41 @@ var configDouala = {
         "appartement à camp yabassi, douala, 2 chambres": { lat: 4.0423722, lon: 9.7090273 }, // camp
         "camp pondi": { lat: 4.0532867, lon: 9.718051 }, // camp
         "bapccul camp yabassi": { lat: 4.0439532, lon: 9.7108577 }, // camp
-        "studio à douala pk12 entrée du camp des officiers, 1 chambre": { lat: 4.0596171, lon: 9.786767 }, // camp
         "bwang douala cameroun": { lat: 3.9814738, lon: 9.8261413 }, // camp
-        "studio à douala pk12 a l’entrée du camp des officiers, 1 chambre": { lat: 4.0596171, lon: 9.786767 }, // camp
         "vision auto douala, camp yabassi": { lat: 4.0420298, lon: 9.7110511 }, // camp
         "studio à douala pk12 à l’entrée du camp des officiers, 1 chambre": { lat: 4.0596171, lon: 9.786768 }, // camp
         "ajsic holiday workshop": { lat: 4.0530491, lon: 9.7195676 }, // camp
-        "entrée cogenie camp yabassi": { lat: 4.0432625, lon: 9.7094531 }, // camp
         "camp yabassi 2": { lat: 4.0406029, lon: 9.7108924 }, // camp
         "magellantextile camp bertaud": { lat: 4.0415689, lon: 9.7070669 }, // camp
-        "unhcr douala": { lat: 4.0214801, lon: 9.7067997 }, // camp
-        "entrée firt class motel camp yabassi": { lat: 4.0434923, lon: 9.7099761 }, // camp
-        "mosquée camp police/camp berteau": { lat: 4.0407074, lon: 9.7079216 }, // camp
+        "entrée firt class motel camp yabassi (Akwa)": { lat: 4.0434923, lon: 9.7099761 }, // camp
+        "mosquée camp police/camp berteau (Akwa)": { lat: 4.0407074, lon: 9.7079216 }, // camp
         "in person english lessons": { lat: 4.052547, lon: 9.7469806 }, // camp
         "taki professional camp yabassi": { lat: 4.0440692, lon: 9.711879 }, // camp
-        "angel tissue caba": { lat: 4.0510564, lon: 9.7678687 }, // camp
-        "horizon 7 company ltd cameroon": { lat: 4.0903458, lon: 9.6578895 }, // camp
+        "horizon 7 company ltd cameroon (Bonaberi)": { lat: 4.0903458, lon: 9.6578895 }, // camp
         "fohow douala": { lat: 4.0425349, lon: 9.7169646 }, // camp
-        "awae escalier": { lat: 4.0510564, lon: 9.7678687 }, // camp
-        "nalo phones and accessories camp yabassi": { lat: 4.042858, lon: 9.7163004 }, // camp
         "bds_consulting": { lat: 4.0838808, lon: 9.7539824 }, // camp
         "premier bet camp": { lat: 4.0429983, lon: 9.7169207 }, // camp
         "mini camps yabassi": { lat: 4.1227253, lon: 9.8282851 }, // camp
         "chefferie bonalembe bloc n4 camp yabassi": { lat: 4.0434125, lon: 9.7110156 }, // camp
         "daniel electronics": { lat: 4.0462087, lon: 9.7665911 }, // camp
         "douala pk14": { lat: 4.044102, lon: 9.681986 }, // pk
-        "pk 12": { lat: 4.0388928, lon: 9.7316282 }, // pk
-        "pk": { lat: 4.0677029, lon: 9.7973331 }, // pk
+        "PK (secteur PK12–PK13, à vérifier)": { lat: 4.0677029, lon: 9.7973331 }, // pk
         "mosquée pk 14": { lat: 4.0799532, lon: 9.7921928 }, // pk
         "pk19 douala cameroun": { lat: 4.0517263, lon: 9.7778545 }, // pk
         "cité bénis papas par pk 14": { lat: 4.0785713, lon: 9.8134066 }, // pk
         "marche de pk8": { lat: 4.0463409, lon: 9.7595809 }, // pk
-        "pk15 logbessou douala": { lat: 4.0945282, lon: 9.7699599 }, // pk
         "quartier de la paix pk 18": { lat: 4.0958108, lon: 9.8186853 }, // pk
         "pk 21 nkolbong": { lat: 3.9849368, lon: 9.8128907 }, // pk
         "douala pk 11": { lat: 4.0654524, lon: 9.7853753 }, // pk
         "douala pk 10": { lat: 4.0490682, lon: 9.7736211 }, // pk
         "pk 21 belle époque": { lat: 4.1182672, lon: 9.8278307 }, // pk
         "mosquée pk 13": { lat: 4.0725196, lon: 9.7923065 }, // pk
-        "vision energy pk 15": { lat: 4.0945282, lon: 9.7699599 }, // pk
         "assemblée de la vérité de pk 12": { lat: 4.0590808, lon: 9.7897042 }, // pk
         "1xbet pk 13 ravitou": { lat: 4.0691095, lon: 9.7915826 }, // pk
         "hôtel palma pk 12": { lat: 4.0629892, lon: 9.7902679 }, // pk
         "pk 8 basss (madam ndikum)": { lat: 4.046984, lon: 9.752873 }, // pk
         "entrée lycée pk 12.": { lat: 4.0658568, lon: 9.7963175 }, // pk
         "centre de santé sainte marie pk18": { lat: 4.0930239, lon: 9.8078416 }, // pk
-        "pk philemon andre": { lat: 4.0510564, lon: 9.7678687 }, // pk
         "pk 15 golongo 2": { lat: 4.0861141, lon: 9.7963984 }, // pk
         "spar express pk 11": { lat: 4.0566326, lon: 9.7808007 }, // pk
         "collage pk 17": { lat: 4.0935321, lon: 9.8069768 }, // pk
@@ -12580,37 +11274,29 @@ var configDouala = {
         "fi pk 11 mbengue city": { lat: 4.05736, lon: 9.7823577 }, // pk
         "village bayis pk 19 à pk27 dla5": { lat: 4.1084217, lon: 9.8004269 }, // pk
         "chicago city": { lat: 4.096716, lon: 9.8025642 }, // pk
-        "rond point dakar": { lat: 4.0253363, lon: 9.735137 }, // pk
         "pk 15": { lat: 4.0858349, lon: 9.7893823 }, // pk
         "pk 12 delta corporation bonbornes d'eau minérale": { lat: 4.0630842, lon: 9.7842983 }, // pk
         "ets. protech": { lat: 4.0639711, lon: 9.7875515 }, // pk
-        "stade pindo pk 12": { lat: 4.0602377, lon: 9.7849929 }, // pk
         "vallée de prince": { lat: 4.0901375, lon: 9.8107969 }, // pk
-        "sportbetafrica agence pk 13": { lat: 4.0510564, lon: 9.7678687 }, // pk
         "pk9 école primaire du château, douala": { lat: 4.0465782, lon: 9.7634088 }, // pk
         "relais administratif zone pk 20-21-22": { lat: 4.1274281, lon: 9.8239036 }, // pk
         "balépo bar de pk 17 chez dj tchenzen": { lat: 4.0983179, lon: 9.8057629 }, // pk
-        "hyper marche pk 13": { lat: 4.0510564, lon: 9.7678687 }, // pk
-        "site mk": { lat: 4.0945282, lon: 9.7699599 }, // pk
         "bar m'a po( carrefour madame veuve pk 15)": { lat: 4.093945, lon: 9.794195 }, // pk
         "le togo pk 21 de la famille ela kodjovi": { lat: 4.1251659, lon: 9.8392244 }, // pk
         "nouvelle route bessengue": { lat: 4.0514574, lon: 9.7071538 }, // nouvelle route
         "nkongmondo nouvelle route": { lat: 4.034853, lon: 9.7008265 }, // nouvelle route
         "nouvelle route 7eme": { lat: 4.0565283, lon: 9.725425 }, // nouvelle route
         "fabriqué de pavé sdm": { lat: 3.9947002, lon: 9.7268816 }, // pavé
-        "pavés plastiques sarl": { lat: 4.0714235, lon: 9.7446765 }, // pavé
+        "pavés plastiques sarl (Makepe)": { lat: 4.0714235, lon: 9.7446765 }, // pavé
         "bepanda rue des pavés": { lat: 4.0769174, lon: 9.7299938 }, // pavé
         "le pavé": { lat: 4.0821205, lon: 9.7582615 }, // pavé
-        "le pavé snack bar": { lat: 4.0329833, lon: 9.709491 }, // pavé
         "le pave bristol": { lat: 4.0526741, lon: 9.6989017 }, // pavé
         "fin pavé iuc logbessou": { lat: 4.0854164, lon: 9.7809297 }, // pavé
         "rue des pavés logbaba forestière": { lat: 4.0345717, lon: 9.7585259 }, // pavé
-        "rue des pavés guinness": { lat: 4.0510564, lon: 9.7678687 }, // pavé
         "socatur": { lat: 4.047516, lon: 9.744806 }, // agence de transport
-        "agence overline du cameroun": { lat: 4.041425, lon: 9.7297867 }, // agence de transport
+        "agence overline du cameroun (Ndogsimbi)": { lat: 4.041425, lon: 9.7297867 }, // agence de transport
         "super amigo": { lat: 4.0418455, lon: 9.7190836 }, // agence de transport
         "global voyages transporteur routier bus climatisés": { lat: 4.0829943, lon: 9.7276824 }, // agence de transport
-        "touristique express s.a agence prestige": { lat: 4.0510564, lon: 9.7678687 }, // agence de transport
         "gateway lumia": { lat: 4.0422895, lon: 9.7154678 }, // agence de transport
         "cerise express voyage": { lat: 4.0786393, lon: 9.7283777 }, // agence de transport
         "camcartour travel": { lat: 4.0882383, lon: 9.7422255 }, // agence de transport
@@ -12620,15 +11306,10 @@ var configDouala = {
         "jireth travels 3 (douala)": { lat: 4.0516155, lon: 9.6941954 }, // agence de transport
         "finexs voyage": { lat: 4.0545934, lon: 9.6983249 }, // agence finexs
         "𝙁𝙄𝙉𝙀𝙓𝙎 𝙑𝙊𝙔𝘼𝙂𝙀𝙎 - 𝘿𝙤𝙪𝙖𝙡𝙖 𝘼𝙠𝙬𝙖": { lat: 4.043787, lon: 9.7114192 }, // agence finexs
-        "finexs voyages, siège social": { lat: 4.042858, lon: 9.7163004 }, // agence finexs
         "general express dakar": { lat: 4.0265329, lon: 9.7306041 }, // agence général
         "1xbet agence hôpital général": { lat: 4.0667548, lon: 9.7591618 }, // agence général
-        "gamencam general service": { lat: 4.0741199, lon: 9.6849813 }, // agence général
-        "timrey travel and general trading douala": { lat: 4.0776926, lon: 9.6508559 }, // agence général
         "𝐓𝐨𝐮𝐫𝐢𝐬𝐭𝐢𝐪𝐮𝐞 𝐄𝐱𝐩𝐫𝐞𝐬𝐬 𝐒.𝐀": { lat: 4.0438348, lon: 9.7015379 }, // agence touristique
-        "touristique express sa - douala (rond-point ccc)": { lat: 4.0510564, lon: 9.7678687 }, // agence touristique
-        "touristique": { lat: 4.0466285, lon: 9.7314225 }, // agence touristique
-        "agence touristique bali": { lat: 4.038085, lon: 9.6940104 }, // agence touristique
+        "Point « Touristique » (secteur Ndokoti)": { lat: 4.0466285, lon: 9.7314225 }, // agence touristique
         "menoua voyages": { lat: 4.0788131, lon: 9.7920598 }, // agence ménoua
         "menoua la'zick douala-makepe": { lat: 4.0860895, lon: 9.7540501 }, // agence ménoua
         "guarantee voyage akwa": { lat: 4.0431532, lon: 9.7059432 }, // agence garantie
@@ -12636,37 +11317,31 @@ var configDouala = {
         "oasis travels": { lat: 4.0951244, lon: 9.6479314 }, // agence binam
         "anb": { lat: 4.0535091, lon: 9.7355801 }, // agence binam
         "boulangerie saker d'akwa, douala": { lat: 4.0450863, lon: 9.693569 }, // boulangerie saker
-        "saker missoké (boulangerie pâtisserie et alimentation)": { lat: 4.0645435, lon: 9.7426826 }, // boulangerie saker
+        "saker missoké (boulangerie pâtisserie et alimentation) (Makepe)": { lat: 4.0645435, lon: 9.7426826 }, // boulangerie saker
         "saker rhone poulenc": { lat: 4.0845235, lon: 9.755682 }, // boulangerie saker
         "groupe saker": { lat: 4.0374962, lon: 9.7592774 }, // boulangerie saker
         "boulangerie pâtisserie saker akwa salle de fête": { lat: 4.0500416, lon: 9.7036126 }, // boulangerie saker
-        "boulangerie saker bille village": { lat: 4.0086276, lon: 9.7436795 }, // boulangerie saker
-        "vlc boutique": { lat: 4.0895982, lon: 9.7423883 }, // supermarché dovv
+        "boulangerie saker bille village (Ndogpassi)": { lat: 4.0086276, lon: 9.7436795 }, // boulangerie saker
+        "vlc boutique (Bonamoussadi)": { lat: 4.0895982, lon: 9.7423883 }, // supermarché dovv
         "spar yassa": { lat: 3.9978904, lon: 9.8023947 }, // supermarché spar
         "spar express bonamoussadi": { lat: 4.0851183, lon: 9.7332522 }, // supermarché spar
         "spar ndokoti": { lat: 4.0448369, lon: 9.7500638 }, // supermarché spar
         "bls italy visa application center (douala)": { lat: 4.0280777, lon: 9.7012691 }, // supermarché spar
-        "arno market": { lat: 4.0443802, lon: 9.739689 }, // supermarché spar
-        "le point": { lat: 4.043533, lon: 9.7424325 }, // supermarché spar
+        "arno market (Ndokoti)": { lat: 4.0443802, lon: 9.739689 }, // supermarché spar
+        "Le Point (Ndokoti)": { lat: 4.043533, lon: 9.7424325 }, // supermarché spar
         "up high lab": { lat: 4.0948472, lon: 9.7489168 }, // foyer culturel
         "cercle culturel bafou bonamoussadi (ccb)": { lat: 4.0931487, lon: 9.7436323 }, // foyer culturel
         "centre culturel & social fondonera": { lat: 4.0816245, lon: 9.7350675 }, // foyer culturel
         "l'espace": { lat: 4.097514, lon: 9.7365317 }, // foyer culturel
         "centre cultural african": { lat: 4.0456057, lon: 9.6925086 }, // foyer culturel
         "afriq-m": { lat: 4.0886767, lon: 9.751871 }, // foyer culturel
-        "mboa cameroon music": { lat: 4.0891849, lon: 9.7428407 }, // foyer culturel
-        "bonassama art": { lat: 4.0510564, lon: 9.7678687 }, // foyer culturel
-        "centre chrétien barnabas": { lat: 4.083834, lon: 9.7706569 }, // foyer culturel
         "université de douala - campus de logbessou": { lat: 4.0924969, lon: 9.8024651 }, // campus
-        "campus bateaux rond-point deido": { lat: 4.0687933, lon: 9.703895 }, // campus
-        "ecoles doctorales de l'université de douala": { lat: 4.0587907, lon: 9.701583 }, // campus
         "cohimms university institute douala ndogpassi campus": { lat: 4.0285176, lon: 9.7697957 }, // campus
         "st louis university institute": { lat: 4.084759, lon: 9.7338314 }, // campus
         "seven international university (siu)": { lat: 4.0816082, lon: 9.7277909 }, // campus
         "campus tunisie": { lat: 4.0196264, lon: 9.7016759 }, // campus
         "iuget - campus a": { lat: 4.0762968, lon: 9.734019 }, // campus
         "iuc campus b": { lat: 4.0831157, lon: 9.7799915 }, // campus
-        "campus france douala": { lat: 4.0515326, lon: 9.696544 }, // campus
         "global university institute douala": { lat: 4.058426, lon: 9.7271862 }, // campus
         "fac scienes 2": { lat: 4.0567739, lon: 9.7393531 }, // campus
         "université adventiste cosendai": { lat: 4.0376355, lon: 9.6935491 }, // campus
@@ -12682,7 +11357,6 @@ var configDouala = {
         "the brains university institute campus b": { lat: 4.0916574, lon: 9.6607592 }, // campus
         "vatel cameroon - international hospitality school": { lat: 4.0808496, lon: 9.7815308 }, // campus
         "groupe universitaire isltic-istc campus akwa 1": { lat: 4.0546656, lon: 9.6988708 }, // campus
-        "iut douala": { lat: 4.0248022, lon: 9.7002936 }, // iut
         "faculté des sciences juridiques et politiques": { lat: 4.0556937, lon: 9.7439614 }, // faculté
 
     }
