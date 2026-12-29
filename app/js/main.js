@@ -646,7 +646,17 @@ async function renderTrips(){
    else if(e.key==="Enter"&&k>=0){e.preventDefault();buttons[k].click();}
   });
   config.list.addEventListener("pointerdown",e=>{if(e.target.closest("[data-trip-option]"))e.preventDefault();});
-  config.list.addEventListener("click",e=>{const b=e.target.closest("[data-trip-option]");if(!b)return;const p=cityPlaces.find(x=>x.id===b.dataset.tripOption);if(!p)return;config.input.value=p.name;closeOptions(config);changed();config.input.focus();});
+  config.list.addEventListener("click",e=>{
+  const b=e.target.closest("[data-trip-option]");
+  if(!b)return;
+
+  const p=cityPlaces.find(x=>x.id===b.dataset.tripOption);
+  if(!p)return;
+
+  config.input.value=p.name;
+  closeOptions(config);
+  changed();
+});
   config.clear.onclick=()=>{config.input.value="";closeOptions(config);changed();config.input.focus();};
   config.fiche.onclick=()=>{const p=exactPlace(config.input);if(p)location.hash=`#/city/${encodeURIComponent(city.value)}/${encodeURIComponent(p.name)}?id=${encodeURIComponent(p.id)}`;};
  });
