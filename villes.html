@@ -871,7 +871,8 @@ const $ = id => document.getElementById(id);
    Synchronisée avec index.html
 ========================================= */
 
-let langueVilles = localStorage.getItem("transprix_langue") === "en" ? "en" : "fr";
+let langueVilles = "fr";
+try { langueVilles = localStorage.getItem("transprix_langue") === "en" ? "en" : "fr"; } catch (_) {}
 
 const TRADUCTIONS_VILLES = {
   "Éducation, recherche et formation": "Education, research and training",
@@ -1152,6 +1153,15 @@ const TRADUCTIONS_VILLES = {
   "ENTREPRISES, BUREAUX ET SERVICES PROFESSIONNELS": "BUSINESSES, OFFICES AND PROFESSIONAL SERVICES",
 };
 
+// Messages dynamiques : conserver les valeurs et traduire les libellés localement.
+Object.assign(TRADUCTIONS_VILLES, {
+  "premiers résultats sont affichés.": "first results are shown.",
+  "Afficher davantage de résultats": "Show more results",
+  "La fiche demandée n’a pas été retrouvée dans la base de cette ville.": "The requested place was not found in this city's database.",
+  "Impossible d’ouvrir l’explorateur : ": "Unable to open the explorer: ",
+  "Autres lieux": "Other places"
+});
+
 /* Précompiler les dictionnaires : une seule recherche par sens, par nœud. */
 const TRADUCTIONS_VILLES_FR = Object.entries(TRADUCTIONS_VILLES)
   .sort(([a],[b]) => b.length - a.length);
@@ -1221,7 +1231,8 @@ const elementsTraduitsVilles = new Set();
 let traductionInitialiseeVilles = false;
 
 function creerPaireTraductionVilles(source) {
-  const precompilee = PRECOMPILED_TEXTES_VILLES[source];
+  const precompilee = Object.prototype.hasOwnProperty.call(PRECOMPILED_TEXTES_VILLES,source)
+    ? PRECOMPILED_TEXTES_VILLES[source] : null;
   if (precompilee) {
     return {source:source,fr:precompilee.fr,en:precompilee.en,rendu:null};
   }
@@ -1406,7 +1417,7 @@ function appliquerLangueVilles() {
 /* Changer de langue et mémoriser le choix */
 function basculerLangueVilles() {
   langueVilles = langueVilles === "fr" ? "en" : "fr";
-  localStorage.setItem("transprix_langue",langueVilles);
+  try { localStorage.setItem("transprix_langue",langueVilles); } catch (_) {}
   appliquerLangueVilles();
 }
 
@@ -1423,7 +1434,11 @@ const observateurLangueVilles = new MutationObserver(mutations => {
     }
 
     if (mutation.type === "attributes") {
-      actualiserAttributVilles(mutation.target,mutation.attributeName);
+      // Les attributs supprimés et les noms propres ne doivent pas être traduits.
+      if (!elementExcluTraductionVilles(mutation.target) &&
+          mutation.target.hasAttribute(mutation.attributeName)) {
+        actualiserAttributVilles(mutation.target,mutation.attributeName);
+      }
       return;
     }
 
@@ -1441,7 +1456,8 @@ const observateurLangueVilles = new MutationObserver(mutations => {
 });
 
 window.addEventListener("storage",event => {
-  if (event.key !== "transprix_langue" || !event.newValue) return;
+  if (event.key !== "transprix_langue" && event.key !== null) return;
+  // Une suppression du choix partagé rétablit le français, sans réécrire le stockage.
   langueVilles = event.newValue === "en" ? "en" : "fr";
   appliquerLangueVilles();
 });
@@ -1452,7 +1468,7 @@ window.addEventListener("pagehide",() => {
 });
 
 window.addEventListener("pageshow",() => {
-  let langueMemorisee = "fr";
+  let langueMemorisee = langueVilles;
   try {
     langueMemorisee = localStorage.getItem("transprix_langue") === "en" ? "en" : "fr";
   } catch (erreur) {}
@@ -1919,7 +1935,11 @@ async function loadCity(city,enregistrer = true) {
     if (enregistrer) enregistrerNavigation();
     return;
   }
-  if (cityLoadPromises["data:" + city]) return cityLoadPromises["data:" + city];
+  if (cityLoadPromises["data:" + city]) {
+    await cityLoadPromises["data:" + city];
+    if (state.city === city && cityParsedCache[city] && enregistrer) enregistrerNavigation();
+    return;
+  }
 
   $("content").className = "message";
   $("content").textContent = "Chargement de " + cityLabel(city) + "…";
@@ -2004,7 +2024,7 @@ function showCategories(trackHistory = true) {
     button.innerHTML =
       '<div class="tile-top">' +
         '<span class="tile-icon">' + category.icon + '</span>' +
-        '<span class="tile-count">' + count.toLocaleString(langueVilles === "en" ? "en-US" : "fr-FR") + ' lieux</span>' +
+        '<span class="tile-count">' + count.toLocaleString(langueVilles === "en" ? "en-US" : "fr-FR") + (langueVilles === 'en' ? ' places</span>' : ' lieux</span>') +
       '</div>' +
       '<h3>' + escapeHTML(category.name) + '</h3>' +
       '<p>' + (category.subs.length
@@ -2061,7 +2081,7 @@ function openCategory(name,trackHistory = true) {
       '<div class="tile-top">' +
         '<span class="tile-icon">📂</span>' +
         '<span class="tile-count">' +
-        sub.places.length.toLocaleString(langueVilles === "en" ? "en-US" : "fr-FR") + ' lieux</span>' +
+        sub.places.length.toLocaleString(langueVilles === "en" ? "en-US" : "fr-FR") + (langueVilles === 'en' ? ' places</span>' : ' lieux</span>') +
       '</div>' +
       '<h3>' + escapeHTML(sub.name) + '</h3>' +
       '<p>Afficher les lieux de cette sous-catégorie</p>';
@@ -2079,11 +2099,12 @@ function openCategory(name,trackHistory = true) {
     button.innerHTML =
       '<div class="tile-top"><span class="tile-icon">📍</span></div>' +
       '<h3>Autres lieux de cette catégorie</h3>' +
-      '<p>' + category.direct.length + ' lieux sans sous-catégorie particulière</p>';
+      '<p>' + category.direct.length + (langueVilles === 'en' ? ' places without a specific subcategory</p>' : ' lieux sans sous-catégorie particulière</p>');
 
-    button.addEventListener("click",() =>
-      showPlaces(category.direct,"Autres lieux")
-    );
+    button.addEventListener("click",() => {
+      state.subcategory = null;
+      showPlaces(category.direct,"Autres lieux");
+    });
 
     grid.appendChild(button);
   }
@@ -2114,7 +2135,15 @@ let trajetToastTimer = null;
 function enregistrerTrajetPourAccueil() {
   const d = $("lieuDepart");
   const a = $("lieuArrivee");
+  let round = false;
+  try {
+    const precedent = JSON.parse(localStorage.getItem("transprix_trajet_villes") || "null");
+    const ville = d.dataset.city || a.dataset.city;
+    if (precedent && ville && (!precedent.departVille || precedent.departVille === ville) &&
+        (!precedent.arriveeVille || precedent.arriveeVille === ville)) round = precedent.round === true;
+  } catch (_) {}
   const trajet = {
+    version: 1, source: "villes", round,
     depart: d.value.trim(),
     arrivee: a.value.trim(),
     departNom: d.dataset.placeName || "",
@@ -2135,7 +2164,7 @@ function afficherConfirmationTrajet(message) {
   trajetToastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2000);
 }
 
-function actualiserPanneauTrajet(replierAutomatiquement = false) {
+function actualiserPanneauTrajet(replierAutomatiquement = false, enregistrer = true) {
   const depart = $("lieuDepart");
   const arrivee = $("lieuArrivee");
   const panel = $("trajetPanel");
@@ -2163,7 +2192,7 @@ function actualiserPanneauTrajet(replierAutomatiquement = false) {
     : a ? "Arrivée choisie. Vous pouvez encore choisir le départ."
     : "Choisissez un lieu dans les catégories pour remplir le départ puis l’arrivée.";
 
-  enregistrerTrajetPourAccueil();
+  if (enregistrer) enregistrerTrajetPourAccueil();
 
   if (replierAutomatiquement) {
     clearTimeout(trajetAutoCloseTimer);
@@ -2211,7 +2240,28 @@ window.addEventListener("scroll",() => {
     reduirePanneauTrajet();
   }
 }, {passive:true});
-actualiserPanneauTrajet(false);
+// Restaurer le brouillon partagé avant toute écriture : ouvrir l’explorateur
+// ne doit pas effacer le départ ou l’arrivée déjà choisis dans une autre interface.
+try {
+  const brut = JSON.parse(localStorage.getItem("transprix_trajet_villes") || "null");
+  if (brut && typeof brut === "object") {
+    for (const [id, nom, ville, libelle] of [
+      ["lieuDepart", "departNom", "departVille", "depart"],
+      ["lieuArrivee", "arriveeNom", "arriveeVille", "arrivee"]
+    ]) {
+      const nomLieu = typeof brut[nom] === "string" ? brut[nom].trim() : "";
+      const villeLieu = typeof brut[ville] === "string" ? brut[ville] : "";
+      const texte = typeof brut[libelle] === "string" ? brut[libelle].trim() : "";
+      if ((!nomLieu && !texte) || !Object.prototype.hasOwnProperty.call(CITY_FILES, villeLieu)) continue;
+      const champ = $(id);
+      champ.value = texte || nomLieu + " — " + cityLabel(villeLieu);
+      champ.dataset.placeName = nomLieu || texte;
+      champ.dataset.city = villeLieu;
+    }
+  }
+} catch (_) { /* Stockage indisponible ou brouillon illisible. */ }
+// Une simple ouverture ne doit pas remplacer un brouillon partagé, même partiel.
+actualiserPanneauTrajet(false, false);
 
 /* TRANSFÉRER UN LIEU VERS LE PANNEAU DÉPART / ARRIVÉE */
 function transfererLieu(place) {
@@ -2356,7 +2406,7 @@ function showPlaces(places,title,trackHistory = true) {
 
   $("content").replaceChildren(list);
   $("totalCount").textContent =
-    places.length.toLocaleString(langueVilles === "en" ? "en-US" : "fr-FR") + " lieux affichés";
+    places.length.toLocaleString(langueVilles === "en" ? "en-US" : "fr-FR") + (langueVilles === "en" ? " places displayed" : " lieux affichés");
 
   if (trackHistory) {
     enregistrerNavigation();
@@ -2432,7 +2482,7 @@ function showPlaceDetail(place,trackHistory = true) {
 
   actions.append(transfer,google,osm);
   card.append(title,meta,coords,actions,update);
-  if(document.documentElement.classList.contains('tp-embedded') && typeof tpDistance !== 'undefined' && tpDistance && tpDistance.trip.ville===state.city && [tpDistance.trip.depart,tpDistance.trip.arrivee].some(n=>normalize(n)===normalize(place.name))) {
+  if(document.documentElement.classList.contains('tp-embedded') && typeof tpDistance !== 'undefined' && tpDistance?.trip && tpDistance.distances && tpDistance.trip.ville===state.city && [tpDistance.trip.depart,tpDistance.trip.arrivee].some(n=>normalize(n)===normalize(place.name))) {
     const distance=document.createElement('p');
     distance.textContent=(langueVilles==='en'?'Last calculated route: ':'Dernier trajet calculé : ')+Object.entries(tpDistance.distances).map(([engine,r])=>engine+' '+r.km+' km').join(' · ');
     card.append(distance);
@@ -2452,7 +2502,7 @@ function searchPlaces(trackHistory = true, afficherTous = false) {
   const query = normalize($("searchInput").value);
 
   if (!query) {
-    showCategories();
+    showCategories(trackHistory);
     return;
   }
 
@@ -2537,13 +2587,17 @@ $("btnLangueVilles").addEventListener(
 appliquerLangueVilles();
 
 /* PREMIER CHARGEMENT — ouvrir directement la fiche demandée si elle existe */
+let navigationExplorateur = 0;
 (async function initialiserExplorateur() {
+  const navigation = ++navigationExplorateur;
   const params = new URLSearchParams(window.location.search);
   const villeDemandee = params.get("ville");
   const lieuDemande = params.get("lieu");
   const rechercheDemandee = params.get("recherche");
   const ville = villeDemandee && CITY_FILES[villeDemandee] ? villeDemandee : "yaounde";
   await loadCity(ville,false);
+  if (navigation !== navigationExplorateur || state.city !== ville) return;
+  if (!cityParsedCache[ville]) return;
   if (rechercheDemandee && !lieuDemande) {
     const champRecherche = $("searchInput");
     if (champRecherche) {
@@ -2552,11 +2606,14 @@ appliquerLangueVilles();
     }
   }
   if (lieuDemande) {
-    const place = state.allPlaces.find(item => normalize(item.name) === normalize(lieuDemande));
+    const place = state.allPlaces.find(item => item.name === lieuDemande) || state.allPlaces.find(item => normalize(item.name) === normalize(lieuDemande));
     if (place) showPlaceDetail(place,false);
     else {
       showCategories(false);
-      $("content").insertAdjacentHTML("beforebegin", "<p class=\"message\">La fiche demandée n’a pas été retrouvée dans la base de cette ville.</p>");
+      const message = document.createElement("p");
+      message.className = "message";
+      message.textContent = "La fiche demandée n’a pas été retrouvée dans la base de cette ville.";
+      $("content").before(message);
     }
   }
   initialiserHistorique();
@@ -2568,10 +2625,18 @@ if(document.documentElement.classList.contains('tp-embedded')) {
 
  window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent||e.data?.type!=="tp-distance")return;tpDistance=e.data;});
  window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent||e.data?.type!=="tp-explore")return;
-  const {ville,lieu}=e.data; if(ville && CITY_FILES[ville]) loadCity(ville,false).then(()=>{if(lieu){const place=state.allPlaces.find(x=>normalize(x.name)===normalize(lieu));if(place)showPlaceDetail(place,false);}});
+  const {ville,lieu}=e.data;
+  if(!ville || !Object.prototype.hasOwnProperty.call(CITY_FILES,ville)) return;
+  const navigation=++navigationExplorateur;
+  loadCity(ville,false).then(()=>{
+    if(navigation!==navigationExplorateur || state.city!==ville || !cityParsedCache[ville]) return;
+    if(lieu){
+      const place=state.allPlaces.find(x=>x.name===lieu) || state.allPlaces.find(x=>normalize(x.name)===normalize(lieu));
+      if(place) showPlaceDetail(place,false);
+    }
+  }).catch(error=>console.error('Navigation explorateur :',error));
  });
  document.getElementById("btnAccueil").onclick=e=>{e.preventDefault();parent.postMessage({type:"tp-home"},location.origin);};
- window.addEventListener("storage",e=>{if(e.key==="transprix_langue" && (e.newValue==="en"?"en":"fr")!==langueVilles)basculerLangueVilles();});
  parent.postMessage({type:"tp-explorer-ready"},location.origin);
 }
 })();
