@@ -1,6 +1,6 @@
 // Cache Storage est partagé par origine : isoler chaque déploiement par scope.
 const CACHE_PREFIX = 'transprix-douala-' + encodeURIComponent(new URL(self.registration.scope).pathname) + '-';
-const CACHE_NAME = CACHE_PREFIX + 'v222';
+const CACHE_NAME = CACHE_PREFIX + 'v223';
 
 // Ces ressources conditionnent l'ouverture et les fonctions principales des deux interfaces.
 // Une nouvelle version ne doit pas s'activer si l'une d'elles manque : l'ancienne
