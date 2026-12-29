@@ -415,7 +415,11 @@
 .nav-search-shell{display:flex;align-items:center;gap:9px;min-height:42px;padding:0 13px;border:1px solid #dce5ed;border-radius:24px;background:#fff;box-shadow:0 2px 8px rgba(23,63,98,.055)}
 .nav-search-shell:focus-within{border-color:#4d83aa;box-shadow:0 0 0 3px rgba(45,112,160,.10)}
 .nav-search-icon{color:#55738d;font-size:17px;flex:none}
-#globalSearch{width:100%;min-width:0;margin:0;padding:9px 0;border:0;outline:0;background:transparent;color:#263d52;font-size:13px;box-shadow:none}
+        #globalSearch::-webkit-search-cancel-button{
+  -webkit-appearance:none;
+  appearance:none;
+  display:none;
+        }
 #globalSearch::placeholder{color:#8292a1;opacity:1}
 #globalSearchClear{display:none;flex:none;width:28px;height:28px;margin:0;padding:0;border:0;border-radius:50%;background:#eef3f7;color:#52697e;font-size:18px}
 .global-search-results{display:none;position:absolute;top:calc(100% + 6px);left:0;right:0;max-height:min(62vh,430px);overflow:auto;border:1px solid #dfe7ee;border-radius:14px;background:#fff;box-shadow:0 12px 30px rgba(16,45,80,.16);z-index:1400}
