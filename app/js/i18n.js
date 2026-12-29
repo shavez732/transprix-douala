@@ -1,6 +1,6 @@
 export const DICT={
-fr:{nav_home:"Accueil",nav_trips:"Trajets",nav_cities:"Villes",nav_map:"Carte",nav_profile:"Compte",search:"Rechercher une ville ou un lieu…",eyebrow:"LE TRANSPORT, PLUS SIMPLE",hero_title:"Préparez vos déplacements au Cameroun.",hero_text:"Explorez les villes, retrouvez les lieux et préparez vos trajets avec TransPrix.",quick_title:"Que souhaitez-vous faire ?",quick_sub:"Accédez directement aux fonctions essentielles.",q_trip:"Préparer un trajet",q_trip_sub:"Choisir un départ et une destination",q_city:"Explorer les villes",q_city_sub:"Découvrir les lieux référencés",q_map:"Ouvrir la carte",q_map_sub:"Visualiser les lieux géolocalisés",q_classic:"Version classique",q_classic_sub:"Retrouver le site actuel",cities_title:"Explorez les villes",cities_sub:"Choisissez une ville pour consulter ses lieux.",featured:"Villes disponibles",featured_sub:"Les bases de lieux actuellement intégrées à TransPrix.",see_all:"Tout voir",trip_title:"Préparer un trajet",trip_sub:"Sélectionnez une ville, un point de départ et une destination.",city:"Ville",departure:"Départ",arrival:"Destination",choose_city:"Choisir une ville",choose_place:"Choisir un lieu",prepare:"Préparer sur la carte",trip_hint:"Préparez votre trajet et consultez les tarifs disponibles sur la carte.",map_title:"Carte des lieux",map_sub:"Visualisez les lieux géolocalisés de la ville sélectionnée.",filter_city:"Filtrer par ville",map_search:"Filtrer les lieux affichés…",map_help:"Les fonds cartographiques sont fournis par OpenStreetMap. Une connexion Internet est nécessaire pour les afficher.",profile_title:"Votre espace TransPrix",profile_sub:"Gérez votre compte et vos informations TransPrix.",profile_guest:"Navigation sans compte",profile_guest_text:"Vous pouvez déjà explorer les villes, rechercher des lieux et préparer un itinéraire sans créer de compte.",classic:"Ouvrir la version classique",loading:"Chargement des données…",places:"lieux référencés",place:"lieu",no_results:"Aucun résultat pour cette recherche.",select_city:"Sélectionnez une ville pour afficher ses lieux.",map_open:"Voir sur la carte",directions:"Itinéraire",back:"Retour",category:"Catégorie non renseignée",map_error:"La bibliothèque cartographique n’a pas pu être chargée. Vérifiez votre connexion.",error:"Une erreur est survenue pendant le chargement.",all_cities:"Toutes les villes",search_results:"Résultats de recherche",search_hint:"Recherchez un lieu ou une ville dans TransPrix.",not_connected:"La carte nécessite une connexion Internet.",footer:"TransPrix Cameroun · Application web"},
-en:{nav_home:"Home",nav_trips:"Trips",nav_cities:"Cities",nav_map:"Map",nav_profile:"Account",search:"Search for a city or place…",eyebrow:"TRANSPORT, MADE SIMPLER",hero_title:"Plan your journeys in Cameroon.",hero_text:"Explore cities, find places and prepare your trips with TransPrix.",quick_title:"What would you like to do?",quick_sub:"Go straight to the essential features.",q_trip:"Plan a trip",q_trip_sub:"Choose a departure and destination",q_city:"Explore cities",q_city_sub:"Discover listed places",q_map:"Open map",q_map_sub:"View geolocated places",q_classic:"Classic version",q_classic_sub:"Return to the current website",cities_title:"Explore cities",cities_sub:"Choose a city to browse its places.",featured:"Available cities",featured_sub:"Place databases currently integrated into TransPrix.",see_all:"See all",trip_title:"Plan a trip",trip_sub:"Select a city, departure point and destination.",city:"City",departure:"Departure",arrival:"Destination",choose_city:"Choose a city",choose_place:"Choose a place",prepare:"Open route on map",trip_hint:"Plan your journey and view available fares on the map.",map_title:"Places map",map_sub:"View geolocated places in the selected city.",filter_city:"Filter by city",map_search:"Filter displayed places…",map_help:"Map tiles are provided by OpenStreetMap. An Internet connection is required to display them.",profile_title:"Your TransPrix space",profile_sub:"Manage your account and TransPrix information.",profile_guest:"Browsing without an account",profile_guest_text:"You can already explore cities, search for places and prepare a route without creating an account.",classic:"Open classic version",loading:"Loading data…",places:"listed places",place:"place",no_results:"No results for this search.",select_city:"Select a city to display its places.",map_open:"Show on map",directions:"Directions",back:"Back",category:"Category not provided",map_error:"The map library could not be loaded. Check your connection.",error:"An error occurred while loading.",all_cities:"All cities",search_results:"Search results",search_hint:"Search for a place or city in TransPrix.",not_connected:"The map requires an Internet connection.",footer:"TransPrix Cameroon · Web application"}
+fr:{map_zoom_in:"Zoom avant",map_zoom_out:"Zoom arrière",map_depart:"Utiliser pour le départ",map_arrivee:"Utiliser pour l’arrivée",open_city:"Explorer la ville",nav_home:"Accueil",nav_trips:"Trajets",nav_cities:"Villes",nav_map:"Carte",nav_profile:"Compte",search:"Rechercher une ville ou un lieu…",eyebrow:"LE TRANSPORT, PLUS SIMPLE",hero_title:"Préparez vos déplacements au Cameroun.",hero_text:"Explorez les villes, retrouvez les lieux et préparez vos trajets avec TransPrix.",quick_title:"Que souhaitez-vous faire ?",quick_sub:"Accédez directement aux fonctions essentielles.",q_trip:"Préparer un trajet",q_trip_sub:"Choisir un départ et une destination",q_city:"Explorer les villes",q_city_sub:"Découvrir les lieux référencés",q_map:"Ouvrir la carte",q_map_sub:"Visualiser les lieux géolocalisés",q_classic:"Version classique",q_classic_sub:"Retrouver le site actuel",cities_title:"Explorez les villes",cities_sub:"Choisissez une ville pour consulter ses lieux.",featured:"Villes disponibles",featured_sub:"Les bases de lieux actuellement intégrées à TransPrix.",see_all:"Tout voir",trip_title:"Préparer un trajet",trip_sub:"Sélectionnez une ville, un point de départ et une destination.",city:"Ville",departure:"Départ",arrival:"Destination",choose_city:"Choisir une ville",choose_place:"Choisir un lieu",prepare:"Préparer sur la carte",trip_hint:"Préparez votre trajet et consultez les tarifs disponibles sur la carte.",map_title:"Carte des lieux",map_sub:"Visualisez les lieux géolocalisés de la ville sélectionnée.",filter_city:"Filtrer par ville",map_search:"Filtrer les lieux affichés…",map_help:"Les fonds cartographiques sont fournis par OpenStreetMap. Une connexion Internet est nécessaire pour les afficher.",profile_title:"Votre espace TransPrix",profile_sub:"Gérez votre compte et vos informations TransPrix.",profile_guest:"Navigation sans compte",profile_guest_text:"Vous pouvez déjà explorer les villes, rechercher des lieux et préparer un itinéraire sans créer de compte.",classic:"Ouvrir la version classique",loading:"Chargement des données…",places:"lieux référencés",place:"lieu",no_results:"Aucun résultat pour cette recherche.",select_city:"Sélectionnez une ville pour afficher ses lieux.",map_open:"Voir sur la carte",directions:"Itinéraire",back:"Retour",category:"Catégorie non renseignée",map_error:"La bibliothèque cartographique n’a pas pu être chargée. Vérifiez votre connexion.",error:"Une erreur est survenue pendant le chargement.",all_cities:"Toutes les villes",search_results:"Résultats de recherche",search_hint:"Recherchez un lieu ou une ville dans TransPrix.",not_connected:"La carte nécessite une connexion Internet.",footer:"TransPrix Cameroun · Application web"},
+en:{map_zoom_in:"Zoom in",map_zoom_out:"Zoom out",map_depart:"Use as departure",map_arrivee:"Use as arrival",open_city:"Explore city",nav_home:"Home",nav_trips:"Trips",nav_cities:"Cities",nav_map:"Map",nav_profile:"Account",search:"Search for a city or place…",eyebrow:"TRANSPORT, MADE SIMPLER",hero_title:"Plan your journeys in Cameroon.",hero_text:"Explore cities, find places and prepare your trips with TransPrix.",quick_title:"What would you like to do?",quick_sub:"Go straight to the essential features.",q_trip:"Plan a trip",q_trip_sub:"Choose a departure and destination",q_city:"Explore cities",q_city_sub:"Discover listed places",q_map:"Open map",q_map_sub:"View geolocated places",q_classic:"Classic version",q_classic_sub:"Return to the current website",cities_title:"Explore cities",cities_sub:"Choose a city to browse its places.",featured:"Available cities",featured_sub:"Place databases currently integrated into TransPrix.",see_all:"See all",trip_title:"Plan a trip",trip_sub:"Select a city, departure point and destination.",city:"City",departure:"Departure",arrival:"Destination",choose_city:"Choose a city",choose_place:"Choose a place",prepare:"Open route on map",trip_hint:"Plan your journey and view available fares on the map.",map_title:"Places map",map_sub:"View geolocated places in the selected city.",filter_city:"Filter by city",map_search:"Filter displayed places…",map_help:"Map tiles are provided by OpenStreetMap. An Internet connection is required to display them.",profile_title:"Your TransPrix space",profile_sub:"Manage your account and TransPrix information.",profile_guest:"Browsing without an account",profile_guest_text:"You can already explore cities, search for places and prepare a route without creating an account.",classic:"Open classic version",loading:"Loading data…",places:"listed places",place:"place",no_results:"No results for this search.",select_city:"Select a city to display its places.",map_open:"Show on map",directions:"Directions",back:"Back",category:"Category not provided",map_error:"The map library could not be loaded. Check your connection.",error:"An error occurred while loading.",all_cities:"All cities",search_results:"Search results",search_hint:"Search for a place or city in TransPrix.",not_connected:"The map requires an Internet connection.",footer:"TransPrix Cameroon · Web application"}
 };
 let current="fr";
 export function setLanguage(lang){current=lang==="en"?"en":"fr";document.documentElement.lang=current;document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(DICT[current][k])el.textContent=DICT[current][k];});return current;}
@@ -700,16 +700,315 @@ export const CLASSIC_MESSAGES={
   " Les Tarifs varient également selon la météo, l'heure et l'état de la route.": " Fares also vary depending on weather, time of day and road conditions.",
   "* Les prix varient selon l'heure, l'état de la route ou la météo. les actuels tarifs estimés et affichés peuvent varier d'environ +/- 100F sur le terrain.*": "* Prices vary depending on the time, road conditions or weather. Current estimated prices may vary by approximately +/- 100 FCFA in the field.*",
 
+  // Villes : correspondances des lignes 961 à 1153.
+  " · arrivée à choisir": " · choose arrival",
+  "Arrivée : ": "Arrival: ",
+  " · départ à choisir": " · choose departure",
+  "Départ choisi. Continuez à explorer et sélectionnez le lieu d’arrivée.": "Departure selected. Keep exploring and choose the arrival place.",
+  "Arrivée choisie. Vous pouvez encore choisir le lieu de départ.": "Arrival selected. You can still choose the departure place.",
+  "Les deux lieux sont sélectionnés. Vous pouvez continuer à explorer.": "Both places are selected. You can keep exploring.",
+  "Choisissez un lieu dans les catégories pour remplir le départ puis l’arrivée.": "Choose a place in the categories for departure and then arrival.",
+  "Effacer le départ": "Clear departure",
+  "Effacer l’arrivée": "Clear arrival",
+  "Les deux lieux sont déjà choisis. Effacez un champ avec × avant d’en sélectionner un autre.": "Both places are already selected. Clear one field with × before selecting another.",
+  "DÉPART": "DEPARTURE",
+  "ARRIVÉE": "ARRIVAL",
+  "Choisir un lieu de départ": "Choose a departure place",
+  "Choisir un lieu d’arrivée": "Choose an arrival place",
+  "Fiche du lieu": "Place details",
+  "Latitude : ": "Latitude: ",
+  "\nLongitude : ": "\nLongitude: ",
+  "La fiche demandée n’a pas été retrouvée dans la base de cette ville.": "The requested place was not found in this city’s database.",
+  "Impossible d’ouvrir l’explorateur : ": "Unable to open the city explorer: ",
+  "Les deux champs sont déjà remplis.\nTape 1 pour remplacer le départ ou 2 pour remplacer l’arrivée :": "Both fields are already filled.\nEnter 1 to replace departure or 2 to replace arrival:",
+  "Éducation et formation": "Education and training",
+  "Santé": "Healthcare",
+  "Énergie et carburant": "Energy and fuel",
+  "Transport et mobilité": "Transport and mobility",
+  "Administration et services publics": "Administration and public services",
+  "Eau et assainissement": "Water and sanitation",
+  "Industrie et artisanat": "Industry and crafts",
+  "Nature et plans d’eau": "Nature and waterways",
+  "Restauration et hébergement": "Food and accommodation",
+  "Culture et tourisme": "Culture and tourism",
+  "Loisirs et espaces verts": "Leisure and green spaces",
+  "Entreprises et organisations": "Businesses and organizations",
+  "Eau et environnement": "Water and environment",
+  "Loisirs et espaces naturels": "Leisure and natural spaces",
+  "Sécurité et services spécialisés": "Security and specialized services",
+  "Entreprises et services": "Businesses and services",
+  "STATIONS-SERVICE ET DISTRIBUTION DE CARBURANT": "FUEL STATIONS AND FUEL DISTRIBUTION",
+  "STATIONS-SERVICE ET DISTRIBUTION DE CARBURANT": "FUEL STATIONS AND FUEL DISTRIBUTION",
+  "Explorer les villes et les lieux": "Explore cities and places",
+  "Accueil TransPrix": "TransPrix home",
+  "Page précédente": "Previous page",
+  "Page suivante": "Next page",
+  "Fiche du lieu": "Place details",
+  "Départ sélectionné": "Departure selected",
+  "Arrivée sélectionnée": "Arrival selected",
+  "Impossible d’ouvrir l’explorateur : ": "Unable to open the city explorer: ",
+  "DÉCOUVRIR LE CAMEROUN": "DISCOVER CAMEROON",
+  "Explorer les lieux": "Explore places",
+  "Parcourez les villes, leurs catégories et leurs sous-catégories": "Browse cities, their categories and subcategories",
+  "pour retrouver facilement les lieux enregistrés.": "to easily find saved places.",
+  "Le Cameroun, à portée de route.": "Cameroon, within reach by road.",
+  "VILLE": "CITY",
+  "RECHERCHER UN LIEU OU UNE CATÉGORIE": "SEARCH FOR A PLACE OR CATEGORY",
+  "Départ et arrivée à choisir": "Choose departure and arrival",
+  "DÉPART": "DEPARTURE",
+  "ARRIVÉE": "ARRIVAL",
+  "Choisir un lieu de départ": "Choose a departure place",
+  "Choisir un lieu d’arrivée": "Choose an arrival place",
+  "Choisissez un lieu dans les catégories pour remplir le départ puis l’arrivée.": "Choose a place in the categories to set departure and arrival.",
+  "Certaines catégories possèdent plusieurs sous-catégories.": "Some categories contain several subcategories.",
+  "Elles sont signalées et peuvent être ouvertes séparément.": "They are marked and can be opened separately.",
+  "Les lieux sans sous-catégorie restent accessibles directement": "Places without a subcategory remain directly accessible",
+  "depuis leur catégorie générale.": "from their main category.",
+  "Effacer le départ": "Clear departure",
+  "Effacer l’arrivée": "Clear arrival",
+  "Tous droits réservés": "All rights reserved",
+  "Navigation dans les villes": "City navigation",
+  "Préparation du trajet": "Trip preparation",
+  "Effacer": "Clear",
+  "résultat(s) correspondant à votre recherche.": "result(s) matching your search.",
 };
+
+// Libellés complémentaires de l’explorateur classique.
+Object.assign(CLASSIC_MESSAGES,{
+  "Routes et infrastructures routières": "Roads and road infrastructure",
+  "Agences de voyages et services aux voyageurs": "Travel agencies and traveler services",
+  "Marchés et espaces commerciaux": "Markets and commercial spaces",
+  "Restaurants, bars et cafés": "Restaurants, bars and cafés",
+  "Hôtels et hébergements": "Hotels and accommodation",
+  "Églises, mosquées et lieux de culte": "Churches, mosques and places of worship",
+  "Banques, microfinance et services financiers": "Banks, microfinance and financial services",
+  "Ex. : hôpital, école, marché, quartier…": "E.g. hospital, school, market, neighborhood…",
+  "Catégories": "Categories",
+  "Catégories de ": "Categories in ",
+  "Chargement des lieux…": "Loading places…",
+  "lieu": "place",
+  "lieux affichés": "places displayed",
+  "résultat(s)": "result(s)",
+  "sous-catégories disponibles": "subcategories available",
+  "Consulter les lieux de cette catégorie": "Browse places in this category",
+  "CONTIENT DES SOUS-CATÉGORIES": "CONTAINS SUBCATEGORIES",
+  "Afficher les lieux de cette sous-catégorie": "Show places in this subcategory",
+  "Autres lieux de cette catégorie": "Other places in this category",
+  "lieux sans sous-catégorie particulière": "places without a specific subcategory",
+  "Aucun lieu dans cette rubrique.": "No places in this section.",
+  "Recherche": "Search",
+  "premiers affichés": "first shown",
+  "Ouvrir": "Open",
+  "Réduire": "Collapse",
+  "Trajet prêt. Retournez à l’accueil pour calculer le prix, ou modifiez un lieu avec ×.": "Trip ready. Return home to calculate the fare, or change a place with ×.",
+  "Départ choisi. Continuez à explorer et sélectionnez l’arrivée.": "Departure selected. Keep exploring and choose the arrival.",
+  "Arrivée choisie. Vous pouvez encore choisir le départ.": "Arrival selected. You can still choose the departure.",
+  "Départ et arrivée sont déjà remplis. Vous pouvez retourner à l’accueil (⌂) pour calculer le prix, ou effacer un champ avec × pour changer le trajet.": "Departure and arrival are already filled. Return home (⌂) to calculate the fare, or clear a field with × to change the trip.",
+  "Votre trajet est prêt : retournez à l’accueil pour calculer le prix.": "Your trip is ready: return home to calculate the fare.",
+  "Aperçu des 8 premiers résultats pour garder la navigation dégagée.": "Preview of the first 8 results to keep navigation clear.",
+  "Réduire la liste": "Show fewer results",
+  "Départ : ": "Departure: ",
+  "Google Maps": "Google Maps",
+  "OpenStreetMap": "OpenStreetMap",
+  "Choisir un lieu": "Choose a place",
+  "SHL_Tech": "SHL_Tech",
+  "premiers résultats sont affichés.": "first results are shown.",
+  "Afficher davantage de résultats": "Show more results",
+  "Autres lieux": "Other places"
+});
+
+
+// Libellés des catégories locales des dix bases de villes.
+Object.assign(CLASSIC_MESSAGES,{
+  "Associations de jeunesse et échanges internationaux": "Youth associations and international exchanges",
+  "Assurance et courtage": "Insurance and brokerage",
+  "Ateliers de fabrication et artisanat": "Manufacturing workshops and crafts",
+  "Audit, expertise comptable et conseil fiscal": "Audit, accounting and tax advice",
+  "Auto-écoles et formation à la conduite": "Driving schools and driver training",
+  "Automatisation et maintenance des installations industrielles": "Automation and industrial plant maintenance",
+  "Boulangeries et pâtisseries": "Bakeries and pastry shops",
+  "Bureaux d’entreprise et agences de services": "Company offices and service agencies",
+  "Centres commerciaux et équipements professionnels": "Shopping centres and professional facilities",
+  "Collecte des déchets, assainissement et propreté urbaine": "Waste collection, sanitation and urban cleanliness",
+  "Collecte, tri et recyclage des déchets": "Waste collection, sorting and recycling",
+  "Commerce de gros et distribution de marchandises": "Wholesale trade and goods distribution",
+  "Commerce de proximité et magasins spécialisés": "Local retail and specialist shops",
+  "Commerce et distribution de véhicules et équipements automobiles": "Vehicle and automotive equipment trade and distribution",
+  "Communautés chrétiennes évangéliques": "Evangelical Christian communities",
+  "Communication digitale, marketing et publicité": "Digital communication, marketing and advertising",
+  "Conseil en gestion et stratégie d’entreprise": "Business management and strategy consulting",
+  "Construction et maintenance des infrastructures de télécommunications": "Telecommunications infrastructure construction and maintenance",
+  "Construction et travaux publics": "Construction and public works",
+  "Construction métallique et transformation des métaux": "Metal construction and processing",
+  "Construction métallique, chaudronnerie et tuyauterie": "Metal construction, boiler making and piping",
+  "Crédit immobilier et financement du logement": "Mortgage credit and housing finance",
+  "Culture, cinéma et bibliothèques": "Culture, cinema and libraries",
+  "Discothèques et établissements de nuit": "Nightclubs and nightlife venues",
+  "Eau, assainissement et services hydrauliques": "Water, sanitation and hydraulic services",
+  "Emploi, insertion professionnelle et placement": "Employment, career integration and placement",
+  "Enseignement secondaire": "Secondary education",
+  "Enseignement supérieur et universités": "Higher education and universities",
+  "Exploitation forestière et transformation du bois": "Forestry and wood processing",
+  "Extraction de matériaux de construction et carrières": "Construction material extraction and quarries",
+  "Fabrication de ciment et matériaux de construction": "Cement and construction material manufacturing",
+  "Fabrication de matériaux de construction": "Construction material manufacturing",
+  "Fabrication de produits cosmétiques": "Cosmetics manufacturing",
+  "Fabrication de produits d’hygiène et d’entretien": "Hygiene and cleaning product manufacturing",
+  "Fabrication de produits en aluminium et menuiserie métallique": "Aluminium product manufacturing and metalwork",
+  "Fabrication de produits phytosanitaires et intrants agricoles": "Crop protection products and agricultural inputs manufacturing",
+  "Fabrication de produits plastiques, emballages et articles de literie": "Plastic products, packaging and bedding manufacturing",
+  "Fabrication de savons, détergents et huiles végétales": "Soap, detergent and vegetable oil manufacturing",
+  "Fabrication d’emballages plastiques et de produits industriels": "Plastic packaging and industrial products manufacturing",
+  "Fabrication d’équipements électroniques et de télécommunications": "Electronic and telecommunications equipment manufacturing",
+  "Fabrication et distribution d’aliments et intrants d’élevage": "Animal feed and livestock input manufacturing and distribution",
+  "Financement du développement et investissements internationaux": "Development finance and international investment",
+  "Fondations et organisations à but non lucratif": "Foundations and non-profit organisations",
+  "Fontaines et aménagements urbains": "Fountains and urban amenities",
+  "Formation des enseignants et écoles normales": "Teacher training and teacher colleges",
+  "Formation linguistique et enseignement des langues": "Language training and teaching",
+  "Formation professionnelle et conseil technique": "Vocational training and technical advice",
+  "Formation professionnelle et métiers": "Vocational training and trades",
+  "Formation professionnelle et métiers techniques": "Vocational and technical trades training",
+  "Formation sportive et académies spécialisées": "Sports training and specialist academies",
+  "Fournisseurs d’accès Internet et services numériques": "Internet providers and digital services",
+  "Gestion d’actifs et conseil en investissement": "Asset management and investment advice",
+  "Gestion immobilière et immeubles de bureaux": "Property management and office buildings",
+  "Immeubles de bureaux et centres d’affaires": "Office buildings and business centres",
+  "Imprimerie et arts graphiques": "Printing and graphic arts",
+  "Industrie agroalimentaire et fabrication de boissons": "Food processing and beverage manufacturing",
+  "Industrie agroalimentaire et transformation agricole": "Food industry and agricultural processing",
+  "Industrie chimique et fabrication de produits d’entretien": "Chemical industry and cleaning product manufacturing",
+  "Industrie chimique et produits industriels": "Chemical industry and industrial products",
+  "Industrie des eaux, boissons et produits alimentaires": "Water, beverage and food industries",
+  "Industrie textile et transformation des fibres": "Textile industry and fibre processing",
+  "Industrie, production et ateliers": "Industry, production and workshops",
+  "Infrastructures portuaires et quais": "Port infrastructure and docks",
+  "Inspection, essais, contrôle et certification": "Inspection, testing, control and certification",
+  "Installation et maintenance des réseaux de télécommunications": "Telecommunications network installation and maintenance",
+  "Location de véhicules et gestion de flotte": "Vehicle rental and fleet management",
+  "Marchés et commerce de gros": "Markets and wholesale trade",
+  "Marchés financiers et bourse": "Financial markets and stock exchange",
+  "Menuiserie et fabrication de meubles": "Carpentry and furniture manufacturing",
+  "Menuiserie industrielle et fabrication de meubles": "Industrial carpentry and furniture manufacturing",
+  "Messagerie, fret express et livraison": "Courier, express freight and delivery",
+  "Meunerie et fabrication de farine de blé": "Milling and wheat flour manufacturing",
+  "Mécanique, réparation et maintenance industrielle": "Mechanics, repair and industrial maintenance",
+  "Négoce et commerce de matières premières agricoles": "Agricultural commodity trading",
+  "Organismes consulaires et promotion économique": "Consular bodies and economic promotion",
+  "Parcs et équipements de loisirs": "Parks and leisure facilities",
+  "Partis politiques et organisations civiques": "Political parties and civic organisations",
+  "Patrimoine et sites touristiques": "Heritage and tourist sites",
+  "Photographie et production audiovisuelle": "Photography and audiovisual production",
+  "Places publiques, parcs et espaces de rassemblement": "Public squares, parks and gathering spaces",
+  "Plages et espaces de baignade": "Beaches and swimming areas",
+  "Ponts et ouvrages de franchissement": "Bridges and crossing structures",
+  "Production audiovisuelle et télévision": "Audiovisual production and television",
+  "Production d’électricité et centrales thermiques": "Electricity generation and thermal power plants",
+  "Production et distribution d'eau potable": "Drinking water production and distribution",
+  "Production et transformation de produits d’origine animale": "Animal product production and processing",
+  "Production et transformation du sel alimentaire": "Food salt production and processing",
+  "Promotion de la santé communautaire et prévention": "Community health promotion and prevention",
+  "Promotion du commerce extérieur et du transport maritime": "Foreign trade and maritime transport promotion",
+  "Radio et diffusion audiovisuelle": "Radio and audiovisual broadcasting",
+  "Radio, télévision et audiovisuel": "Radio, television and audiovisual media",
+  "Raffinage d’huile de palme et fabrication de savons": "Palm oil refining and soap manufacturing",
+  "Routes et repères routiers": "Roads and road landmarks",
+  "Salles du Royaume des Témoins de Jéhovah": "Jehovah’s Witnesses Kingdom Halls",
+  "Sciage, menuiserie et fabrication de meubles en bois": "Sawmilling, carpentry and wooden furniture manufacturing",
+  "Services administratifs et bureautiques": "Administrative and office services",
+  "Services aux entreprises et prestations spécialisées": "Business support and specialist services",
+  "Services bancaires et financiers de proximité": "Local banking and financial services",
+  "Services de transport et logistique": "Transport and logistics services",
+  "Services de transport, transit et logistique": "Transport, freight forwarding and logistics services",
+  "Services et solutions pour véhicules industriels": "Industrial vehicle services and solutions",
+  "Services financiers et investissement": "Financial and investment services",
+  "Services informatiques et solutions numériques": "IT services and digital solutions",
+  "Services publics du commerce extérieur et des douanes": "Public foreign trade and customs services",
+  "Sociétés holding et groupes diversifiés": "Holding companies and diversified groups",
+  "Solutions et équipements énergétiques": "Energy solutions and equipment",
+  "Stockage et entreposage de produits agricoles et de cacao": "Agricultural and cocoa product storage",
+  "Supermarchés et grande distribution": "Supermarkets and large-scale retail",
+  "Transfert d’argent et paiement mobile": "Money transfers and mobile payments",
+  "Transformation des huiles végétales": "Vegetable oil processing",
+  "Transformation des matières plastiques": "Plastic materials processing",
+  "Transformation du cacao et commercialisation de produits dérivés": "Cocoa processing and marketing of derived products",
+  "Transformation du cacao et produits dérivés": "Cocoa and derived product processing",
+  "Transformation et conservation des produits de la pêche": "Fish product processing and preservation",
+  "Transformation industrielle du bois et sciage": "Industrial wood processing and sawmilling",
+  "Transit et services de transport international": "Freight forwarding and international transport services",
+  "Transit, consignation et services maritimes": "Freight forwarding, shipping agency and maritime services",
+  "Transport express et services de livraison": "Express transport and delivery services",
+  "Transport, gares et mobilité": "Transport, stations and mobility",
+  "Téléphonie fixe, mobile et réseaux de télécommunications": "Fixed and mobile telephony and telecommunications networks",
+  "Téléphonie mobile et réseaux de télécommunications": "Mobile telephony and telecommunications networks",
+  "Vente de fournitures et équipements industriels": "Industrial supplies and equipment sales",
+  "Vente de fournitures électriques et équipements solaires": "Electrical supplies and solar equipment sales",
+  "Vente de matelas et articles de literie": "Mattress and bedding sales",
+  "Vente de matériaux de construction et quincaillerie": "Building materials and hardware sales",
+  "Vente de matériel électronique et de navigation": "Electronic and navigation equipment sales",
+  "Vente de meubles et équipements de la maison": "Furniture and household equipment sales",
+  "Vente de meubles, décoration et équipements de la maison": "Furniture, decoration and household equipment sales",
+  "Vente de motos, cycles et pièces détachées": "Motorcycle, bicycle and spare parts sales",
+  "Vente de véhicules automobiles et pièces détachées": "Motor vehicle and spare parts sales",
+  "Vente de véhicules et équipements automobiles": "Vehicle and equipment sales",
+  "Vente de vêtements et chaussures": "Clothing and footwear sales",
+  "Vente d’outillage et d’équipements professionnels": "Tool and professional equipment sales",
+  "Vente d’équipements industriels et de matériels professionnels": "Industrial equipment and professional supplies sales",
+  "Zones industrielles et parcs d’activités": "Industrial zones and business parks",
+  "Équipements électriques et automatismes industriels": "Electrical equipment and industrial automation",
+  "Études techniques, ingénierie et contrôle des travaux": "Technical studies, engineering and works supervision"
+});
+
+// Correspondance présente dans le dictionnaire classique.
+Object.assign(CLASSIC_MESSAGES, {"Import-export et commerce général": "Import-export and general trade"});
 
 // Même règle que le dictionnaire inverse du site classique : en cas de valeur
 // anglaise partagée, la dernière correspondance déclarée prévaut.
+// Les paires utilisées par les vues restent disponibles lors d’un changement
+// de langue, notamment pour les messages d’état déjà affichés.
+const viewMessages={fr:new Map(),en:new Map()};
+export function tr(fr,en){
+ if(typeof fr==="string"&&typeof en==="string"){
+  viewMessages.en.set(fr,en);viewMessages.fr.set(en,fr);
+ }
+ return current==="fr"?fr:en;
+}
 const CLASSIC_MESSAGES_REVERSE=Object.fromEntries(
  Object.entries(CLASSIC_MESSAGES).map(([fr,en])=>[en,fr])
 );
+// Les messages composés conservent les noms et mesures fournis par l’utilisateur.
+// Les reconnaître avant les dictionnaires évite de perdre les traductions dynamiques.
+function translateDynamic(text,next){
+ const pairs=[
+  [/^Doublon très probable : (.+) à environ (\d+) m\.$/, 'Likely duplicate: $1, about $2 m away.'],
+  [/^Lieu proche : (.+) à environ (\d+) m\. Vérifiez le point GPS\.$/, 'Nearby place: $1, about $2 m away. Check the GPS point.'],
+  [/^Même nom ailleurs : (.+) à environ (\d+) m\.$/, 'Same name elsewhere: $1, about $2 m away.'],
+  [/^Source détectée : (.+)\. Résolution du lien…$/, 'Detected source: $1. Resolving link…'],
+  [/^Lieu identifié : (.+)$/, 'Place identified: $1']
+ ];
+ const reverse=[
+  [/^Likely duplicate: (.+), about (\d+) m away\.$/,'Doublon très probable : $1 à environ $2 m.'],
+  [/^Nearby place: (.+), about (\d+) m away\. Check the GPS point\.$/,'Lieu proche : $1 à environ $2 m. Vérifiez le point GPS.'],
+  [/^Same name elsewhere: (.+), about (\d+) m away\.$/,'Même nom ailleurs : $1 à environ $2 m.'],
+  [/^Detected source: (.+)\. Resolving link…$/,'Source détectée : $1. Résolution du lien…'],
+  [/^Place identified: (.+)$/,'Lieu identifié : $1']
+ ];
+ // Plusieurs avertissements peuvent être affichés dans la même zone.
+ const parts=text.split(/ (?=(?:Doublon très probable : |Lieu proche : |Même nom ailleurs : |Likely duplicate: |Nearby place: |Same name elsewhere: ))/);
+ let changed=false;
+ const translated=parts.map(part=>{
+  for(const [pattern,replacement] of next==='en'?pairs:reverse){
+   if(pattern.test(part)){changed=true;return part.replace(pattern,replacement);}
+  }
+  return part;
+ });
+ return changed?translated.join(' '):null;
+}
 export function translateMessage(text,previous,next){
  if(typeof text!=="string"||previous===next)return text;
- if(next==="en")return CLASSIC_MESSAGES[text]||text;
- if(next==="fr")return CLASSIC_MESSAGES_REVERSE[text]||text;
+ const dynamic=translateDynamic(text,next);if(dynamic!==null)return dynamic;
+ if(viewMessages[next]?.has(text))return viewMessages[next].get(text);
+ if(next==="en")return Object.prototype.hasOwnProperty.call(CLASSIC_MESSAGES,text)?CLASSIC_MESSAGES[text]:text;
+ if(next==="fr")return Object.prototype.hasOwnProperty.call(CLASSIC_MESSAGES_REVERSE,text)?CLASSIC_MESSAGES_REVERSE[text]:text;
  return text;
 }

@@ -1,3 +1,4 @@
+import {tr} from "./i18n.js";
 // Compte natif SPA : même projet Firebase et mêmes chemins de données que le site classique.
 const config={apiKey:'AIzaSyCxhzHkHagTtIEcBDOshZIXhuGsIDNx-UM',authDomain:'transprix-cameroun.firebaseapp.com',databaseURL:'https://transprix-cameroun-default-rtdb.europe-west1.firebasedatabase.app',projectId:'transprix-cameroun',storageBucket:'transprix-cameroun.firebasestorage.app',messagingSenderId:'364045909556',appId:'1:364045909556:web:16b08ede2c4da1e33c5461'};
 let listener=()=>{}, state=null, service;
@@ -9,7 +10,8 @@ function publishStats(patch){stats={...stats,...patch};for(const fn of statsList
 export function watchAccount(fn){listener=fn;fn(state);}
 function publish(value){state=value;listener(value);}
 const pendingEmail='transprix_email_link',pendingProfile='transprix_pending_profile',pendingAction='transprix_email_action';
-const tx=(fr,en)=>document.documentElement.lang==="fr"?fr:en;
+const tx=tr;
+function accountError(fr,en){const e=new Error(tx(fr,en));e.transprixLocalized=true;return e;}
 const messages={
  'auth/invalid-email':['Adresse e-mail invalide.','Invalid email address.'],
  'auth/expired-action-code':['Lien expiré. Demandez un nouveau lien.','This link has expired. Request a new one.'],
@@ -20,7 +22,12 @@ const messages={
  'auth/unauthorized-continue-uri':['Adresse de retour non autorisée dans Firebase.','The return URL is not authorized in Firebase.'],
  'auth/credential-already-in-use':['Cette adresse est déjà associée à un compte.','This email address is already linked to an account.']
 };
-function error(e){const pair=messages[e?.code];return new Error(pair?tx(...pair):e?.message||tx('Service de compte indisponible.','Account service is unavailable.'));}
+function error(e){
+ if(e?.transprixLocalized)return e;
+ const pair=messages[e?.code];
+ const localized=new Error(pair?tx(...pair):e?.code?tx('Service de compte indisponible. Réessayez plus tard.','Account service is unavailable. Try again later.'):tx('Service de compte indisponible.','Account service is unavailable.'));
+ localized.transprixLocalized=true;return localized;
+}
 async function init(){
  const [app,auth,db]=await Promise.all([import('https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js'),import('https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js'),import('https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js')]);
  // Le site classique utilise l’application Firebase par défaut. Le même nom
@@ -79,7 +86,7 @@ async function init(){
     // le lien e-mail à la session anonyme qui a initié le formulaire.
     let result;
     if(action==='register'){
-     if(!before?.isAnonymous)throw new Error(tx('Session d’inscription indisponible. Recommencez l’inscription.','Registration session unavailable. Please start again.'));
+     if(!before?.isAnonymous)throw accountError('Session d’inscription indisponible. Recommencez l’inscription.','Registration session unavailable. Please start again.');
      result=await auth.linkWithCredential(before,auth.EmailAuthProvider.credentialWithLink(email.trim(),url.href));
     }else{
      // Le classique ferme explicitement la session anonyme avant le login.
@@ -88,7 +95,7 @@ async function init(){
      result=await auth.signInWithEmailLink(u,email.trim(),url.href);
      if(auth.getAdditionalUserInfo(result)?.isNewUser){
       try{await auth.deleteUser(result.user);}finally{if(u.currentUser)await auth.signOut(u);}
-      throw new Error(tx('Aucun compte associé à cette adresse.','No account is associated with this address.'));
+      throw accountError('Aucun compte associé à cette adresse.','No account is associated with this address.');
      }
      if(before?.isAnonymous)try{await migrate(before.uid,result.user.uid);}catch(e){console.warn('Migration du like',e);}
     }
@@ -130,10 +137,10 @@ async function init(){
   }
   const user=u.currentUser;
   if(operation==='logout'){await stop();await auth.signOut(u);await auth.signInAnonymously(u);return {};}
-  if(operation==='like'){if(!user)throw Error(tx('Connexion requise.','Sign-in required.'));const result=await db.runTransaction(db.ref(d,'stats/likes'),v=>{const n=v&&typeof v==='object'?{...v}:{};if(n[user.uid]===true)delete n[user.uid];else n[user.uid]=true;return n;});return {liked:result.snapshot.val()?.[user.uid]===true};}
-  if(!user||user.isAnonymous)throw Error(tx('Connexion requise.','Sign-in required.'));
+  if(operation==='like'){if(!user)throw accountError('Connexion requise.','Sign-in required.');const result=await db.runTransaction(db.ref(d,'stats/likes'),v=>{const n=v&&typeof v==='object'?{...v}:{};if(n[user.uid]===true)delete n[user.uid];else n[user.uid]=true;return n;});return {liked:result.snapshot.val()?.[user.uid]===true};}
+  if(!user||user.isAnonymous)throw accountError('Connexion requise.','Sign-in required.');
   if(operation==='update'){await save(user.uid,values);await show(user);return {};}
-  throw Error(tx('Action inconnue.','Unknown action.'));
+  throw accountError('Action inconnue.','Unknown action.');
  };
 }
 export async function accountAction(operation,values){try{if(!service)service=init().catch(e=>{service=null;throw e;});const action=await service;return await action(operation,values);}catch(e){throw error(e);}}

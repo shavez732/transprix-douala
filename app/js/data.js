@@ -1,3 +1,5 @@
+import {tr} from "./i18n.js";
+import {parseCityFile} from "./city-categories.js";
 // Réutilise directement les bases officielles déjà présentes à la racine du dépôt.
 export const CITY_DEFS = [
   {id:"douala",name:"Douala",global:"configDouala",file:"douala.js",emoji:"🌊",image:"douala.jpg",center:[4.0511,9.7679]},
@@ -25,7 +27,7 @@ function loadScript(src){
       if(settled)return;
       settled=true;clearTimeout(timer);
       s.removeEventListener("load",onLoad);s.removeEventListener("error",onError);
-      if(error){s.remove();reject(new Error("Chargement impossible : "+src));}
+      if(error){s.remove();reject(new Error(tr("Chargement impossible : ","Unable to load: ")+src));}
       else{s.dataset.loaded="1";resolve();}
     };
     const onLoad=()=>finish(false),onError=()=>finish(true);
@@ -39,11 +41,18 @@ export async function loadCity(def){
   const promise=(async()=>{
     await loadScript("../"+def.file);
     const cfg=window[def.global];
-    if(!cfg || !cfg.lieux) throw new Error("Structure de données non reconnue pour "+def.name);
-    const places=Object.entries(cfg.lieux).map(([name,geo])=>{
-      const classification=cfg.classificationEntreprises && (cfg.classificationEntreprises[name] || cfg.classificationEntreprises[name.toLowerCase()]);
-      return {id:def.id+":"+name,name,city:def.name,cityId:def.id,lat:Number(geo.lat),lon:Number(geo.lon),category:classification?.categorie||classification?.category||"",subcategory:classification?.sousCategorie||classification?.subcategory||""};
-    }).filter(p=>Number.isFinite(p.lat)&&Number.isFinite(p.lon));
+    if(!cfg || !cfg.lieux) throw new Error(tr("Structure de données non reconnue pour ","Unrecognized data structure for ")+def.name);
+    // Même source fonctionnelle que villes.html : seules les entrées lues
+    // dans la rubrique lieux et ses catégories sont exposées à l'explorateur.
+    // Cela évite d'ajouter silencieusement des clés de config que le classique
+    // ne présente pas, et conserve sa déduplication par nom normalisé.
+    const response=await fetch("../"+def.file,{cache:"force-cache"});
+    if(!response.ok)throw new Error(tr("Lecture impossible : ","Unable to read: ")+def.file);
+    const parsed=parseCityFile(await response.text(),cfg);
+    const places=parsed.filter(p=>Number.isFinite(p.lat)&&Number.isFinite(p.lon)&&
+      Math.abs(p.lat)<=90&&Math.abs(p.lon)<=180
+    ).map(p=>({id:def.id+":"+p.name,name:p.name,city:def.name,cityId:def.id,
+      lat:p.lat,lon:p.lon,category:p.category,subcategory:p.subcategory}));
     return {def,cfg,places};
   })();
   loaded.set(def.id,promise);

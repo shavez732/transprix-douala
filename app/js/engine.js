@@ -1,5 +1,6 @@
 import {loadCity,cityDef} from './data.js';
-const normaliser=t=>String(t).trim().toLowerCase();
+// Même normalisation que les champs de recherche de la SPA.
+const normaliser=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
 // Le stockage peut être indisponible (navigation privée, quota, restrictions).
 // Une panne du cache ne doit pas empêcher le calcul d'un trajet.
 const cacheStore={
