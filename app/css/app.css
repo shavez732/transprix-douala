@@ -515,3 +515,73 @@ html.spa-menu-open .spa-menu-shade{touch-action:none;overscroll-behavior:none}
 
 /* Le panneau est piloté par l’explorateur ; les règles flex/grid ne doivent pas annuler hidden. */
 .city-filter-panel[hidden]{display:none!important}
+
+
+/* TransPrix — Correction définitive de l'en-tête mobile */
+@media (max-width: 640px) {
+  .topbar {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    align-items: center;
+    gap: 9px 10px;
+    padding: 10px 13px;
+  }
+
+  /* Ligne 1 : menu et identité TransPrix */
+  .topbar .menu-toggle {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 40px;
+    min-height: 40px;
+  }
+
+  .topbar .brand {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+  }
+
+  .topbar .brand-copy small {
+    display: inline;
+  }
+
+  /* Ligne 2 : langue, favoris et version classique */
+  .topbar .top-actions {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .topbar .language-switch {
+    min-width: 52px;
+  }
+
+  .topbar .header-like {
+    min-width: 38px;
+  }
+
+  .topbar .classic-link.tp-version-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    padding: 5px 9px;
+    font-size: 11px;
+  }
+
+  /* Ligne 3 : recherche sur toute la largeur */
+  .topbar .top-search {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+  }
+}
+
