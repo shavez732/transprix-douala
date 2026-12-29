@@ -954,15 +954,22 @@ function syncSharedLanguage(){
 }
 function syncSharedTrip(){
  const shared=readClassicTrip();
- if(!shared||shared.city!==currentCityId)return false;
+ if(!shared)return false;
  let saved=null;
  try{saved=JSON.parse(sessionStorage.getItem(tripDraftKey)||"null");}catch{}
+ // Le trajet partagé peut venir de villes.html avec une ville différente.
+ // N'importer que s'il est plus récent que le brouillon de cet onglet.
  if(validTripDraft(saved)&&shared.updatedAt<=Number(saved.updatedAt||0))return false;
+ const cityChanged=shared.city!==currentCityId;
+ if(cityChanged){currentCityId=shared.city;mapCityId=shared.city;}
  tripState={depart:shared.depart,arrivee:shared.arrivee};
  compareReturn=shared.round===true;
  restoreTripResults=false;
  try{sessionStorage.setItem(tripDraftKey,JSON.stringify({...shared,calculated:false,updatedAt:shared.updatedAt||Date.now(),source:"classic"}));}catch{}
- if(route()==="trips")void render();
+ // Publier aussi la ville reçue afin que les autres onglets classiques suivent.
+ uiStorage.setItem(sharedCityKey,shared.city);
+ if(cityChanged&&route()==="city")location.hash="#/city/"+shared.city;
+ else if(cityChanged||["home","trips"].includes(route()))void render();
  return true;
 }
 function syncSharedCity(){
