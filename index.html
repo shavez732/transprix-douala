@@ -4902,12 +4902,43 @@ window.alert = function(message) {
 // Initialiser la langue mémorisée.
 appliquerLangueTP();
 
-    
 if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {}));
+    let swRegistration = null;
+    let lastSwUpdateCheck = 0;
+
+    const checkSwUpdate = () => {
+        if (!swRegistration || navigator.onLine === false) return;
+
+        const now = Date.now();
+
+        if (now - lastSwUpdateCheck < 60000) return;
+
+        lastSwUpdateCheck = now;
+
+        swRegistration.update().catch(error => {
+            console.warn('Vérification de mise à jour du Service Worker impossible', error);
+        });
+    };
+
+    window.addEventListener('load', () => {
+        navigator.serviceWorker
+            .register('sw.js', { updateViaCache: 'none' })
+            .then(registration => {
+                swRegistration = registration;
+            })
+            .catch(error => {
+                console.warn('Service Worker non enregistré', error);
+            });
+    });
+
+    window.addEventListener('online', checkSwUpdate);
+
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) checkSwUpdate();
+    });
 }
 
- 
+
 // Vérifier si un trajet préparé attend depuis villes.html.
 let trajetEnAttente = false;
 
