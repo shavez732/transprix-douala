@@ -1,7 +1,7 @@
 // Cache Storage est partagé par origine : isoler chaque déploiement par scope.
 const CACHE_PREFIX = 'transprix-douala-' + encodeURIComponent(new URL(self.registration.scope).pathname) + '-';
-const CACHE_NAME = CACHE_PREFIX + 'v243';
-const HTML_NETWORK_TIMEOUT_MS = 800;
+const CACHE_NAME = CACHE_PREFIX + 'v244';
+const HTML_NETWORK_TIMEOUT_MS = 3500;
 const CORE_ASSETS = [
   'index.html', 'launch.html', 'manifest.json', 'villes.html',
   'app/index.html', 'app/css/app.css', 'app/js/main.js', 'app/js/data.js',
@@ -62,13 +62,8 @@ self.addEventListener('install', event => {
     try {
       await runPool(CORE_ASSETS, true);
       await runPool(ASSETS.filter(asset => !CORE_ASSETS.includes(asset)), false);
-      await Promise.all(LEAFLET_ASSETS.map(async url => {
-        try {
-          const response = await fetch(new Request(url, {mode:'cors', cache:'reload'}));
-          if (!response.ok) throw new Error('HTTP ' + response.status);
-          await cache.put(url, response);
-        } catch (error) { console.warn('Leaflet hors ligne indisponible :', url, error); }
-      }));
+      // Leaflet est désormais chargée à la demande par la SPA ; son serveur
+      // tiers ne doit jamais retarder l'installation ou l'activation du SW.
     } catch (error) {
       try { await caches.delete(CACHE_NAME); } catch (_) {}
       console.error('Installation PWA interrompue :', error); throw error;
@@ -97,27 +92,25 @@ async function storeCached(request, response) {
 // La requête réseau peut continuer en arrière-plan pour actualiser le cache.
 function networkFirstHTML(event, canonical) {
   const request = event.request;
-  const cached = readCached(canonical);
+  const cachedPromise = readCached(canonical);
   const network = (async () => {
     try {
       const response = await fetch(new Request(request, {cache:'no-cache'}));
-      if (response.ok && !response.redirected && response.type === 'basic') {
-        await storeCached(canonical, response);
-      }
-      if (!response.ok && response.status >= 500) return null;
-      return response;
+      if (response && response.ok && !response.redirected && response.type === 'basic') await storeCached(canonical, response);
+      return response && response.ok ? response : null;
     } catch (_) { return null; }
   })();
+  // L'actualisation réseau se poursuit sans retarder la réponse déjà en cache.
   event.waitUntil(network.then(() => undefined));
   return (async () => {
-    const fallback = await cached;
+    const cached = await cachedPromise;
+    if (cached) return cached;
     let timer;
     const timeout = new Promise(resolve => { timer = setTimeout(() => resolve(null), HTML_NETWORK_TIMEOUT_MS); });
-    // Sans copie locale, attendre le réseau plutôt que renvoyer une erreur prématurée.
-    const response = fallback ? await Promise.race([network, timeout]) : await network;
+    const fresh = await Promise.race([network, timeout]);
     clearTimeout(timer);
-    return response || fallback || new Response('TransPrix : page indisponible hors connexion.', {
-      status:503, headers:{'Content-Type':'text/plain; charset=utf-8'}
+    return fresh || new Response('TransPrix : page indisponible hors connexion. Réessayez lorsque la connexion sera disponible.', {
+      status:503, headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'}
     });
   })();
 }
