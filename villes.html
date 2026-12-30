@@ -2292,7 +2292,7 @@ actualiserPanneauTrajet(false, false);
 
 /* TRANSFÉRER UN LIEU VERS LE PANNEAU DÉPART / ARRIVÉE */
 function transfererLieu(place) {
-  if(document.documentElement.classList.contains('tp-embedded')) { parent.postMessage({type:"tp-place",ville:state.city,lieu:place.name},location.origin); return; }
+  if(document.documentElement.classList.contains('tp-embedded')) { parent.postMessage({type:"tp-place",ville:state.city,lieu:place.name,lat:place.lat,lon:place.lon},location.origin); return; }
   const depart = $("lieuDepart");
   const arrivee = $("lieuArrivee");
   let cible = !depart.value ? depart : !arrivee.value ? arrivee : null;
@@ -2667,6 +2667,16 @@ let navigationExplorateur = 0;
 
 if(document.documentElement.classList.contains('tp-embedded')) {
 
+ window.addEventListener('message',e=>{
+  if(e.origin!==location.origin||e.source!==parent||e.data?.type!=="tp-trip-draft")return;
+  const m=e.data;if(m.city!==state.city)return;
+  for(const [id,name] of [["lieuDepart",m.depart],["lieuArrivee",m.arrivee]]){
+   const input=$(id);input.value=typeof name==="string"?name:"";
+   if(input.value){input.dataset.placeName=input.value;input.dataset.city=m.city;}
+   else{delete input.dataset.placeName;delete input.dataset.city;}
+  }
+  actualiserPanneauTrajet(false,false);
+ });
  window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent||e.data?.type!=="tp-distance")return;tpDistance=e.data;});
  window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent||e.data?.type!=="tp-explore")return;
   const {ville,lieu}=e.data;
