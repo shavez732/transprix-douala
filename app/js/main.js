@@ -177,12 +177,12 @@ function paintAccountNav(){
 function setActiveNav(r){document.querySelectorAll(".nav-item").forEach(a=>a.classList.toggle("active",a.dataset.route===r));}
 function headerSearch(q){search.value=q||"";clearSearch.classList.toggle("visible",!!q);}
 function pageTitle(title,sub){return `<div class="page-title"><h1>${title}</h1><p>${sub}</p></div>`;}
-let activeCacheVersion="—";
+let activeCacheVersion="—", appWorkerRegistration=null;
 function paintCacheVersion(){document.querySelectorAll('[data-cache-version]').forEach(el=>{el.textContent=activeCacheVersion;});}
 function requestCacheVersion(){
  if(!('serviceWorker' in navigator)||!('MessageChannel' in window))return;
- navigator.serviceWorker.ready.then(reg=>{
-  const worker=navigator.serviceWorker.controller||reg.active;if(!worker)return;
+ Promise.resolve(appWorkerRegistration).then(reg=>{
+  const worker=reg?.active||navigator.serviceWorker.controller;if(!worker)return;
   const channel=new MessageChannel();let settled=false;
   const timer=setTimeout(()=>{if(!settled)channel.port1.close();},1800);
   channel.port1.onmessage=e=>{if(e.data?.type!=='TRANSPRIX_VERSION'||!/^v\d+$/.test(e.data.version||''))return;settled=true;clearTimeout(timer);activeCacheVersion=e.data.version;paintCacheVersion();
@@ -191,7 +191,6 @@ function requestCacheVersion(){
   worker.postMessage({type:'TRANSPRIX_GET_VERSION'},[channel.port2]);
  }).catch(()=>{});
 }
-requestCacheVersion();
 function footer(){const fr=language()==="fr";return `<footer class="app-footer"><div class="app-footer-brand"><strong>TransPrix <span>${tr('Cameroun','Cameroon')}</span></strong><small>${fr?'Mobilité urbaine · Informations et estimations':'Urban mobility · Information and estimates'}</small></div><nav aria-label="${fr?'Informations':'Information'}"><a href="#/about">${fr?'À propos':'About'}</a><a href="#/contact">${fr?'Contact':'Contact'}</a><a href="#/legal/notice">${fr?'Mentions légales':'Legal notice'}</a><a href="#/legal/privacy">${fr?'Confidentialité':'Privacy'}</a></nav><div class="app-footer-meta"><span>© 2027 TransPrix Cameroun · ${fr?'Tous droits réservés':'All rights reserved'}</span><span>${fr?'Version du cache':'Cache version'} <b data-cache-version>${esc(activeCacheVersion)}</b></span></div></footer>`;}
 function renderAbout(){
  const fr=language()==="fr";
@@ -1280,11 +1279,27 @@ themeButton?.addEventListener("click",()=>{darkTheme=!darkTheme;applyTheme(darkT
  save();window.addEventListener('hashchange',save);window.addEventListener('pageshow',save);
  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;try{const u=new URL(a.href,location.href);if(u.origin!==root.origin||!u.pathname.startsWith(root.pathname))return;const rel=u.pathname.slice(root.pathname.length);if(rel==='app/index.html'||rel==='app/'){localStorage.setItem('transprix_pwa_preferred_version','spa')}else if(rel==='index.html'||rel===''){localStorage.setItem('transprix_pwa_preferred_version','classic');localStorage.setItem('transprix_classic_last_url',rel+u.search+u.hash)}}catch(_){}},true);
  if(!('serviceWorker' in navigator))return;
- let reg=null,busy=false,last=0,notice=null,changed=false,had=!!navigator.serviceWorker.controller;
- function notify(){if(notice||!document.body)return;notice=document.createElement('div');notice.setAttribute('role','status');notice.style.cssText='position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:2147483000;max-width:min(90vw,420px);padding:10px 14px;border-radius:12px;background:#173e69;color:white;box-shadow:0 4px 20px #0004;font:14px system-ui;display:flex;gap:10px;align-items:center';const msg=document.createElement('span');msg.textContent=t('TransPrix a été mis à jour. Rechargez quand vous êtes prêt, après avoir terminé votre saisie.','TransPrix has been updated. Reload when ready, after finishing your entry.');const close=document.createElement('button');close.type='button';close.textContent='×';close.setAttribute('aria-label',t('Fermer','Close'));close.style.cssText='background:transparent;color:white;border:0;font-size:22px;cursor:pointer';close.onclick=()=>{notice.remove();notice=null};notice.append(msg,close);document.body.appendChild(notice)}
- async function check(force=false){if(!reg||busy||navigator.onLine===false||(!force&&Date.now()-last<60000))return;last=Date.now();busy=true;try{await reg.update()}catch(_){}finally{busy=false}}
- navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had){changed=true;notify()}had=true});
- navigator.serviceWorker.register(new URL('sw.js',root).href,{scope:root.pathname,updateViaCache:'none'}).then(r=>{reg=r;check(true)}).catch(()=>{});
+ const appScope=new URL('./',location.href),appWorkerUrl=new URL('sw.js',appScope).href;
+ let rootReg=null,reg=null,busy=false,last=0,notice=null,changed=false;
+ let had=!!navigator.serviceWorker.controller&&navigator.serviceWorker.controller.scriptURL===appWorkerUrl;
+ function notify(){if(notice||!document.body)return;notice=document.createElement('div');notice.setAttribute('role','status');notice.style.cssText='position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:2147483000;max-width:min(90vw,420px);padding:10px 14px;border-radius:12px;background:#173e69;color:white;box-shadow:0 4px 20px #0004;font:14px system-ui;display:flex;gap:10px;align-items:center';const msg=document.createElement('span');msg.textContent=t('La version SPA de TransPrix a été mise à jour. Rechargez quand vous êtes prêt, après avoir terminé votre saisie.','The TransPrix SPA has been updated. Reload when ready, after finishing your entry.');const close=document.createElement('button');close.type='button';close.textContent='×';close.setAttribute('aria-label',t('Fermer','Close'));close.style.cssText='background:transparent;color:white;border:0;font-size:22px;cursor:pointer';close.onclick=()=>{notice.remove();notice=null};notice.append(msg,close);document.body.appendChild(notice)}
+ async function check(force=false){
+  if(navigator.onLine===false)return;
+  // Le worker racine (site classique/point d'entrée PWA) est vérifié à part :
+  // son indisponibilité ne retarde jamais la mise à jour du worker SPA.
+  if(rootReg)rootReg.update().catch(()=>{});
+  if(!reg||busy||(!force&&Date.now()-last<60000))return;
+  last=Date.now();busy=true;try{await reg.update()}catch(_){}finally{busy=false}
+ }
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{
+  const isAppController=navigator.serviceWorker.controller?.scriptURL===appWorkerUrl;
+  if(had&&isAppController){changed=true;notify();}
+  had=isAppController;
+  if(isAppController)requestCacheVersion();
+ });
+ // Les deux enregistrements sont indépendants : l'échec de l'un ne bloque pas l'autre.
+ navigator.serviceWorker.register(new URL('sw.js',root).href,{scope:root.pathname,updateViaCache:'none'}).then(r=>{rootReg=r;check(true)}).catch(()=>{});
+ navigator.serviceWorker.register(appWorkerUrl,{scope:appScope.pathname,updateViaCache:'none'}).then(r=>{reg=r;appWorkerRegistration=r;requestCacheVersion();check(true)}).catch(()=>{});
  window.addEventListener('online',()=>check(true));window.addEventListener('focus',()=>check());window.addEventListener('pageshow',()=>check());document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
  // Geste réservé au haut de page, hors cartes, champs et zones défilantes.
  let start=null;document.addEventListener('touchstart',e=>{const el=e.target;if(e.touches.length!==1||window.scrollY>0||!safe()||el.closest('input,textarea,select,button,a,form,dialog,.leaflet-container,[data-no-refresh],.map, [role="dialog"]')){start=null;return}let p=el;while(p&&p!==document.body){if(p.scrollHeight>p.clientHeight+2&&/(auto|scroll)/.test(getComputedStyle(p).overflowY)){start=null;return}p=p.parentElement}start={x:e.touches[0].clientX,y:e.touches[0].clientY}}, {passive:true});
