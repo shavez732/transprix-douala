@@ -193,12 +193,12 @@ requestCacheVersion();
 function footer(){const fr=language()==="fr";return `<footer class="app-footer"><div class="app-footer-brand"><strong>TransPrix <span>${tr('Cameroun','Cameroon')}</span></strong><small>${fr?'Mobilité urbaine · Informations et estimations':'Urban mobility · Information and estimates'}</small></div><nav aria-label="${fr?'Informations':'Information'}"><a href="#/about">${fr?'À propos':'About'}</a><a href="#/contact">${fr?'Contact':'Contact'}</a><a href="#/legal/notice">${fr?'Mentions légales':'Legal notice'}</a><a href="#/legal/privacy">${fr?'Confidentialité':'Privacy'}</a></nav><div class="app-footer-meta"><span>© 2027 TransPrix Cameroun · ${fr?'Tous droits réservés':'All rights reserved'}</span><span>${fr?'Version du cache':'Cache version'} <b data-cache-version>${esc(activeCacheVersion)}</b></span></div></footer>`;}
 function renderAbout(){
  const fr=language()==="fr";
- view.innerHTML=`<div class="page-title"><h1>${tr('À propos de TransPrix','About TransPrix')}</h1><p>${tr('Une plateforme camerounaise dédiée à l’information sur la mobilité urbaine.','A Cameroonian platform dedicated to urban mobility information.')}</p></div><section class="panel about-brand-panel"><div class="about-brand-mark"><img src="../images/logo-transprix.png" alt="TransPrix" onerror="this.style.display='none'"><div><strong>TransPrix</strong><span>${tr('Cameroun','Cameroon')}</span></div></div><p>${tr('TransPrix aide les usagers à explorer les villes, retrouver des lieux et préparer leurs déplacements en consultant les informations et estimations disponibles. Le projet évolue progressivement pour mieux servir les mobilités urbaines au Cameroun.','TransPrix helps people explore cities, find places and plan journeys using available information and estimates. The project is evolving to better serve urban mobility in Cameroon.')}</p><div class="about-values"><span>🇨🇲 ${tr('Ancrage camerounais','Rooted in Cameroon')}</span><span>📍 ${tr('Villes et lieux','Cities and places')}</span><span>↗ ${tr('Mobilité urbaine','Urban mobility')}</span></div></section><section class="panel about-info-panel"><h2>${tr('Informations sur l’application','Application information')}</h2><dl><div><dt>${tr('Plateforme','Platform')}</dt><dd>${tr('TransPrix Cameroun','TransPrix Cameroon')}</dd></div><div><dt>${tr('Développement','Development')}</dt><dd>SHL_Tech</dd></div><div><dt>${tr('Interface','Interface')}</dt><dd>${tr('Nouvelle expérience SPA','New SPA experience')}</dd></div><div><dt>${tr('Version du cache actif','Active cache version')}</dt><dd><strong data-cache-version>${esc(activeCacheVersion)}</strong></dd></div></dl><p class="muted small">${tr('La version du cache identifie les ressources techniques actuellement utilisées par cette installation. Elle peut évoluer lors des mises à jour et ne représente pas un numéro de version commerciale.','The cache version identifies the technical resources currently used by this installation. It can change during updates and is not a commercial app version.')}</p></section><section class="panel about-links-panel"><h2>${tr('Repères et informations utiles','Useful information')}</h2><div class="info-links"><a href="#/guide">${tr('Guide d’utilisation','User guide')} <span>›</span></a><a href="#/contact">${tr('Contacter l’équipe','Contact the team')} <span>›</span></a><a href="#/legal/notice">${tr('Mentions légales','Legal notice')} <span>›</span></a><a href="#/legal/terms">${tr('Conditions d’utilisation','Terms of use')} <span>›</span></a><a href="#/legal/privacy">${tr('Confidentialité','Privacy')} <span>›</span></a><a href="../index.html" data-tp-version="classic">${tr('Retrouver le site classique','Open the classic site')} <span>↗</span></a></div></section>${footer()}`;
+ view.innerHTML=`<div class="page-title"><h1>${tr('À propos de TransPrix','About TransPrix')}</h1><p>${tr('La plateforme citoyenne pour estimer en quelques secondes le juste prix des déplacements en moto-taxi et taxi urbain au Cameroun (Douala, Yaoundé, Bafoussam, Garoua, Bertoua, Buéa, Ebolowa, Bamenda, Ngaoundéré, Maroua).','A civic platform for estimating fair motorcycle-taxi and urban taxi fares in Cameroon (Douala, Yaoundé, Bafoussam, Garoua, Bertoua, Buea, Ebolowa, Bamenda, Ngaoundéré, Maroua).')}</p></div><section class="panel about-brand-panel"><div class="about-brand-mark"><img src="../images/logo-transprix.png" alt="TransPrix" onerror="this.style.display='none'"><div><strong>TransPrix</strong><span>${tr('Cameroun','Cameroon')}</span></div></div><p>${tr('TransPrix aide les usagers à explorer les villes, retrouver des lieux et préparer leurs déplacements en consultant les informations et estimations disponibles. Le projet évolue progressivement pour mieux servir les mobilités urbaines au Cameroun.','TransPrix helps people explore cities, find places and plan journeys using available information and estimates. The project is evolving to better serve urban mobility in Cameroon.')}</p><div class="about-values"><span>🇨🇲 ${tr('Ancrage camerounais','Rooted in Cameroon')}</span><span>📍 ${tr('Villes et lieux','Cities and places')}</span><span>↗ ${tr('Mobilité urbaine','Urban mobility')}</span></div></section><section class="panel about-info-panel"><h2>${tr('Informations sur l’application','Application information')}</h2><dl><div><dt>${tr('Plateforme','Platform')}</dt><dd>${tr('TransPrix Cameroun','TransPrix Cameroon')}</dd></div><div><dt>${tr('Développement','Development')}</dt><dd>SHL_Tech</dd></div><div><dt>${tr('Interface','Interface')}</dt><dd>${tr('Nouvelle expérience SPA','New SPA experience')}</dd></div><div><dt>${tr('Version du cache actif','Active cache version')}</dt><dd><strong data-cache-version>${esc(activeCacheVersion)}</strong></dd></div></dl><p class="muted small">${tr('La version du cache identifie les ressources techniques actuellement utilisées par cette installation. Elle peut évoluer lors des mises à jour et ne représente pas un numéro de version commerciale.','The cache version identifies the technical resources currently used by this installation. It can change during updates and is not a commercial app version.')}</p></section><section class="panel about-links-panel"><h2>${tr('Repères et informations utiles','Useful information')}</h2><div class="info-links"><a href="#/guide">${tr('Guide d’utilisation','User guide')} <span>›</span></a><a href="#/contact">${tr('Contacter l’équipe','Contact the team')} <span>›</span></a><a href="#/legal/notice">${tr('Mentions légales','Legal notice')} <span>›</span></a><a href="#/legal/terms">${tr('Conditions d’utilisation','Terms of use')} <span>›</span></a><a href="#/legal/privacy">${tr('Confidentialité','Privacy')} <span>›</span></a><a href="../index.html" data-tp-version="classic">${tr('Retrouver le site classique','Open the classic site')} <span>↗</span></a></div></section>${footer()}`;
  paintCacheVersion();
 }
 function cityCard(c){return `<button class="city-card" data-city="${c.id}"><div class="city-photo"><img src="../images/${c.image}" alt="" onerror="this.outerHTML='<span>${c.emoji}</span>'"></div><div class="city-info"><strong>${c.name}</strong><small>${t("open_city")||"Explorer la ville"} →</small></div></button>`;}
 function quickCard(icon,title,sub,href){return `<a class="quick-card" href="#/${href}"><span class="quick-icon">${icon}</span><strong>${title}</strong><small>${sub}</small></a>`;}
-function homeTripField(id,label,value){return `<div class="form-group trip-place-field"><label for="${id}">${label}</label><div class="trip-input-wrap"><input id="${id}" class="field" required autocomplete="off" aria-autocomplete="list" aria-controls="${id}Options" aria-expanded="false" value="${esc(value||"")}" placeholder="${language()==="fr"?"Saisissez puis choisissez un lieu…":"Type and choose a place…"}"><button class="trip-clear" type="button" id="${id}Clear" aria-label="${language()==="fr"?"Effacer":"Clear"}">×</button></div><div class="trip-options" id="${id}Options" role="listbox" hidden></div></div>`;}
+function homeTripField(id,label,value){return `<div class="form-group trip-place-field"><label for="${id}">${label}</label><div class="trip-input-wrap"><input id="${id}" class="field" required autocomplete="off" aria-autocomplete="list" aria-controls="${id}Options" aria-expanded="false" value="${esc(value||"")}" placeholder="${language()==="fr"?(id==="homeDepart"?"Entrez le point de départ...":"Entrez la destination..."):(id==="homeDepart"?"Enter the departure point...":"Enter the destination...")}"><button class="trip-clear" type="button" id="${id}Clear" aria-label="${language()==="fr"?"Effacer":"Clear"}">×</button></div><div class="trip-options" id="${id}Options" role="listbox" hidden></div></div>`;}
 async function renderHome(){
  view.innerHTML=`<section class="hero"><div class="hero-copy"><p class="eyebrow">${t("eyebrow")}</p><span class="app-experience-tag"><span aria-hidden="true">✦</span> ${language()==="fr"?"Nouvelle expérience TransPrix":"The new TransPrix experience"}</span><h1>${t("hero_title")}</h1><p>${t("hero_text")}</p></div><div class="hero-visual"><svg viewBox="0 0 260 190" fill="none" aria-hidden="true"><path d="M25 145C67 95 90 165 137 103S206 78 235 35" stroke="white" stroke-width="5" stroke-linecap="round" stroke-dasharray="8 11"/><circle cx="25" cy="145" r="10" fill="#fff"/><circle cx="235" cy="35" r="10" fill="#f4a340"/><path d="M108 42c0-15 12-27 27-27s27 12 27 27c0 20-27 48-27 48s-27-28-27-48Z" fill="#fff" fill-opacity=".95"/><circle cx="135" cy="42" r="8" fill="#0e6ba8"/></svg><span class="pin">✦</span></div></section>
  <div class="spa-announcement" role="status"><span aria-hidden="true">✨</span> <strong>${language()==="fr"?"À VENIR :":"COMING SOON:"}</strong> ${language()==="fr"?"Kribi, Édéa et Limbé bientôt disponibles !":"Kribi, Edéa and Limbe coming soon!"}</div>
@@ -392,8 +392,8 @@ function renderPlace(p){
  view.innerHTML=pageTitle(esc(p.name),esc(p.city)+" · "+esc(displayLabel(p.category||t("category")))+(p.subcategory?" · "+esc(displayLabel(p.subcategory)):""))+
  `<section class="panel city-place-detail"><p>Latitude : ${esc(p.lat)}<br>Longitude : ${esc(p.lon)}</p>
  <div class="city-place-actions"><button class="city-place-action transfer" id="placeUseTrip">${tr("Utiliser pour le trajet","Use for trip")}</button>
- <a class="city-place-action" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(p.lat+","+p.lon)}">Google Maps</a>
  <a class="city-place-action" target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org/?mlat=${encodeURIComponent(p.lat)}&amp;mlon=${encodeURIComponent(p.lon)}#map=18/${encodeURIComponent(p.lat)}/${encodeURIComponent(p.lon)}">OpenStreetMap</a>
+ <a class="city-place-action" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(p.lat+","+p.lon)}">Google Maps</a>
  <button class="city-place-action" id="placeFavorite" aria-pressed="${readFavorites().includes(p.id)}"></button></div>
  <button class="city-place-update" id="placeUpdate">${tr("⌖ Mettre à jour sa localisation","⌖ Update your location")}</button></section>`;
  const fav=document.getElementById("placeFavorite");
@@ -528,6 +528,10 @@ function googlePanel(params,mode="view"){
 function providerSelector(host,osm,google){
  // La carte OpenStreetMap reste visible ; Google est un accès externe explicite.
  osm.hidden=false;google.hidden=false;
+ google.classList.add("map-external-provider");
+ const link=google.querySelector("a");
+ if(link){const fr=language()==="fr";link.textContent=fr?"Ouvrir dans Google Maps":"Open in Google Maps";google.replaceChildren(link);}
+ 
 }
 async function renderMap(){
  const mapRenderSequence=cityRenderSequence;
@@ -649,7 +653,7 @@ async function renderMap(){
 }
 function selectPlaceFromMap(p,slot="depart"){selectPlaceForTrip(p,slot);}
 async function renderTrips(){
- view.innerHTML=pageTitle(t("trip_title"),t("trip_sub"))+`<section class="panel"><form id="tripForm" class="trip-form"><div class="form-group"><label for="tripCity">${t("city")}</label><select id="tripCity" class="field">${CITY_DEFS.map(c=>`<option value="${c.id}" ${c.id===currentCityId?"selected":""}>${c.name}</option>`).join("")}</select></div><div class="form-group trip-place-field"><label for="tripDeparture">${t("departure")}</label><div class="trip-input-wrap"><input required id="tripDeparture" class="field" value="${esc(tripState.depart||"")}" autocomplete="off" aria-autocomplete="list" aria-controls="tripDepartureOptions" aria-expanded="false" placeholder="${language()==="fr"?"Saisissez puis choisissez un lieu…":"Type and choose a place…"}"><button class="trip-clear" id="clearDeparture" type="button" aria-label="${language()==="fr"?"Vider le départ":"Clear departure"}" title="${language()==="fr"?"Effacer":"Clear"}">×</button></div><div class="trip-options" id="tripDepartureOptions" role="listbox" hidden></div><button class="trip-fiche" id="ficheDeparture" type="button" disabled>↗ ${language()==="fr"?"Voir la fiche du départ":"View departure details"}</button></div><div class="form-group trip-place-field"><label for="tripArrival">${t("arrival")}</label><div class="trip-input-wrap"><input required id="tripArrival" class="field" value="${esc(tripState.arrivee||"")}" autocomplete="off" aria-autocomplete="list" aria-controls="tripArrivalOptions" aria-expanded="false" placeholder="${language()==="fr"?"Saisissez puis choisissez un lieu…":"Type and choose a place…"}"><button class="trip-clear" id="clearArrival" type="button" aria-label="${language()==="fr"?"Vider l’arrivée":"Clear arrival"}" title="${language()==="fr"?"Effacer":"Clear"}">×</button></div><div class="trip-options" id="tripArrivalOptions" role="listbox" hidden></div><button class="trip-fiche" id="ficheArrival" type="button" disabled>↗ ${language()==="fr"?"Voir la fiche de la destination":"View destination details"}</button></div><label class="trip-return"><input type="checkbox" id="roundTrip" ${compareReturn?"checked":""}> ${language()==="fr"?"Comparer aussi le retour":"Compare return journey too"}</label><button class="btn" id="calculateTrip" type="submit">${t("prepare")}</button></form><div class="place-actions"><button class="btn secondary" id="swapTrip" type="button">⇄ ${language()==="fr"?"Inverser":"Swap"}</button></div><div id="nativeResult" aria-live="polite"></div></section>${footer()}`;
+ view.innerHTML=pageTitle(t("trip_title"),t("trip_sub"))+`<section class="panel"><form id="tripForm" class="trip-form"><div class="form-group"><label for="tripCity">${t("city")}</label><select id="tripCity" class="field">${CITY_DEFS.map(c=>`<option value="${c.id}" ${c.id===currentCityId?"selected":""}>${c.name}</option>`).join("")}</select></div><div class="form-group trip-place-field"><label for="tripDeparture">${t("departure")}</label><div class="trip-input-wrap"><input required id="tripDeparture" class="field" value="${esc(tripState.depart||"")}" autocomplete="off" aria-autocomplete="list" aria-controls="tripDepartureOptions" aria-expanded="false" placeholder="${language()==="fr"?"Entrez le point de départ...":"Enter the departure point..."}"><button class="trip-clear" id="clearDeparture" type="button" aria-label="${language()==="fr"?"Vider le départ":"Clear departure"}" title="${language()==="fr"?"Effacer":"Clear"}">×</button></div><div class="trip-options" id="tripDepartureOptions" role="listbox" hidden></div><button class="trip-fiche" id="ficheDeparture" type="button" hidden disabled>↗ ${language()==="fr"?"Voir la fiche du départ":"View departure details"}</button></div><div class="form-group trip-place-field"><label for="tripArrival">${t("arrival")}</label><div class="trip-input-wrap"><input required id="tripArrival" class="field" value="${esc(tripState.arrivee||"")}" autocomplete="off" aria-autocomplete="list" aria-controls="tripArrivalOptions" aria-expanded="false" placeholder="${language()==="fr"?"Entrez la destination...":"Enter the destination..."}"><button class="trip-clear" id="clearArrival" type="button" aria-label="${language()==="fr"?"Vider l’arrivée":"Clear arrival"}" title="${language()==="fr"?"Effacer":"Clear"}">×</button></div><div class="trip-options" id="tripArrivalOptions" role="listbox" hidden></div><button class="trip-fiche" id="ficheArrival" type="button" hidden disabled>↗ ${language()==="fr"?"Voir la fiche de la destination":"View destination details"}</button></div><label class="trip-return"><input type="checkbox" id="roundTrip" ${compareReturn?"checked":""}> ${language()==="fr"?"Comparer aussi le retour":"Compare return journey too"}</label><button class="btn" id="calculateTrip" type="submit">${t("prepare")}</button></form><div class="place-actions"><button class="btn secondary" id="swapTrip" type="button">🔄 ${language()==="fr"?"Inverser Départ et Arrivée":"Swap departure and arrival"}</button></div><div id="nativeResult" aria-live="polite"></div></section>${footer()}`;
  const city=document.getElementById("tripCity"),dep=document.getElementById("tripDeparture"),arr=document.getElementById("tripArrival"),result=document.getElementById("nativeResult"),round=document.getElementById("roundTrip"),calculateButton=document.getElementById("calculateTrip");let seq=0,cityPlaces=[];
  // Même commande de révélation que le classique, sans la traiter comme un lieu.
  const exportButton=document.createElement("button");exportButton.type="button";exportButton.className="btn secondary";exportButton.hidden=true;exportButton.textContent=language()==="fr"?"Exporter le cache OSRM (CSV)":"Export OSRM cache (CSV)";
@@ -672,7 +676,7 @@ async function renderTrips(){
    const d=await loadCity(cityDef(id));
    if(n!==fillSeq||city.value!==id||!city.isConnected)return;
    cityPlaces=d.places;placesLoading=false;
-   fieldConfig.forEach(c=>{refreshFiche(c);if(c.input.value.trim())drawOptions(c);});
+   fieldConfig.forEach(c=>{refreshFiche(c);closeOptions(c);});
   }catch(e){
    if(n!==fillSeq||city.value!==id||!city.isConnected)return;
    placesLoading=false;fieldConfig.forEach(closeOptions);
@@ -683,7 +687,7 @@ async function renderTrips(){
  function changed(){updateExport();fieldConfig.forEach(c=>{c.clear.hidden=!c.input.value;});seq++;setCalculating(false);result.querySelectorAll(".native-route").forEach(h=>{const m=routeMaps.get(h);if(m){m.remove();routeMaps.delete(h);}});result.innerHTML="";result.removeAttribute("aria-busy");tripState={depart:dep.value,arrivee:arr.value};saveTripDraft(city.value,dep.value,arr.value,round.checked);fieldConfig.forEach(refreshFiche);}
  fieldConfig.forEach(config=>{
   config.input.addEventListener("input",()=>{changed();drawOptions(config);});
-  config.input.addEventListener("focus",()=>{if(config.input.value.trim())drawOptions(config);});
+  config.input.addEventListener("focus",()=>{fieldConfig.forEach(c=>{if(c!==config)closeOptions(c);});});
   config.input.addEventListener("blur",()=>setTimeout(()=>{if(!config.list.contains(document.activeElement))closeOptions(config);},100));
   config.input.addEventListener("keydown",e=>{
    if(e.key==="Escape"){closeOptions(config);return;}
@@ -731,7 +735,7 @@ async function renderTrips(){
  const sourceChip=(name,available,detail="")=>`<span class="trip-source ${available?"is-ready":"is-missing"}"><i aria-hidden="true">${available?"✓":"–"}</i><span><strong>${name}</strong>${detail?`<small>${detail}</small>`:""}</span></span>`;
  const section=(data,from,to,label)=>{
   const officialDetail=data.off?(data.csvStatus==="cache"?(fr?"Données enregistrées":"Cached data"):(fr?"Données actualisées":"Updated data")):(data.csvStatus==="unavailable"?(fr?"Source tarifaire inaccessible":"Fare source unavailable"):(fr?"Aucun tarif pour cette liaison":"No fare for this route"));
-  return `<section class="trip-direction"><h2>${label}</h2><p class="trip-direction-line">${esc(from)} <span aria-hidden="true">→</span> ${esc(to)}</p><div class="trip-source-list">${sourceChip(fr?"Tarif officiel":"Official fare",!!data.off,officialDetail)}${sourceChip("OSRM",!!data.osrm,data.osrm?(fr?"Itinéraire calculé":"Route calculated"): (fr?"Estimation indisponible":"Estimate unavailable"))}${sourceChip("Valhalla",!!data.valhalla,data.valhalla?(fr?"Itinéraire calculé":"Route calculated"):(fr?"Estimation indisponible":"Estimate unavailable"))}</div><div class="place-list">${card(fr?"Tarif officiel":"Official fare",data.off,data)}${card("OSRM · "+(fr?"Estimation":"Estimate"),data.osrm,data)}${card("Valhalla · "+(fr?"Estimation":"Estimate"),data.valhalla,data)}</div>${data.bonanjo?`<p class="notice">${fr?"Bonanjo : moto non desservie.":"Bonanjo: bike taxi not served."}</p>`:""}<div class="native-route"></div></section>`;
+  return `<section class="trip-direction"><h2>${label}</h2><p class="trip-direction-line">${esc(from)} <span aria-hidden="true">→</span> ${esc(to)}</p><div class="trip-source-list">${sourceChip(fr?"Tarif officiel":"Official fare",!!data.off,officialDetail)}${sourceChip("OSRM",!!data.osrm,data.osrm?(fr?"Itinéraire calculé":"Route calculated"): (fr?"Estimation indisponible":"Estimate unavailable"))}${sourceChip("Valhalla",!!data.valhalla,data.valhalla?(fr?"Itinéraire calculé":"Route calculated"):(fr?"Estimation indisponible":"Estimate unavailable"))}</div><div class="place-list"><div class="official-fare-wrap">${card(fr?"Tarif officiel":"Official fare",data.off,data)}<button type="button" class="btn secondary official-fare-proposal" data-official-proposal="1" data-from="${esc(from)}" data-to="${esc(to)}">${data.off?(fr?"✏️ Proposer une correction ou un autre tarif":"✏️ Suggest a correction or another fare"):(fr?"📢 Proposer un tarif officiel pour ce trajet":"📢 Propose an official fare for this route")}</button><p class="muted small">${fr?"Le tarif officiel correspond au prix réellement pratiqué sur le terrain pour ce trajet.":"The official fare is the price actually charged for this journey."}</p></div>${card("OSRM · "+(fr?"Estimation":"Estimate"),data.osrm,data)}${card("Valhalla · "+(fr?"Estimation":"Estimate"),data.valhalla,data)}</div>${data.off?`<p class="notice fare-field-note">${fr?"ℹ️ À savoir : le tarif officiel correspond au prix réellement pratiqué sur le terrain pour ce trajet.":"ℹ️ The official fare is the price actually charged for this journey."}</p>`:""}${data.osrm||data.valhalla?`<p class="notice fare-field-note">${fr?"ℹ️ Information importante sur les tarifs estimés : les tarifs estimés sont indicatifs. Sur le terrain, ils peuvent varier d’environ ±100 FCFA selon la météo, l’heure et l’état de la route.":"ℹ️ Estimated fares are indicative. Actual fares may vary by approximately ±100 FCFA depending on weather, time of day and road conditions."}</p>`:""}${data.bonanjo?`<p class="notice">${fr?"Bonanjo : moto non desservie.":"Bonanjo: bike taxi not served."}</p>`:""}<div class="native-route"></div></section>`;
  };
  const directions=[r,...(back?[back]:[])],hasAny=directions.some(x=>x.off||x.osrm||x.valhalla);
  const noResult=!hasAny?`<aside class="trip-feedback is-warning" role="status"><strong>${fr?"Aucun résultat n’a pu être récupéré":"No results could be retrieved"}</strong><p>${!navigator.onLine?(fr?"Vous semblez hors connexion. Vérifiez votre réseau puis relancez le calcul.":"You appear to be offline. Check your connection and retry."):(fr?"Les sources de tarifs ou d’itinéraires n’ont pas répondu. Vos lieux sont conservés ; vous pouvez réessayer.":"Fare or routing sources did not respond. Your places are saved; you can retry.")}</p><button class="btn secondary" type="button" id="retryTrip">${fr?"Réessayer le calcul":"Retry calculation"}</button></aside>`:"";
@@ -742,6 +746,13 @@ async function renderTrips(){
  const newTrip=document.getElementById("newTrip");if(newTrip)newTrip.onclick=()=>{dep.value="";arr.value="";round.checked=false;compareReturn=false;fieldConfig.forEach(c=>{closeOptions(c);refreshFiche(c);});changed();dep.focus();};
  const maps=result.querySelectorAll(".native-route");drawRoutes([r.osrm,r.valhalla].filter(Boolean),maps[0]);if(back)drawRoutes([back.osrm,back.valhalla].filter(Boolean),maps[1]);
  document.getElementById("suggestFare").onclick=()=>{window.tpFareContext={city:cityDef(city.value).name,trip,official:!!r.off};location.hash="#/fare-proposal";};
+ result.querySelectorAll("[data-official-proposal]").forEach(button=>{
+  button.onclick=()=>{
+   const proposalTrip={depart:button.dataset.from,arrivee:button.dataset.to};
+   window.tpFareContext={city:cityDef(city.value).name,trip:proposalTrip,official:true};
+   location.hash="#/fare-proposal";
+  };
+ });
  document.getElementById("shareFare").onclick=async()=>{const describe=(data,from,to)=>`${from} → ${to}\n`+[[fr?"Officiel":"Official",data.off],["OSRM",data.osrm],["Valhalla",data.valhalla]].map(([name,x])=>`${name}: ${x?[!data.bonanjo?"Moto "+money(x.moto):"",data.dang?"Taxi "+money(x.taxi):""].filter(Boolean).join(" · "):"—"}`).join("\n");const text=describe(r,trip.depart,trip.arrivee)+(back?"\n\n"+describe(back,trip.arrivee,trip.depart):"")+"\n\n"+(fr?"Simule ici : ":"Simulate here: ")+new URL("?spa=1#/trips",location.href).href;try{if(navigator.share)await navigator.share({title:"TransPrix",text});else if(navigator.clipboard)await navigator.clipboard.writeText(text);else window.prompt(fr?"Copier le résultat":"Copy result",text);}catch(e){if(e.name!=="AbortError")window.prompt(fr?"Copier le résultat":"Copy result",text);}};
 
  }catch(err){if(n!==seq||!result.isConnected)return;
@@ -840,7 +851,7 @@ function renderProfile(){
  const mode=route()==="register"?"register":window.tpAccountMode||"login";
  if(route()==="dashboard"&&account){
   const tiles=[[tr("Contributions enregistrées","Recorded contributions"),account.contributions],[tr("Révisions enregistrées","Recorded reviews"),account.revisions],[tr("Points cumulés","Total points"),account.points]];
-  view.innerHTML=pageTitle(tr("Mon tableau de bord","My dashboard"),tr("Espace membre","Member area"))+memberNav()+`<section class="panel"><p>${tr("Bienvenue","Welcome")} <strong>${esc(account.name||account.email)}</strong></p><div class="profile-grid">${tiles.map(([label,n])=>`<div class="profile-tile"><strong>${label}</strong><p>${esc(n)}</p></div>`).join("")}<div class="profile-tile"><strong>${tr("Membre actif","Active member")}</strong><p>${esc(account.email)}</p></div></div><p>${tr("Les compteurs reflètent les données enregistrées dans votre compte.","Counters reflect the data stored in your account.")}</p><a class="btn" href="#/profile">${tr("Mon profil","My profile")}</a></section>`+footer();return;
+  view.innerHTML=pageTitle(tr("Mon tableau de bord","My dashboard"),tr("Espace membre","Member area"))+memberNav()+`<section class="panel"><p>${tr("Bienvenue","Welcome")} <strong>${esc(account.name||account.email)}</strong></p><div class="profile-grid dashboard-tiles">${tiles.map(([label,n])=>`<div class="profile-tile"><strong>${label}</strong><p>${esc(n)}</p></div>`).join("")}<div class="profile-tile"><strong>${tr("Membre actif","Active member")}</strong><p>${esc(account.email)}</p></div></div><p>${tr("Les compteurs reflètent les données enregistrées dans votre compte.","Counters reflect the data stored in your account.")}</p><a class="btn" href="#/profile">${tr("Mon profil","My profile")}</a></section>`+footer();return;
  }
  if(account){
   view.innerHTML=title+memberNav()+`<section class="panel member-panel"><h2>${esc(account.name)}</h2><p>${esc(account.email)}</p><p class="muted">${esc([account.city,account.country].filter(Boolean).join(" · "))}</p><div class="profile-grid">${[[tr("Contributions","Contributions"),account.contributions],[tr("Révisions","Reviews"),account.revisions],[tr("Points","Points"),account.points]].map(([label,n])=>`<div class="profile-tile"><strong>${label}</strong><p>${esc(n)}</p></div>`).join("")}</div><div class="place-actions"><button class="btn" id="editAccount">${tr("Modifier mon profil","Edit profile")}</button><button class="btn secondary" id="logoutAccount">${tr("Se déconnecter","Sign out")}</button></div><p id="accountNotice" role="status"></p></section>`+footer();
@@ -1127,51 +1138,6 @@ dismissPwaToast?.addEventListener("click",()=>{
 refreshPwaInstallButton(false);
 if(isAppleMobile&&!isPwaInstalled())setTimeout(()=>refreshPwaInstallButton(true),900);
 
-if ("serviceWorker" in navigator) {
-  let swRegistration = null;
-  let lastSwUpdateCheck = 0;
-
-  const checkSwUpdate = () => {
-    if (!swRegistration || navigator.onLine === false) return;
-
-    const now = Date.now();
-
-    // Éviter les vérifications répétées.
-    if (now - lastSwUpdateCheck < 60000) return;
-
-    lastSwUpdateCheck = now;
-
-    swRegistration.update().catch(error => {
-      console.warn("Vérification de mise à jour du Service Worker impossible", error);
-    });
-  };
-
-  window.addEventListener("load", () => {
-    navigator.serviceWorker
-      .register("../sw.js", { updateViaCache: "none" })
-      .then(registration => {
-        swRegistration = registration;
-        requestCacheVersion();
-      })
-      .catch(error => {
-        console.warn("Service Worker non enregistré", error);
-      });
-  });
-
-  // Vérifier à nouveau lorsque la connexion revient.
-  window.addEventListener("online", checkSwUpdate);
-
-  // Vérifier lorsqu'on revient sur l'application.
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) checkSwUpdate();
-  });
-
-  navigator.serviceWorker.addEventListener(
-    "controllerchange",
-    requestCacheVersion
-  );
-}
-
 if(!location.hash)location.replace(resumeView());else render();
 
 // État réseau discret : le navigateur signale le réseau, pas la disponibilité de chaque service distant.
@@ -1287,3 +1253,25 @@ function applyTheme(dark){
 let darkTheme=uiStorage.getItem("transprix_spa_theme")==="dark";
 applyTheme(darkTheme);
 themeButton?.addEventListener("click",()=>{darkTheme=!darkTheme;applyTheme(darkTheme);uiStorage.setItem("transprix_spa_theme",darkTheme?"dark":"light");});
+
+
+(function(root){
+ const en=()=>{try{return localStorage.getItem('transprix_langue')==='en'}catch(_){return document.documentElement.lang==='en'}};
+ const t=(fr,eng)=>en()?eng:fr;
+ const isSpa=root.pathname+'app/index.html'===location.pathname;
+ const safe=()=>{try{return !document.querySelector('dialog[open], form:focus-within, form input:not([type=hidden]), form textarea, form select, input:focus, textarea:focus, select:focus, [contenteditable="true"]:focus')}catch(_){return false}};
+ const save=()=>{try{if(isSpa){localStorage.setItem('transprix_pwa_preferred_version','spa')}else{localStorage.setItem('transprix_pwa_preferred_version','classic');localStorage.setItem('transprix_classic_last_url',location.pathname.slice(root.pathname.length)+location.search+location.hash)}}catch(_){}};
+ save();window.addEventListener('hashchange',save);window.addEventListener('pageshow',save);
+ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;try{const u=new URL(a.href,location.href);if(u.origin!==root.origin||!u.pathname.startsWith(root.pathname))return;const rel=u.pathname.slice(root.pathname.length);if(rel==='app/index.html'||rel==='app/'){localStorage.setItem('transprix_pwa_preferred_version','spa')}else if(rel==='index.html'||rel===''){localStorage.setItem('transprix_pwa_preferred_version','classic');localStorage.setItem('transprix_classic_last_url',rel+u.search+u.hash)}}catch(_){}},true);
+ if(!('serviceWorker' in navigator))return;
+ let reg=null,busy=false,last=0,notice=null,changed=false,had=!!navigator.serviceWorker.controller;
+ function notify(){if(notice||!document.body)return;notice=document.createElement('div');notice.setAttribute('role','status');notice.style.cssText='position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:2147483000;max-width:min(90vw,420px);padding:10px 14px;border-radius:12px;background:#173e69;color:white;box-shadow:0 4px 20px #0004;font:14px system-ui;display:flex;gap:10px;align-items:center';const msg=document.createElement('span');msg.textContent=t('TransPrix a été mis à jour. Rechargez quand vous êtes prêt, après avoir terminé votre saisie.','TransPrix has been updated. Reload when ready, after finishing your entry.');const close=document.createElement('button');close.type='button';close.textContent='×';close.setAttribute('aria-label',t('Fermer','Close'));close.style.cssText='background:transparent;color:white;border:0;font-size:22px;cursor:pointer';close.onclick=()=>{notice.remove();notice=null};notice.append(msg,close);document.body.appendChild(notice)}
+ async function check(force=false){if(!reg||busy||navigator.onLine===false||(!force&&Date.now()-last<60000))return;last=Date.now();busy=true;try{await reg.update()}catch(_){}finally{busy=false}}
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had){changed=true;notify()}had=true});
+ navigator.serviceWorker.register(new URL('sw.js',root).href,{scope:root.pathname,updateViaCache:'none'}).then(r=>{reg=r;check(true)}).catch(()=>{});
+ window.addEventListener('online',()=>check(true));window.addEventListener('focus',()=>check());window.addEventListener('pageshow',()=>check());document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
+ // Geste réservé au haut de page, hors cartes, champs et zones défilantes.
+ let start=null;document.addEventListener('touchstart',e=>{const el=e.target;if(e.touches.length!==1||window.scrollY>0||!safe()||el.closest('input,textarea,select,button,a,form,dialog,.leaflet-container,[data-no-refresh],.map, [role="dialog"]')){start=null;return}let p=el;while(p&&p!==document.body){if(p.scrollHeight>p.clientHeight+2&&/(auto|scroll)/.test(getComputedStyle(p).overflowY)){start=null;return}p=p.parentElement}start={x:e.touches[0].clientX,y:e.touches[0].clientY}}, {passive:true});
+ document.addEventListener('touchend',async e=>{if(!start||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-start.x,dy=e.changedTouches[0].clientY-start.y;start=null;if(dy<110||Math.abs(dx)>dy*.45||window.scrollY>0||!safe())return;await check(true);if(changed&&safe()){save();location.reload()}}, {passive:true});
+ document.addEventListener('touchcancel',()=>{start=null},{passive:true});
+})(new URL('../',location.href));

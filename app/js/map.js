@@ -14,7 +14,7 @@ export function showMap(containerId,center,places,onSelect,zoom=12){
     if(window.matchMedia?.("(pointer: coarse)").matches){
       const toggle=document.createElement("button");toggle.type="button";toggle.className="map-gesture-toggle btn secondary";
       const fr=document.documentElement.lang!=="en";
-      const label=()=>{const active=map?.dragging.enabled();toggle.textContent=active?(fr?"Verrouiller la carte":"Lock map"):(fr?"Déplacer la carte":"Move map");toggle.setAttribute("aria-pressed",String(!!active));};
+      const label=()=>{const active=map?.dragging.enabled();toggle.textContent=active?(fr?"Verrouiller la carte":"Lock map"):(fr?"Naviguer dans la carte":"Navigate the map");toggle.setAttribute("aria-pressed",String(!!active));};
       map.dragging.disable();label();el.before(toggle);
       toggle.addEventListener("click",()=>{if(!map||map.getContainer()!==el)return;if(map.dragging.enabled())map.dragging.disable();else map.dragging.enable();label();});
       map.on("unload",()=>toggle.remove());
