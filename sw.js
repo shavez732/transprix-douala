@@ -1,16 +1,14 @@
 // Cache Storage est partagé par origine : isoler chaque déploiement par scope.
 const CACHE_PREFIX = 'transprix-douala-' + encodeURIComponent(new URL(self.registration.scope).pathname) + '-';
-const CACHE_NAME = CACHE_PREFIX + 'v248';
+const CACHE_NAME = CACHE_PREFIX + 'v249';
 const HTML_NETWORK_TIMEOUT_MS = 3500;
+// Ossature indispensable du site classique et de l'unique PWA.
+// Les fichiers de villes sont des données partagées chargées à la demande :
+// leur indisponibilité ne doit pas empêcher l'installation du worker.
 const CORE_ASSETS = [
-  'index.html', 'launch.html', 'manifest.json', 'villes.html', 'sw.js',
-  'douala.js', 'yaounde.js', 'bafoussam.js', 'garoua.js', 'bertoua.js',
-  'buea.js', 'ebolowa.js', 'bamenda.js', 'ngaoundere.js', 'maroua.js'
+  'index.html', 'launch.html', 'manifest.json', 'villes.html', 'sw.js', 'version-links.js'
 ];
-const LEAFLET_ASSETS = [
-  'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js',
-  'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'
-];
+const APP_SCOPE = new URL('app/', self.registration.scope).pathname;
 const ROOT_SCOPE = new URL('./', self.location.href).pathname;
 const PAGES = {
   '': 'index.html', 'index.html': 'index.html', 'launch.html': 'launch.html',
@@ -106,16 +104,11 @@ self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
-  if (LEAFLET_ASSETS.includes(url.href)) {
-    event.respondWith((async () => {
-      const cached = await readCached(request);
-      if (cached) return cached;
-      const response = await fetch(request);
-      if (response.ok) await storeCached(request, response);
-      return response;
-    })()); return;
-  }
   if (url.origin !== self.location.origin || !url.pathname.startsWith(ROOT_SCOPE)) return;
+  // Le worker racine ne prend jamais en charge les fichiers propres à la SPA.
+  // Si le worker SPA manque, la SPA reste accessible par le réseau sans être
+  // mise en cache ni mise à jour par le worker classique.
+  if (url.pathname.startsWith(APP_SCOPE)) return;
   if (request.mode === 'navigate') {
     const scope = new URL(self.registration.scope);
     const relativePath = url.pathname.slice(scope.pathname.length);

@@ -1195,7 +1195,7 @@ button:focus:not(:focus-visible){outline:none}
 .tp-embedded .tp-version-link{display:none!important}
 @media(max-width:520px){header .tp-version-link{padding:5px;font-size:11px}header:has(.tp-version-link){gap:5px;flex-wrap:wrap}}
 </style>
-<script defer src="app/js/version-links.js"></script>
+<script defer src="version-links.js"></script>
 <style>
 /* Accès à la nouvelle interface : ligne dédiée, sans déplacer les commandes. */
 .nav-actions-secondary > .tp-version-link{grid-column:1/-1;grid-row:2;justify-self:center;gap:8px;background:#eaf3fb;color:#174e79;border:1px solid #b9d2e7;border-radius:999px;padding:7px 16px;min-height:34px;font:700 13px/1.2 system-ui,sans-serif;box-shadow:none}
@@ -1390,7 +1390,7 @@ body{padding-left:max(15px,env(safe-area-inset-left,0px));padding-right:max(15px
   </div>
 </div>
 <div class="nav-actions-secondary" aria-label="Commandes du site">
-  <a class="tp-version-link" href="app/index.html#/home" data-tp-version="spa">Nouvelle interface TransPrix · App</a>
+  <a class="tp-version-link" href="app/index.html#/home" data-tp-version="spa" data-label-fr="Nouvelle interface TransPrix · App" data-label-en="New TransPrix interface · App" data-no-translate="true">Nouvelle interface TransPrix · App</a>
   <button class="hamburger-btn" type="button" onclick="ouvrirMenu()" aria-label="Ouvrir le menu">☰</button>
   <div class="nav-center-controls">
     <button id="btnLangue" class="lang-toggle" type="button" onclick="basculerLangue()" aria-label="Passer en anglais">EN</button>
@@ -1444,7 +1444,7 @@ body{padding-left:max(15px,env(safe-area-inset-left,0px));padding-right:max(15px
     <a href="#" class="drawer-link" id="memberDashboardLink" onclick="ouvrirModalCompte('dashboard');fermerMenu();return false;"><span class="drawer-icon">▦</span><span>Mon tableau de bord</span><span class="drawer-arrow">›</span></a>
     <a href="#" class="drawer-link" id="memberLogoutLink" onclick="deconnecterMembre();return false;"><span class="drawer-icon">↪</span><span>Se déconnecter</span></a>
   </div>
-  <a class="drawer-link" data-tp-version="spa" href="app/index.html#/home"><span class="drawer-icon">▦</span><span>Nouvelle interface</span><span class="drawer-arrow">›</span></a>
+  <a class="drawer-link" data-tp-version="spa" data-label-fr="Nouvelle interface" data-label-en="New interface" href="app/index.html#/home"><span class="drawer-icon">▦</span><span data-no-translate="true">Nouvelle interface</span><span class="drawer-arrow">›</span></a>
   <div class="drawer-section-title">TransPrix</div>
   <a href="#titreApp" class="drawer-link" onclick="fermerMenu()"><span class="drawer-icon">🚕</span><span>Simulateur de tarifs</span><span class="drawer-arrow">›</span></a>
   <a href="villes.html" class="drawer-link"><span class="drawer-icon">🗺️</span><span>Consulter les villes et leurs lieux</span><span class="drawer-arrow">›</span></a>
