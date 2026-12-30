@@ -2,17 +2,16 @@
 // mais possède son propre périmètre et son propre cycle de cache.
 const APP_SCOPE = new URL('./', self.registration.scope).pathname;
 const CACHE_PREFIX = 'transprix-douala-spa-' + encodeURIComponent(APP_SCOPE) + '-';
-const CACHE_NAME = CACHE_PREFIX + 'v248';
+const CACHE_NAME = CACHE_PREFIX + 'v249';
 const CORE_ASSETS = [
   'index.html', 'css/app.css',
-  'js/main.js', 'js/account.js', 'js/bridge.js', 'js/city-categories.js',
+  'js/main.js', 'js/account.js', 'js/city-categories.js',
   'js/contributions.js', 'js/data.js', 'js/engine.js', 'js/help.js',
-  'js/i18n.js', 'js/legal.js', 'js/map.js', 'js/transition.js',
-  'js/version-links.js'
+  'js/i18n.js', 'js/legal.js', 'js/map.js', 'js/version-links.js'
 ];
 const OPTIONAL_ASSETS = [
   '../index.html', '../launch.html', '../villes.html', '../manifest.json',
-  '../icon.svg', '../icon-192.png', '../icon-512.png',
+  '../version-links.js', '../icon.svg', '../icon-192.png', '../icon-512.png',
   '../icon-512-maskable.png', '../apple-touch-icon.png',
   '../images/logo-transprix.png', '../cameroon-regions.png',
   '../douala.js', '../yaounde.js', '../bafoussam.js', '../garoua.js',
@@ -77,26 +76,56 @@ self.addEventListener('activate', event => {
   })());
 });
 
-function cachedOrNetwork(event, request) {
+function fetchWithTimeout(request, timeoutMs) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  return fetch(new Request(request, {cache:'no-cache', signal:controller.signal}))
+    .finally(() => clearTimeout(timer));
+}
+
+function cacheFirst(event, request) {
+  return caches.open(CACHE_NAME).then(async cache => {
+    try {
+      const cached = await cache.match(request);
+      if (cached) return cached;
+    } catch (_) {}
+    try {
+      const response = await fetchWithTimeout(request, 7000);
+      if (response?.ok && response.type === 'basic') {
+        try { await cache.put(request, response.clone()); } catch (_) {}
+      }
+      return response || new Response('Ressource TransPrix indisponible.', {
+        status:503, headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'}
+      });
+    } catch (_) {
+      return new Response('Ressource TransPrix indisponible. Réessayez lorsque la connexion sera disponible.', {
+        status:503, headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'}
+      });
+    }
+  }).catch(() => new Response('Cache TransPrix indisponible.', {
+    status:503, headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'}
+  }));
+}
+
+// Pour les documents, servir immédiatement la copie locale si elle existe,
+// puis actualiser le cache en arrière-plan avec une limite de temps.
+function staleWhileRevalidate(event, request) {
   const cachePromise = caches.open(CACHE_NAME);
-  const cachedPromise = cachePromise.then(cache => cache.match(request));
+  const cachedPromise = cachePromise.then(cache => cache.match(request)).catch(() => undefined);
   const update = cachePromise.then(async cache => {
     try {
-      const response = await fetch(new Request(request, {cache:'no-cache'}));
+      const response = await fetchWithTimeout(request, 3500);
       if (response?.ok && response.type === 'basic') {
         try { await cache.put(request, response.clone()); } catch (_) {}
       }
       return response;
     } catch (_) { return null; }
   }).catch(() => null);
-  // Le rafraîchissement du cache continue sans retarder une copie déjà disponible.
   event.waitUntil(update.then(() => undefined));
-  return cachedPromise.then(async cached => {
-    if (cached) return cached;
-    return (await update) || new Response('Ressource TransPrix indisponible. Réessayez lorsque la connexion sera disponible.', {
-      status:503, headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'}
-    });
-  });
+  return cachedPromise.then(async cached => cached || (await update) || new Response(
+    'TransPrix : page indisponible hors connexion. Réessayez lorsque la connexion sera disponible.',
+    {status:503, headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'}}
+  ));
 }
 
 self.addEventListener('fetch', event => {
@@ -108,12 +137,12 @@ self.addEventListener('fetch', event => {
   if (request.mode === 'navigate' && url.pathname.startsWith(APP_SCOPE)) {
     const relative = url.pathname.slice(APP_SCOPE.length);
     if (Object.prototype.hasOwnProperty.call(PAGES, relative)) {
-      event.respondWith(cachedOrNetwork(event, new Request(new URL(PAGES[relative], self.registration.scope), request)));
+      event.respondWith(staleWhileRevalidate(event, new Request(new URL(PAGES[relative], self.registration.scope), request)));
     }
     return;
   }
   if (request.mode === 'navigate' && ROOT_PAGES.has(url.pathname)) {
-    event.respondWith(cachedOrNetwork(event, request));
+    event.respondWith(staleWhileRevalidate(event, request));
     return;
   }
 
@@ -121,6 +150,6 @@ self.addEventListener('fetch', event => {
   const isAppStatic = inApp && (['script','style','image','font'].includes(request.destination) || /\.(?:js|css|svg|png|jpe?g|webp|json|pdf)$/i.test(url.pathname));
   const isSharedRootStatic = ROOT_ASSET_PATHS.has(url.pathname);
   if (isAppStatic || isSharedRootStatic) {
-    event.respondWith(cachedOrNetwork(event, request));
+    event.respondWith(cacheFirst(event, request));
   }
 });
