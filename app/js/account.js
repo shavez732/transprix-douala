@@ -1,13 +1,13 @@
 import {tr} from "./i18n.js";
 // Compte natif SPA : même projet Firebase et mêmes chemins de données que le site classique.
 const config={apiKey:'AIzaSyCxhzHkHagTtIEcBDOshZIXhuGsIDNx-UM',authDomain:'transprix-cameroun.firebaseapp.com',databaseURL:'https://transprix-cameroun-default-rtdb.europe-west1.firebasedatabase.app',projectId:'transprix-cameroun',storageBucket:'transprix-cameroun.firebasestorage.app',messagingSenderId:'364045909556',appId:'1:364045909556:web:16b08ede2c4da1e33c5461'};
-let listener=()=>{}, state=null, service=null;
+let listener=()=>{}, state=undefined, service=null;
 let stats={visits:null,online:null,likes:null,liked:false};
 const statsListeners=new Set();
 export function watchStats(fn){statsListeners.add(fn);fn(stats);return ()=>statsListeners.delete(fn);}
 function publishStats(patch){stats={...stats,...patch};for(const fn of statsListeners)fn(stats);}
 
-export function watchAccount(fn){listener=fn;fn(state);}
+export function watchAccount(fn){listener=fn;if(state!==undefined)fn(state);}
 function publish(value){state=value;listener(value);}
 const pendingEmail='transprix_email_link',pendingProfile='transprix_pending_profile',pendingAction='transprix_email_action';
 const tx=tr;
@@ -38,10 +38,20 @@ async function init(){
  // de Firebase Auth ni l'affichage de l'identité déjà connectée.
  const dbReady=import('https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js').then(api=>{dbApi=api;d=api.getDatabase(a);return true;});
  dbReady.catch(e=>console.warn('Base de données TransPrix indisponible ; authentification conservée.',e));
- await auth.setPersistence(u,auth.browserLocalPersistence);
- const ready=()=>new Promise(resolve=>{const off=auth.onAuthStateChanged(u,user=>{off();resolve(user);});});
+ // Les deux interfaces utilisent la persistance locale du même projet Firebase.
+ // Dans un navigateur, Firebase utilise déjà LOCAL par défaut ; si le réglage
+ // explicite échoue (stockage momentanément indisponible), ne pas abandonner
+ // l'écoute d'authentification ni faire disparaître une session restaurable.
+ const persistenceReady=auth.setPersistence(u,auth.browserLocalPersistence).catch(e=>{
+  console.warn('Persistance locale Firebase non reconfigurée ; conservation de la session existante.',e);
+ });
+ const ready=()=>new Promise(resolve=>{
+  let off=()=>{};
+  off=auth.onAuthStateChanged(u,user=>{off();resolve(user);});
+ });
  let anonymousSignIn=null;
  const ensureAnonymous=async()=>{
+  await persistenceReady;
   if(u.currentUser)return u.currentUser;
   if(!anonymousSignIn)anonymousSignIn=auth.signInAnonymously(u).then(result=>result.user).finally(()=>{anonymousSignIn=null;});
   return anonymousSignIn;
@@ -119,6 +129,7 @@ async function init(){
  const migrate=async(from,to)=>{if(from===to)return;await dbReady;await dbApi.runTransaction(dbApi.ref(d,'stats/likes'),v=>{if(!v||v[from]!==true)return;const n={...v};n[to]=true;delete n[from];return n;});};
  const url=new URL(location.href);
  if(auth.isSignInWithEmailLink(u,url.href)){
+  await persistenceReady;
   const email=localStorage.getItem(pendingEmail)||window.prompt(tx('Confirmez votre adresse e-mail pour terminer la connexion :','Confirm your email address to complete sign-in:'));
   if(email){
    const action=localStorage.getItem(pendingAction)||'login';
@@ -159,6 +170,8 @@ async function init(){
    if(user){
     dbReady.then(()=>dbApi.get(dbApi.ref(d,'stats/likes/'+user.uid))).then(s=>{if(u.currentUser?.uid===user.uid)publishStats({liked:s.val()===true});}).catch(()=>{});
     presence(user).catch(e=>console.warn('Présence TransPrix',e));
+   }else{
+    stop().catch(e=>console.warn('Arrêt présence TransPrix',e));
    }
    await show(user);
   }catch(e){if(first){first=false;resolveInitialAuth(u.currentUser||null);}console.warn('Compte TransPrix',e);}
@@ -167,13 +180,14 @@ async function init(){
  await initialAuthReady;
  return async (operation,values={})=>{
   if(operation==='login'||operation==='register'){
+   await persistenceReady;
    if(operation==='register')await ensureAnonymous();
    const email=String(values.email||'').trim().toLowerCase();
    localStorage.setItem(pendingEmail,email);localStorage.setItem(pendingAction,operation);if(operation==='register')localStorage.setItem(pendingProfile,JSON.stringify(values));else localStorage.removeItem(pendingProfile);
    await auth.sendSignInLinkToEmail(u,email,{url:location.origin+location.pathname,handleCodeInApp:true});return {};
   }
   const user=u.currentUser;
-  if(operation==='logout'){await stop();await auth.signOut(u);await ensureAnonymous();return {};}
+  if(operation==='logout'){await persistenceReady;await stop();await auth.signOut(u);await ensureAnonymous();return {};}
   if(operation==='like'){const activeUser=user||await ensureAnonymous();await dbReady;const result=await dbApi.runTransaction(dbApi.ref(d,'stats/likes'),v=>{const n=v&&typeof v==='object'?{...v}:{};if(n[activeUser.uid]===true)delete n[activeUser.uid];else n[activeUser.uid]=true;return n;});return {liked:result.snapshot.val()?.[activeUser.uid]===true};}
   if(!user||user.isAnonymous)throw accountError('Connexion requise.','Sign-in required.');
   if(operation==='update'){await save(user.uid,values);await show(user);return {};}

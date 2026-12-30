@@ -24,7 +24,7 @@
         return;
       }
       link.textContent = link.dataset.tpVersion === 'spa'
-  ? (en ? 'New TransPrix experience · App' : 'Nouvelle expérience TransPrix · App')
+  ? (en ? 'New TransPrix interface · App' : 'Nouvelle interface TransPrix · App')
   : (en ? 'Open classic site ↗' : 'Ouvrir le site classique ↗');
     });
   }

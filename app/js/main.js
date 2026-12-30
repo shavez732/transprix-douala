@@ -151,7 +151,7 @@ try{
   if(pendingPlaceUpdate){currentCityId=pendingPlaceUpdate.cityId;uiStorage.setItem(sharedCityKey,currentCityId);}
  }
 }catch{invalidPlaceUpdate=true;}
-let account=null, accountKnown=false;
+let account=null, accountKnown=false, accountLoadError=null;
 function accountRequest(operation,values={}){return accountAction(operation,values);}
 let liveStats={visits:null,online:null,likes:null,liked:false};
 function updateStats(){
@@ -164,8 +164,11 @@ function updateStats(){
 watchStats(s=>{liveStats=s;updateStats();});
 const headerLikeButton=document.querySelector(".header-like");
 headerLikeButton?.addEventListener("click",async()=>{if(headerLikeButton.disabled)return;headerLikeButton.disabled=true;try{await accountRequest("like");}catch(e){alert(e.message||tr("Impossible de mettre à jour votre J’aime.","Unable to update your like."));}finally{headerLikeButton.disabled=false;}});
-startAccount().catch(()=>{});
-watchAccount(value=>{account=value;accountKnown=true;paintAccountNav();if(["profile","dashboard","register"].includes(route()))renderProfile();if(route()==="like")renderLike();});
+startAccount().catch(error=>{
+ accountLoadError=error;accountKnown=true;
+ if(["profile","dashboard","register"].includes(route()))renderProfile();
+});
+watchAccount(value=>{account=value;accountKnown=true;accountLoadError=null;paintAccountNav();if(["profile","dashboard","register"].includes(route()))renderProfile();if(route()==="like")renderLike();});
 function route(){const h=location.hash.replace(/^#\/?/,"").split("/");return h[0]||"home";}
 function paintAccountNav(){
  const a=document.querySelector('.nav-item[data-route="profile"]');if(!a)return;
@@ -1280,14 +1283,11 @@ themeButton?.addEventListener("click",()=>{darkTheme=!darkTheme;applyTheme(darkT
  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;try{const u=new URL(a.href,location.href);if(u.origin!==root.origin||!u.pathname.startsWith(root.pathname))return;const rel=u.pathname.slice(root.pathname.length);if(rel==='app/index.html'||rel==='app/'){localStorage.setItem('transprix_pwa_preferred_version','spa')}else if(rel==='index.html'||rel===''){localStorage.setItem('transprix_pwa_preferred_version','classic');localStorage.setItem('transprix_classic_last_url',rel+u.search+u.hash)}}catch(_){}},true);
  if(!('serviceWorker' in navigator))return;
  const appScope=new URL('./',location.href),appWorkerUrl=new URL('sw.js',appScope).href;
- let rootReg=null,reg=null,busy=false,last=0,notice=null,changed=false;
+ let reg=null,busy=false,last=0,notice=null,changed=false;
  let had=!!navigator.serviceWorker.controller&&navigator.serviceWorker.controller.scriptURL===appWorkerUrl;
  function notify(){if(notice||!document.body)return;notice=document.createElement('div');notice.setAttribute('role','status');notice.style.cssText='position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:2147483000;max-width:min(90vw,420px);padding:10px 14px;border-radius:12px;background:#173e69;color:white;box-shadow:0 4px 20px #0004;font:14px system-ui;display:flex;gap:10px;align-items:center';const msg=document.createElement('span');msg.textContent=t('La version SPA de TransPrix a été mise à jour. Rechargez quand vous êtes prêt, après avoir terminé votre saisie.','The TransPrix SPA has been updated. Reload when ready, after finishing your entry.');const close=document.createElement('button');close.type='button';close.textContent='×';close.setAttribute('aria-label',t('Fermer','Close'));close.style.cssText='background:transparent;color:white;border:0;font-size:22px;cursor:pointer';close.onclick=()=>{notice.remove();notice=null};notice.append(msg,close);document.body.appendChild(notice)}
  async function check(force=false){
   if(navigator.onLine===false)return;
-  // Le worker racine (site classique/point d'entrée PWA) est vérifié à part :
-  // son indisponibilité ne retarde jamais la mise à jour du worker SPA.
-  if(rootReg)rootReg.update().catch(()=>{});
   if(!reg||busy||(!force&&Date.now()-last<60000))return;
   last=Date.now();busy=true;try{await reg.update()}catch(_){}finally{busy=false}
  }
@@ -1297,8 +1297,8 @@ themeButton?.addEventListener("click",()=>{darkTheme=!darkTheme;applyTheme(darkT
   had=isAppController;
   if(isAppController)requestCacheVersion();
  });
- // Les deux enregistrements sont indépendants : l'échec de l'un ne bloque pas l'autre.
- navigator.serviceWorker.register(new URL('sw.js',root).href,{scope:root.pathname,updateViaCache:'none'}).then(r=>{rootReg=r;check(true)}).catch(()=>{});
+  // Le worker racine maintient le point d'entrée de l'unique PWA, sans être attendu ici.
+  navigator.serviceWorker.register(new URL('sw.js',root).href,{scope:root.pathname,updateViaCache:'none'}).catch(()=>{});
  navigator.serviceWorker.register(appWorkerUrl,{scope:appScope.pathname,updateViaCache:'none'}).then(r=>{reg=r;appWorkerRegistration=r;requestCacheVersion();check(true)}).catch(()=>{});
  window.addEventListener('online',()=>check(true));window.addEventListener('focus',()=>check());window.addEventListener('pageshow',()=>check());document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
  // Geste réservé au haut de page, hors cartes, champs et zones défilantes.
