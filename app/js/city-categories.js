@@ -76,8 +76,10 @@ function parseCityFile(rawText,config) {
   }
 
   const classifications = config.classificationEntreprises || {};
-  const result = [];
-  const seen = new Set();
+  // Le classique normalise les noms en minuscules sans supprimer les accents.
+  // En cas de doublon, la dernière définition remplace la précédente, comme
+  // dans getLieuxActifs() (affectation successive dans un objet JavaScript).
+  const resultByName = new Map();
   // Index once, retaining the first normalized match as in the former find().
   const classificationIndex = new Map();
   for (const [name, value] of Object.entries(classifications)) {
@@ -87,10 +89,7 @@ function parseCityFile(rawText,config) {
 
   for (const section of sections) {
     for (const place of section.places) {
-      const key = normalize(place.name);
-
-      if (seen.has(key)) continue;
-      seen.add(key);
+      const key = String(place.name).trim().toLowerCase();
 
       const classification = classificationIndex.get(key);
       const classified = classification ? [null, classification] : undefined;
@@ -99,7 +98,8 @@ function parseCityFile(rawText,config) {
           classified[1].categorie &&
           classified[1].categorie !== "À vérifier") {
 
-        result.push({
+        resultByName.delete(key);
+        resultByName.set(key,{
           ...place,
           category:normaliserCategorieTransPrix(classified[1].categorie),
           subcategory:normaliserSousCategorieTransPrix(classified[1].sousCategorie || section.title),
@@ -109,7 +109,8 @@ function parseCityFile(rawText,config) {
       } else {
         const group = GROUPS.find(g => g[0].test(section.title));
 
-        result.push({
+        resultByName.delete(key);
+        resultByName.set(key,{
           ...place,
           category:normaliserCategorieTransPrix(group ? group[1] : section.title),
           subcategory:normaliserSousCategorieTransPrix(section.title),
@@ -119,7 +120,7 @@ function parseCityFile(rawText,config) {
     }
   }
 
-  return result;
+  return Array.from(resultByName.values());
 }
 
 /* Harmonisation des rubriques : libellés cohérents entre villes, sans supprimer les sous-rubriques utiles. */
