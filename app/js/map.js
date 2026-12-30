@@ -3,15 +3,23 @@ let map=null,layer=null,markers=[];
 export function clearMap(){if(layer)layer.clearLayers();markers=[];}
 // Libérer les écouteurs et tuiles Leaflet avant de remplacer la vue SPA.
 export function destroyMap(){if(map){map.remove();map=null;layer=null;markers=[];}}
-export function showMap(containerId,center,places,onSelect){
+export function showMap(containerId,center,places,onSelect,zoom=12){
   const el=document.getElementById(containerId);
   if(!el||!window.L)return false;
   if(map&&map.getContainer()!==el){map.remove();map=null;layer=null;markers=[];}
-  if(!map){map=L.map(containerId,{zoomControl:false,preferCanvas:true}).setView(center,12);
+  if(!map){map=L.map(containerId,{zoomControl:false,preferCanvas:true,scrollWheelZoom:false}).setView(center,zoom);
     L.control.zoom({zoomInTitle:t("map_zoom_in"),zoomOutTitle:t("map_zoom_out")}).addTo(map);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
     layer=L.layerGroup().addTo(map);
-  }else{map.invalidateSize();map.setView(center,12);clearMap();}
+    if(window.matchMedia?.("(pointer: coarse)").matches){
+      const toggle=document.createElement("button");toggle.type="button";toggle.className="map-gesture-toggle btn secondary";
+      const fr=document.documentElement.lang!=="en";
+      const label=()=>{const active=map?.dragging.enabled();toggle.textContent=active?(fr?"Verrouiller la carte":"Lock map"):(fr?"Déplacer la carte":"Move map");toggle.setAttribute("aria-pressed",String(!!active));};
+      map.dragging.disable();label();el.before(toggle);
+      toggle.addEventListener("click",()=>{if(!map||map.getContainer()!==el)return;if(map.dragging.enabled())map.dragging.disable();else map.dragging.enable();label();});
+      map.on("unload",()=>toggle.remove());
+    }
+  }else{map.invalidateSize();map.setView(center,zoom);clearMap();}
   places.forEach(place=>{
     const marker=L.marker([place.lat,place.lon]).addTo(layer);
     // A separate DOM node per marker avoids binding another popup's button.
@@ -38,4 +46,4 @@ export function focusPlace(place){
   map.setView([place.lat,place.lon],16);m.marker.openPopup();return true;
 }
 
-export function resetMap(center){if(map&&center){map.closePopup();map.setView(center,12);map.invalidateSize();}}
+export function resetMap(center,zoom=12){if(map&&center){map.closePopup();map.setView(center,zoom);map.invalidateSize();}}

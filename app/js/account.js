@@ -42,36 +42,51 @@ async function init(){
  const visitKey='transprix_last_counted_visit_v2';
  const countVisit=async()=>{let count=true;const now=Date.now();try{const last=Number(localStorage.getItem(visitKey)||0);count=!last||now-last>=30*60*1000;if(count)localStorage.setItem(visitKey,String(now));}catch{}if(count)await db.runTransaction(db.ref(d,'stats/totalVisits'),v=>(Number(v)||0)+1);};
  db.onValue(db.ref(d,'stats/totalVisits'),s=>publishStats({visits:Number(s.val()||0)}),()=>publishStats({visits:null}));
- let connected=false, presenceCount=null;
- db.onValue(db.ref(d,'presence'),s=>{const v=s.val()||{};presenceCount=Object.values(v).filter(x=>x&&typeof x==='object'&&Object.keys(x).length>0).length;publishStats({online:connected?presenceCount:null});},()=>{presenceCount=null;publishStats({online:null});});
+ // Même présence que le classique : une connexion par onglet, signal toutes
+ // les 30 s, expiration à 90 s et comptage par UID (pas par onglet).
+ const TTL=90000, HEARTBEAT=30000;
+ let connected=false, snapshot=null, offset=0, heartbeat=null, presenceOff=null, presenceRef=null, generation=0, connectionGeneration=0;
+ const refresh=()=>{
+  if(!connected||snapshot===null){publishStats({online:null});return;}
+  const now=Date.now()+offset;
+  const count=Object.values(snapshot).filter(connections=>connections&&typeof connections==='object'&&Object.values(connections).some(c=>c&&typeof c.lastSeen==='number'&&now-c.lastSeen<TTL&&now-c.lastSeen>=-5000)).length;
+  publishStats({online:count});
+ };
+ db.onValue(db.ref(d,'.info/serverTimeOffset'),s=>{offset=Number(s.val())||0;refresh();});
+ db.onValue(db.ref(d,'presence'),s=>{snapshot=s.val()||{};refresh();},()=>{snapshot=null;refresh();});
  db.onValue(db.ref(d,'stats/likes'),s=>{const v=s.val()||{};publishStats({likes:Object.values(v).filter(x=>x===true).length,liked:!!u.currentUser&&v[u.currentUser.uid]===true});},()=>publishStats({likes:null,liked:false}));
- db.onValue(db.ref(d,'.info/connected'),s=>{connected=s.val()===true;publishStats({online:connected?presenceCount:null});});
- let presenceOff=null,presenceRef=null,presenceGeneration=0;
+ const clearHeartbeat=()=>{if(heartbeat!==null)clearInterval(heartbeat);heartbeat=null;};
  const stop=async()=>{
-  ++presenceGeneration;
+  ++generation;clearHeartbeat();
   if(presenceOff){presenceOff();presenceOff=null;}
   const r=presenceRef;presenceRef=null;
   if(r)try{await db.remove(r);}catch(e){console.warn('Nettoyage présence',e);}
  };
  const presence=async user=>{
-  const stopping=stop(),generation=presenceGeneration;
-  await stopping;
-  if(generation!==presenceGeneration||!user||u.currentUser?.uid!==user.uid)return;
+  const stopping=stop(),g=generation;await stopping;
+  if(g!==generation||!user||u.currentUser?.uid!==user.uid)return;
   presenceOff=db.onValue(db.ref(d,'.info/connected'),async snap=>{
-   if(generation!==presenceGeneration)return;
-   if(!snap.val()){presenceRef=null;return;}
+   if(g!==generation)return;
+   connected=snap.val()===true;refresh();clearHeartbeat();
+   const attempt=++connectionGeneration;
+   if(!connected){presenceRef=null;return;}
    if(u.currentUser?.uid!==user.uid)return;
    const id=globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
    const r=db.ref(d,'presence/'+user.uid+'/'+id);
+   const active=()=>g===generation&&attempt===connectionGeneration&&connected&&u.currentUser?.uid===user.uid;
    try{
     await db.onDisconnect(r).remove();
-    if(generation!==presenceGeneration||u.currentUser?.uid!==user.uid)return;
-    await db.set(r,{connectedAt:Date.now()});
-    if(generation===presenceGeneration&&u.currentUser?.uid===user.uid)presenceRef=r;
-    else try{await db.remove(r);}catch{}
-   }catch(e){console.warn('Présence TransPrix',e);}
-  },e=>console.warn('Connexion présence',e));
+    if(!active())return;
+    const now=Date.now()+offset;
+    await db.set(r,{connectedAt:now,lastSeen:now});
+    if(!active()){try{await db.remove(r);}catch{}return;}
+    presenceRef=r;
+    heartbeat=setInterval(()=>{if(active())db.update(r,{lastSeen:Date.now()+offset}).catch(e=>console.warn('Signal présence',e));},HEARTBEAT);
+   }catch(e){console.warn('Présence TransPrix',e);if(active())publishStats({online:null});}
+  },e=>{connected=false;clearHeartbeat();refresh();console.warn('Connexion présence',e);});
  };
+ // Actualiser aussi lorsque les signaux expirent sans nouvel événement Firebase.
+ setInterval(refresh,5000);
  const migrate=async(from,to)=>{if(from===to)return;await db.runTransaction(db.ref(d,'stats/likes'),v=>{if(!v||v[from]!==true)return;const n={...v};n[to]=true;delete n[from];return n;});};
  const url=new URL(location.href);
  if(auth.isSignInWithEmailLink(u,url.href)){
