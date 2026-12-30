@@ -1,6 +1,6 @@
 // Cache Storage est partagé par origine : isoler chaque déploiement par scope.
 const CACHE_PREFIX = 'transprix-douala-' + encodeURIComponent(new URL(self.registration.scope).pathname) + '-';
-const CACHE_NAME = CACHE_PREFIX + 'v236';
+const CACHE_NAME = CACHE_PREFIX + 'v237';
 const HTML_NETWORK_TIMEOUT_MS = 800;
 const CORE_ASSETS = [
   'index.html', 'launch.html', 'manifest.json', 'villes.html',
