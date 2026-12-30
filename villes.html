@@ -2340,9 +2340,9 @@ function creerLigneLieu(place) {
   const coords = document.createElement("div");
   coords.className = "coords";
   coords.append(
-    document.createTextNode(String(place.lat)),
+    document.createTextNode(place.lat.toFixed(5)),
     document.createElement("br"),
-    document.createTextNode(String(place.lon))
+    document.createTextNode(place.lon.toFixed(5))
   );
 
   top.append(details,coords);
