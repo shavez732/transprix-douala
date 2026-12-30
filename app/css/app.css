@@ -700,3 +700,31 @@ html.theme-dark{--panel:#1b293a;--surface-soft:#233449;--border:#40536a;--blue:#
 .theme-dark .header-like.is-liked{color:#ff8fa5;}
 .theme-dark .city-trip-dialog{background:#1b293a;color:var(--ink);}
 .theme-dark :where(button,a,input,select,textarea,summary):focus-visible{outline:2px solid #a7d0ff;outline-offset:2px;}
+
+/* TransPrix 242 : saisie, tableau de bord et proposition officielle */
+.trip-place-field .trip-fiche[hidden],
+.trip-options[hidden] { display:none !important; }
+.trip-place-field { min-width:0; }
+.trip-options { max-width:100%; overflow-y:auto; overscroll-behavior:contain; }
+.official-fare-wrap { min-width:0; display:flex; flex-direction:column; gap:.45rem; }
+.official-fare-wrap .official-fare-proposal { align-self:flex-start; white-space:normal; text-align:left; }
+.official-fare-wrap p { margin:0; }
+.dashboard-tiles { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.dashboard-tiles .profile-tile { border:1px solid var(--border,#cbd5e1); border-radius:14px; min-width:0; padding:14px; overflow-wrap:anywhere; }
+.map-external-provider { padding:8px 0; margin:0; border:0; background:transparent; box-shadow:none; }
+.map-external-provider a { display:inline-flex; }
+@media(max-width:420px) { .dashboard-tiles { gap:8px; } .dashboard-tiles .profile-tile { padding:10px; } }
+
+/* Contact et espace membre : champs accessibles et cartes adaptatives. */
+.contact-message-panel .form-group { gap:0; }
+.contact-message-panel .field { width:100%; box-sizing:border-box; }
+.contact-message-panel button[type=submit] { background:#e67e22; color:#fff; }
+.contact-message-panel .place-actions { display:flex; flex-wrap:wrap; }
+.fare-field-note { border-inline-start:4px solid #27864b; padding:12px; border-radius:8px; }
+.dashboard-tiles .profile-tile { box-shadow:0 3px 12px #1836580d; }
+.dashboard-tiles .profile-tile p { font-size:1.35rem; font-weight:700; margin:8px 0 0; }
+.member-panel .profile-tile { border-radius:14px; padding:14px; overflow-wrap:anywhere; }
+
+/* Commande admincsv : ne jamais afficher le bouton tant que hidden est actif. */
+#tripForm ~ button[hidden], #tripForm ~ .btn[hidden]{display:none!important}
+#tripForm .btn[hidden]{display:none!important}
