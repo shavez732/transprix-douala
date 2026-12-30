@@ -207,7 +207,7 @@ async function renderHome(){
  ${homeTripField("homeDepart",t("departure"),tripState.depart)}
  ${homeTripField("homeArrival",t("arrival"),tripState.arrivee)}
  <button class="btn" id="homeCalculate" type="submit" disabled>${t("prepare")}</button></form></section>
- <div class="section-head"><div><h2>${t("quick_title")}</h2><p>${t("quick_sub")}</p></div></div>
+ <div class="section-head home-guide-heading"><div><h2>${t("quick_title")}</h2><p>${t("quick_sub")}</p></div><button type="button" class="guide-light home-guide-light" id="homeGuideLight" aria-label="${tr('Ouvrir le guide d’utilisation','Open user guide')}" title="${tr('Guide d’utilisation','User guide')}" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6m-5 3h4m-5-6c0-2-3-3.5-3-7a6 6 0 0 1 12 0c0 3.5-3 5-3 7z"/></svg></button></div>
  <div class="quick-grid home-shortcuts">${quickCard("↗",t("q_trip"),t("q_trip_sub"),"trips")}${quickCard("▦",t("q_city"),t("q_city_sub"),"cities")}${quickCard("⌖",t("q_map"),t("q_map_sub"),"map")}${quickCard("◎",t("nav_profile"),t("profile_guest"),"profile")}</div>
  <div class="section-head"><div><h2>${t("featured")}</h2><p>${t("featured_sub")}</p></div><a class="text-link" href="#/cities">${t("see_all")} →</a></div>
  <div class="city-carousel-controls"><button class="btn secondary" id="cityPrev" aria-label="${language()==="fr"?"Précédent":"Previous"}">‹</button><button class="btn secondary" id="cityNext" aria-label="${language()==="fr"?"Suivant":"Next"}">›</button></div><div class="city-grid city-carousel" id="homeCityCarousel">${CITY_DEFS.map(cityCard).join("")}</div>
@@ -1289,11 +1289,32 @@ document.addEventListener('keydown',e=>{
 window.addEventListener('hashchange',()=>{if(!menu.hidden)closeMenu(false);});
 
 // Préférence locale de thème : indépendante de la langue et des données du trajet.
-const themeButton=document.getElementById("themeToggle");
+// L’ampoule du guide est placée dans le titre de la page d’accueil.
+document.getElementById("spaGuideLight")?.remove();
+view.addEventListener("click",event=>{
+ const trigger=event.target.closest("#homeGuideLight");if(!trigger)return;
+ const dialog=document.createElement("dialog");dialog.className="spa-guide-dialog";
+ dialog.setAttribute("aria-label",tr("Guide d’utilisation","User guide"));
+ const close=document.createElement("button");close.type="button";close.className="btn secondary guide-close";close.textContent=tr("Fermer le guide","Close guide");
+ const content=document.createElement("div");dialog.append(close,content);document.body.append(dialog);
+ renderHelp(content,"guide",{fr:language()==="fr",esc});
+ if(typeof dialog.showModal!=="function"){dialog.remove();location.hash="/guide";return;}
+ close.addEventListener("click",()=>dialog.close());
+ dialog.addEventListener("click",e=>{if(e.target===dialog||e.target.closest('a[href^="#/"]'))dialog.close();});
+ dialog.addEventListener("close",()=>{dialog.remove();if(trigger.isConnected)trigger.focus();},{once:true});
+ dialog.showModal();
+});
+// Le bouton de thème précède toujours le sélecteur de langue.
+let themeButton=document.getElementById("themeToggle");
+const languageToggle=document.getElementById("languageToggle");
+if(languageToggle){
+ if(!themeButton){themeButton=document.createElement("button");themeButton.id="themeToggle";themeButton.type="button";themeButton.className="theme-toggle";}
+ languageToggle.before(themeButton);
+}
 function applyTheme(dark){
  document.documentElement.classList.toggle("theme-dark",dark);
  if(themeButton){themeButton.textContent=dark?"☀":"☾";themeButton.setAttribute("aria-pressed",String(dark));themeButton.setAttribute("aria-label",dark?tr("Activer le mode clair","Use light mode"):tr("Activer le mode sombre","Use dark mode"));}
 }
-let darkTheme=false;try{darkTheme=localStorage.getItem("transprix_spa_theme")==="dark";}catch{}
+let darkTheme=uiStorage.getItem("transprix_spa_theme")==="dark";
 applyTheme(darkTheme);
-themeButton?.addEventListener("click",()=>{darkTheme=!darkTheme;applyTheme(darkTheme);try{localStorage.setItem("transprix_spa_theme",darkTheme?"dark":"light");}catch{}});
+themeButton?.addEventListener("click",()=>{darkTheme=!darkTheme;applyTheme(darkTheme);uiStorage.setItem("transprix_spa_theme",darkTheme?"dark":"light");});
