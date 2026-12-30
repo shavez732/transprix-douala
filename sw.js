@@ -1,33 +1,20 @@
 // Cache Storage est partagé par origine : isoler chaque déploiement par scope.
 const CACHE_PREFIX = 'transprix-douala-' + encodeURIComponent(new URL(self.registration.scope).pathname) + '-';
-const CACHE_NAME = CACHE_PREFIX + 'v247';
+const CACHE_NAME = CACHE_PREFIX + 'v248';
 const HTML_NETWORK_TIMEOUT_MS = 3500;
 const CORE_ASSETS = [
-  'index.html', 'launch.html', 'manifest.json', 'villes.html',
-  'app/index.html', 'app/css/app.css', 'app/js/main.js', 'app/js/data.js',
-  'app/js/city-categories.js', 'app/js/account.js', 'app/js/contributions.js',
-  'app/js/engine.js', 'app/js/help.js', 'app/js/i18n.js', 'app/js/legal.js',
-  'app/js/map.js', 'app/js/version-links.js', 'sw.js',
+  'index.html', 'launch.html', 'manifest.json', 'villes.html', 'sw.js',
   'douala.js', 'yaounde.js', 'bafoussam.js', 'garoua.js', 'bertoua.js',
   'buea.js', 'ebolowa.js', 'bamenda.js', 'ngaoundere.js', 'maroua.js'
-];
-const ASSETS = [
-  './', ...CORE_ASSETS, 'manifest.json', 'icon.svg', 'icon-192.png',
-  'icon-512.png', 'icon-512-maskable.png', 'apple-touch-icon.png',
-  'images/logo-transprix.png', 'guide-transprix.pdf', 'guide-transprix-en.pdf',
-  'Guide-SPA-FR.pdf', 'Guide-SPA-EN.pdf', 'images/douala.jpg', 'images/yaounde.jpg',
-  'images/bafoussam.jpg', 'images/garoua.jpg', 'images/bertoua.jpg', 'images/buea.jpg',
-  'images/ebolowa.jpg', 'images/bamenda.jpg', 'images/ngaoundere.jpg', 'images/maroua.jpg',
-  'cameroon-regions.png'
 ];
 const LEAFLET_ASSETS = [
   'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js',
   'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'
 ];
-const APP_SCOPE = new URL('./', self.location.href).pathname;
+const ROOT_SCOPE = new URL('./', self.location.href).pathname;
 const PAGES = {
   '': 'index.html', 'index.html': 'index.html', 'launch.html': 'launch.html',
-  'app/': 'app/index.html', 'app/index.html': 'app/index.html', 'villes.html': 'villes.html'
+  'villes.html': 'villes.html'
 };
 self.addEventListener('message', event => {
   if (event.data && event.data.type === 'TRANSPRIX_GET_VERSION' && event.ports && event.ports[0]) {
@@ -61,7 +48,8 @@ self.addEventListener('install', event => {
     };
     try {
       await runPool(CORE_ASSETS, true);
-      await runPool(ASSETS.filter(asset => !CORE_ASSETS.includes(asset)), false);
+      // Les ressources secondaires sont mises en cache à leur première utilisation :
+      // elles ne doivent jamais retarder l'installation du worker classique.
       // Leaflet est désormais chargée à la demande par la SPA ; son serveur
       // tiers ne doit jamais retarder l'installation ou l'activation du SW.
     } catch (error) {
@@ -127,7 +115,7 @@ self.addEventListener('fetch', event => {
       return response;
     })()); return;
   }
-  if (url.origin !== self.location.origin || !url.pathname.startsWith(APP_SCOPE)) return;
+  if (url.origin !== self.location.origin || !url.pathname.startsWith(ROOT_SCOPE)) return;
   if (request.mode === 'navigate') {
     const scope = new URL(self.registration.scope);
     const relativePath = url.pathname.slice(scope.pathname.length);
