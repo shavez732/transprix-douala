@@ -653,7 +653,6 @@ html.theme-dark{color-scheme:dark;--bg:#111b28;--white:#1b293a;--ink:#e4edf7;--m
 @media(max-width:640px){.guide-light{width:34px;height:34px;}.guide-light svg{width:19px;height:19px;}.spa-guide-dialog{padding:12px;}}
 
 /* Explorateur classique intégré : défilement autonome, sans couper les formulaires. */
-.classic-city-explorer{display:block;width:100%;height:calc(100dvh - 145px);min-height:420px;border:0;border-radius:12px;background:#f3f6fa;}
 
 /* Accueil : ampoule au bord droit du titre « Que souhaitez-vous faire ? ». */
 .home-guide-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:12px;}
@@ -662,3 +661,42 @@ html.theme-dark{color-scheme:dark;--bg:#111b28;--white:#1b293a;--ink:#e4edf7;--m
 .theme-dark .guide-light{background:#493b1e;color:#ffda76;border-color:#b18a3a;box-shadow:0 0 10px #ffc94d55;}
 .top-actions .theme-toggle{display:inline-grid;place-items:center;flex:0 0 auto;cursor:pointer;}
 .top-actions .theme-toggle:focus-visible,.home-guide-light:focus-visible{outline:2px solid var(--blue);outline-offset:3px;}
+
+/* Fiches de lieux : présentation inspirée des règles de villes.html. */
+.city-place-card{display:flex;flex-direction:column;gap:9px}
+.city-place-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.city-place-top small,.city-place-detail p{color:var(--muted)}
+.city-place-top .place-coordinates{flex:none;text-align:right;font-size:11px;margin:0}
+.city-place-actions{display:flex;flex-wrap:wrap;gap:6px}
+.city-place-action,.city-place-update{min-height:30px;padding:6px 9px;border:1px solid #d8e3ed;border-radius:8px;background:#f5f8fb;color:#245477;font-size:12px;font-weight:bold;text-decoration:none;cursor:pointer;text-align:center;box-sizing:border-box}
+.city-place-action:hover,.city-place-update:hover{background:#eaf2f8;border-color:#a9c2d8}
+.city-place-action.transfer{background:#eaf3fa;border-color:#c8dceb;color:#174f79}
+.city-place-update{display:block;width:100%;min-height:36px;margin-top:9px;padding:7px 10px;background:#f8fafc}
+.city-trip-dialog{max-width:min(460px,90vw);border:1px solid var(--border);border-radius:14px;padding:18px;background:var(--panel,#fff);color:inherit}
+.theme-dark .city-place-action,.theme-dark .city-place-update{background:#243447;color:#dce9f5;border-color:#45586d}
+@media(max-width:420px){.city-place-action{flex:1 1 auto}.city-place-top{flex-wrap:wrap}}
+
+/* Thème SPA : bouton distinct et contraste des surfaces, sans modifier le mode clair. */
+.top-actions .theme-toggle{width:42px;height:42px;min-width:42px;min-height:42px;margin-inline-end:9px;border:1px solid #8bb9e5;border-radius:12px;background:#e4f1ff;color:#155b9d;box-shadow:0 2px 7px #174a7926;}
+.top-actions .theme-toggle svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.top-actions .theme-toggle:hover{background:#cce4fc;}
+.theme-dark .top-actions .theme-toggle{background:#294b70;color:#ffdc83;border-color:#87b9ef;box-shadow:0 0 0 1px #527ca5,0 3px 10px #0005;}
+.theme-dark .top-actions .theme-toggle:hover{background:#365d86;}
+@media(max-width:640px){.top-actions .theme-toggle{width:36px;height:36px;min-width:36px;min-height:36px;margin-inline-end:4px;}.top-actions .theme-toggle svg{width:23px;height:23px;}}
+html.theme-dark{--panel:#1b293a;--surface-soft:#233449;--border:#40536a;--blue:#8fc4ff;--muted:#b5c6d9;}
+.theme-dark .home-more,.theme-dark .city-explorer-nav,.theme-dark .city-trip-dialog,.theme-dark .trip-preview,.theme-dark .spa-guide-dialog,.theme-dark .preview-options,.theme-dark .spa-install-toast{background:#1b293a;color:var(--ink);border-color:var(--line);}
+.theme-dark .home-more-links a,.theme-dark .info-links a,.theme-dark .legal-index a,.theme-dark .btn.ghost,.theme-dark .spa-menu nav a,.theme-dark .spa-menu nav button,.theme-dark .preview-options button,.theme-dark .trip-options [data-trip-option],.theme-dark .trip-fiche,.theme-dark .header-like,.theme-dark .language-switch,.theme-dark .classic-link.tp-version-link,.theme-dark #closeMainMenu,.theme-dark .trip-preview header button,.theme-dark .preview-input button,.theme-dark .trip-draft-dismiss{background:#25384d;color:#d9eaff;border-color:#40566e;}
+.theme-dark .spa-menu nav h3,.theme-dark .spa-menu nav .spa-menu-section,.theme-dark .trip-direction-line,.theme-dark .trip-preview p,.theme-dark .preview-options small,.theme-dark .spa-install-toast p,.theme-dark .footer-note{color:#b5c6d9;}
+.theme-dark .spa-menu-feature,.theme-dark .trip-results-heading,.theme-dark .trip-result,.theme-dark .trip-draft-notice,.theme-dark .spa-install-banner,.theme-dark .fare-symmetry-info,.theme-dark .about-info-panel dl div,.theme-dark .about-values span,.theme-dark .home-more-links a:hover,.theme-dark .info-links a:hover,.theme-dark .legal-index a:hover,.theme-dark .legal-index a[aria-current],.theme-dark .category-tile[aria-pressed=true],.theme-dark #placeFavorite[aria-pressed=true],.theme-dark .map-result[aria-pressed=true],.theme-dark .trip-options [data-trip-option]:hover,.theme-dark .trip-options [aria-selected=true],.theme-dark .trip-clear:hover,.theme-dark .spa-menu nav a:hover,.theme-dark .spa-menu nav button:hover{background:#29425c;color:#e0edff;border-color:#4b6581;}
+.theme-dark .quick-icon,.theme-dark .category-symbol,.theme-dark .city-row .city-emoji,.theme-dark .menu-link-icon,.theme-dark .city-row-photo,.theme-dark .city-photo,.theme-dark .about-brand-mark img{background:#2a4057;color:#b9dcff;}
+.theme-dark .top-search:focus-within,.theme-dark .top-search input,.theme-dark .preview-input,.theme-dark .preview-input input,.theme-dark .field:focus,.theme-dark .trip-input-wrap{background:#213247;color:var(--ink);border-color:#6686a8;}
+.theme-dark .top-search input::placeholder,.theme-dark input::placeholder,.theme-dark textarea::placeholder{color:#b0bfd0;opacity:1;}
+.theme-dark .btn:not(.secondary):not(.ghost),.theme-dark .preview-calculate,.theme-dark .spa-install-action{background:#2369a9;color:#fff;}
+.theme-dark .notice,.theme-dark .spa-announcement,.theme-dark .trip-feedback.is-warning,.theme-dark .place-map-tip,.theme-dark .connection-notice:not([hidden]){background:#403320;color:#ffe0a3;border-color:#80663d;}
+.theme-dark .trip-feedback.is-info,.theme-dark .trip-source,.theme-dark .trip-source.is-missing{background:#263a4c;color:#dcecff;border-color:#435970;}
+.theme-dark .trip-source>i,.theme-dark .connection-notice[data-state=online]{background:#1c493d;color:#b5f3d1;border-color:#477d67;}
+.theme-dark .trip-source.is-missing>i{background:#3a4c60;color:#d4dfed;}
+.theme-dark .spa-install-copy strong,.theme-dark .spa-install-copy span,.theme-dark .trip-results-kicker{color:#c6dfff;}
+.theme-dark .header-like.is-liked{color:#ff8fa5;}
+.theme-dark .city-trip-dialog{background:#1b293a;color:var(--ink);}
+.theme-dark :where(button,a,input,select,textarea,summary):focus-visible{outline:2px solid #a7d0ff;outline-offset:2px;}
