@@ -24,8 +24,8 @@
         return;
       }
       link.textContent = link.dataset.tpVersion === 'spa'
-        ? (en ? 'Discover the new interface →' : 'Découvrir la nouvelle interface →')
-        : (en ? 'Open classic site ↗' : 'Ouvrir le site classique ↗');
+  ? (en ? 'New TransPrix experience · App' : 'Nouvelle expérience TransPrix · App')
+  : (en ? 'Open classic site ↗' : 'Ouvrir le site classique ↗');
     });
   }
   // Les simulateurs classiques embarqués dans la SPA ne doivent pas écraser
