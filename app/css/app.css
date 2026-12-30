@@ -654,3 +654,11 @@ html.theme-dark{color-scheme:dark;--bg:#111b28;--white:#1b293a;--ink:#e4edf7;--m
 
 /* Explorateur classique intégré : défilement autonome, sans couper les formulaires. */
 .classic-city-explorer{display:block;width:100%;height:calc(100dvh - 145px);min-height:420px;border:0;border-radius:12px;background:#f3f6fa;}
+
+/* Accueil : ampoule au bord droit du titre « Que souhaitez-vous faire ? ». */
+.home-guide-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:12px;}
+.home-guide-heading>div{min-width:0;}
+.home-guide-light{margin-inline-start:auto;flex-shrink:0;}
+.theme-dark .guide-light{background:#493b1e;color:#ffda76;border-color:#b18a3a;box-shadow:0 0 10px #ffc94d55;}
+.top-actions .theme-toggle{display:inline-grid;place-items:center;flex:0 0 auto;cursor:pointer;}
+.top-actions .theme-toggle:focus-visible,.home-guide-light:focus-visible{outline:2px solid var(--blue);outline-offset:3px;}
