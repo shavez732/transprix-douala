@@ -1282,7 +1282,7 @@ if(languageToggle){
 }
 function applyTheme(dark){
  document.documentElement.classList.toggle("theme-dark",dark);
- if(themeButton){themeButton.textContent=dark?"☀":"☾";themeButton.setAttribute("aria-pressed",String(dark));themeButton.setAttribute("aria-label",dark?tr("Activer le mode clair","Use light mode"):tr("Activer le mode sombre","Use dark mode"));}
+ if(themeButton){themeButton.innerHTML=dark?'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z"/></svg>';themeButton.setAttribute("aria-pressed",String(dark));themeButton.setAttribute("aria-label",dark?tr("Activer le mode clair","Use light mode"):tr("Activer le mode sombre","Use dark mode"));}
 }
 let darkTheme=uiStorage.getItem("transprix_spa_theme")==="dark";
 applyTheme(darkTheme);
