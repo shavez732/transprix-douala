@@ -585,3 +585,72 @@ html.spa-menu-open .spa-menu-shade{touch-action:none;overscroll-behavior:none}
   }
 }
 
+
+/* Navigation compacte et recherche : éviter les déplacements du menu. */
+.trip-clear[hidden]{display:none!important}
+.trip-input-wrap>.field{min-width:0;width:100%;padding-right:40px}
+.bottom-nav{bottom:calc(8px + env(safe-area-inset-bottom));width:min(calc(100% - 20px),650px);border:1px solid var(--line);border-radius:20px;padding:5px 8px;box-shadow:0 5px 24px #102d5026;}
+.nav-item{min-height:48px}
+.account-initial{display:grid;place-items:center;border-radius:50%;width:27px;height:27px;background:#1769b2;color:white;font-size:15px;font-weight:800}
+.theme-toggle{border:1px solid var(--line);border-radius:12px;background:var(--white);color:var(--blue);min-width:36px;min-height:36px;font-size:21px;line-height:1}
+#map{touch-action:pan-y;}
+.map-sidebar{overscroll-behavior:contain;}
+html{scroll-behavior:auto;}
+@media(max-width:640px){.bottom-nav{width:calc(100% - 16px);bottom:calc(6px + env(safe-area-inset-bottom));padding:3px 5px}.nav-item{min-height:45px}.top-actions{gap:5px}.theme-toggle{min-width:32px;min-height:34px}.topbar .brand{min-width:0}.brand-copy strong{font-size:15px}}
+/* Palette sombre pour les surfaces de la SPA. */
+html.theme-dark{color-scheme:dark;--bg:#111b28;--white:#1b293a;--ink:#e4edf7;--muted:#a9bbce;--navy:#e1edfa;--blue:#82baff;--blue2:#a4caff;--line:#34465a;--shadow:0 12px 34px #0004}
+.theme-dark .topbar,.theme-dark .bottom-nav,.theme-dark .spa-menu{background:#192638;color:var(--ink);border-color:var(--line)}
+.theme-dark .panel,.theme-dark .place-card,.theme-dark .city-card,.theme-dark .city-row,.theme-dark .quick-card,.theme-dark .category-tile,.theme-dark .field,.theme-dark .top-search,.theme-dark .trip-options,.theme-dark .trip-options button,.theme-dark .map-result,.theme-dark .profile-tile,.theme-dark .btn.secondary,.theme-dark .language-btn,.theme-dark .trip-direction,.theme-dark .trip-results-heading,.theme-dark .trip-source,.theme-dark .trip-draft-notice{background:var(--white);color:var(--ink);border-color:var(--line)}
+.theme-dark .field::placeholder,.theme-dark .top-search input::placeholder{color:var(--muted)}
+.theme-dark .trip-input-wrap,.theme-dark .trip-clear,.theme-dark .nav-item,.theme-dark .brand-copy strong,.theme-dark .trip-options strong,.theme-dark .map-result strong,.theme-dark .profile-tile strong{color:var(--ink)}
+.theme-dark .nav-item.active{color:#82baff;background:#243e59}
+.theme-dark .trip-options button:hover,.theme-dark .trip-options button[aria-selected=true]{background:#30465f}
+.theme-dark .leaflet-container{color:#172b3f}
+
+.member-nav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 20px}
+.member-nav a{padding:10px 16px;border:1px solid var(--line);border-radius:12px;background:var(--white);color:var(--blue);font-weight:700}
+.member-nav a[aria-current=page]{background:#1769b2;color:white;border-color:#1769b2}
+.member-panel .profile-tile{border-left:4px solid #1769b2}
+.member-panel .profile-tile:nth-child(2){border-left-color:#ed8b23}
+.member-panel .profile-tile:nth-child(3){border-left-color:#087e4b}
+.profile-tile p{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
+
+/* Navigation du compte : deux entrées distinctes, sans modifier les données. */
+.member-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 22px}
+.member-nav a{display:flex;align-items:center;gap:12px;min-width:0;padding:15px 18px;border-radius:16px;box-shadow:0 3px 12px #1836580c}
+.member-nav a>span:first-child{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:12px;background:#1769b21a;font-size:22px}
+.member-nav a[aria-current=page]>span:first-child{background:#ffffff30}
+.member-nav small{display:block;margin-top:3px;font-size:11px;font-weight:500;opacity:.8}
+.member-panel .profile-tile,.profile-grid .profile-tile{background:var(--white,#fff);border-top:3px solid #1769b2}
+.profile-grid .profile-tile:nth-child(2){border-top-color:#ed8b23}
+.profile-grid .profile-tile:nth-child(3){border-top-color:#087e4b}
+.map-gesture-toggle{margin:0 0 8px;min-height:36px}
+.map-layout>*{min-width:0}
+.map-sidebar,#mapResults{overscroll-behavior-y:contain}
+@media(max-width:640px){
+ .member-nav{gap:8px}.member-nav a{padding:10px 8px;gap:6px;font-size:12px}.member-nav a>span:first-child{width:28px;height:28px;font-size:16px}.member-nav small{font-size:10px}
+ .map-sidebar{max-height:none;overflow:visible}#mapResults{max-height:35vh;overflow:auto}
+ #map{height:42vh;min-height:240px;touch-action:pan-y}
+}
+/* Recherche de ville, tarifs et numéros de soutien : composants SPA. */
+#placePages{align-items:center;flex-wrap:wrap}
+#placePages .small{flex-basis:100%;margin:4px 0}
+.trip-direction .fare-card{min-width:0;overflow-wrap:anywhere}
+.fare-card .fare-amount{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:8px 0}
+.fare-card .fare-amount strong{font-size:1.12em;font-variant-numeric:tabular-nums}
+.donation-numbers{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0}
+.donation-numbers p{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:5px 0}
+.donation-numbers [data-masked]{font-variant-numeric:tabular-nums;min-width:7em}
+#tpNumbers[hidden]{display:none!important}
+
+/* Guide SPA : ampoule lumineuse dans l’en-tête, fenêtre indépendante. */
+.guide-light{display:inline-grid;place-items:center;flex:0 0 auto;width:38px;height:38px;border:1px solid #e9bd53;border-radius:50%;background:#fff6d9;color:#936000;cursor:pointer;box-shadow:0 0 10px #ffc94d80;}
+.guide-light svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.guide-light:focus-visible{outline:2px solid var(--blue);outline-offset:3px;}
+.spa-guide-dialog{box-sizing:border-box;width:min(760px,calc(100% - 24px));max-height:85vh;max-height:85dvh;overflow:auto;border:1px solid var(--line);border-radius:20px;padding:18px;background:var(--white);color:var(--ink);}
+.spa-guide-dialog::backdrop{background:rgba(10,25,45,.55);}
+.spa-guide-dialog .guide-close{display:block;margin:0 0 12px auto;}
+@media(max-width:640px){.guide-light{width:34px;height:34px;}.guide-light svg{width:19px;height:19px;}.spa-guide-dialog{padding:12px;}}
+
+/* Explorateur classique intégré : défilement autonome, sans couper les formulaires. */
+.classic-city-explorer{display:block;width:100%;height:calc(100dvh - 145px);min-height:420px;border:0;border-radius:12px;background:#f3f6fa;}
