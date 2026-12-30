@@ -259,49 +259,7 @@ async function renderCities(){
  const rows=[...view.querySelectorAll("[data-city]")];
  await Promise.all(rows.map(async row=>{try{const d=await loadCity(cityDef(row.dataset.city));row.querySelector("small").textContent=countLabel(d.places.length);}catch(e){row.querySelector("small").textContent=t("error");}}));
 }
-// L’explorateur classique est la source unique des catégories, fiches et actions.
-// Le cadre conserve ses propres champs, styles et gestionnaires de navigation.
-let classicExplorerFrame=null;
-async function openClassicCity(id){
- if(!CITY_DEFS.some(c=>c.id===id)){location.hash="#/cities";return;}
- activateCity(id);
- const parts=location.hash.split("/"), params=new URLSearchParams(location.hash.split("?")[1]||"");
- let name="";try{name=decodeURIComponent((parts.slice(3).join("/")||"").split("?")[0]);}catch{}
- const url=new URL("../villes.html",location.href);
- url.searchParams.set("spa","1");url.searchParams.set("ville",id);
- if(name)url.searchParams.set("lieu",name);
- const frame=document.createElement("iframe");frame.className="classic-city-explorer";
- frame.title=language()==="fr"?"Explorer les villes et leurs lieux":"Explore cities and places";
- frame.src=url.href;classicExplorerFrame=frame;
- view.replaceChildren(frame);
-}
-window.addEventListener("message",async e=>{
- if(e.origin!==location.origin||!classicExplorerFrame?.isConnected||e.source!==classicExplorerFrame.contentWindow)return;
- const m=e.data;if(!m||typeof m!=="object")return;
- if(m.type==="tp-home"){location.hash="#/cities";return;}
- if(m.type==="tp-explorer-ready"){
-  classicExplorerFrame.contentWindow.postMessage({type:"tp-trip-draft",city:currentCityId,depart:tripState.depart||"",arrivee:tripState.arrivee||""},location.origin);return;
- }
- if(m.type==="tp-place"&&CITY_DEFS.some(c=>c.id===m.ville)){
-  const frame=classicExplorerFrame;const d=await loadCity(cityDef(m.ville));
-  if(!frame.isConnected||frame!==classicExplorerFrame)return;
-  const p=d.places.find(x=>x.name===m.lieu&&Number(x.lat)===Number(m.lat)&&Number(x.lon)===Number(m.lon))||d.places.find(x=>x.name===m.lieu);
-  if(!p)return;
-  const draft=currentCityId===p.cityId?tripState:{};
-  if(!draft.depart)selectPlaceForTrip(p,"depart");else if(!draft.arrivee)selectPlaceForTrip(p,"arrivee");else showTripDraftNotice();
-  frame.contentWindow.postMessage({type:"tp-trip-draft",city:p.cityId,depart:tripState.depart||"",arrivee:tripState.arrivee||""},location.origin);return;
- }
- if(m.type==="tp-update"){
-  const p=new URLSearchParams(m.params||"");
-  pendingPlaceUpdate=normalizePlaceUpdate({cityId:p.get("ville"),name:p.get("lieu"),lat:p.get("lat"),lon:p.get("lon"),id:p.get("id")});
-  invalidPlaceUpdate=!pendingPlaceUpdate;
-  if(pendingPlaceUpdate)try{sessionStorage.setItem(placeUpdateSessionKey,JSON.stringify(pendingPlaceUpdate));}catch{}
-  location.hash="#/place";
- }
-});
 async function renderCity(id,q=""){
- return openClassicCity(id);
-
  if(!CITY_DEFS.some(c=>c.id===id)){location.hash="#/cities";return;}
  const sequence=++cityRenderSequence;
  activateCity(id);
@@ -431,34 +389,44 @@ async function renderFavorites(){
  input.oninput=()=>{favoriteQuery=input.value;draw();};city.onchange=()=>{favoriteCity=city.value;draw();};draw();
 }
 function renderPlace(p){
- const fr=language()==="fr";
  view.innerHTML=pageTitle(esc(p.name),esc(p.city)+" · "+esc(displayLabel(p.category||t("category")))+(p.subcategory?" · "+esc(displayLabel(p.subcategory)):""))+
- `<section class="panel"><p>Latitude : ${p.lat}<br>Longitude : ${p.lon}</p> <div class="place-actions"><button class="btn secondary" id="placeBack">${tr("Retour aux lieux","Back to places")}</button><button class="btn" id="placeUseTrip">${tr("Utiliser pour le trajet","Use for trip")}</button><button class="btn" id="placeTrip">${tr("Départ","Set as departure")}</button><button class="btn secondary" id="placeArrival">${tr("Arrivée","Set as arrival")}</button>
- <a class="btn secondary" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps?q=${p.lat},${p.lon}">Google Maps</a>
- <a class="btn secondary" target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org/?mlat=${p.lat}&amp;mlon=${p.lon}#map=18/${p.lat}/${p.lon}">OpenStreetMap</a>
- <button class="btn secondary" id="placeFavorite" aria-pressed="${readFavorites().includes(p.id)}"></button>
- <button class="btn secondary" id="placeUpdate">${tr("Proposer une correction","Suggest a correction")}</button></div></section>`;
- document.getElementById("placeBack").onclick=()=>{location.hash="#/city/"+p.cityId;};
+ `<section class="panel city-place-detail"><p>Latitude : ${esc(p.lat)}<br>Longitude : ${esc(p.lon)}</p>
+ <div class="city-place-actions"><button class="city-place-action transfer" id="placeUseTrip">${tr("Utiliser pour le trajet","Use for trip")}</button>
+ <a class="city-place-action" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(p.lat+","+p.lon)}">Google Maps</a>
+ <a class="city-place-action" target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org/?mlat=${encodeURIComponent(p.lat)}&amp;mlon=${encodeURIComponent(p.lon)}#map=18/${encodeURIComponent(p.lat)}/${encodeURIComponent(p.lon)}">OpenStreetMap</a>
+ <button class="city-place-action" id="placeFavorite" aria-pressed="${readFavorites().includes(p.id)}"></button></div>
+ <button class="city-place-update" id="placeUpdate">${tr("⌖ Mettre à jour sa localisation","⌖ Update your location")}</button></section>`;
  const fav=document.getElementById("placeFavorite");
  const syncFav=()=>{const on=readFavorites().includes(p.id);fav.setAttribute("aria-pressed",String(on));fav.textContent=on?tr("★ Retirer des favoris","★ Remove favorite"):tr("☆ Ajouter aux favoris","☆ Add favorite");};syncFav();
  fav.onclick=()=>{try{toggleFavorite(p.id);syncFav();}catch{fav.textContent=tr("Enregistrement impossible","Could not save");}};
- document.getElementById("placeUseTrip").onclick=()=>{
-  // Même priorité que villes.html : remplir le premier champ libre.
-  const draft=currentCityId===p.cityId?tripState:{};
-  if(!draft.depart)selectPlaceForTrip(p,"depart");
-  else if(!draft.arrivee)selectPlaceForTrip(p,"arrivee");
-  else showTripDraftNotice();
- };
- document.getElementById("placeTrip").onclick=()=>selectPlaceForTrip(p,"depart");
- document.getElementById("placeArrival").onclick=()=>selectPlaceForTrip(p,"arrivee");
- document.getElementById("placeUpdate").onclick=()=>{
-  pendingPlaceUpdate=normalizePlaceUpdate(p);
-  invalidPlaceUpdate=!pendingPlaceUpdate;
-  if(pendingPlaceUpdate){try{sessionStorage.setItem(placeUpdateSessionKey,JSON.stringify(pendingPlaceUpdate));}catch{}location.hash="#/place";}
-  else {location.hash="#/place";}
- };
+ document.getElementById("placeUseTrip").onclick=()=>openPlaceTrip(p);
+ document.getElementById("placeUpdate").onclick=()=>openPlaceUpdate(p);
 }
-function placeCard(p){const fr=language()==="fr";return `<article class="place-card"><strong>${esc(p.name)}</strong><small>${esc(p.city)} · ${esc(displayLabel(p.category||t("category")))}${p.subcategory?" · "+esc(displayLabel(p.subcategory)):""}</small><p class="place-coordinates">${fr?"Latitude":"Latitude"} : ${Number(p.lat).toFixed(6)} · ${fr?"Longitude":"Longitude"} : ${Number(p.lon).toFixed(6)}</p><div class="place-actions"><button class="btn" data-trip-depart="${esc(p.id)}">${fr?"Choisir comme départ":"Set as departure"}</button><button class="btn secondary" data-trip-arrival="${esc(p.id)}">${fr?"Choisir comme arrivée":"Set as arrival"}</button><button class="btn secondary" data-fiche="${esc(p.id)}">${fr?"Fiche du lieu":"Place details"}</button><button class="btn secondary" data-show-map="${esc(p.id)}">${t("map_open")}</button><button class="btn secondary" data-update-place="${esc(p.id)}">${fr?"Proposer une correction":"Suggest a correction"}</button><a class="btn ghost" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}&amp;travelmode=driving">${t("directions")}</a><a class="btn ghost" target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org/?mlat=${p.lat}&amp;mlon=${p.lon}#map=18/${p.lat}/${p.lon}">OpenStreetMap</a></div></article>`;}
+function openPlaceUpdate(p){
+ pendingPlaceUpdate=normalizePlaceUpdate(p);invalidPlaceUpdate=!pendingPlaceUpdate;
+ if(pendingPlaceUpdate){try{sessionStorage.setItem(placeUpdateSessionKey,JSON.stringify(pendingPlaceUpdate));}catch{}}
+ location.hash="#/place";
+}
+function openPlaceTrip(p){
+ const fr=language()==="fr", draft=currentCityId===p.cityId?tripState:{};
+ const d=document.createElement("dialog");d.className="city-trip-dialog";
+ d.innerHTML=`<h3>${fr?"Préparer un trajet":"Prepare a trip"}</h3><p>${esc(p.name)} — ${esc(p.city)}</p>
+ <p>${fr?"Départ":"Departure"} : ${esc(draft.depart||"—")}<br>${fr?"Arrivée":"Arrival"} : ${esc(draft.arrivee||"—")}</p>
+ <div class="city-place-actions"><button class="city-place-action transfer" data-slot="depart">${fr?"Choisir comme départ":"Set as departure"}</button><button class="city-place-action" data-slot="arrivee">${fr?"Choisir comme arrivée":"Set as arrival"}</button></div>
+ <button class="city-place-update" data-close>${fr?"Fermer":"Close"}</button>`;
+ document.body.appendChild(d);
+ d.querySelectorAll("[data-slot]").forEach(b=>b.onclick=()=>{d.close();selectPlaceForTrip(p,b.dataset.slot);});
+ d.querySelector("[data-close]").onclick=()=>d.close();
+ d.addEventListener("close",()=>d.remove(),{once:true});d.showModal();
+}
+function placeCard(p){const fr=language()==="fr";return `<article class="place-card city-place-card"><div class="city-place-top"><div><strong>${esc(p.name)}</strong><small>${esc(p.city)} · ${esc(displayLabel(p.category||t("category")))}${p.subcategory?" · "+esc(displayLabel(p.subcategory)):""}</small></div><p class="place-coordinates">${esc(p.lat)}<br>${esc(p.lon)}</p></div>
+ <div class="city-place-actions"><button class="city-place-action transfer" data-use-trip="${esc(p.id)}">${tr("Utiliser pour le trajet","Use for trip")}</button>
+ <button class="city-place-action" data-fiche="${esc(p.id)}">${tr("Fiche du lieu","Place details")}</button>
+ <button class="city-place-action" data-show-map="${esc(p.id)}">${tr("Voir sur la carte","Show on map")}</button>
+ <a class="city-place-action" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/?api=1&amp;destination=${encodeURIComponent(p.lat+","+p.lon)}">${t("directions")}</a>
+ <a class="city-place-action" target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org/?mlat=${encodeURIComponent(p.lat)}&amp;mlon=${encodeURIComponent(p.lon)}#map=18/${encodeURIComponent(p.lat)}/${encodeURIComponent(p.lon)}">OpenStreetMap</a>
+ <a class="city-place-action" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(p.lat+","+p.lon)}">Google Maps</a></div>
+ <button class="city-place-update" data-update-place="${esc(p.id)}">${tr("⌖ Mettre à jour sa localisation","⌖ Update your location")}</button></article>`;}
 // Point d’entrée commun aux fiches, listes et carte : conserver le brouillon
 // et ne pas laisser un même lieu aux deux extrémités du trajet.
 function selectPlaceForTrip(p,slot){
@@ -946,6 +914,7 @@ async function render({keepSearch=false}={}){
  }catch(e){if(renderSequence!==cityRenderSequence)return;console.error(e);view.innerHTML=`<div class="empty"><div class="empty-icon">⚠️</div><strong>${t("error")}</strong><p class="small">${esc(e.message)}</p><button class="btn secondary" onclick="location.reload()">${language()==="fr"?"Réessayer":"Try again"}</button></div>`;}
 }
 document.addEventListener("click",e=>{
+ const useTrip=e.target.closest("[data-use-trip]");if(useTrip){const p=visiblePlaces.find(x=>x.id===useTrip.dataset.useTrip)||allPlaces.find(x=>x.id===useTrip.dataset.useTrip);if(p)openPlaceTrip(p);return;}
  const tripDeparture=e.target.closest("[data-trip-depart]");if(tripDeparture){const id=tripDeparture.dataset.tripDepart;const p=visiblePlaces.find(x=>x.id===id)||allPlaces.find(x=>x.id===id);if(p)selectPlaceForTrip(p,"depart");return;}
  const tripArrival=e.target.closest("[data-trip-arrival]");if(tripArrival){const id=tripArrival.dataset.tripArrival;const p=visiblePlaces.find(x=>x.id===id)||allPlaces.find(x=>x.id===id);if(p)selectPlaceForTrip(p,"arrivee");return;}
  const update=e.target.closest("[data-update-place]");if(update){const p=visiblePlaces.find(x=>x.id===update.dataset.updatePlace)||allPlaces.find(x=>x.id===update.dataset.updatePlace);if(p){pendingPlaceUpdate=normalizePlaceUpdate(p);invalidPlaceUpdate=!pendingPlaceUpdate;if(pendingPlaceUpdate){try{sessionStorage.setItem(placeUpdateSessionKey,JSON.stringify(pendingPlaceUpdate));}catch{}}location.hash="#/place";}return;}
