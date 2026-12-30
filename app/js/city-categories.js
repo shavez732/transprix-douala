@@ -20,6 +20,26 @@ const GROUPS = [
 
 
 const normalize = value => String(value).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+
+function classifyPlaceName(name){
+ const n=normalize(name);
+ const rules=[
+  [/\b(ecole|college|lycee|universite|academie|campus|formation|maternelle|primaire)\b/,"Éducation, recherche et formation","Établissements d’enseignement","🎓"],
+  [/\b(hopital|hopital|clinique|pharmacie|centre medical|cabinet medical|laboratoire|dispensaire|sante|medical)\b/,"Santé et action sanitaire","Soins et établissements de santé","🏥"],
+  [/\b(banque|microfinance|credit|assurance|finance|western union|moneygram|orange money)\b/,"Banque, finance et assurance","Banques et services financiers","🏦"],
+  [/\b(station service|total(?:energies)?|tradex|petro|oil|carburant|mrs)\b/,"Énergie, eau et environnement","Stations-service et distribution de carburant","⛽"],
+  [/\b(marche|supermarche|supermarket|boutique|magasin|shopping|mall|centre commercial)\b/,"Commerce et marchés","Commerces et espaces commerciaux","🛍️"],
+  [/\b(consulat|ambassade|mairie|prefecture|sous-prefecture|commissariat|gendarmerie|tribunal|ministere|delegation|administration)\b/,"Administration, institutions et organismes publics","Administrations, diplomatie et services publics","🏛️"],
+  [/\b(eglise|paroisse|mosquee|mosque|temple|chapelle|cathedrale)\b/,"Religion et lieux de culte","Édifices et communautés religieuses","🕌"],
+  [/\b(hotel|auberge|residence|motel|restaurant|snack|bar|cafe)\b/,"Tourisme, hôtellerie et restauration","Hôtels et restauration","🍽️"],
+  [/\b(garage|atelier|usine|industrie|entrepot|zone industrielle|menuiserie|soudure)\b/,"Industrie, BTP et artisanat","Ateliers et sites de production","🏭"],
+  [/\b(stade|terrain de sport|gymnase|complexe sportif|parc|jardin|loisir)\b/,"Loisirs, sport et espaces verts","Sports et espaces de loisirs","⚽"],
+  [/\b(agence de voyage|gare|voyage|transport|terminal|station de bus)\b/,"Transport, voyages et logistique","Transport et services aux voyageurs","🚌"],
+  [/\b(ong|association|fondation|organisation|cooperative)\b/,"ONG, coopération et développement","Associations et organisations","🤝"],
+  [/\b(telecom|orange|mtn|cameroon telecommunications|boutique mobile|phone)\b/,"Télécommunications et numérique","Téléphonie et services numériques","📱"]
+ ];
+ return rules.find(([rx])=>rx.test(n))||null;
+}
 function parseCityFile(rawText,config) {
   const lines = rawText.split(/\r?\n/);
 
@@ -70,7 +90,9 @@ function parseCityFile(rawText,config) {
       current.places.push({
         name:name,
         lat:Number(item[2]),
-        lon:Number(item[3])
+        lon:Number(item[3]),
+        latRaw:item[2],
+        lonRaw:item[3]
       });
     }
   }
@@ -92,31 +114,31 @@ function parseCityFile(rawText,config) {
       const key = String(place.name).trim().toLowerCase();
 
       const classification = classificationIndex.get(key);
-      const classified = classification ? [null, classification] : undefined;
-
-      if (classified && classified[1] &&
-          classified[1].categorie &&
-          classified[1].categorie !== "À vérifier") {
-
-        resultByName.delete(key);
-        resultByName.set(key,{
-          ...place,
-          category:normaliserCategorieTransPrix(classified[1].categorie),
-          subcategory:normaliserSousCategorieTransPrix(classified[1].sousCategorie || section.title),
-          icon:"🏢"
-        });
-
-      } else {
-        const group = GROUPS.find(g => g[0].test(section.title));
-
-        resultByName.delete(key);
-        resultByName.set(key,{
-          ...place,
-          category:normaliserCategorieTransPrix(group ? group[1] : section.title),
-          subcategory:normaliserSousCategorieTransPrix(section.title),
-          icon:group ? group[2] : "📌"
-        });
+      const nameClass = classifyPlaceName(place.name);
+      const group = GROUPS.find(g => g[0].test(section.title));
+      // Les indices explicites du nom (ex. collège, banque, hôpital) évitent
+      // qu'un lieu soit classé dans une rubrique voisine mal renseignée.
+      // Les classifications nominatives du fichier restent prioritaires pour
+      // les noms ambigus ; la rubrique commentée sert ensuite de contexte.
+      let category,subcategory,icon;
+      if(nameClass){[category,subcategory,icon]=nameClass;}
+      else if(classification && classification.categorie && !/à vérifier|inconnu/i.test(classification.categorie)){
+        category=classification.categorie;
+        subcategory=classification.sousCategorie||section.title;
+        icon=iconeCategorieTransPrix(category+" "+subcategory);
+      }else if(group){category=group[1];subcategory=section.title;icon=group[2];}
+      else{
+        category="Autres lieux";
+        subcategory="Catégorie non déterminée";
+        icon="📍";
       }
+      resultByName.delete(key);
+      resultByName.set(key,{
+        ...place,
+        category:normaliserCategorieTransPrix(category),
+        subcategory:normaliserSousCategorieTransPrix(subcategory),
+        icon:icon||iconeCategorieTransPrix(category)
+      });
     }
   }
 

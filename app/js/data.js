@@ -52,7 +52,7 @@ export async function loadCity(def){
     const places=parsed.filter(p=>Number.isFinite(p.lat)&&Number.isFinite(p.lon)&&
       Math.abs(p.lat)<=90&&Math.abs(p.lon)<=180
     ).map(p=>({id:def.id+":"+p.name,name:p.name,city:def.name,cityId:def.id,
-      lat:p.lat,lon:p.lon,category:p.category,subcategory:p.subcategory}));
+      lat:p.lat,lon:p.lon,latText:p.latRaw??String(p.lat),lonText:p.lonRaw??String(p.lon),category:p.category,subcategory:p.subcategory,icon:p.icon}));
     return {def,cfg,places};
   })();
   loaded.set(def.id,promise);

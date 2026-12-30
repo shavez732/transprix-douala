@@ -37,7 +37,7 @@ async function init(){
  const ready=()=>new Promise(resolve=>{const off=auth.onAuthStateChanged(u,user=>{off();resolve(user);});});
  const read=async uid=>(await db.get(db.ref(d,'users/'+uid))).val()||{};
  const save=async (uid,values)=>{const old=await read(uid);const profile={...old,...values,email:u.currentUser?.email||old.email||'',updatedAt:Date.now()};if(!profile.createdAt)profile.createdAt=Date.now();await db.update(db.ref(d,'users/'+uid),profile);return profile;};
- const show=async user=>{if(!user||user.isAnonymous){publish(null);return;}const p=await read(user.uid);if(u.currentUser?.uid!==user.uid)return;publish({name:p.name||user.displayName||'',email:user.email||p.email||'',city:p.city||'',country:p.country||'',contributions:Number(p.contributionsCount||0),revisions:Number(p.revisionsCount||0),points:Number(p.points||0)});};
+ const show=async user=>{if(!user||user.isAnonymous){publish(null);return;}const p=await read(user.uid);if(u.currentUser?.uid!==user.uid)return;publish({name:p.name||user.displayName||'',email:user.email||p.email||'',city:p.city||'',country:p.country||'',phone:p.phone||p.telephone||'',contributions:Number(p.contributionsCount||0),revisions:Number(p.revisionsCount||0),points:Number(p.points||0)});};
  // Même compteur et même fenêtre de 30 minutes que le site classique.
  const visitKey='transprix_last_counted_visit_v2';
  const countVisit=async()=>{let count=true;const now=Date.now();try{const last=Number(localStorage.getItem(visitKey)||0);count=!last||now-last>=30*60*1000;if(count)localStorage.setItem(visitKey,String(now));}catch{}if(count)await db.runTransaction(db.ref(d,'stats/totalVisits'),v=>(Number(v)||0)+1);};

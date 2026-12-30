@@ -1,5 +1,22 @@
 import {t} from "./i18n.js";
-let map=null,layer=null,markers=[];
+let map=null,layer=null,markers=[],leafletPromise=null;
+export function ensureLeaflet(){
+ if(window.L)return Promise.resolve(true);
+ if(leafletPromise)return leafletPromise;
+ leafletPromise=new Promise((resolve)=>{
+  const cssUrl="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css",jsUrl="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+  if(!document.querySelector('link[data-transprix-leaflet]')){const css=document.createElement("link");css.rel="stylesheet";css.href=cssUrl;css.integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=";css.crossOrigin="";css.dataset.transprixLeaflet="1";document.head.append(css);}
+  let script=document.querySelector('script[data-transprix-leaflet]');
+  const finish=()=>resolve(!!window.L);
+  if(script?.dataset.loaded==="1"&&window.L){finish();return;}
+  if(!script){script=document.createElement("script");script.src=jsUrl;script.async=true;script.integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=";script.crossOrigin="";script.dataset.transprixLeaflet="1";}
+  let done=false;const settle=()=>{if(done)return;done=true;clearTimeout(timer);script.removeEventListener("load",onLoad);script.removeEventListener("error",onError);if(window.L)script.dataset.loaded="1";finish();};
+  const onLoad=settle,onError=()=>{script.remove();settle();},timer=setTimeout(()=>{script.remove();settle();},8000);
+  script.addEventListener("load",onLoad,{once:true});script.addEventListener("error",onError,{once:true});
+  if(!script.isConnected)document.head.append(script);
+ }).finally(()=>{if(!window.L)leafletPromise=null;});
+ return leafletPromise;
+}
 export function clearMap(){if(layer)layer.clearLayers();markers=[];}
 // Libérer les écouteurs et tuiles Leaflet avant de remplacer la vue SPA.
 export function destroyMap(){if(map){map.remove();map=null;layer=null;markers=[];}}
