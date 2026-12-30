@@ -1,26 +1,3 @@
-<!doctype html>
-<html lang="fr">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#087e4b">
-  <title>Ouverture de TransPrix…</title>
-  <link rel="icon" href="icon-192.png">
-</head>
-<body>
-  <p>Ouverture de TransPrix…</p>
-  <script>
-    (function () {
-      var destination = 'index.html';
-      try {
-        if (localStorage.getItem('transprix_pwa_preferred_version') === 'spa') {
-          destination = 'app/index.html';
-        }
-      } catch (error) {
-        // En cas de stockage indisponible, conserver le comportement classique par défaut.
-      }
-      window.location.replace(destination);
-    }());
-  </script>
-</body>
-</html>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#087e4b"><title>Ouverture de TransPrix…</title><link rel="icon" href="icon-192.png"></head><body><p>Ouverture de TransPrix…</p><script>
+(function(){var root=new URL('./',location.href), destination='index.html';try{if(localStorage.getItem('transprix_pwa_preferred_version')==='spa'){destination='app/index.html'}else{var saved=localStorage.getItem('transprix_classic_last_url');if(saved){var u=new URL(saved,root);if(u.origin===root.origin&&u.pathname===new URL('index.html',root).pathname)destination=u.href}}}catch(_){}window.location.replace(destination)})();
+</script></body></html>
