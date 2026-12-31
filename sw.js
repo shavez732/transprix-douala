@@ -4,6 +4,8 @@ const CACHE_PREFIX = 'transprix-douala-' + encodeURIComponent(new URL(self.regis
 const CACHE_NAME = CACHE_PREFIX + 'v251';
 const HTML_WAIT_MS = 10000;
 const NETWORK_TIMEOUT_MS = 30000;
+const HTML_REVALIDATE_MS = 10 * 60 * 1000;
+const CITY_REVALIDATE_MS = 6 * 60 * 60 * 1000;
 const CORE_ASSETS = [
   'index.html', 'launch.html', 'manifest.json', 'villes.html', 'sw.js', 'version-links.js'
 ];
@@ -87,7 +89,7 @@ async function readCached(request) {
       .sort().reverse();
     for (const key of old) {
       const match = await (await caches.open(key)).match(request);
-      if (match) return match;
+      if (match) { await storeCached(request, match); return match; }
     }
   } catch (error) { console.warn('Lecture cache classique :', error); }
   return undefined;
@@ -98,6 +100,12 @@ async function storeCached(request, response) {
   catch (error) { console.warn('Écriture cache classique :', error); }
 }
 
+function markChecked(response) {
+  const headers = new Headers(response.headers);
+  headers.set('X-TransPrix-Checked-At', String(Date.now()));
+  return new Response(response.clone().body, {status:response.status, statusText:response.statusText, headers});
+}
+
 function updateInBackground(request) {
   const key = request.url;
   if (pendingUpdates.has(key)) return pendingUpdates.get(key);
@@ -105,7 +113,7 @@ function updateInBackground(request) {
     try {
       const response = await fetchWithTimeout(request);
       if (response && response.ok && !response.redirected && response.type === 'basic') {
-        await storeCached(request, response);
+        await storeCached(request, markChecked(response));
         return response;
       }
     } catch (_) {}
@@ -117,9 +125,13 @@ function updateInBackground(request) {
 
 // HTML et fichiers de villes : copie locale immédiate, contrôle réseau discret
 // en arrière-plan. Les requêtes identiques sont regroupées.
-function staleWhileRevalidate(event, request, waitMs = HTML_WAIT_MS) {
+function staleWhileRevalidate(event, request, waitMs = HTML_WAIT_MS, ttlMs = HTML_REVALIDATE_MS) {
   const cachedPromise = readCached(request);
-  const update = updateInBackground(request);
+  const update = cachedPromise.then(cached => {
+    const checkedAt = Number(cached?.headers.get('X-TransPrix-Checked-At') || 0);
+    if (cached && checkedAt && Date.now() - checkedAt < ttlMs) return null;
+    return updateInBackground(request);
+  });
   event.waitUntil(update.then(() => undefined));
   return (async () => {
     const cached = await cachedPromise;
@@ -160,7 +172,7 @@ self.addEventListener('fetch', event => {
 
   const isCityData = CITY_FILES.has(url.pathname.split('/').pop());
   if (isCityData) {
-    event.respondWith(staleWhileRevalidate(event, request, HTML_WAIT_MS));
+    event.respondWith(staleWhileRevalidate(event, request, HTML_WAIT_MS, CITY_REVALIDATE_MS));
     return;
   }
 
