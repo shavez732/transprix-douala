@@ -1,5 +1,5 @@
 {
-  "generatedFrom": "Object.keys(config.lieux).length",
+  "generatedFrom": "Object.keys(config.lieux).length (clés JavaScript uniques)",
   "cities": {
     "douala": {
       "name": "Douala",
@@ -23,7 +23,7 @@
     },
     "buea": {
       "name": "Buéa",
-      "count": 623
+      "count": 621
     },
     "ebolowa": {
       "name": "Ebolowa",
