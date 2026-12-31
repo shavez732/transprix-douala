@@ -1,8 +1,10 @@
-// Service Worker propre à la SPA. Il partage l'origine et l'unique PWA TransPrix,
-// mais possède son propre périmètre et son propre cycle de cache.
+// Service Worker propre à la SPA TransPrix.
+// Cache isolé du site classique ; interface instantanée et données actualisées à la demande.
 const APP_SCOPE = new URL('./', self.registration.scope).pathname;
 const CACHE_PREFIX = 'transprix-douala-spa-' + encodeURIComponent(APP_SCOPE) + '-';
-const CACHE_NAME = CACHE_PREFIX + 'v250';
+const CACHE_NAME = CACHE_PREFIX + 'v251';
+const NETWORK_TIMEOUT_MS = 30000;
+const HTML_WAIT_MS = 10000;
 const CORE_ASSETS = [
   'index.html', 'css/app.css',
   'js/main.js', 'js/account.js', 'js/city-categories.js',
@@ -24,8 +26,13 @@ const OPTIONAL_ASSETS = [
   '../guide-transprix.pdf', '../guide-transprix-en.pdf'
 ];
 const ROOT_ASSET_PATHS = new Set(OPTIONAL_ASSETS.map(asset => new URL(asset, self.registration.scope).pathname));
+const CITY_DATA_PATHS = new Set([
+  '../douala.js','../yaounde.js','../bafoussam.js','../garoua.js','../bertoua.js',
+  '../buea.js','../ebolowa.js','../bamenda.js','../ngaoundere.js','../maroua.js'
+].map(asset => new URL(asset, self.registration.scope).pathname));
 const PAGES = {'': 'index.html', 'index.html': 'index.html'};
 const ROOT_PAGES = new Set(['../', '../index.html', '../launch.html', '../villes.html'].map(asset => new URL(asset, self.registration.scope).pathname));
+const pendingUpdates = new Map();
 
 self.addEventListener('message', event => {
   if (event.data?.type === 'TRANSPRIX_GET_VERSION' && event.ports?.[0]) {
@@ -33,99 +40,120 @@ self.addEventListener('message', event => {
   }
 });
 
-async function fetchAndCache(cache, asset, required) {
-  const url = new URL(asset, self.registration.scope);
-  const response = await fetch(new Request(url, {cache:'reload'}));
-  if (!response?.ok || response.redirected || response.type !== 'basic') {
-    if (required) throw new Error('Ressource SPA indisponible : ' + asset);
-    return;
+async function fetchWithTimeout(request, timeoutMs = NETWORK_TIMEOUT_MS) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(new Request(request, {cache:'no-cache', signal:controller.signal}));
+  } finally {
+    clearTimeout(timer);
   }
-  await cache.put(url, response.clone());
 }
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    try {
-      let next = 0, failure = null;
-      const workers = Array.from({length:4}, async () => {
-        while (next < CORE_ASSETS.length && !failure) {
-          const asset = CORE_ASSETS[next++];
-          try { await fetchAndCache(cache, asset, true); }
-          catch (error) { failure ||= error; }
+    let next = 0;
+    const worker = async () => {
+      while (next < CORE_ASSETS.length) {
+        const asset = CORE_ASSETS[next++];
+        const url = new URL(asset, self.registration.scope);
+        try {
+          const response = await fetchWithTimeout(new Request(url), NETWORK_TIMEOUT_MS);
+          if (!response?.ok || response.redirected || response.type !== 'basic') {
+            throw new Error('Réponse invalide : ' + asset);
+          }
+          await cache.put(url, response.clone());
+        } catch (error) {
+          // Un fichier en échec ne fait pas échouer le préchargement des autres.
+          console.warn('Préchargement SPA ignoré :', asset, error);
         }
-      });
-      await Promise.all(workers);
-      if (failure) throw failure;
-      // Les ressources partagées (villes, images, guides) seront mises en cache
-      // à leur première utilisation, sans retarder l'installation de la SPA.
-      await self.skipWaiting();
-    } catch (error) {
-      await caches.delete(CACHE_NAME).catch(() => {});
-      console.error('Installation du cache SPA interrompue :', error);
-      throw error;
-    }
+      }
+    };
+    await Promise.all([worker(), worker()]);
+    // Les villes, images et guides restent chargés uniquement lorsqu'ils sont utiles.
+    await self.skipWaiting();
   })());
 });
 
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
-    const keys = await caches.keys().catch(() => []);
-    await Promise.all(keys.filter(key => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME).map(key => caches.delete(key)));
+    const old = (await caches.keys())
+      .filter(key => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME)
+      .sort().reverse();
+    // Garder le cache précédent pour servir de secours aux ressources manquantes.
+    await Promise.all(old.slice(1).map(key => caches.delete(key)));
     await self.clients.claim();
   })());
 });
 
-function fetchWithTimeout(request, timeoutMs) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  return fetch(new Request(request, {cache:'no-cache', signal:controller.signal}))
-    .finally(() => clearTimeout(timer));
-}
-
-function cacheFirst(event, request) {
-  return caches.open(CACHE_NAME).then(async cache => {
-    try {
-      const cached = await cache.match(request);
-      if (cached) return cached;
-    } catch (_) {}
-    try {
-      const response = await fetchWithTimeout(request, 7000);
-      if (response?.ok && response.type === 'basic') {
-        try { await cache.put(request, response.clone()); } catch (_) {}
-      }
-      return response || new Response('Ressource TransPrix indisponible.', {
-        status:503, headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'}
-      });
-    } catch (_) {
-      return new Response('Ressource TransPrix indisponible. Réessayez lorsque la connexion sera disponible.', {
-        status:503, headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'}
-      });
+async function readCached(request) {
+  try {
+    const current = await (await caches.open(CACHE_NAME)).match(request);
+    if (current) return current;
+    const old = (await caches.keys())
+      .filter(key => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME)
+      .sort().reverse();
+    for (const key of old) {
+      const match = await (await caches.open(key)).match(request);
+      if (match) return match;
     }
-  }).catch(() => new Response('Cache TransPrix indisponible.', {
-    status:503, headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'}
-  }));
+  } catch (_) {}
+  return undefined;
 }
 
-// Pour les documents, servir immédiatement la copie locale si elle existe,
-// puis actualiser le cache en arrière-plan avec une limite de temps.
-function staleWhileRevalidate(event, request) {
-  const cachePromise = caches.open(CACHE_NAME);
-  const cachedPromise = cachePromise.then(cache => cache.match(request)).catch(() => undefined);
-  const update = cachePromise.then(async cache => {
+async function storeCached(request, response) {
+  try { await (await caches.open(CACHE_NAME)).put(request, response.clone()); }
+  catch (_) {}
+}
+
+function updateInBackground(request) {
+  const key = request.url;
+  if (pendingUpdates.has(key)) return pendingUpdates.get(key);
+  const task = (async () => {
     try {
-      const response = await fetchWithTimeout(request, 3500);
-      if (response?.ok && response.type === 'basic') {
-        try { await cache.put(request, response.clone()); } catch (_) {}
+      const response = await fetchWithTimeout(request);
+      if (response?.ok && !response.redirected && response.type === 'basic') {
+        await storeCached(request, response);
+        return response;
       }
-      return response;
-    } catch (_) { return null; }
-  }).catch(() => null);
+    } catch (_) {}
+    return null;
+  })().finally(() => pendingUpdates.delete(key));
+  pendingUpdates.set(key, task);
+  return task;
+}
+
+function staleWhileRevalidate(event, request, waitMs = HTML_WAIT_MS) {
+  const cachedPromise = readCached(request);
+  const update = updateInBackground(request);
   event.waitUntil(update.then(() => undefined));
-  return cachedPromise.then(async cached => cached || (await update) || new Response(
-    'TransPrix : page indisponible hors connexion. Réessayez lorsque la connexion sera disponible.',
-    {status:503, headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'}}
-  ));
+  return (async () => {
+    const cached = await cachedPromise;
+    if (cached) return cached;
+    let timer;
+    const timeout = new Promise(resolve => { timer = setTimeout(() => resolve(null), waitMs); });
+    const fresh = await Promise.race([update, timeout]);
+    clearTimeout(timer);
+    return fresh || new Response(
+      'TransPrix : page ou donnée indisponible pour le moment. Réessayez lorsque la connexion sera disponible.',
+      {status:503, headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'}
+    });
+  })();
+}
+
+async function cacheFirst(request) {
+  const cached = await readCached(request);
+  if (cached) return cached;
+  try {
+    const response = await fetchWithTimeout(request);
+    if (response?.ok && response.type === 'basic') await storeCached(request, response);
+    return response || new Response('Ressource TransPrix indisponible.', {status:503});
+  } catch (_) {
+    return new Response('Ressource TransPrix indisponible. Réessayez lorsque la connexion sera disponible.', {
+      status:503, headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'}
+    });
+  }
 }
 
 self.addEventListener('fetch', event => {
@@ -137,7 +165,8 @@ self.addEventListener('fetch', event => {
   if (request.mode === 'navigate' && url.pathname.startsWith(APP_SCOPE)) {
     const relative = url.pathname.slice(APP_SCOPE.length);
     if (Object.prototype.hasOwnProperty.call(PAGES, relative)) {
-      event.respondWith(staleWhileRevalidate(event, new Request(new URL(PAGES[relative], self.registration.scope), request)));
+      const canonical = new Request(new URL(PAGES[relative], self.registration.scope), request);
+      event.respondWith(staleWhileRevalidate(event, canonical));
     }
     return;
   }
@@ -146,10 +175,15 @@ self.addEventListener('fetch', event => {
     return;
   }
 
+  if (CITY_DATA_PATHS.has(url.pathname)) {
+    event.respondWith(staleWhileRevalidate(event, request));
+    return;
+  }
+
   const inApp = url.pathname.startsWith(APP_SCOPE);
   const isAppStatic = inApp && (['script','style','image','font'].includes(request.destination) || /\.(?:js|css|svg|png|jpe?g|webp|json|pdf)$/i.test(url.pathname));
   const isSharedRootStatic = ROOT_ASSET_PATHS.has(url.pathname);
   if (isAppStatic || isSharedRootStatic) {
-    event.respondWith(cacheFirst(event, request));
+    event.respondWith(cacheFirst(request));
   }
 });
