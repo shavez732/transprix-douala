@@ -71,7 +71,7 @@ button{cursor:pointer}
 .city-photo span{font-size:31px}
 .city-info{padding:11px 13px}
 .city-info strong{display:block;font-size:13px;color:var(--navy)}
-.city-info small{font-size:11px;color:var(--muted)}
+.city-info small{display:block;font-size:11px;color:var(--muted);line-height:1.45;margin-top:4px}
 .panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,3vw,28px);box-shadow:0 7px 24px rgba(20,50,80,.04)}
 .panel h2,.panel h3{font-family:var(--font-heading);color:var(--navy);margin:0 0 8px}
 .muted{color:var(--muted)}
