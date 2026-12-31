@@ -3,6 +3,8 @@
   'use strict';
   var KEY = 'transprix_pwa_preferred_version';
   var badge = null;
+  var updateNotice = null;
+  var activationRequested = false;
 
   function saveClassic() {
     try { localStorage.setItem(KEY, 'classic'); } catch (_) {}
@@ -48,19 +50,58 @@
     } catch (_) {}
   }
 
+  function showUpdateNotice(worker) {
+    if (updateNotice || !worker || !navigator.serviceWorker.controller || document.documentElement.classList.contains('tp-embedded')) return;
+    updateNotice = document.createElement('div');
+    updateNotice.setAttribute('role', 'status');
+    updateNotice.style.cssText = 'position:fixed;right:14px;bottom:14px;z-index:2147483000;display:flex;align-items:center;gap:10px;max-width:min(94vw,440px);padding:12px 14px;border:1px solid #d8e5ef;border-radius:13px;background:#fff;color:#173f62;box-shadow:0 5px 24px #102d5030;font:13px/1.4 Arial,sans-serif';
+    var message = document.createElement('span');
+    message.textContent = language() === 'en' ? 'A new TransPrix version is ready.' : 'Une nouvelle version de TransPrix est prête.';
+    var apply = document.createElement('button');
+    apply.type = 'button';
+    apply.textContent = language() === 'en' ? 'Refresh' : 'Actualiser';
+    apply.style.cssText = 'flex:none;border:0;border-radius:8px;padding:8px 11px;background:#174f79;color:#fff;font-weight:700;cursor:pointer';
+    apply.addEventListener('click', function () {
+      activationRequested = true;
+      apply.disabled = true;
+      worker.postMessage({type:'TRANSPRIX_ACTIVATE_UPDATE'});
+    });
+    var close = document.createElement('button');
+    close.type = 'button';
+    close.textContent = '×';
+    close.setAttribute('aria-label', language() === 'en' ? 'Dismiss' : 'Fermer');
+    close.style.cssText = 'flex:none;border:0;background:transparent;color:#60758a;font-size:22px;cursor:pointer';
+    close.addEventListener('click', function () { updateNotice.remove(); updateNotice = null; });
+    updateNotice.append(message, apply, close);
+    document.body.appendChild(updateNotice);
+  }
+
+  function watchUpdates(registration) {
+    function checkWaiting() {
+      if (registration.waiting) showUpdateNotice(registration.waiting);
+    }
+    checkWaiting();
+    registration.addEventListener('updatefound', function () {
+      var installing = registration.installing;
+      if (!installing) return;
+      installing.addEventListener('statechange', function () {
+        if (installing.state === 'installed') {
+          if (navigator.serviceWorker.controller) checkWaiting();
+          else askVersion(installing);
+        }
+      });
+    });
+  }
+
   function connectCacheVersion() {
     if (!('serviceWorker' in navigator)) return;
     navigator.serviceWorker.register(new URL('sw.js', document.baseURI).href, {updateViaCache:'none'})
       .then(function (registration) {
         askVersion(navigator.serviceWorker.controller || registration.active);
+        watchUpdates(registration);
         navigator.serviceWorker.addEventListener('controllerchange', function () {
           askVersion(navigator.serviceWorker.controller);
-        });
-        registration.addEventListener('updatefound', function () {
-          var installing = registration.installing;
-          if (installing) installing.addEventListener('statechange', function () {
-            if (installing.state === 'activated') askVersion(installing);
-          });
+          if (activationRequested) location.reload();
         });
       }).catch(function () {});
   }
