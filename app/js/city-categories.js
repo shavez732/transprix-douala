@@ -139,7 +139,8 @@ function normaliserCategorieTransPrix(nom) {
   if(/energie|eau|environnement|assainissement/.test(n)) return "Énergie, eau et environnement";
   if(/industrie|btp|artisanat|production/.test(n)) return "Industrie, BTP et artisanat";
   if(/restauration|hotellerie|hebergement|vie nocturne/.test(n)) return "Tourisme, hôtellerie et restauration";
-  if(/medias|culture|patrimoine|communication/.test(n)) return "Médias, culture et communication";
+  if(/agriculture|agroalimentaire|elevage/.test(n)) return "Agriculture et agroalimentaire";
+  if(/medias|patrimoine|communication|(^|[^a-z])culture([^a-z]|$)/.test(n)) return "Médias, culture et communication";
   if(/loisir|sport|espace vert/.test(n)) return "Loisirs, sport et espaces verts";
   if(/tourisme/.test(n)) return "Tourisme, hôtellerie et restauration";
   if(/telecommunication|numerique|services postaux/.test(n)) return "Télécommunications et numérique";
@@ -152,7 +153,6 @@ function normaliserCategorieTransPrix(nom) {
   if(/funeraire|cimetiere|lieux de memoire/.test(n)) return "Services funéraires et lieux de mémoire";
   if(/services? de proximite/.test(n)) return "Services de proximité";
   if(/immobilier|foncier/.test(n)) return "Immobilier et foncier";
-  if(/agriculture|agroalimentaire|elevage/.test(n)) return "Agriculture et agroalimentaire";
   if(/services professionnels|conseil/.test(n)) return "Services professionnels et conseil";
   return String(nom||"Autres lieux").trim();
 }
