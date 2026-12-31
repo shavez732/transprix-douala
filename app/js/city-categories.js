@@ -76,51 +76,56 @@ function parseCityFile(rawText,config) {
   }
 
   const classifications = config.classificationEntreprises || {};
-  // Le classique normalise les noms en minuscules sans supprimer les accents.
-  // En cas de doublon, la dernière définition remplace la précédente, comme
-  // dans getLieuxActifs() (affectation successive dans un objet JavaScript).
-  const resultByName = new Map();
-  // Index once, retaining the first normalized match as in the former find().
   const classificationIndex = new Map();
+
   for (const [name, value] of Object.entries(classifications)) {
     const key = normalize(name);
     if (!classificationIndex.has(key)) classificationIndex.set(key, value);
   }
 
+  // Les rubriques du fichier brut ne servent qu'à retrouver le classement.
+  // Les noms et coordonnées proviennent exclusivement de config.lieux.
+  const sectionByName = new Map();
+
   for (const section of sections) {
     for (const place of section.places) {
-      const key = String(place.name).trim().toLowerCase();
-
-      const classification = classificationIndex.get(key);
-      const classified = classification ? [null, classification] : undefined;
-
-      if (classified && classified[1] &&
-          classified[1].categorie &&
-          classified[1].categorie !== "À vérifier") {
-
-        resultByName.delete(key);
-        resultByName.set(key,{
-          ...place,
-          category:normaliserCategorieTransPrix(classified[1].categorie),
-          subcategory:normaliserSousCategorieTransPrix(classified[1].sousCategorie || section.title),
-          icon:"🏢"
-        });
-
-      } else {
-        const group = GROUPS.find(g => g[0].test(section.title));
-
-        resultByName.delete(key);
-        resultByName.set(key,{
-          ...place,
-          category:normaliserCategorieTransPrix(group ? group[1] : section.title),
-          subcategory:normaliserSousCategorieTransPrix(section.title),
-          icon:group ? group[2] : "📌"
-        });
+      if (!sectionByName.has(place.name)) {
+        sectionByName.set(place.name, section.title);
       }
     }
   }
 
-  return Array.from(resultByName.values());
+  const result = [];
+
+  for (const [name, coords] of Object.entries(config.lieux || {})) {
+    const key = normalize(name);
+    const sectionTitle = sectionByName.get(name) || "Autres lieux";
+    const classification = classificationIndex.get(key);
+    const place = {
+      name,
+      lat: Number(coords?.lat),
+      lon: Number(coords?.lon)
+    };
+
+    if (classification?.categorie && classification.categorie !== "À vérifier") {
+      result.push({
+        ...place,
+        category: normaliserCategorieTransPrix(classification.categorie),
+        subcategory: normaliserSousCategorieTransPrix(classification.sousCategorie || sectionTitle),
+        icon: "🏢"
+      });
+    } else {
+      const group = GROUPS.find(g => g[0].test(sectionTitle));
+      result.push({
+        ...place,
+        category: normaliserCategorieTransPrix(group ? group[1] : sectionTitle),
+        subcategory: normaliserSousCategorieTransPrix(sectionTitle),
+        icon: group ? group[2] : "📌"
+      });
+    }
+  }
+
+  return result;
 }
 
 /* Harmonisation des rubriques : libellés cohérents entre villes, sans supprimer les sous-rubriques utiles. */
