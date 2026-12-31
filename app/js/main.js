@@ -1322,8 +1322,7 @@ themeButton?.addEventListener("click",()=>{darkTheme=!darkTheme;applyTheme(darkT
   had=isAppController;
   if(isAppController)requestCacheVersion();
  });
-  // Le worker racine maintient le point d'entrée de l'unique PWA, sans être attendu ici.
-  navigator.serviceWorker.register(new URL('sw.js',root).href,{scope:root.pathname,updateViaCache:'none'}).catch(()=>{});
+  // La SPA n'enregistre que son propre worker ; le site classique gère le sien lors de sa visite.
  navigator.serviceWorker.register(appWorkerUrl,{scope:appScope.pathname,updateViaCache:'none'}).then(r=>{reg=r;appWorkerRegistration=r;requestCacheVersion();watchUpdates(r);check(true)}).catch(()=>{});
  window.addEventListener('online',()=>check(true));window.addEventListener('focus',()=>check());window.addEventListener('pageshow',()=>check());document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
  // Geste réservé au haut de page, hors cartes, champs et zones défilantes.
