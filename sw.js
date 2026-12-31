@@ -29,7 +29,7 @@ async function fetchWithTimeout(request, timeoutMs = NETWORK_TIMEOUT_MS) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    return await fetch(new Request(request, {cache:'no-cache', signal:controller.signal}));
+    return await fetch(new Request(request.url, {method:'GET', headers:request.headers, credentials:request.credentials, cache:'no-cache', signal:controller.signal}));
   } finally {
     clearTimeout(timer);
   }
@@ -150,7 +150,7 @@ self.addEventListener('fetch', event => {
     const relativePath = url.pathname.slice(scope.pathname.length);
     if (!Object.prototype.hasOwnProperty.call(PAGES, relativePath)) return;
     const canonical = new URL(PAGES[relativePath], scope).toString();
-    event.respondWith(staleWhileRevalidate(event, new Request(canonical, request)));
+    event.respondWith(staleWhileRevalidate(event, new Request(canonical, {credentials:'same-origin'})));
     return;
   }
 
