@@ -88,8 +88,7 @@ header {
 .navigation-villes{order:1}
 .brand-home{order:2}
 .lang-toggle-villes{order:3}
-header .tp-version-link{order:4;margin-left:0}
-@media(max-width:520px){header .tp-version-link{margin-left:auto}}
+header .tp-version-link{order:4;margin-left:auto}
 
 .lang-toggle-villes .lang-option-villes {
   min-width:19px;
@@ -1750,7 +1749,7 @@ function parseCityFile(rawText,config) {
     }
 
     const item = line.match(
-      /^\s*"((?:\\.|[^"])*)"\s*:\s*\{\s*lat\s*:\s*(-?\d+(?:\.\d+)?)\s*,\s*lon\s*:\s*(-?\d+(?:\.\d+)?)/
+      /^\s*"((?:\\.|[^"])*)"\s*:\s*\{\s*(?:"lat"|lat)\s*:\s*(-?\d+(?:\.\d+)?)\s*,\s*(?:"lon"|lon)\s*:\s*(-?\d+(?:\.\d+)?)/
     );
 
     if (item) {

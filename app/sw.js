@@ -158,9 +158,11 @@ function staleWhileRevalidate(event, request, waitMs = HTML_WAIT_MS, ttlMs = HTM
     const attemptAt = Number(cached?.headers.get('X-TransPrix-Attempt-At') || 0);
     if (cached && checkedAt && now - checkedAt < ttlMs) return null;
     if (cached && attemptAt && now - attemptAt < RETRY_MS) return null;
+    // Cloner seulement si une revalidation est nécessaire, avant que le navigateur consomme la réponse.
+    const retryFallback = cached ? cached.clone() : null;
     const fresh = await updateInBackground(request);
     // En cas de panne, limiter les nouvelles tentatives sans supprimer l'ancienne donnée.
-    if (!fresh && cached) await storeCached(request, markAttempt(cached));
+    if (!fresh && retryFallback) await storeCached(request, markAttempt(retryFallback));
     return fresh;
   });
   event.waitUntil(update.then(() => undefined));
