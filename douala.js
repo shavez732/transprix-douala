@@ -1,6 +1,6 @@
 var configDouala = {
     nom: "Douala",
-    urlCSV: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSq9OEZUP1AT0zs08bc4G3Z4gmirf0g8tRq0WztCRCXsOfMf_tZTZI9qupwPm-8sPMDvGvHnTzGjaCo/pub?output=csv",
+    urlCSV: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTOuxv65S7byx6cHxPc2AvhM-9zar29DZaRNwvKhMKG0d53vcQOqaup_BO619Hhu2fQtTmHMlzK1-FS/pub?output=csv",
       bareme: function(km) {
     if (km <= 2.5) return { moto: 100, taxi: 100 };
     if (km <= 5.5) return { moto: 200, taxi: 200 };
