@@ -1,8 +1,9 @@
 // Service Worker propre à la SPA TransPrix.
+importScripts('../cache-version.js');
 // Cache isolé du site classique ; interface instantanée et données actualisées à la demande.
 const APP_SCOPE = new URL('./', self.registration.scope).pathname;
 const CACHE_PREFIX = 'transprix-douala-spa-' + encodeURIComponent(APP_SCOPE) + '-';
-const CACHE_NAME = CACHE_PREFIX + 'v251';
+const CACHE_NAME = CACHE_PREFIX + self.TRANSPRIX_CACHE_VERSION;
 const NETWORK_TIMEOUT_MS = 30000;
 const HTML_WAIT_MS = 10000;
 const HTML_REVALIDATE_MS = 10 * 60 * 1000;
@@ -14,7 +15,7 @@ const CORE_ASSETS = [
   'js/i18n.js', 'js/legal.js', 'js/map.js', 'js/version-links.js'
 ];
 const OPTIONAL_ASSETS = [
-  '../index.html', '../launch.html', '../villes.html', '../manifest.json',
+  '../index.html', '../launch.html', '../villes.html', '../manifest.json', '../city-counts.json',
   '../version-links.js', '../icon.svg', '../icon-192.png', '../icon-512.png',
   '../icon-512-maskable.png', '../apple-touch-icon.png',
   '../images/logo-transprix.png', '../cameroon-regions.png',
@@ -38,8 +39,9 @@ const pendingUpdates = new Map();
 
 self.addEventListener('message', event => {
   if (event.data?.type === 'TRANSPRIX_GET_VERSION' && event.ports?.[0]) {
-    event.ports[0].postMessage({type:'TRANSPRIX_VERSION', cache:CACHE_NAME, version:CACHE_NAME.split('-').pop()});
+    event.ports[0].postMessage({type:'TRANSPRIX_VERSION', cache:CACHE_NAME, version:self.TRANSPRIX_CACHE_VERSION});
   }
+  if (event.data?.type === 'TRANSPRIX_ACTIVATE_UPDATE') self.skipWaiting();
 });
 
 async function fetchWithTimeout(request, timeoutMs = NETWORK_TIMEOUT_MS) {
@@ -73,8 +75,7 @@ self.addEventListener('install', event => {
       }
     };
     await Promise.all([worker(), worker()]);
-    // Les villes, images et guides restent chargés uniquement lorsqu'ils sont utiles.
-    await self.skipWaiting();
+    // Le nouveau worker attend une activation sûre, déclenchée depuis le bandeau de mise à jour.
   })());
 });
 
@@ -183,6 +184,11 @@ self.addEventListener('fetch', event => {
   }
   if (request.mode === 'navigate' && ROOT_PAGES.has(url.pathname)) {
     event.respondWith(staleWhileRevalidate(event, request));
+    return;
+  }
+
+  if (url.pathname === new URL('../city-counts.json', self.registration.scope).pathname) {
+    event.respondWith(staleWhileRevalidate(event, request, HTML_WAIT_MS, HTML_REVALIDATE_MS));
     return;
   }
 
