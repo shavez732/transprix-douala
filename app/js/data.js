@@ -7,7 +7,7 @@ export const CITY_DEFS = [
   {id:"bafoussam",name:"Bafoussam",global:"configBafoussam",file:"bafoussam.js",emoji:"🌄",image:"bafoussam.jpg",placeCount:3074,center:[5.4781,10.4175]},
   {id:"garoua",name:"Garoua",global:"configGaroua",file:"garoua.js",emoji:"☀️",image:"garoua.jpg",placeCount:1229,center:[9.3017,13.3977]},
   {id:"bertoua",name:"Bertoua",global:"configBertoua",file:"bertoua.js",emoji:"🌳",image:"bertoua.jpg",placeCount:856,center:[4.5773,13.6846]},
-  {id:"buea",name:"Buéa",global:"configBuea",file:"buea.js",emoji:"🌋",image:"buea.jpg",placeCount:623,center:[4.1550,9.2410]},
+  {id:"buea",name:"Buéa",global:"configBuea",file:"buea.js",emoji:"🌋",image:"buea.jpg",placeCount:621,center:[4.1550,9.2410]},
   {id:"ebolowa",name:"Ebolowa",global:"configEbolowa",file:"ebolowa.js",emoji:"🌿",image:"ebolowa.jpg",placeCount:343,center:[2.9001,11.1535]},
   {id:"bamenda",name:"Bamenda",global:"configBamenda",file:"bamenda.js",emoji:"⛰️",image:"bamenda.jpg",placeCount:391,center:[5.9597,10.1453]},
   {id:"ngaoundere",name:"Ngaoundéré",global:"configNgaoundere",file:"ngaoundere.js",emoji:"🚉",image:"ngaoundere.jpg",placeCount:1025,center:[7.3277,13.5847]},
