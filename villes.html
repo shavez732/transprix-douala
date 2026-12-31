@@ -687,6 +687,14 @@ header .lang-toggle-villes{order:4;margin-left:0}
   header .tp-version-link{min-height:32px;padding:5px 7px;font-size:11px}
 }
 @media(max-width:520px){header .tp-version-link{padding:5px;font-size:11px}header:has(.tp-version-link){gap:5px;flex-wrap:wrap}}
+@media(max-width:520px){
+  header:has(.tp-version-link){flex-wrap:nowrap}
+  header .navigation-villes{gap:4px}
+  header .navigation-villes button,header .navigation-villes a{width:32px;height:32px}
+  header .brand-home{flex:1 1 70px}
+  header .tp-version-link{padding:5px 6px}
+  header .lang-toggle-villes{min-width:46px}
+}
 </style>
 <script defer src="version-links.js"></script>
 <style>
