@@ -8,6 +8,9 @@ const NETWORK_TIMEOUT_MS = 30000;
 const HTML_WAIT_MS = 10000;
 const HTML_REVALIDATE_MS = 10 * 60 * 1000;
 const CITY_REVALIDATE_MS = 6 * 60 * 60 * 1000;
+const RETRY_MS = 10 * 60 * 1000;
+const STATIC_REVALIDATE_MS = 24 * 60 * 60 * 1000;
+const MEDIA_REVALIDATE_MS = 7 * 24 * 60 * 60 * 1000;
 const CORE_ASSETS = [
   'index.html', 'css/app.css',
   'js/main.js', 'js/account.js', 'js/city-categories.js',
@@ -67,7 +70,7 @@ self.addEventListener('install', event => {
           if (!response?.ok || response.redirected || response.type !== 'basic') {
             throw new Error('Réponse invalide : ' + asset);
           }
-          await cache.put(url, response.clone());
+          await cache.put(url, markChecked(response));
         } catch (error) {
           // Un fichier en échec ne fait pas échouer le préchargement des autres.
           console.warn('Préchargement SPA ignoré :', asset, error);
@@ -99,7 +102,7 @@ async function readCached(request) {
       .sort().reverse();
     for (const key of old) {
       const match = await (await caches.open(key)).match(request);
-      if (match) { await storeCached(request, match); return match; }
+      if (match) { const stale = markStale(match); await storeCached(request, stale); return stale; }
     }
   } catch (_) {}
   return undefined;
@@ -110,9 +113,23 @@ async function storeCached(request, response) {
   catch (_) {}
 }
 
+function markStale(response) {
+  const headers = new Headers(response.headers);
+  headers.delete('X-TransPrix-Checked-At');
+  headers.delete('X-TransPrix-Attempt-At');
+  return new Response(response.clone().body, {status:response.status, statusText:response.statusText, headers});
+}
+
 function markChecked(response) {
   const headers = new Headers(response.headers);
   headers.set('X-TransPrix-Checked-At', String(Date.now()));
+  headers.delete('X-TransPrix-Attempt-At');
+  return new Response(response.clone().body, {status:response.status, statusText:response.statusText, headers});
+}
+
+function markAttempt(response) {
+  const headers = new Headers(response.headers);
+  headers.set('X-TransPrix-Attempt-At', String(Date.now()));
   return new Response(response.clone().body, {status:response.status, statusText:response.statusText, headers});
 }
 
@@ -135,10 +152,16 @@ function updateInBackground(request) {
 
 function staleWhileRevalidate(event, request, waitMs = HTML_WAIT_MS, ttlMs = HTML_REVALIDATE_MS) {
   const cachedPromise = readCached(request);
-  const update = cachedPromise.then(cached => {
+  const update = cachedPromise.then(async cached => {
+    const now = Date.now();
     const checkedAt = Number(cached?.headers.get('X-TransPrix-Checked-At') || 0);
-    if (cached && checkedAt && Date.now() - checkedAt < ttlMs) return null;
-    return updateInBackground(request);
+    const attemptAt = Number(cached?.headers.get('X-TransPrix-Attempt-At') || 0);
+    if (cached && checkedAt && now - checkedAt < ttlMs) return null;
+    if (cached && attemptAt && now - attemptAt < RETRY_MS) return null;
+    const fresh = await updateInBackground(request);
+    // En cas de panne, limiter les nouvelles tentatives sans supprimer l'ancienne donnée.
+    if (!fresh && cached) await storeCached(request, markAttempt(cached));
+    return fresh;
   });
   event.waitUntil(update.then(() => undefined));
   return (async () => {
@@ -153,19 +176,6 @@ function staleWhileRevalidate(event, request, waitMs = HTML_WAIT_MS, ttlMs = HTM
       {status:503, headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'}}
     );
   })();
-}
-async function cacheFirst(request) {
-  const cached = await readCached(request);
-  if (cached) return cached;
-  try {
-    const response = await fetchWithTimeout(request);
-    if (response?.ok && response.type === 'basic') await storeCached(request, response);
-    return response || new Response('Ressource TransPrix indisponible.', {status:503});
-  } catch (_) {
-    return new Response('Ressource TransPrix indisponible. Réessayez lorsque la connexion sera disponible.', {
-      status:503, headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'}
-    });
-  }
 }
 
 self.addEventListener('fetch', event => {
@@ -201,6 +211,8 @@ self.addEventListener('fetch', event => {
   const isAppStatic = inApp && (['script','style','image','font'].includes(request.destination) || /\.(?:js|css|svg|png|jpe?g|webp|json|pdf)$/i.test(url.pathname));
   const isSharedRootStatic = ROOT_ASSET_PATHS.has(url.pathname);
   if (isAppStatic || isSharedRootStatic) {
-    event.respondWith(cacheFirst(request));
+    const ttl = ['script','style'].includes(request.destination)
+      ? STATIC_REVALIDATE_MS : MEDIA_REVALIDATE_MS;
+    event.respondWith(staleWhileRevalidate(event, request, HTML_WAIT_MS, ttl));
   }
 });
