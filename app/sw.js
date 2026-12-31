@@ -44,7 +44,7 @@ async function fetchWithTimeout(request, timeoutMs = NETWORK_TIMEOUT_MS) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    return await fetch(new Request(request, {cache:'no-cache', signal:controller.signal}));
+    return await fetch(new Request(request.url, {method:'GET', headers:request.headers, credentials:request.credentials, cache:'no-cache', signal:controller.signal}));
   } finally {
     clearTimeout(timer);
   }
@@ -137,7 +137,7 @@ function staleWhileRevalidate(event, request, waitMs = HTML_WAIT_MS) {
     clearTimeout(timer);
     return fresh || new Response(
       'TransPrix : page ou donnée indisponible pour le moment. Réessayez lorsque la connexion sera disponible.',
-      {status:503, headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'}
+      {status:503, headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'}}
     });
   })();
 }
@@ -165,7 +165,7 @@ self.addEventListener('fetch', event => {
   if (request.mode === 'navigate' && url.pathname.startsWith(APP_SCOPE)) {
     const relative = url.pathname.slice(APP_SCOPE.length);
     if (Object.prototype.hasOwnProperty.call(PAGES, relative)) {
-      const canonical = new Request(new URL(PAGES[relative], self.registration.scope), request);
+      const canonical = new Request(new URL(PAGES[relative], self.registration.scope), {credentials:'same-origin'});
       event.respondWith(staleWhileRevalidate(event, canonical));
     }
     return;
