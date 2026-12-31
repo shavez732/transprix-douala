@@ -5,6 +5,8 @@ const CACHE_PREFIX = 'transprix-douala-spa-' + encodeURIComponent(APP_SCOPE) + '
 const CACHE_NAME = CACHE_PREFIX + 'v251';
 const NETWORK_TIMEOUT_MS = 30000;
 const HTML_WAIT_MS = 10000;
+const HTML_REVALIDATE_MS = 10 * 60 * 1000;
+const CITY_REVALIDATE_MS = 6 * 60 * 60 * 1000;
 const CORE_ASSETS = [
   'index.html', 'css/app.css',
   'js/main.js', 'js/account.js', 'js/city-categories.js',
@@ -96,7 +98,7 @@ async function readCached(request) {
       .sort().reverse();
     for (const key of old) {
       const match = await (await caches.open(key)).match(request);
-      if (match) return match;
+      if (match) { await storeCached(request, match); return match; }
     }
   } catch (_) {}
   return undefined;
@@ -107,6 +109,12 @@ async function storeCached(request, response) {
   catch (_) {}
 }
 
+function markChecked(response) {
+  const headers = new Headers(response.headers);
+  headers.set('X-TransPrix-Checked-At', String(Date.now()));
+  return new Response(response.clone().body, {status:response.status, statusText:response.statusText, headers});
+}
+
 function updateInBackground(request) {
   const key = request.url;
   if (pendingUpdates.has(key)) return pendingUpdates.get(key);
@@ -114,7 +122,7 @@ function updateInBackground(request) {
     try {
       const response = await fetchWithTimeout(request);
       if (response?.ok && !response.redirected && response.type === 'basic') {
-        await storeCached(request, response);
+        await storeCached(request, markChecked(response));
         return response;
       }
     } catch (_) {}
@@ -124,9 +132,13 @@ function updateInBackground(request) {
   return task;
 }
 
-function staleWhileRevalidate(event, request, waitMs = HTML_WAIT_MS) {
+function staleWhileRevalidate(event, request, waitMs = HTML_WAIT_MS, ttlMs = HTML_REVALIDATE_MS) {
   const cachedPromise = readCached(request);
-  const update = updateInBackground(request);
+  const update = cachedPromise.then(cached => {
+    const checkedAt = Number(cached?.headers.get('X-TransPrix-Checked-At') || 0);
+    if (cached && checkedAt && Date.now() - checkedAt < ttlMs) return null;
+    return updateInBackground(request);
+  });
   event.waitUntil(update.then(() => undefined));
   return (async () => {
     const cached = await cachedPromise;
@@ -138,10 +150,9 @@ function staleWhileRevalidate(event, request, waitMs = HTML_WAIT_MS) {
     return fresh || new Response(
       'TransPrix : page ou donnée indisponible pour le moment. Réessayez lorsque la connexion sera disponible.',
       {status:503, headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'}}
-    });
+    );
   })();
 }
-
 async function cacheFirst(request) {
   const cached = await readCached(request);
   if (cached) return cached;
@@ -176,7 +187,7 @@ self.addEventListener('fetch', event => {
   }
 
   if (CITY_DATA_PATHS.has(url.pathname)) {
-    event.respondWith(staleWhileRevalidate(event, request));
+    event.respondWith(staleWhileRevalidate(event, request, HTML_WAIT_MS, CITY_REVALIDATE_MS));
     return;
   }
 
