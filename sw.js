@@ -1,6 +1,6 @@
 // Cache Storage est partagé par origine : isoler chaque déploiement par scope.
 const CACHE_PREFIX = 'transprix-douala-' + encodeURIComponent(new URL(self.registration.scope).pathname) + '-';
-const CACHE_NAME = CACHE_PREFIX + 'v249';
+const CACHE_NAME = CACHE_PREFIX + 'v250';
 const HTML_NETWORK_TIMEOUT_MS = 3500;
 // Ossature indispensable du site classique et de l'unique PWA.
 // Les fichiers de villes sont des données partagées chargées à la demande :
