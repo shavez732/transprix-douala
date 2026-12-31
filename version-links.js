@@ -5,7 +5,6 @@
   var badge = null;
   var updateNotice = null;
   var activationRequested = false;
-  var cityCounts = null;
 
   function saveClassic() {
     try { localStorage.setItem(KEY, 'classic'); } catch (_) {}
@@ -13,25 +12,6 @@
 
   function language() {
     return document.documentElement.lang === 'en' ? 'en' : 'fr';
-  }
-
-  function paintCityCounts() {
-    if (!cityCounts) return;
-    document.querySelectorAll('[data-city-count]').forEach(function (node) {
-      var entry = cityCounts[node.getAttribute('data-city-count')];
-      var count = Number(entry && entry.count);
-      if (Number.isSafeInteger(count) && count >= 0) {
-        node.textContent = count.toLocaleString(language() === 'en' ? 'en-US' : 'fr-FR');
-      }
-    });
-  }
-
-  function loadCityCounts() {
-    if (!document.querySelector('[data-city-count]')) return;
-    fetch(new URL('city-counts.json', document.baseURI).href, {cache:'no-cache'})
-      .then(function (response) { if (!response.ok) throw new Error('Compteurs indisponibles'); return response.json(); })
-      .then(function (data) { cityCounts = data && data.cities ? data.cities : {}; paintCityCounts(); })
-      .catch(function () {});
   }
 
   function refresh() {
@@ -43,7 +23,6 @@
       if (drawerLabel) drawerLabel.textContent = label;
       else link.textContent = label;
     });
-    paintCityCounts();
   }
 
   function showCacheVersion(version) {
@@ -146,7 +125,6 @@
     if (event.key === 'transprix_langue' || event.key === null) refresh();
   });
   refresh();
-  loadCityCounts();
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', connectCacheVersion, {once:true});
   } else {
