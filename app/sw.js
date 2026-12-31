@@ -176,19 +176,6 @@ function staleWhileRevalidate(event, request, waitMs = HTML_WAIT_MS, ttlMs = HTM
     );
   })();
 }
-async function cacheFirst(request) {
-  const cached = await readCached(request);
-  if (cached) return cached;
-  try {
-    const response = await fetchWithTimeout(request);
-    if (response?.ok && response.type === 'basic') await storeCached(request, response);
-    return response || new Response('Ressource TransPrix indisponible.', {status:503});
-  } catch (_) {
-    return new Response('Ressource TransPrix indisponible. Réessayez lorsque la connexion sera disponible.', {
-      status:503, headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'}
-    });
-  }
-}
 
 self.addEventListener('fetch', event => {
   const request = event.request;
@@ -217,11 +204,9 @@ self.addEventListener('fetch', event => {
   const inApp = url.pathname.startsWith(APP_SCOPE);
   const isAppStatic = inApp && (['script','style','image','font'].includes(request.destination) || /\.(?:js|css|svg|png|jpe?g|webp|json|pdf)$/i.test(url.pathname));
   const isSharedRootStatic = ROOT_ASSET_PATHS.has(url.pathname);
-  if (isAppStatic) {
-    event.respondWith(cacheFirst(request));
-    return;
-  }
-  if (isSharedRootStatic) {
-    event.respondWith(staleWhileRevalidate(event, request, HTML_WAIT_MS, MEDIA_REVALIDATE_MS));
+  if (isAppStatic || isSharedRootStatic) {
+    const ttl = ['script','style'].includes(request.destination)
+      ? STATIC_REVALIDATE_MS : MEDIA_REVALIDATE_MS;
+    event.respondWith(staleWhileRevalidate(event, request, HTML_WAIT_MS, ttl));
   }
 });
