@@ -1,0 +1,45 @@
+{
+  "generatedFrom": "Object.keys(config.lieux).length",
+  "cities": {
+    "douala": {
+      "name": "Douala",
+      "count": 9247
+    },
+    "yaounde": {
+      "name": "Yaoundé",
+      "count": 10713
+    },
+    "bafoussam": {
+      "name": "Bafoussam",
+      "count": 3074
+    },
+    "garoua": {
+      "name": "Garoua",
+      "count": 1229
+    },
+    "bertoua": {
+      "name": "Bertoua",
+      "count": 856
+    },
+    "buea": {
+      "name": "Buéa",
+      "count": 623
+    },
+    "ebolowa": {
+      "name": "Ebolowa",
+      "count": 343
+    },
+    "bamenda": {
+      "name": "Bamenda",
+      "count": 391
+    },
+    "ngaoundere": {
+      "name": "Ngaoundéré",
+      "count": 1025
+    },
+    "maroua": {
+      "name": "Maroua",
+      "count": 862
+    }
+  }
+}

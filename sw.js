@@ -1,13 +1,14 @@
 // Service Worker du site classique TransPrix.
+importScripts('cache-version.js');
 // Cache séparé de la SPA ; navigation rapide, actualisation réseau en arrière-plan.
 const CACHE_PREFIX = 'transprix-douala-' + encodeURIComponent(new URL(self.registration.scope).pathname) + '-';
-const CACHE_NAME = CACHE_PREFIX + 'v251';
+const CACHE_NAME = CACHE_PREFIX + self.TRANSPRIX_CACHE_VERSION;
 const HTML_WAIT_MS = 10000;
 const NETWORK_TIMEOUT_MS = 30000;
 const HTML_REVALIDATE_MS = 10 * 60 * 1000;
 const CITY_REVALIDATE_MS = 6 * 60 * 60 * 1000;
 const CORE_ASSETS = [
-  'index.html', 'launch.html', 'manifest.json', 'villes.html', 'sw.js', 'version-links.js'
+  'index.html', 'launch.html', 'manifest.json', 'villes.html', 'sw.js', 'version-links.js', 'city-counts.json'
 ];
 const CITY_FILES = new Set([
   'douala.js','yaounde.js','bafoussam.js','garoua.js','bertoua.js',
@@ -23,8 +24,9 @@ const pendingUpdates = new Map();
 
 self.addEventListener('message', event => {
   if (event.data && event.data.type === 'TRANSPRIX_GET_VERSION' && event.ports && event.ports[0]) {
-    event.ports[0].postMessage({type:'TRANSPRIX_VERSION', cache:CACHE_NAME, version:CACHE_NAME.split('-').pop()});
+    event.ports[0].postMessage({type:'TRANSPRIX_VERSION', cache:CACHE_NAME, version:self.TRANSPRIX_CACHE_VERSION});
   }
+  if (event.data && event.data.type === 'TRANSPRIX_ACTIVATE_UPDATE') self.skipWaiting();
 });
 
 async function fetchWithTimeout(request, timeoutMs = NETWORK_TIMEOUT_MS) {
@@ -61,8 +63,7 @@ self.addEventListener('install', event => {
     };
     // Deux téléchargements simultanés au maximum pour ménager la connexion.
     await Promise.all([worker(), worker()]);
-    // Les ressources manquantes restent récupérables depuis l'ancien cache ou le réseau.
-    await self.skipWaiting();
+    // Le nouveau worker attend une activation sûre : l'interface proposera un rechargement volontaire.
   })());
 });
 
@@ -163,6 +164,11 @@ self.addEventListener('fetch', event => {
     if (!Object.prototype.hasOwnProperty.call(PAGES, relativePath)) return;
     const canonical = new URL(PAGES[relativePath], scope).toString();
     event.respondWith(staleWhileRevalidate(event, new Request(canonical, {credentials:'same-origin'})));
+    return;
+  }
+
+  if (url.pathname === new URL('city-counts.json', self.registration.scope).pathname) {
+    event.respondWith(staleWhileRevalidate(event, request, HTML_WAIT_MS, HTML_REVALIDATE_MS));
     return;
   }
 
