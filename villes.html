@@ -1850,19 +1850,46 @@ function normaliserCategorieTransPrix(nom) {
   if(/nature/.test(n)) return "Loisirs, sport et espaces verts";
   if(/securite|police|gendarmerie|justice/.test(n)) return "Sécurité et justice";
   if(/funeraire|cimetiere|lieux de memoire/.test(n)) return "Services funéraires et lieux de mémoire";
+  if(/services? de proximite/.test(n)) return "Services de proximité";
+  if(/immobilier|foncier/.test(n)) return "Immobilier et foncier";
+  if(/agriculture|agroalimentaire|elevage/.test(n)) return "Agriculture et agroalimentaire";
+  if(/services professionnels|conseil/.test(n)) return "Services professionnels et conseil";
   return String(nom||"Autres lieux").trim();
 }
 function normaliserSousCategorieTransPrix(nom) {
   const n=String(nom||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
-  if(/routes?, rues?|infrastructures de transport|ouvrages routiers/.test(n)) return "Routes et infrastructures routières";
+  if(/routes?|rues?|carrefours?|ouvrages routiers|infrastructures routieres/.test(n)) return "Routes et infrastructures routières";
   if(/agences? de voyages?|agences? de voyage|services aux voyageurs/.test(n)) return "Agences de voyages et services aux voyageurs";
-  if(/marches?, commerces?|commerce general|espaces commerciaux/.test(n)) return "Marchés et espaces commerciaux";
-  if(/restaurants?|bars?|cafes?|restauration/.test(n)) return "Restaurants, bars et cafés";
+  if(/marches?|commerces?|espaces commerciaux|commerce general|distribution et negoce/.test(n)) return "Marchés et espaces commerciaux";
+  if(/restaurants?|bars?|cafes?|debits de boissons|restauration/.test(n)) return "Restaurants, bars et cafés";
   if(/stations.service|distribution de carburant|produits petroliers/.test(n)) return "Stations-service et distribution de carburant";
-  if(/hotels?|auberges?|hebergements?/.test(n)) return "Hôtels et hébergements";
+  if(/hotels?|auberges?|hebergements?|hotellerie et tourisme/.test(n)) return "Hôtels et hébergements";
   if(/eglises?|mosquees?|communautes religieuses|etablissements religieux/.test(n)) return "Églises, mosquées et lieux de culte";
   if(/quartiers?|villages?|localites|reperes territoriaux/.test(n)) return "Quartiers, villages et localités";
-  if(/banques?|microfinance|credit et services de paiement/.test(n)) return "Banques, microfinance et services financiers";
+  if(/banques?|microfinance|credit et services de paiement|transferts? d'argent/.test(n)) return "Banques, microfinance et services financiers";
+  if(/hopitaux|cliniques|centres de sante|pharmacies|soins|services medicaux/.test(n)) return "Soins, services médicaux et santé spécialisée";
+  if(/administrations?|delegations?|institutions publiques|services administratifs|etablissements publics/.test(n)) return "Services administratifs, agences et établissements publics";
+  if(/justice|tribunaux|institutions judiciaires/.test(n)) return "Justice et institutions judiciaires";
+  if(/police|gendarmerie|secours|defense/.test(n)) return "Police, gendarmerie, secours et défense";
+  if(/cours d.?eau|lacs|ressources hydriques|plans d.?eau/.test(n)) return "Cours d’eau et plans d’eau";
+  if(/cours d.?eau.*reliefs|reliefs.*espaces naturels/.test(n)) return "Cours d’eau et espaces naturels";
+  if(/telecommunications|services postaux|numeriques|services techniques/.test(n)) return "Télécommunications, numérique et services techniques";
+  if(/industries?|production|transformation|btp|artisanat/.test(n)) return "Industrie, production, BTP et artisanat";
+  if(/ong|associations?|organisations de developpement|action sociale/.test(n)) return "ONG, associations et organisations de développement";
+  if(/cimetieres|espaces funeraires|services funeraires/.test(n)) return "Services funéraires et cimetières";
+  if(/medias|bibliotheques|equipements culturels/.test(n)) return "Médias, bibliothèques et équipements culturels";
+  if(/monuments|patrimoine|sites historiques/.test(n)) return "Monuments, patrimoine et sites historiques";
+  if(/enseignement prescolaire|enseignement primaire/.test(n)) return "Enseignement préscolaire et primaire";
+  if(/enseignement secondaire|enseignement technique/.test(n)) return "Enseignement secondaire et technique";
+  if(/enseignement superieur|formation et recherche/.test(n)) return "Enseignement supérieur, formation et recherche";
+  if(/enseignement|formation|etablissements scolaires/.test(n)) return "Enseignement, formation et établissements scolaires";
+  if(/conseil|expertise|services aux entreprises/.test(n)) return "Conseil, expertise et services aux entreprises";
+  if(/equipements sportifs|parcs|attractions touristiques|lieux de loisirs/.test(n)) return "Équipements sportifs, parcs et espaces de loisirs";
+  if(/evenementiel|salles de reception|espaces evenementiels/.test(n)) return "Événementiel et salles de réception";
+  if(/montagnes|sommets|reliefs naturels/.test(n)) return "Montagnes, sommets et reliefs naturels";
+  if(/promotion immobiliere|transactions immobilieres/.test(n)) return "Promotion immobilière, gestion et transactions immobilières";
+  if(/services et equipements de proximite/.test(n)) return "Services et équipements de proximité";
+  if(/energie|eau|assainissement|gestion des dechets/.test(n)) return "Énergie, eau, assainissement et gestion des déchets";
   return String(nom||"").trim();
 }
 
