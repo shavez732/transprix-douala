@@ -209,7 +209,7 @@ function requestCacheVersion(){
   const worker=reg?.active||navigator.serviceWorker.controller;if(!worker)return;
   const channel=new MessageChannel();let settled=false;
   const timer=setTimeout(()=>{if(!settled)channel.port1.close();},1800);
-  channel.port1.onmessage=e=>{if(e.data?.type!=='TRANSPRIX_VERSION'||!/^v\d+$/.test(e.data.version||''))return;settled=true;clearTimeout(timer);activeCacheVersion=e.data.version;paintCacheVersion();
+  channel.port1.onmessage=e=>{if(e.data?.type!=='TRANSPRIX_VERSION'||!/^[a-zA-Z0-9._-]{1,40}$/.test(e.data.version||''))return;settled=true;clearTimeout(timer);activeCacheVersion=e.data.version;paintCacheVersion();
    try{const seen=localStorage.getItem("transprix_install_prompt_version");if(seen!==activeCacheVersion&&!isPwaInstalled()){localStorage.setItem("transprix_install_prompt_version",activeCacheVersion);sessionStorage.removeItem(INSTALL_DISMISSED_KEY);refreshPwaInstallButton(true);}}catch{}
    channel.port1.close();};
   worker.postMessage({type:'TRANSPRIX_GET_VERSION'},[channel.port2]);
