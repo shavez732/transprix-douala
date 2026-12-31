@@ -493,6 +493,9 @@ summary:active, summary:focus {
 .drawer-link .drawer-arrow{margin-left:auto;color:#9aa8b5;font-size:17px}
 .drawer-link.drawer-account{background:#f0f7fc;border-color:#d8e8f4;color:#174f79}
 .drawer-link.drawer-city .drawer-icon{background:#f5f7fa}
+.drawer-city-copy{display:flex;flex-direction:column;gap:2px;min-width:0;line-height:1.15}
+.drawer-city-copy .drawer-city-name{font-size:13px;font-weight:700}
+.drawer-city-copy small{color:#8190a0;font-size:10px;font-weight:500}
 .drawer-account-state{margin:10px 3px 4px;padding:12px;border:1px solid #e4ebf1;border-radius:12px;background:#f8fafc;color:#43576a;font-size:12px;line-height:1.5}.drawer-developer{margin:20px 5px 2px;padding-top:12px;border-top:1px solid #edf1f5;color:#8795a4;text-align:center;font-size:10px}.drawer-developer strong{color:#47657f;letter-spacing:.3px}
 .menu-overlay{z-index:3998}
 .side-drawer{z-index:3999}
@@ -1452,16 +1455,16 @@ body{padding-left:max(15px,env(safe-area-inset-left,0px));padding-right:max(15px
   <a href="#blocPropositionLieu" class="drawer-link" onclick="fermerMenu()"><span class="drawer-icon">📍</span><span>Proposer un lieu</span><span class="drawer-arrow">›</span></a>
   <a href="#boxNumeros" class="drawer-link" onclick="fermerMenu()"><span class="drawer-icon">🤝</span><span>Soutenir le projet</span><span class="drawer-arrow">›</span></a>
   <div class="drawer-section-title">Explorer les villes</div>
-  <a href="#selectVille" data-compteur-ville="douala" class="drawer-link drawer-city" onclick="choisirVilleMenu('douala')"><span class="drawer-icon">⛵</span><span>Douala</span><span class="drawer-arrow">›</span></a>
-  <a href="#selectVille" data-compteur-ville="yaounde" class="drawer-link drawer-city" onclick="choisirVilleMenu('yaounde')"><span class="drawer-icon">🏛️</span><span>Yaoundé</span><span class="drawer-arrow">›</span></a>
-  <a href="#selectVille" data-compteur-ville="bafoussam" class="drawer-link drawer-city" onclick="choisirVilleMenu('bafoussam')"><span class="drawer-icon">⛰️</span><span>Bafoussam</span><span class="drawer-arrow">›</span></a>
-  <a href="#selectVille" data-compteur-ville="garoua" class="drawer-link drawer-city" onclick="choisirVilleMenu('garoua')"><span class="drawer-icon">🌴</span><span>Garoua</span><span class="drawer-arrow">›</span></a>
-  <a href="#selectVille" data-compteur-ville="bertoua" class="drawer-link drawer-city" onclick="choisirVilleMenu('bertoua')"><span class="drawer-icon">🌳</span><span>Bertoua</span><span class="drawer-arrow">›</span></a>
-  <a href="#selectVille" data-compteur-ville="buea" class="drawer-link drawer-city" onclick="choisirVilleMenu('buea')"><span class="drawer-icon">🌋</span><span>Buéa</span><span class="drawer-arrow">›</span></a>
-  <a href="#selectVille" data-compteur-ville="ebolowa" class="drawer-link drawer-city" onclick="choisirVilleMenu('ebolowa')"><span class="drawer-icon">🍃</span><span>Ebolowa</span><span class="drawer-arrow">›</span></a>
-  <a href="#selectVille" data-compteur-ville="bamenda" class="drawer-link drawer-city" onclick="choisirVilleMenu('bamenda')"><span class="drawer-icon">🌄</span><span>Bamenda</span><span class="drawer-arrow">›</span></a>
-  <a href="#selectVille" data-compteur-ville="ngaoundere" class="drawer-link drawer-city" onclick="choisirVilleMenu('ngaoundere')"><span class="drawer-icon">🐎</span><span>Ngaoundéré</span><span class="drawer-arrow">›</span></a>
-  <a href="#selectVille" data-compteur-ville="maroua" class="drawer-link drawer-city" onclick="choisirVilleMenu('maroua')"><span class="drawer-icon">☀️</span><span>Maroua</span><span class="drawer-arrow">›</span></a>
+  <a href="#selectVille" data-compteur-ville="douala" class="drawer-link drawer-city" onclick="choisirVilleMenu('douala')"><span class="drawer-icon">⛵</span><span class="drawer-city-copy"><span class="drawer-city-name">Douala</span><small data-compteur-ville-count="douala">9 247 lieux</small></span><span class="drawer-arrow">›</span></a>
+  <a href="#selectVille" data-compteur-ville="yaounde" class="drawer-link drawer-city" onclick="choisirVilleMenu('yaounde')"><span class="drawer-icon">🏛️</span><span class="drawer-city-copy"><span class="drawer-city-name">Yaoundé</span><small data-compteur-ville-count="yaounde">10 713 lieux</small></span><span class="drawer-arrow">›</span></a>
+  <a href="#selectVille" data-compteur-ville="bafoussam" class="drawer-link drawer-city" onclick="choisirVilleMenu('bafoussam')"><span class="drawer-icon">⛰️</span><span class="drawer-city-copy"><span class="drawer-city-name">Bafoussam</span><small data-compteur-ville-count="bafoussam">3 074 lieux</small></span><span class="drawer-arrow">›</span></a>
+  <a href="#selectVille" data-compteur-ville="garoua" class="drawer-link drawer-city" onclick="choisirVilleMenu('garoua')"><span class="drawer-icon">🌴</span><span class="drawer-city-copy"><span class="drawer-city-name">Garoua</span><small data-compteur-ville-count="garoua">1 229 lieux</small></span><span class="drawer-arrow">›</span></a>
+  <a href="#selectVille" data-compteur-ville="bertoua" class="drawer-link drawer-city" onclick="choisirVilleMenu('bertoua')"><span class="drawer-icon">🌳</span><span class="drawer-city-copy"><span class="drawer-city-name">Bertoua</span><small data-compteur-ville-count="bertoua">856 lieux</small></span><span class="drawer-arrow">›</span></a>
+  <a href="#selectVille" data-compteur-ville="buea" class="drawer-link drawer-city" onclick="choisirVilleMenu('buea')"><span class="drawer-icon">🌋</span><span class="drawer-city-copy"><span class="drawer-city-name">Buéa</span><small data-compteur-ville-count="buea">623 lieux</small></span><span class="drawer-arrow">›</span></a>
+  <a href="#selectVille" data-compteur-ville="ebolowa" class="drawer-link drawer-city" onclick="choisirVilleMenu('ebolowa')"><span class="drawer-icon">🍃</span><span class="drawer-city-copy"><span class="drawer-city-name">Ebolowa</span><small data-compteur-ville-count="ebolowa">343 lieux</small></span><span class="drawer-arrow">›</span></a>
+  <a href="#selectVille" data-compteur-ville="bamenda" class="drawer-link drawer-city" onclick="choisirVilleMenu('bamenda')"><span class="drawer-icon">🌄</span><span class="drawer-city-copy"><span class="drawer-city-name">Bamenda</span><small data-compteur-ville-count="bamenda">391 lieux</small></span><span class="drawer-arrow">›</span></a>
+  <a href="#selectVille" data-compteur-ville="ngaoundere" class="drawer-link drawer-city" onclick="choisirVilleMenu('ngaoundere')"><span class="drawer-icon">🐎</span><span class="drawer-city-copy"><span class="drawer-city-name">Ngaoundéré</span><small data-compteur-ville-count="ngaoundere">1 025 lieux</small></span><span class="drawer-arrow">›</span></a>
+  <a href="#selectVille" data-compteur-ville="maroua" class="drawer-link drawer-city" onclick="choisirVilleMenu('maroua')"><span class="drawer-icon">☀️</span><span class="drawer-city-copy"><span class="drawer-city-name">Maroua</span><small data-compteur-ville-count="maroua">862 lieux</small></span><span class="drawer-arrow">›</span></a>
   <div class="drawer-section-title">Informations & aide</div>
   <a href="#footerContact" class="drawer-link" onclick="fermerMenu()"><span class="drawer-icon">✉️</span><span>À propos et contacts</span><span class="drawer-arrow">›</span></a>
   <a href="#" class="drawer-link" onclick="ouvrirModal('guideModal');fermerMenu();return false;"><span class="drawer-icon">📖</span><span>Guide d’utilisation</span><span class="drawer-arrow">›</span></a>
@@ -2058,6 +2061,10 @@ const villeFichiers = {
     ngaoundere: "ngaoundere.js",
     maroua: "maroua.js"
 };
+const NOMBRE_LIEUX_VILLES_TP = Object.freeze({
+    douala:9247, yaounde:10713, bafoussam:3074, garoua:1229, bertoua:856,
+    buea:623, ebolowa:343, bamenda:391, ngaoundere:1025, maroua:862
+});
 
 const chargementsVilles = {};
 
@@ -2150,19 +2157,22 @@ function formaterNomLieu(cle) {
     .replace(/Pk(\d+)/g, "PK$1")
     .replace(/\b(Iut|Iug|Essec|Ccc|Cnps|Beac|Feicom|Camtel|Enspd|Rmia2|Ifc|Chu|Meec)\b/gi, m => m.toUpperCase());
 }
-    function actualiserCompteurMenu(ville) {
+function nombreLieuxVille(ville = villeActive) {
+  const config = villesConfig[ville];
+  if (config && config.lieux) return Object.keys(config.lieux).length;
+  return NOMBRE_LIEUX_VILLES_TP[ville] || 0;
+}
+function actualiserCompteurMenu(ville) {
   const config = villesConfig[ville];
   const lien = document.querySelector('[data-compteur-ville="' + ville + '"]');
-
-  if (!config || !lien) return;
-
-  const total = Object.keys(config.lieux || {}).length;
-
-  const etiquette = lien.querySelector("span:nth-child(2)");
-  if (etiquette) {
-    etiquette.textContent = config.nom + " (" + total.toLocaleString("fr-FR") + " lieux)";
-  }
+  if (!lien) return;
+  const total = nombreLieuxVille(ville);
+  const name = lien.querySelector(".drawer-city-name");
+  const count = lien.querySelector("[data-compteur-ville-count]");
+  if (name && config?.nom) name.textContent = config.nom;
+  if (count) count.textContent = total.toLocaleString("fr-FR") + " lieux";
 }
+Object.keys(NOMBRE_LIEUX_VILLES_TP).forEach(actualiserCompteurMenu);
 function preparerDonneesVille(ville, texteCSV) {
   const localTarifs = {};
   const localNoms = new Map();
@@ -2299,14 +2309,14 @@ async function chargerDonneesVille(ville = villeActive) {
     const afficherStatutPret = () => {
         if (ville !== villeActive) return;
         if (!lienCSV) {
-            statutEl.innerText = "🟢 " + cfg.nom + " : moteur d'estimation actif (" + listeQuartiers.length + " lieux)";
+            statutEl.innerText = "🟢 " + cfg.nom + " : moteur d'estimation actif (" + nombreLieuxVille(ville) + " lieux)";
             statutEl.style.color = "#2ecc71";
         
         } else if (nbTrajets > 0) {
-            statutEl.innerText = "🟢 " + cfg.nom + " : BD connectée (" + nbTrajets + " tarifs, " + listeQuartiers.length + " lieux)";
+            statutEl.innerText = "🟢 " + cfg.nom + " : BD connectée (" + nbTrajets + " tarifs, " + nombreLieuxVille(ville) + " lieux)";
             statutEl.style.color = "#2ecc71";
         } else if (cacheCSV && (dernierSyncCSVVilles[ville] || Number(localStorage.getItem(cleDateSync) || 0)) > 0) {
-            statutEl.innerText = "🟢 " + cfg.nom + " : BD synchronisée (0 tarif, " + listeQuartiers.length + " lieux)";
+            statutEl.innerText = "🟢 " + cfg.nom + " : BD synchronisée (0 tarif, " + nombreLieuxVille(ville) + " lieux)";
             statutEl.style.color = "#2ecc71";
         } else {
             statutEl.innerText = "🟡 " + cfg.nom + " : " + listeQuartiers.length + " lieux prêts";
@@ -2339,13 +2349,13 @@ async function chargerDonneesVille(ville = villeActive) {
                 preparerDonneesVille(ville, texteCSV);
                 if (ville === villeActive) {
                     const totalTrajets = memoireVilles[ville].nbTrajetsCSV;
-                    statutEl.innerText = "🟢 " + cfg.nom + " : BD en ligne active (" + totalTrajets + " tarifs, " + listeQuartiers.length + " lieux)";
+                    statutEl.innerText = "🟢 " + cfg.nom + " : BD en ligne active (" + totalTrajets + " tarifs, " + nombreLieuxVille(ville) + " lieux)";
                     statutEl.style.color = "#2ecc71";
                 }
             }
         } catch (e) {
             if (ville === villeActive && nbTrajets === 0) {
-                statutEl.innerText = "🟠 " + cfg.nom + " : hors-ligne (" + listeQuartiers.length + " lieux)";
+                statutEl.innerText = "🟠 " + cfg.nom + " : hors-ligne (" + nombreLieuxVille(ville) + " lieux)";
                 statutEl.style.color = "#e67e22";
             }
         } finally {
@@ -2365,7 +2375,7 @@ async function changerVille() {
         document.getElementById("titreApp").innerText = "🇨🇲 TransPrix " + cfgDejaChargee.nom;
         const statutPret = document.getElementById("statutChargement");
         if (!statutPret.textContent || statutPret.textContent.includes("Initialisation")) {
-            statutPret.textContent = "🟢 " + cfgDejaChargee.nom + " : " + listeQuartiers.length + " lieux prêts";
+            statutPret.textContent = "🟢 " + cfgDejaChargee.nom + " : " + nombreLieuxVille(nouvelleVille) + " lieux prêts";
             statutPret.style.color = "#2ecc71";
         }
         // Vérification réseau discrète en arrière-plan, uniquement si le cache a expiré.
@@ -5505,7 +5515,7 @@ window.addEventListener("pageshow", () => {
         const cfg = villesConfig[memorisee];
         const statut = document.getElementById("statutChargement");
         if (cfg && statut && (!statut.textContent || statut.textContent.includes("Initialisation"))) {
-            statut.textContent = "🟢 " + cfg.nom + " : " + listeQuartiers.length + " lieux prêts";
+            statut.textContent = "🟢 " + cfg.nom + " : " + nombreLieuxVille(villeActive) + " lieux prêts";
             statut.style.color = "#2ecc71";
         }
     }
