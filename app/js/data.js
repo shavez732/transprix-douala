@@ -42,10 +42,9 @@ export async function loadCity(def){
     await loadScript("../"+def.file);
     const cfg=window[def.global];
     if(!cfg || !cfg.lieux) throw new Error(tr("Structure de données non reconnue pour ","Unrecognized data structure for ")+def.name);
-    // Même source fonctionnelle que villes.html : seules les entrées lues
-    // dans la rubrique lieux et ses catégories sont exposées à l'explorateur.
-    // Cela évite d'ajouter silencieusement des clés de config que le classique
-    // ne présente pas, et conserve sa déduplication par nom normalisé.
+    // config.lieux est la source de vérité pour le nombre et la liste des lieux.
+    // Le fichier brut sert uniquement à retrouver les rubriques de classement.
+    // Aucun lieu n'est supprimé sur la base d'une ressemblance de nom.
     const response=await fetch("../"+def.file,{cache:"no-cache"});
     if(!response.ok)throw new Error(tr("Lecture impossible : ","Unable to read: ")+def.file);
     const parsed=parseCityFile(await response.text(),cfg);
