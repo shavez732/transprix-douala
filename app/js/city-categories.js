@@ -55,7 +55,7 @@ function parseCityFile(rawText,config) {
     }
 
     const item = line.match(
-      /^\s*"((?:\\.|[^"])*)"\s*:\s*\{\s*(?:"lat"|lat)\s*: \s*(-?\d+(?:\.\d+)?)\s*,\s*(?:"lon"|lon)\s*: \s*(-?\d+(?:\.\d+)?)/
+      /^\s*"((?:\\.|[^"])*)"\s*:\s*\{\s*(?:"lat"|lat)\s*:\s*(-?\d+(?:\.\d+)?)\s*,\s*(?:"lon"|lon)\s*:\s*(-?\d+(?:\.\d+)?)/
     );
 
     if (item) {
