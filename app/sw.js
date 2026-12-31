@@ -153,6 +153,8 @@ function updateInBackground(request) {
 function staleWhileRevalidate(event, request, waitMs = HTML_WAIT_MS, ttlMs = HTML_REVALIDATE_MS) {
   const cachedPromise = readCached(request);
   const update = cachedPromise.then(async cached => {
+    // Garder un clone indépendant : la réponse servie au navigateur peut être consommée.
+    const retryFallback = cached ? cached.clone() : null;
     const now = Date.now();
     const checkedAt = Number(cached?.headers.get('X-TransPrix-Checked-At') || 0);
     const attemptAt = Number(cached?.headers.get('X-TransPrix-Attempt-At') || 0);
@@ -160,7 +162,7 @@ function staleWhileRevalidate(event, request, waitMs = HTML_WAIT_MS, ttlMs = HTM
     if (cached && attemptAt && now - attemptAt < RETRY_MS) return null;
     const fresh = await updateInBackground(request);
     // En cas de panne, limiter les nouvelles tentatives sans supprimer l'ancienne donnée.
-    if (!fresh && cached) await storeCached(request, markAttempt(cached));
+    if (!fresh && retryFallback) await storeCached(request, markAttempt(retryFallback));
     return fresh;
   });
   event.waitUntil(update.then(() => undefined));
