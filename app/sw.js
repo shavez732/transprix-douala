@@ -2,7 +2,7 @@
 // mais possède son propre périmètre et son propre cycle de cache.
 const APP_SCOPE = new URL('./', self.registration.scope).pathname;
 const CACHE_PREFIX = 'transprix-douala-spa-' + encodeURIComponent(APP_SCOPE) + '-';
-const CACHE_NAME = CACHE_PREFIX + 'v249';
+const CACHE_NAME = CACHE_PREFIX + 'v250';
 const CORE_ASSETS = [
   'index.html', 'css/app.css',
   'js/main.js', 'js/account.js', 'js/city-categories.js',
