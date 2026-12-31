@@ -214,6 +214,7 @@
 .carousel-slide { min-width: 100%; height: 175px; position: relative; display: flex; align-items: flex-end; }
 .carousel-slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
 .slide-caption { position: relative; z-index: 2; width: 100%; background: linear-gradient(transparent, rgba(0,0,0,0.8)); color: white; padding: 18px 12px 10px 12px; font-size: 13px; font-weight: bold; }
+.city-place-count{display:block;margin-top:3px;font-size:11px;font-weight:600;line-height:1.3;color:#ffffffdf}
 .carousel-dots { position: absolute; bottom: 8px; right: 12px; z-index: 3; display: flex; gap: 6px; }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.5); cursor: pointer; }
 .dot.active { background: #e67e22; transform: scale(1.2); }
@@ -1475,46 +1476,46 @@ body{padding-left:max(15px,env(safe-area-inset-left,0px));padding-right:max(15px
   <div id="carouselTrack" class="carousel-track">
     <div class="carousel-slide" style="background: linear-gradient(135deg, #d35400, #e67e22);">
       <img src="images/douala.jpg" alt="Douala" onerror="this.style.display='none'">
-      <div class="slide-caption">🏙 Douala — Capitale économique (...lieux)</div>
+      <div class="slide-caption">🏙 Douala — Capitale économique (...lieux)<small class="city-place-count" data-ville-count="douala">— lieux</small></div>
     </div>
     <div class="carousel-slide" style="background: linear-gradient(135deg, #16a085, #27ae60);">
       <img src="images/yaounde.jpg" alt="Yaoundé" onerror="this.style.display='none'">
-      <div class="slide-caption">🏛 Yaoundé — Capitale politique (... lieux)</div>
+      <div class="slide-caption">🏛 Yaoundé — Capitale politique (... lieux)<small class="city-place-count" data-ville-count="yaounde">— lieux</small></div>
     </div>
     <div class="carousel-slide" style="background: linear-gradient(135deg, #2c3e50, #2980b9);">
       <img src="images/bafoussam.jpg" alt="Bafoussam" onerror="this.style.display='none'">
-      <div class="slide-caption">⛰ Bafoussam — Capitale de l'Ouest (... lieux)</div>
+      <div class="slide-caption">⛰ Bafoussam — Capitale de l'Ouest (... lieux)<small class="city-place-count" data-ville-count="bafoussam">— lieux</small></div>
     </div>
       <div class="carousel-slide" style="background: linear-gradient(135deg, #d35400, #e67e22);">
   <img src="images/garoua.jpg" alt="Garoua" onerror="this.style.display='none'">
-  <div class="slide-caption">🏙 Garoua — Capitale du Nord (...lieux)</div>
+  <div class="slide-caption">🏙 Garoua — Capitale du Nord (...lieux)<small class="city-place-count" data-ville-count="garoua">— lieux</small></div>
 </div>
       <div class="carousel-slide" style="background: linear-gradient(135deg, #d35400, #e67e22);">
   <img src="images/bertoua.jpg" alt="Bertoua" onerror="this.style.display='none'">
-  <div class="slide-caption">🌅 Bertoua — Capitale de l'Est (lieux)</div>
+  <div class="slide-caption">🌅 Bertoua — Capitale de l'Est (lieux)<small class="city-place-count" data-ville-count="bertoua">— lieux</small></div>
 </div>
       <div class="carousel-slide" style="background: linear-gradient(135deg, #d35400, #e67e22);">
   <img src="images/buea.jpg" alt="Buéa" onerror="this.style.display='none'">
-  <div class="slide-caption">🚵🧗 Buéa — Capitale du Sud-Ouest ( lieux)</div>
+  <div class="slide-caption">🚵🧗 Buéa — Capitale du Sud-Ouest ( lieux)<small class="city-place-count" data-ville-count="buea">— lieux</small></div>
 </div>
     <div class="carousel-slide" style="background: linear-gradient(135deg, #8e44ad, #9b59b6);">
       <img src="images/ebolowa.jpg" alt="Ebolowa" onerror="this.style.display='none'">
-      <div class="slide-caption">🌳 Ebolowa — Capitale du Sud</div>
+      <div class="slide-caption">🌳 Ebolowa — Capitale du Sud<small class="city-place-count" data-ville-count="ebolowa">— lieux</small></div>
     </div>
 
     <div class="carousel-slide" style="background: linear-gradient(135deg, #2980b9, #3498db);">
       <img src="images/bamenda.jpg" alt="Bamenda" onerror="this.style.display='none'">
-      <div class="slide-caption">⛰ Bamenda — Capitale du Nord-Ouest</div>
+      <div class="slide-caption">⛰ Bamenda — Capitale du Nord-Ouest<small class="city-place-count" data-ville-count="bamenda">— lieux</small></div>
     </div>
 
     <div class="carousel-slide" style="background: linear-gradient(135deg, #16a085, #1abc9c);">
       <img src="images/ngaoundere.jpg" alt="Ngaoundéré" onerror="this.style.display='none'">
-      <div class="slide-caption">🐎 Ngaoundéré — Capitale de l'Adamaoua</div>
+      <div class="slide-caption">🐎 Ngaoundéré — Capitale de l'Adamaoua<small class="city-place-count" data-ville-count="ngaoundere">— lieux</small></div>
     </div>
 
     <div class="carousel-slide" style="background: linear-gradient(135deg, #c0392b, #e74c3c);">
       <img src="images/maroua.jpg" alt="Maroua" onerror="this.style.display='none'">
-      <div class="slide-caption">☀️ Maroua — Capitale de l'Extrême-Nord</div>
+      <div class="slide-caption">☀️ Maroua — Capitale de l'Extrême-Nord<small class="city-place-count" data-ville-count="maroua">— lieux</small></div>
     </div>
   </div>
   <div class="carousel-dots">
@@ -2150,19 +2151,42 @@ function formaterNomLieu(cle) {
     .replace(/Pk(\d+)/g, "PK$1")
     .replace(/\b(Iut|Iug|Essec|Ccc|Cnps|Beac|Feicom|Camtel|Enspd|Rmia2|Ifc|Chu|Meec)\b/gi, m => m.toUpperCase());
 }
-    function actualiserCompteurMenu(ville) {
-  const config = villesConfig[ville];
+function actualiserCompteurVille(ville, nom, total) {
+  const nombre = Number(total);
+  if (!Number.isSafeInteger(nombre) || nombre < 0) return;
+  const texte = nombre.toLocaleString("fr-FR");
   const lien = document.querySelector('[data-compteur-ville="' + ville + '"]');
+  const etiquette = lien && lien.querySelector("span:nth-child(2)");
+  if (etiquette) etiquette.textContent = (nom || ville) + " (" + texte + " lieux)";
+  const compteurSlide = document.querySelector('[data-ville-count="' + ville + '"]');
+  if (compteurSlide) compteurSlide.textContent = texte + " lieux";
+}
 
-  if (!config || !lien) return;
+function actualiserCompteurMenu(ville) {
+  const config = villesConfig[ville];
+  if (!config) return;
+  actualiserCompteurVille(ville, config.nom, Object.keys(config.lieux || {}).length);
+}
 
-  const total = Object.keys(config.lieux || {}).length;
-
-  const etiquette = lien.querySelector("span:nth-child(2)");
-  if (etiquette) {
-    etiquette.textContent = config.nom + " (" + total.toLocaleString("fr-FR") + " lieux)";
+// Petit manifeste : affiche les dix nombres sans télécharger les dix grosses bases.
+// Lorsqu'une vraie base est chargée, son Object.keys(config.lieux) devient prioritaire.
+async function chargerCompteursVilles() {
+  try {
+    const response = await fetch("city-counts.json", {cache:"no-cache"});
+    if (!response.ok) throw new Error("Manifeste des compteurs indisponible");
+    const manifeste = await response.json();
+    Object.entries(manifeste.cities || {}).forEach(([ville, entree]) => {
+      const config = villesConfig[ville];
+      const total = config ? Object.keys(config.lieux || {}).length : Number(entree.count);
+      if (Number.isSafeInteger(total) && total >= 0) {
+        actualiserCompteurVille(ville, config?.nom || entree.name || ville, total);
+      }
+    });
+  } catch (erreur) {
+    console.warn("Chargement des compteurs de villes :", erreur);
   }
 }
+chargerCompteursVilles();
 function preparerDonneesVille(ville, texteCSV) {
   const localTarifs = {};
   const localNoms = new Map();
