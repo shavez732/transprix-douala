@@ -1,9 +1,26 @@
 // Service Worker propre à la SPA TransPrix.
-importScripts('../cache-version.js');
-// Cache isolé du site classique ; interface instantanée et données actualisées à la demande.
+// La version commune est facultative : en cas d'indisponibilité, le worker
+// conserve sa version de secours et continue de fonctionner indépendamment.
+const COMMON_CACHE_VERSION_FALLBACK = 'v254';
+const LOCAL_CACHE_VERSION = 'spa-v1';
+let commonCacheVersion = COMMON_CACHE_VERSION_FALLBACK;
+try {
+  importScripts('../cache-version.js');
+  const candidate = self.TRANSPRIX_CACHE_VERSION;
+  if (typeof candidate === 'string' && /^[a-zA-Z0-9._-]{1,40}$/.test(candidate)) {
+    commonCacheVersion = candidate;
+  } else {
+    console.warn('Version commune absente ou invalide : utilisation du secours SPA.');
+  }
+} catch (error) {
+  console.warn('Version commune indisponible : utilisation du secours SPA.', error);
+}
+// Préfixe distinct du site classique. La version commune déclenche une mise à
+// jour générale ; la version locale permet une mise à jour de la SPA seule.
 const APP_SCOPE = new URL('./', self.registration.scope).pathname;
 const CACHE_PREFIX = 'transprix-douala-spa-' + encodeURIComponent(APP_SCOPE) + '-';
-const CACHE_NAME = CACHE_PREFIX + self.TRANSPRIX_CACHE_VERSION;
+const CACHE_VERSION = commonCacheVersion + '-' + LOCAL_CACHE_VERSION;
+const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 const NETWORK_TIMEOUT_MS = 30000;
 const HTML_WAIT_MS = 10000;
 const HTML_REVALIDATE_MS = 10 * 60 * 1000;
@@ -41,7 +58,7 @@ const pendingUpdates = new Map();
 
 self.addEventListener('message', event => {
   if (event.data?.type === 'TRANSPRIX_GET_VERSION' && event.ports?.[0]) {
-    event.ports[0].postMessage({type:'TRANSPRIX_VERSION', cache:CACHE_NAME, version:self.TRANSPRIX_CACHE_VERSION});
+    event.ports[0].postMessage({type:'TRANSPRIX_VERSION', cache:CACHE_NAME, version:CACHE_VERSION});
   }
   if (event.data?.type === 'TRANSPRIX_ACTIVATE_UPDATE') self.skipWaiting();
 });
