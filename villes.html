@@ -1771,44 +1771,61 @@ function parseCityFile(rawText,config) {
     const key = normalize(name);
     if (!classificationIndex.has(key)) classificationIndex.set(key, value);
   }
-  const result = [];
-  const seen = new Set();
+ 
+const result = [];
 
-  for (const section of sections) {
-    for (const place of section.places) {
-      const key = normalize(place.name);
+// Les rubriques servent uniquement à retrouver les sous-catégories.
+// La liste officielle des lieux vient toujours de config.lieux.
+const sectionByName = new Map();
 
-      if (seen.has(key)) continue;
-      seen.add(key);
-
-      const classified = classificationIndex.has(key)
-        ? [null, classificationIndex.get(key)] : null;
-
-      if (classified && classified[1] &&
-          classified[1].categorie &&
-          classified[1].categorie !== "À vérifier") {
-
-        result.push({
-          ...place,
-          category:normaliserCategorieTransPrix(classified[1].categorie),
-          subcategory:normaliserSousCategorieTransPrix(classified[1].sousCategorie || section.title),
-          icon:"🏢"
-        });
-
-      } else {
-        const group = GROUPS.find(g => g[0].test(section.title));
-
-        result.push({
-          ...place,
-          category:normaliserCategorieTransPrix(group ? group[1] : section.title),
-          subcategory:normaliserSousCategorieTransPrix(section.title),
-          icon:group ? group[2] : "📌"
-        });
-      }
+for (const section of sections) {
+  for (const place of section.places) {
+    if (!sectionByName.has(place.name)) {
+      sectionByName.set(place.name, section.title);
     }
   }
+}
 
-  return result;
+// Chaque lieu de l'objet JavaScript est traité une seule fois.
+for (const [name, coords] of Object.entries(config.lieux || {})) {
+  const key = normalize(name);
+  const sectionTitle = sectionByName.get(name) || "Autres lieux";
+  const classified = classificationIndex.get(key);
+
+  const place = {
+    name: name,
+    lat: Number(coords.lat),
+    lon: Number(coords.lon)
+  };
+
+  if (classified &&
+      classified.categorie &&
+      classified.categorie !== "À vérifier") {
+
+    result.push({
+      ...place,
+      category: normaliserCategorieTransPrix(classified.categorie),
+      subcategory: normaliserSousCategorieTransPrix(
+        classified.sousCategorie || sectionTitle
+      ),
+      icon: "🏢"
+    });
+
+  } else {
+    const group = GROUPS.find(g => g[0].test(sectionTitle));
+
+    result.push({
+      ...place,
+      category: normaliserCategorieTransPrix(
+        group ? group[1] : sectionTitle
+      ),
+      subcategory: normaliserSousCategorieTransPrix(sectionTitle),
+      icon: group ? group[2] : "📌"
+    });
+  }
+}
+
+return result;
 }
 
 /* Harmonisation des rubriques : libellés cohérents entre villes, sans supprimer les sous-rubriques utiles. */
