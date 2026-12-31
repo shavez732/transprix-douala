@@ -1860,6 +1860,7 @@ function normaliserCategorieTransPrix(nom) {
 }
 function normaliserSousCategorieTransPrix(nom) {
   const n=String(nom||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+  if(/autres services|equipements de proximite/.test(n)) return "Services et équipements de proximité";
   if(/routes?, rues?|infrastructures de transport|ouvrages routiers/.test(n)) return "Routes et infrastructures routières";
   if(/agences? de voyages?|agences? de voyage|services aux voyageurs/.test(n)) return "Agences de voyages et services aux voyageurs";
   if(/marches?, commerces?|commerce general|espaces commerciaux/.test(n)) return "Marchés et espaces commerciaux";
