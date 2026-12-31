@@ -152,7 +152,7 @@ function staleWhileRevalidate(event, request, waitMs = HTML_WAIT_MS, ttlMs = HTM
   const update = cachedPromise.then(cached => {
     const checkedAt = Number(cached?.headers.get('X-TransPrix-Checked-At') || 0);
     if (cached && checkedAt && Date.now() - checkedAt < ttlMs) return null;
-    return updateInBackground(request, cached);
+    return updateInBackground(request, cached ? cached.clone() : null);
   });
   event.waitUntil(update.then(() => undefined));
   return (async () => {
