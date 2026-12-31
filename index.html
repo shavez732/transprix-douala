@@ -2319,7 +2319,7 @@ async function chargerDonneesVille(ville = villeActive) {
             statutEl.innerText = "🟢 " + cfg.nom + " : BD synchronisée (0 tarif, " + nombreLieuxVille(ville) + " lieux)";
             statutEl.style.color = "#2ecc71";
         } else {
-            statutEl.innerText = "🟡 " + cfg.nom + " : " + listeQuartiers.length + " lieux prêts";
+            statutEl.innerText = "🟡 " + cfg.nom + " : " + nombreLieuxVille(ville) + " lieux prêts";
             statutEl.style.color = "#f39c12";
 
         }
