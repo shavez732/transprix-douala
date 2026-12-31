@@ -66,6 +66,27 @@ syncLanguageChrome();
 
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const countLabel=n=>`${n.toLocaleString(language()==="fr"?"fr-FR":"en-US")} ${t("places")}`;
+let cityCountsCache = null;
+let cityCountsPromise = null;
+function cityCountText(id) {
+ const count = Number(cityCountsCache?.[id]?.count);
+ return Number.isSafeInteger(count) && count >= 0 ? countLabel(count) : "";
+}
+function updateCityCountElements() {
+ document.querySelectorAll("[data-city-count]").forEach(el => {
+  const label = cityCountText(el.dataset.cityCount);
+  if (label) el.textContent = label;
+ });
+}
+function chargerCompteursVillesSPA() {
+ if (!cityCountsPromise) {
+  cityCountsPromise = fetch("../city-counts.json", {cache:"no-cache"})
+   .then(response => { if (!response.ok) throw new Error("Compteurs des villes indisponibles"); return response.json(); })
+   .then(manifest => { cityCountsCache = manifest.cities || {}; updateCityCountElements(); return cityCountsCache; })
+   .catch(() => { cityCountsPromise = null; return {}; });
+ }
+ return cityCountsPromise;
+}
 let tripState={}, compareReturn=false;
 // Brouillon local à l’onglet + contrat partagé avec le site classique.
 // Le contrat conserve les noms et la ville, jamais les résultats tarifaires.
@@ -200,7 +221,7 @@ function renderAbout(){
  view.innerHTML=`<div class="page-title"><h1>${tr('À propos de TransPrix','About TransPrix')}</h1><p>${tr('La plateforme citoyenne pour estimer en quelques secondes le juste prix des déplacements en moto-taxi et taxi urbain au Cameroun (Douala, Yaoundé, Bafoussam, Garoua, Bertoua, Buéa, Ebolowa, Bamenda, Ngaoundéré, Maroua).','A civic platform for estimating fair motorcycle-taxi and urban taxi fares in Cameroon (Douala, Yaoundé, Bafoussam, Garoua, Bertoua, Buea, Ebolowa, Bamenda, Ngaoundéré, Maroua).')}</p></div><section class="panel about-brand-panel"><div class="about-brand-mark"><img src="../images/logo-transprix.png" alt="TransPrix" onerror="this.style.display='none'"><div><strong>TransPrix</strong><span>${tr('Cameroun','Cameroon')}</span></div></div><p>${tr('TransPrix aide les usagers à explorer les villes, retrouver des lieux et préparer leurs déplacements en consultant les informations et estimations disponibles. Le projet évolue progressivement pour mieux servir les mobilités urbaines au Cameroun.','TransPrix helps people explore cities, find places and plan journeys using available information and estimates. The project is evolving to better serve urban mobility in Cameroon.')}</p><div class="about-values"><span>🇨🇲 ${tr('Ancrage camerounais','Rooted in Cameroon')}</span><span>📍 ${tr('Villes et lieux','Cities and places')}</span><span>↗ ${tr('Mobilité urbaine','Urban mobility')}</span></div></section><section class="panel about-info-panel"><h2>${tr('Informations sur l’application','Application information')}</h2><dl><div><dt>${tr('Plateforme','Platform')}</dt><dd>${tr('TransPrix Cameroun','TransPrix Cameroon')}</dd></div><div><dt>${tr('Développement','Development')}</dt><dd>SHL_Tech</dd></div><div><dt>${tr('Interface','Interface')}</dt><dd>${tr('Nouvelle expérience SPA','New SPA experience')}</dd></div><div><dt>${tr('Version du cache actif','Active cache version')}</dt><dd><strong data-cache-version>${esc(activeCacheVersion)}</strong></dd></div></dl><p class="muted small">${tr('La version du cache identifie les ressources techniques actuellement utilisées par cette installation. Elle peut évoluer lors des mises à jour et ne représente pas un numéro de version commerciale.','The cache version identifies the technical resources currently used by this installation. It can change during updates and is not a commercial app version.')}</p></section><section class="panel about-links-panel"><h2>${tr('Repères et informations utiles','Useful information')}</h2><div class="info-links"><a href="#/guide">${tr('Guide d’utilisation','User guide')} <span>›</span></a><a href="#/contact">${tr('Contacter l’équipe','Contact the team')} <span>›</span></a><a href="#/legal/notice">${tr('Mentions légales','Legal notice')} <span>›</span></a><a href="#/legal/terms">${tr('Conditions d’utilisation','Terms of use')} <span>›</span></a><a href="#/legal/privacy">${tr('Confidentialité','Privacy')} <span>›</span></a><a href="../index.html" data-tp-version="classic">${tr('Retrouver le site classique','Open the classic site')} <span>↗</span></a></div></section>${footer()}`;
  paintCacheVersion();
 }
-function cityCard(c){return `<button class="city-card" data-city="${c.id}"><div class="city-photo"><img src="../images/${c.image}" alt="" onerror="this.outerHTML='<span>${c.emoji}</span>'"></div><div class="city-info"><strong>${c.name}</strong><small>${t("open_city")||"Explorer la ville"} →</small></div></button>`;}
+function cityCard(c){return `<button class="city-card" data-city="${c.id}"><div class="city-photo"><img src="../images/${c.image}" alt="" onerror="this.outerHTML='<span>${c.emoji}</span>'"></div><div class="city-info"><strong>${c.name}</strong><small class="city-place-count" data-city-count="${c.id}">${cityCountText(c.id)}</small><small>${t("open_city")||"Explorer la ville"} →</small></div></button>`;}
 function quickCard(icon,title,sub,href){return `<a class="quick-card" href="#/${href}"><span class="quick-icon">${icon}</span><strong>${title}</strong><small>${sub}</small></a>`;}
 function homeTripField(id,label,value){return `<div class="form-group trip-place-field"><label for="${id}">${label}</label><div class="trip-input-wrap"><input id="${id}" class="field" required autocomplete="off" aria-autocomplete="list" aria-controls="${id}Options" aria-expanded="false" value="${esc(value||"")}" placeholder="${language()==="fr"?(id==="homeDepart"?"Entrez le point de départ...":"Entrez la destination..."):(id==="homeDepart"?"Enter the departure point...":"Enter the destination...")}"><button class="trip-clear" type="button" id="${id}Clear" aria-label="${language()==="fr"?"Effacer":"Clear"}">×</button></div><div class="trip-options" id="${id}Options" role="listbox" hidden></div></div>`;}
 async function renderHome(){
@@ -230,6 +251,7 @@ async function renderHome(){
  </div></section>
  <section class="home-info" aria-labelledby="infoTitle"><div class="section-head"><div><h2 id="infoTitle">${language()==="fr"?"Informations pratiques":"Practical information"}</h2><p>${language()==="fr"?"Retrouvez les règles et les informations du service.":"Find service information and policies."}</p></div></div>
  <div class="info-links"><a href="#/legal/notice">${language()==="fr"?"Mentions légales":"Legal notice"} <span>›</span></a><a href="#/legal/terms">${language()==="fr"?"Conditions d’utilisation":"Terms of use"} <span>›</span></a><a href="#/legal/privacy">${language()==="fr"?"Confidentialité":"Privacy"} <span>›</span></a></div></section>${footer()}`;
+ void chargerCompteursVillesSPA();
  const carousel=document.getElementById("homeCityCarousel");
  const prev=document.getElementById("cityPrev"),next=document.getElementById("cityNext");
  const move=dir=>carousel.scrollBy({left:dir*(carousel.firstElementChild?.getBoundingClientRect().width+12||180),behavior:"smooth"});
@@ -259,7 +281,8 @@ async function renderHome(){
 }
 async function renderCities(){
  const fr=language()==="fr";
- view.innerHTML=pageTitle(t("cities_title"),t("cities_sub"))+`<section class="panel city-directory-map" aria-labelledby="cityMapTitle"><div class="city-directory-map-copy"><h2 id="cityMapTitle">${fr?"Les régions du Cameroun":"Regions of Cameroon"}</h2><p>${fr?"Un aperçu géographique pour situer les villes couvertes par TransPrix.":"A geographic overview to locate the cities covered by TransPrix."}</p></div><img src="../cameroon-regions.png" alt="${fr?"Carte des régions du Cameroun":"Map of the regions of Cameroon"}" width="1024" height="1536" decoding="async" fetchpriority="low"></section><div class="city-list">${CITY_DEFS.map(c=>`<button class="city-row" data-city="${c.id}"><span class="city-row-photo"><img src="../images/${c.image}" alt="${fr?`Vue de ${c.name}`:`View of ${c.name}`}" width="96" height="64" loading="lazy" decoding="async" onerror="this.outerHTML='<span class=city-emoji>${c.emoji}</span>'"></span><span class="city-row-copy"><strong>${c.name}</strong><small>${fr?"Consulter les lieux":"Browse places"}</small></span><span class="arrow">›</span></button>`).join("")}</div><section class="panel city-directory-help"><h2>${fr?"Besoin d’aide pour découvrir TransPrix ?":"Need help exploring TransPrix?"}</h2><p>${fr?"Consultez le guide d’utilisation et ses explications détaillées.":"Read the user guide for detailed explanations."}</p><a class="btn secondary" href="#/guide">${fr?"Ouvrir le guide d’utilisation":"Open the user guide"} →</a></section>${footer()}`;
+ view.innerHTML=pageTitle(t("cities_title"),t("cities_sub"))+`<section class="panel city-directory-map" aria-labelledby="cityMapTitle"><div class="city-directory-map-copy"><h2 id="cityMapTitle">${fr?"Les régions du Cameroun":"Regions of Cameroon"}</h2><p>${fr?"Un aperçu géographique pour situer les villes couvertes par TransPrix.":"A geographic overview to locate the cities covered by TransPrix."}</p></div><img src="../cameroon-regions.png" alt="${fr?"Carte des régions du Cameroun":"Map of the regions of Cameroon"}" width="1024" height="1536" decoding="async" fetchpriority="low"></section><div class="city-list">${CITY_DEFS.map(c=>`<button class="city-row" data-city="${c.id}"><span class="city-row-photo"><img src="../images/${c.image}" alt="${fr?`Vue de ${c.name}`:`View of ${c.name}`}" width="96" height="64" loading="lazy" decoding="async" onerror="this.outerHTML='<span class=city-emoji>${c.emoji}</span>'"></span><span class="city-row-copy"><strong>${c.name}</strong><small data-city-count="${c.id}">${cityCountText(c.id)}</small><small>${fr?"Consulter les lieux":"Browse places"}</small></span><span class="arrow">›</span></button>`).join("")}</div><section class="panel city-directory-help"><h2>${fr?"Besoin d’aide pour découvrir TransPrix ?":"Need help exploring TransPrix?"}</h2><p>${fr?"Consultez le guide d’utilisation et ses explications détaillées.":"Read the user guide for detailed explanations."}</p><a class="btn secondary" href="#/guide">${fr?"Ouvrir le guide d’utilisation":"Open the user guide"} →</a></section>${footer()}`;
+ void chargerCompteursVillesSPA();
  // Le répertoire n'a besoin que des métadonnées des villes : les fichiers lourds
  // sont chargés uniquement à l'ouverture d'une ville ou lors d'une recherche globale.
 }

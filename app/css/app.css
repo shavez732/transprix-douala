@@ -71,7 +71,7 @@ button{cursor:pointer}
 .city-photo span{font-size:31px}
 .city-info{padding:11px 13px}
 .city-info strong{display:block;font-size:13px;color:var(--navy)}
-.city-info small{font-size:11px;color:var(--muted)}
+.city-info small{display:block;font-size:11px;color:var(--muted);line-height:1.45;margin-top:4px}.city-info small:empty{display:none}
 .panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,3vw,28px);box-shadow:0 7px 24px rgba(20,50,80,.04)}
 .panel h2,.panel h3{font-family:var(--font-heading);color:var(--navy);margin:0 0 8px}
 .muted{color:var(--muted)}
@@ -93,7 +93,7 @@ button{cursor:pointer}
 .city-row{display:flex;align-items:center;gap:14px;width:100%;padding:15px;text-align:left;border:1px solid var(--line);border-radius:17px;background:#fff}
 .city-row .city-emoji{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:#eff5fa;font-size:24px}
 .city-row strong{display:block;color:var(--navy);font-size:14px}
-.city-row small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.city-row small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.city-row small:empty{display:none}
 .city-row .arrow{margin-left:auto;color:#93a2b4;font-size:20px}
 .toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:16px}
 .field,select.field{min-height:45px;padding:0 13px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);outline:0}

@@ -635,7 +635,7 @@ var configBuea = {
         "Oilshen": { categorie: "Énergie, eau et environnement", sousCategorie: "Stations-service et distribution de carburant" },
         "Tradex": { categorie: "Énergie, eau et environnement", sousCategorie: "Stations-service et distribution de carburant" },
         "Blessing": { categorie: "Services de proximité", sousCategorie: "Services et équipements de proximité" },
-        "Capogco Plc": { categorie: "À vérifier", sousCategorie: "Identité ou activité exacte non établie par une source fiable" },
+        "Capogco Plc": { categorie: "Énergie, eau et environnement", sousCategorie: "Stations-service et distribution de carburant" },
         "CRTV": { categorie: "Télécommunications et numérique", sousCategorie: "Télécommunications, services postaux et numériques" },
     },
 
