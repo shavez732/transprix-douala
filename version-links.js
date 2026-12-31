@@ -5,6 +5,9 @@
   var badge = null;
   var updateNotice = null;
   var activationRequested = false;
+  var rootRegistration = null;
+  var lastUpdateCheck = 0;
+  var updateCheckRunning = false;
 
   function saveClassic() {
     try { localStorage.setItem(KEY, 'classic'); } catch (_) {}
@@ -93,12 +96,24 @@
     });
   }
 
+  function checkForUpdate(force) {
+    if (!rootRegistration || navigator.onLine === false || updateCheckRunning) return;
+    if (!force && Date.now() - lastUpdateCheck < 60000) return;
+    lastUpdateCheck = Date.now();
+    updateCheckRunning = true;
+    Promise.resolve(rootRegistration.update())
+      .catch(function () {})
+      .finally(function () { updateCheckRunning = false; });
+  }
+
   function connectCacheVersion() {
     if (!('serviceWorker' in navigator)) return;
     navigator.serviceWorker.register(new URL('sw.js', document.baseURI).href, {updateViaCache:'none'})
       .then(function (registration) {
+        rootRegistration = registration;
         askVersion(navigator.serviceWorker.controller || registration.active);
         watchUpdates(registration);
+        checkForUpdate(true);
         navigator.serviceWorker.addEventListener('controllerchange', function () {
           askVersion(navigator.serviceWorker.controller);
           if (activationRequested) location.reload();
@@ -125,6 +140,12 @@
     if (event.key === 'transprix_langue' || event.key === null) refresh();
   });
   refresh();
+  window.addEventListener('online', function () { checkForUpdate(true); });
+  window.addEventListener('focus', function () { checkForUpdate(false); });
+  window.addEventListener('pageshow', function () { checkForUpdate(false); });
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) checkForUpdate(false);
+  });
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', connectCacheVersion, {once:true});
   } else {
