@@ -1,133 +1,180 @@
-// Cache Storage est partagé par origine : isoler chaque déploiement par scope.
+// Service Worker du site classique TransPrix.
+// Cache séparé de la SPA ; navigation rapide, actualisation réseau en arrière-plan.
 const CACHE_PREFIX = 'transprix-douala-' + encodeURIComponent(new URL(self.registration.scope).pathname) + '-';
-const CACHE_NAME = CACHE_PREFIX + 'v250';
-const HTML_NETWORK_TIMEOUT_MS = 3500;
-// Ossature indispensable du site classique et de l'unique PWA.
-// Les fichiers de villes sont des données partagées chargées à la demande :
-// leur indisponibilité ne doit pas empêcher l'installation du worker.
+const CACHE_NAME = CACHE_PREFIX + 'v251';
+const HTML_WAIT_MS = 10000;
+const NETWORK_TIMEOUT_MS = 30000;
 const CORE_ASSETS = [
   'index.html', 'launch.html', 'manifest.json', 'villes.html', 'sw.js', 'version-links.js'
 ];
+const CITY_FILES = new Set([
+  'douala.js','yaounde.js','bafoussam.js','garoua.js','bertoua.js',
+  'buea.js','ebolowa.js','bamenda.js','ngaoundere.js','maroua.js'
+]);
 const APP_SCOPE = new URL('app/', self.registration.scope).pathname;
 const ROOT_SCOPE = new URL('./', self.location.href).pathname;
 const PAGES = {
   '': 'index.html', 'index.html': 'index.html', 'launch.html': 'launch.html',
   'villes.html': 'villes.html'
 };
+const pendingUpdates = new Map();
+
 self.addEventListener('message', event => {
   if (event.data && event.data.type === 'TRANSPRIX_GET_VERSION' && event.ports && event.ports[0]) {
     event.ports[0].postMessage({type:'TRANSPRIX_VERSION', cache:CACHE_NAME, version:CACHE_NAME.split('-').pop()});
   }
 });
+
+async function fetchWithTimeout(request, timeoutMs = NETWORK_TIMEOUT_MS) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(new Request(request, {cache:'no-cache', signal:controller.signal}));
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    const fetchAndCache = async (asset, required) => {
-      const url = new URL(asset, self.registration.scope);
-      const response = await fetch(new Request(url, {cache:'reload'}));
-      if (!response || !response.ok || response.redirected) {
-        const error = new Error('Ressource indisponible : ' + asset);
-        if (required) throw error;
-        console.warn(error); return;
-      }
-      await cache.put(url, response.clone());
-    };
-    const runPool = async (assets, required) => {
-      let next = 0, failure = null;
-      const worker = async () => {
-        while (next < assets.length && !failure) {
-          const asset = assets[next++];
-          try { await fetchAndCache(asset, required); }
-          catch (error) { if (required) failure = failure || error; else console.warn('Ressource secondaire :', asset, error); }
+    let next = 0;
+    const worker = async () => {
+      while (next < CORE_ASSETS.length) {
+        const asset = CORE_ASSETS[next++];
+        const url = new URL(asset, self.registration.scope);
+        try {
+          // no-cache permet une validation HTTP (ETag/Last-Modified) sans forcer
+          // le téléchargement complet si le serveur confirme que le fichier n'a pas changé.
+          const response = await fetchWithTimeout(new Request(url), NETWORK_TIMEOUT_MS);
+          if (!response || !response.ok || response.redirected || response.type !== 'basic') {
+            throw new Error('Réponse invalide : ' + asset);
+          }
+          await cache.put(url, response.clone());
+        } catch (error) {
+          // Une ressource défaillante ne bloque jamais les autres téléchargements.
+          console.warn('Préchargement classique ignoré :', asset, error);
         }
-      };
-      await Promise.all(Array.from({length:4}, worker));
-      if (failure) throw failure;
+      }
     };
-    try {
-      await runPool(CORE_ASSETS, true);
-      // Les ressources secondaires sont mises en cache à leur première utilisation :
-      // elles ne doivent jamais retarder l'installation du worker classique.
-      // Leaflet est désormais chargée à la demande par la SPA ; son serveur
-      // tiers ne doit jamais retarder l'installation ou l'activation du SW.
-    } catch (error) {
-      try { await caches.delete(CACHE_NAME); } catch (_) {}
-      console.error('Installation PWA interrompue :', error); throw error;
-    }
+    // Deux téléchargements simultanés au maximum pour ménager la connexion.
+    await Promise.all([worker(), worker()]);
+    // Les ressources manquantes restent récupérables depuis l'ancien cache ou le réseau.
     await self.skipWaiting();
   })());
 });
+
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     try {
-      const keys = await caches.keys();
-      await Promise.all(keys.filter(key => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME).map(key => caches.delete(key)));
-    } catch (error) { console.warn('Nettoyage du cache :', error); }
+      const old = (await caches.keys())
+        .filter(key => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME)
+        .sort().reverse();
+      // Conserver la version précédente comme filet de sécurité si un fichier
+      // du nouveau cache n'a pas pu être téléchargé.
+      await Promise.all(old.slice(1).map(key => caches.delete(key)));
+    } catch (error) { console.warn('Nettoyage du cache classique :', error); }
     await self.clients.claim();
   })());
 });
+
 async function readCached(request) {
-  try { return await (await caches.open(CACHE_NAME)).match(request); }
-  catch (error) { console.warn('Lecture cache :', error); return undefined; }
+  try {
+    const current = await (await caches.open(CACHE_NAME)).match(request);
+    if (current) return current;
+    const old = (await caches.keys())
+      .filter(key => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME)
+      .sort().reverse();
+    for (const key of old) {
+      const match = await (await caches.open(key)).match(request);
+      if (match) return match;
+    }
+  } catch (error) { console.warn('Lecture cache classique :', error); }
+  return undefined;
 }
+
 async function storeCached(request, response) {
   try { await (await caches.open(CACHE_NAME)).put(request, response.clone()); }
-  catch (error) { console.warn('Écriture cache :', error); }
+  catch (error) { console.warn('Écriture cache classique :', error); }
 }
-// Réseau prioritaire pour le HTML, avec secours rapide si une copie existe.
-// La requête réseau peut continuer en arrière-plan pour actualiser le cache.
-function networkFirstHTML(event, canonical) {
-  const request = event.request;
-  const cachedPromise = readCached(canonical);
-  const network = (async () => {
+
+function updateInBackground(request) {
+  const key = request.url;
+  if (pendingUpdates.has(key)) return pendingUpdates.get(key);
+  const task = (async () => {
     try {
-      const response = await fetch(new Request(request, {cache:'no-cache'}));
-      if (response && response.ok && !response.redirected && response.type === 'basic') await storeCached(canonical, response);
-      return response && response.ok ? response : null;
-    } catch (_) { return null; }
-  })();
-  // L'actualisation réseau se poursuit sans retarder la réponse déjà en cache.
-  event.waitUntil(network.then(() => undefined));
+      const response = await fetchWithTimeout(request);
+      if (response && response.ok && !response.redirected && response.type === 'basic') {
+        await storeCached(request, response);
+        return response;
+      }
+    } catch (_) {}
+    return null;
+  })().finally(() => pendingUpdates.delete(key));
+  pendingUpdates.set(key, task);
+  return task;
+}
+
+// HTML et fichiers de villes : copie locale immédiate, contrôle réseau discret
+// en arrière-plan. Les requêtes identiques sont regroupées.
+function staleWhileRevalidate(event, request, waitMs = HTML_WAIT_MS) {
+  const cachedPromise = readCached(request);
+  const update = updateInBackground(request);
+  event.waitUntil(update.then(() => undefined));
   return (async () => {
     const cached = await cachedPromise;
     if (cached) return cached;
     let timer;
-    const timeout = new Promise(resolve => { timer = setTimeout(() => resolve(null), HTML_NETWORK_TIMEOUT_MS); });
-    const fresh = await Promise.race([network, timeout]);
-    clearTimeout(timer);
-    return fresh || new Response('TransPrix : page indisponible hors connexion. Réessayez lorsque la connexion sera disponible.', {
-      status:503, headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'}
+    const timeout = new Promise(resolve => {
+      timer = setTimeout(() => resolve(null), waitMs);
     });
+    const fresh = await Promise.race([update, timeout]);
+    clearTimeout(timer);
+    return fresh || new Response(
+      'TransPrix : page ou donnée indisponible pour le moment. Réessayez lorsque la connexion sera disponible.',
+      {status:503, headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'}}
+    );
   })();
 }
+
 self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin || !url.pathname.startsWith(ROOT_SCOPE)) return;
   // Le worker racine ne prend jamais en charge les fichiers propres à la SPA.
-  // Si le worker SPA manque, la SPA reste accessible par le réseau sans être
-  // mise en cache ni mise à jour par le worker classique.
   if (url.pathname.startsWith(APP_SCOPE)) return;
+
   if (request.mode === 'navigate') {
     const scope = new URL(self.registration.scope);
     const relativePath = url.pathname.slice(scope.pathname.length);
     if (!Object.prototype.hasOwnProperty.call(PAGES, relativePath)) return;
-    event.respondWith(networkFirstHTML(event, new URL(PAGES[relativePath], scope).toString()));
+    const canonical = new URL(PAGES[relativePath], scope).toString();
+    event.respondWith(staleWhileRevalidate(event, new Request(canonical, request)));
     return;
   }
+
   const isStaticFile = ['script','style','image','font'].includes(request.destination) ||
     /\.(js|css|svg|png|jpe?g|webp|json|pdf)$/i.test(url.pathname);
   if (!isStaticFile) return;
+
+  const isCityData = CITY_FILES.has(url.pathname.split('/').pop());
+  if (isCityData) {
+    event.respondWith(staleWhileRevalidate(event, request, HTML_WAIT_MS));
+    return;
+  }
+
   event.respondWith((async () => {
     const cached = await readCached(request);
     if (cached) return cached;
     try {
-      const response = await fetch(request);
-      if (response.ok && response.type === 'basic') await storeCached(request, response);
-      return response;
+      const response = await fetchWithTimeout(request);
+      if (response && response.ok && response.type === 'basic') await storeCached(request, response);
+      return response || new Response('Ressource indisponible.', {status:503});
     } catch (_) {
-      return new Response('Ressource indisponible hors connexion.', {status:503, headers:{'Content-Type':'text/plain; charset=utf-8'}});
+      return new Response('Ressource indisponible hors connexion.', {
+        status:503, headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'}
+      });
     }
   })());
 });
