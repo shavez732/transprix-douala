@@ -18,8 +18,8 @@ const CORE_ASSETS = [
   'js/i18n.js', 'js/legal.js', 'js/map.js', 'js/version-links.js'
 ];
 const OPTIONAL_ASSETS = [
-  '../index.html', '../launch.html', '../villes.html', '../manifest.json', '../city-counts.json',
-  '../version-links.js', '../icon.svg', '../icon-192.png', '../icon-512.png',
+  '../manifest.json', '../city-counts.json',
+  '../icon.svg', '../icon-192.png', '../icon-512.png',
   '../icon-512-maskable.png', '../apple-touch-icon.png',
   '../images/logo-transprix.png', '../cameroon-regions.png',
   '../douala.js', '../yaounde.js', '../bafoussam.js', '../garoua.js',
@@ -37,7 +37,6 @@ const CITY_DATA_PATHS = new Set([
   '../buea.js','../ebolowa.js','../bamenda.js','../ngaoundere.js','../maroua.js'
 ].map(asset => new URL(asset, self.registration.scope).pathname));
 const PAGES = {'': 'index.html', 'index.html': 'index.html'};
-const ROOT_PAGES = new Set(['../', '../index.html', '../launch.html', '../villes.html'].map(asset => new URL(asset, self.registration.scope).pathname));
 const pendingUpdates = new Map();
 
 self.addEventListener('message', event => {
@@ -194,11 +193,6 @@ self.addEventListener('fetch', event => {
     }
     return;
   }
-  if (request.mode === 'navigate' && ROOT_PAGES.has(url.pathname)) {
-    event.respondWith(staleWhileRevalidate(event, request));
-    return;
-  }
-
   if (url.pathname === new URL('../city-counts.json', self.registration.scope).pathname) {
     event.respondWith(staleWhileRevalidate(event, request, HTML_WAIT_MS, HTML_REVALIDATE_MS));
     return;
