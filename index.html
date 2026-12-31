@@ -2155,11 +2155,10 @@ function actualiserCompteurVille(ville, nom, total) {
   const nombre = Number(total);
   if (!Number.isSafeInteger(nombre) || nombre < 0) return;
   const texte = nombre.toLocaleString("fr-FR");
-  const lien = document.querySelector('[data-compteur-ville="' + ville + '"]');
-  const etiquette = lien && lien.querySelector("span:nth-child(2)");
-  if (etiquette) etiquette.textContent = (nom || ville) + " (" + texte + " lieux)";
-  const compteurSlide = document.querySelector('[data-ville-count="' + ville + '"]');
-  if (compteurSlide) compteurSlide.textContent = texte + " lieux";
+  // Le carrousel et le menu utilisent le même nœud de compteur.
+  document.querySelectorAll('[data-city-count="' + ville + '"]').forEach(compteur => {
+    compteur.textContent = texte;
+  });
 }
 
 function actualiserCompteurMenu(ville) {
