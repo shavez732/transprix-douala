@@ -2154,7 +2154,7 @@ function formaterNomLieu(cle) {
 function actualiserCompteurVille(ville, nom, total) {
   const nombre = Number(total);
   if (!Number.isSafeInteger(nombre) || nombre < 0) return;
-  const texte = nombre.toLocaleString("fr-FR");
+  const texte = nombre.toLocaleString(document.documentElement.lang === "en" ? "en-US" : "fr-FR");
   // Le carrousel et le menu utilisent le même nœud de compteur.
   document.querySelectorAll('[data-city-count="' + ville + '"]').forEach(compteur => {
     compteur.textContent = texte;
