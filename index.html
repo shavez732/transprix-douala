@@ -1433,9 +1433,9 @@ body{padding-left:max(15px,env(safe-area-inset-left,0px));padding-right:max(15px
 }
 .top-navbar::after{
   content:"";position:absolute;z-index:0;right:0;top:0;bottom:10px;width:30%;
-  opacity:.12;pointer-events:none;
+  opacity:.09;pointer-events:none;
   background:url("https://ci4.cartegrise.cm/public/assets/images/logoMintransport.png") right center/contain no-repeat;
-  filter:grayscale(1) blur(.6px);
+  filter:saturate(.38) brightness(.72) blur(1.6px);
   mix-blend-mode:multiply;
   mask-image:linear-gradient(to right,transparent 0%,#000 25%);
 }
