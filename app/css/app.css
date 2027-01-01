@@ -870,3 +870,34 @@ html.theme-dark{--panel:#1b293a;--surface-soft:#233449;--border:#40536a;--blue:#
  .topbar .brand-copy strong{font-size:18px}
  .topbar .brand-copy small{font-size:10px}
 }
+
+
+/* En-tête SPA : marque à gauche, commandes puis hamburger à droite.
+   Le panneau de navigation reste ancré à gauche à son ouverture. */
+.topbar{
+  grid-template-columns:minmax(0,auto) minmax(180px,680px) auto auto;
+}
+.topbar .brand{grid-column:1;grid-row:1;min-width:0}
+.topbar .top-search{grid-column:2;grid-row:1;min-width:0}
+.topbar .top-actions{grid-column:3;grid-row:1}
+.topbar .menu-toggle{grid-column:4;grid-row:1;justify-self:end}
+.spa-menu{left:0;right:auto;box-shadow:5px 0 24px #102d5033}
+.topbar .brand-copy strong{font-size:25px;letter-spacing:.15px}
+@media(max-width:900px) and (min-width:641px){
+  .topbar{grid-template-columns:minmax(0,auto) minmax(120px,1fr) auto auto;gap:12px}
+  .topbar .brand-copy strong{font-size:24px}
+}
+@media(max-width:640px){
+  .topbar{
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-rows:auto auto auto;
+  }
+  .topbar .brand{grid-column:1;grid-row:1;min-width:0}
+  .topbar .menu-toggle{grid-column:2;grid-row:1;justify-self:end;min-width:40px;min-height:40px}
+  .topbar .top-actions{grid-column:1/-1;grid-row:2}
+  .topbar .top-search{grid-column:1/-1;grid-row:3}
+  .topbar .brand-copy strong{font-size:19px;letter-spacing:.1px}
+  .topbar .brand-copy small{font-size:10px}
+  .topbar .brand img{width:40px;height:40px}
+}
+
