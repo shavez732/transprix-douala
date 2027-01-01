@@ -814,6 +814,34 @@ header{padding-top:11px;padding-bottom:11px}
 }
 </style>
 
+<style>
+/* En-tête villes : bouton Accueil large sous précédent/suivant et marque plus haute. */
+header{grid-template-columns:82px minmax(0,1fr) 112px;gap:14px;padding:12px 16px}
+.navigation-villes{width:78px;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:34px 40px;gap:6px 7px}
+.navigation-villes button,.navigation-villes a{width:100%;height:34px;min-height:34px}
+.navigation-villes #btnAccueil{grid-column:1/-1;justify-self:stretch;width:calc(100% - 2px);height:40px;min-height:40px;margin:0 auto;font-size:27px;line-height:1;border-radius:11px;background:linear-gradient(135deg,#ffffff28,#ffffff12);border:1px solid #ffffff80;box-shadow:inset 0 1px 0 #ffffff25,0 3px 9px #071c3030}
+.brand-home{justify-self:stretch;min-width:0;gap:12px;align-items:center}
+.brand-home img{width:52px;height:60px;max-width:52px;object-fit:contain}
+.brand-home span{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;font-size:20px;line-height:1.2;font-weight:800;letter-spacing:.05px}
+.brand-home small{margin-top:5px;font-size:13px;line-height:1.25;font-weight:500;text-align:left}
+@media(max-width:520px){
+ header{grid-template-columns:72px minmax(0,1fr) 98px;gap:8px;padding:10px 9px}
+ .navigation-villes{width:68px;grid-template-rows:32px 38px;gap:5px 6px}
+ .navigation-villes button,.navigation-villes a{height:32px;min-height:32px}
+ .navigation-villes #btnAccueil{height:38px;min-height:38px;font-size:25px}
+ .brand-home{gap:8px}.brand-home img{width:43px;height:53px;max-width:43px}
+ .brand-home span{font-size:clamp(14px,3.8vw,17px);line-height:1.2}
+ .brand-home small{font-size:10.5px;line-height:1.2;margin-top:4px}
+ .header-tools-villes{width:98px;min-width:98px}
+}
+@media(max-width:360px){
+ header{grid-template-columns:66px minmax(0,1fr) 88px;gap:6px;padding-inline:6px}
+ .navigation-villes{width:62px}.brand-home{gap:6px}
+ .brand-home img{width:38px;height:48px;max-width:38px}
+ .brand-home span{font-size:13px}.brand-home small{font-size:9px}
+ .header-tools-villes{width:88px;min-width:88px}
+}
+</style>
 </head>
 
 <body>
