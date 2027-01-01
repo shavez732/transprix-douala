@@ -42,6 +42,7 @@
     }
     if (dismissButton) dismissButton.setAttribute('aria-label', en ? 'Close' : 'Fermer');
   };
+  window.refreshPwaInstallButton = () => setCopy();
   const scheduleNext = () => {
     clearTimeout(reminderTimer);
     if (installed()) return;
