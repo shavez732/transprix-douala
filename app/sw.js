@@ -1,6 +1,6 @@
 // Service Worker propre à la SPA TransPrix.
 // Version indépendante : modifier cette valeur pour renouveler uniquement le cache SPA.
-const CACHE_VERSION = 'spa-v8';
+const CACHE_VERSION = 'spa-v9';
 // Préfixe distinct du site classique.
 const APP_SCOPE = new URL('./', self.registration.scope).pathname;
 const CACHE_PREFIX = 'transprix-douala-spa-' + encodeURIComponent(APP_SCOPE) + '-';
