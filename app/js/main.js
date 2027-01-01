@@ -576,6 +576,7 @@ async function renderMap(){
  const def=cityDef(mapCityId);
  const initialMapScope=mapCityId;
  view.innerHTML=pageTitle(t("map_title"),t("map_sub"))+`<div class="map-layout"><aside class="panel map-sidebar"><div class="form-group"><label for="mapCity">${t("filter_city")}</label><select class="field" id="mapCity" style="width:100%"><option value="all" ${initialMapScope==="all"?"selected":""}>${tr("Toutes les villes","All cities")}</option>${CITY_DEFS.map(c=>`<option value="${c.id}" ${c.id===initialMapScope?"selected":""}>${c.name}</option>`).join("")}</select></div><div style="margin-top:13px"><div class="trip-input-wrap"><input class="field" aria-label="${t("map_search")}" id="mapFilter" autocomplete="off" placeholder="${t("map_search")}"><button class="trip-clear" id="mapClearSearch" type="button" aria-label="${tr("Effacer la recherche","Clear search")}">×</button></div></div><div class="map-tools"><button type="button" class="btn secondary" id="mapClearFilter">${language()==="fr"?"Effacer la recherche":"Clear search"}</button><button type="button" class="btn secondary" id="mapReset">${language()==="fr"?"Recentrer la carte":"Reset map view"}</button></div><div id="mapCount" role="status" class="muted small" style="margin-top:12px"></div><div id="mapResults" class="map-results"></div><p class="map-note">${t("map_help")}</p></aside><div><div id="map"></div></div></div>${footer()}`;
+ const leafletPromise=ensureLeaflet();
  if(handoff){
   const fr=language()==="fr", panel=document.createElement("section");panel.className="panel map-handoff-panel";panel.setAttribute("aria-live","polite");
   panel.innerHTML=`<h2>${fr?"Votre trajet en voiture":"Your driving journey"}</h2><p>${esc(handoff.depart)} → ${esc(handoff.arrivee)} · ${esc(def.name)}</p><p>${fr?"Chargement des itinéraires et tarifs…":"Loading routes and fares…"}</p>`;
@@ -610,9 +611,6 @@ async function renderMap(){
  }
  if(mapRenderSequence!==cityRenderSequence||route()!=="map")return;
  const mapCity=document.getElementById("mapCity"),filter=document.getElementById("mapFilter");
- // Charger Leaflet en parallèle des données : les commandes restent réactives
- // même si le réseau met du temps à fournir la bibliothèque cartographique.
- const leafletPromise=ensureLeaflet();
  const osmArea=document.getElementById("map").parentElement, mapHost=document.createElement("div");
  osmArea.before(mapHost);mapHost.append(osmArea);const osmTitle=document.createElement("h3");osmTitle.textContent="OpenStreetMap";osmArea.prepend(osmTitle);
  let googleArea=googlePanel({center:cityDef(mapCity.value).center.join(","),zoom:"12"});mapHost.append(googleArea);providerSelector(mapHost,osmArea,googleArea);
