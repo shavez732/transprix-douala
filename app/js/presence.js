@@ -3,9 +3,9 @@ const config={apiKey:"AIzaSyCxhzHkagTtIEcBDOshZIXhuGsIDNx-UM",databaseURL:"https
 const visitorKey="transprix_visitor_id_v1",TTL=90000,HEARTBEAT=30000;
 function visitorId(){try{let id=localStorage.getItem(visitorKey);if(!id){id=crypto.randomUUID();localStorage.setItem(visitorKey,id);}return id;}catch{return "visitor-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2);}}
 export function startPresence(onCount){
- let stopped=false,dbApi,db,connected=false,snapshot=null,offset=0,heartbeat=null,currentRef=null,connectionOff=null,tick=null;
+ let stopped=false,dbApi,db,connected=false,snapshot=null,offset=0,heartbeat=null,currentRef=null,connectionOff=null,tick=null,lastPublished=Symbol("unset");
  const visitor=visitorId(),tabId=globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+"-"+Math.random().toString(36).slice(2);
- const publish=()=>{if(stopped)return;if(!connected||snapshot===null){onCount(null);return;}const now=Date.now()+offset;const count=Object.values(snapshot).filter(conns=>conns&&typeof conns==="object"&&Object.values(conns).some(c=>c&&typeof c.lastSeen==="number"&&now-c.lastSeen<TTL&&now-c.lastSeen>=-5000)).length;onCount(count);};
+ const publish=()=>{if(stopped)return;let count=null;if(connected&&snapshot!==null){const now=Date.now()+offset;count=Object.values(snapshot).filter(conns=>conns&&typeof conns==="object"&&Object.values(conns).some(c=>c&&typeof c.lastSeen==="number"&&now-c.lastSeen<TTL&&now-c.lastSeen>=-5000)).length;}if(count===lastPublished)return;lastPublished=count;onCount(count);};
  const clearBeat=()=>{if(heartbeat!==null)clearInterval(heartbeat);heartbeat=null;};
  (async()=>{
   const appApi=await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js");
@@ -28,8 +28,8 @@ export function startPresence(onCount){
     if(stopped||!connected){databaseApi.remove(r).catch(()=>{});return;}
     currentRef=r;
     heartbeat=setInterval(()=>{if(!stopped&&connected)databaseApi.update(r,{lastSeen:Date.now()+offset}).catch(()=>{});},HEARTBEAT);
-   }catch(error){console.warn("Présence visiteurs SPA",error);onCount(null);}
+   }catch(error){console.warn("Présence visiteurs SPA",error);publish();}
   },error=>{console.warn("Connexion présence SPA",error);connected=false;publish();});
- })().catch(error=>{console.warn("Initialisation présence SPA",error);onCount(null);});
+ })().catch(error=>{console.warn("Initialisation présence SPA",error);publish();});
  return ()=>{stopped=true;clearBeat();if(tick!==null)clearInterval(tick);if(connectionOff)connectionOff();if(currentRef&&dbApi)dbApi.remove(currentRef).catch(()=>{});};
 }
