@@ -1461,6 +1461,30 @@ body{padding-left:max(15px,env(safe-area-inset-left,0px));padding-right:max(15px
 }
 </style>
 
+
+<style id="transprix-wordmark-alignment-fix">
+/* Ajustement demandé : Trans et Prix accolés, même corps et même ligne ; .CM reste en badge abaissé. */
+.top-navbar .brand-title-line{
+  display:flex;align-items:baseline;gap:0!important;
+}
+.top-navbar .brand-title-line strong{
+  display:inline-flex;align-items:baseline;gap:0;
+  white-space:nowrap;font-size:1em;
+}
+.top-navbar .brand-title-line .brand-prix{
+  display:inline;font-size:1em;font-weight:inherit;letter-spacing:inherit;
+  color:#f28a12;
+}
+.top-navbar .brand-title-line .brand-secondary{
+  position:relative;top:.22em;align-self:auto;
+  margin:0 0 0 8px;
+}
+@media(max-width:390px){
+  .top-navbar .brand-title-line{gap:0!important}
+  .top-navbar .brand-title-line .brand-secondary{top:.22em;margin-left:6px}
+}
+</style>
+
 </head>
 <body>
 <!-- BARRE SUPÉRIEURE -->
