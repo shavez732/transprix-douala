@@ -1,6 +1,6 @@
 // Service Worker propre à la SPA TransPrix.
 // Version indépendante : modifier cette valeur pour renouveler uniquement le cache SPA.
-const CACHE_VERSION = 'spa-v13';
+const CACHE_VERSION = 'spa-v14';
 // Préfixe distinct du site classique.
 const APP_SCOPE = new URL('./', self.registration.scope).pathname;
 const CACHE_PREFIX = 'transprix-douala-spa-' + encodeURIComponent(APP_SCOPE) + '-';
@@ -200,7 +200,7 @@ self.addEventListener('fetch', event => {
   }
 
   if (CITY_DATA_PATHS.has(url.pathname)) {
-    event.respondWith(staleWhileRevalidate(event, request, HTML_WAIT_MS, CITY_REVALIDATE_MS));
+    event.respondWith(staleWhileRevalidate(event, request, NETWORK_TIMEOUT_MS + 1000, CITY_REVALIDATE_MS));
     return;
   }
 
@@ -210,6 +210,7 @@ self.addEventListener('fetch', event => {
   if (isAppStatic || isSharedRootStatic) {
     const ttl = ['script','style'].includes(request.destination)
       ? STATIC_REVALIDATE_MS : MEDIA_REVALIDATE_MS;
-    event.respondWith(staleWhileRevalidate(event, request, HTML_WAIT_MS, ttl));
+    const waitMs = ['script','style'].includes(request.destination) ? NETWORK_TIMEOUT_MS + 1000 : HTML_WAIT_MS;
+    event.respondWith(staleWhileRevalidate(event, request, waitMs, ttl));
   }
 });
