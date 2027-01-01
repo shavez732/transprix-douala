@@ -87,6 +87,11 @@
       var isModuleError=(event.target&&event.target.tagName==="SCRIPT"&&String(event.target.src||"").indexOf("/app/js/")!==-1)||String(source).indexOf("/app/js/")!==-1;
       if(isModuleError)showStartupError(event.message,source);
     },true);
+    window.addEventListener("unhandledrejection",function(event){
+      var reason=event.reason;
+      var message=reason&&reason.message?reason.message:String(reason||"Erreur asynchrone inconnue");
+      showStartupError(message,"Promesse de démarrage SPA");
+    });
   })();
   </script>
   <script type="module" src="./js/main.js"></script>
