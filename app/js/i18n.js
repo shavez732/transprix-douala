@@ -1076,7 +1076,7 @@ Object.assign(CLASSIC_MESSAGES, {
   "Équipements et solutions énergétiques": "Energy equipment and solutions",
   "Études techniques, architecture et ingénierie": "Technical studies, architecture and engineering",
   "Études techniques, géomatique et topographie": "Technical studies, geomatics and surveying"
-});\
+});
 const CLASSIC_MESSAGES_REVERSE=Object.fromEntries(
  Object.entries(CLASSIC_MESSAGES).map(([fr,en])=>[en,fr])
 );
