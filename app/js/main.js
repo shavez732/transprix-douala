@@ -1243,13 +1243,33 @@ function openSpaGuide(trigger){
  dialog.showModal();
 }
 view.addEventListener("click",event=>{const trigger=event.target.closest("#homeGuideLight");if(trigger)openSpaGuide(trigger);});
-// Ampoule du guide : reste visible en permanence, sans glisser ni s’effacer.
+// Ampoule du guide : même mécanisme de masquage après inactivité que le guide du site classique.
 function bindHomeGuideLight(){
  const bulb=document.getElementById("homeGuideLight");
  if(!bulb||bulb.dataset.floatBound==="1")return;
  bulb.dataset.floatBound="1";
  bulb.classList.add("guide-light-floating");
  bulb.addEventListener("click",()=>openSpaGuide(bulb));
+ let idleTimer;
+ function reveal(){
+  bulb.classList.remove("is-idle");
+  clearTimeout(idleTimer);
+  idleTimer=setTimeout(function(){
+   if(document.activeElement!==bulb&&!bulb.matches(":hover"))bulb.classList.add("is-idle");
+  },1450);
+ }
+ ["scroll","wheel","touchmove"].forEach(type=>window.addEventListener(type,reveal,{passive:true}));
+ document.addEventListener("keydown",event=>{
+  if(["PageDown","PageUp","ArrowDown","ArrowUp","Home","End"," "].includes(event.key))reveal();
+ });
+ bulb.addEventListener("focus",reveal);
+ bulb.addEventListener("blur",reveal);
+ bulb.addEventListener("mouseenter",()=>{
+  bulb.classList.remove("is-idle");
+  clearTimeout(idleTimer);
+ });
+ bulb.addEventListener("mouseleave",reveal);
+ reveal();
 }
 // Le bouton de thème précède toujours le sélecteur de langue.
 let themeButton=document.getElementById("themeToggle");
