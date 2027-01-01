@@ -10,6 +10,11 @@ window.addEventListener("message",event=>{if(!frame||event.source!==frame.conten
 function saveSession(t,p){token=String(t||"");profile=p||null;try{if(token)localStorage.setItem(TP_TOKEN_KEY,token);else localStorage.removeItem(TP_TOKEN_KEY);if(profile)localStorage.setItem(TP_PROFILE_KEY,JSON.stringify(profile));else localStorage.removeItem(TP_PROFILE_KEY)}catch(e){console.warn("Stockage local de session indisponible",e)}emit();}
 async function restore(){try{token=localStorage.getItem(TP_TOKEN_KEY)||"";const raw=localStorage.getItem(TP_PROFILE_KEY);profile=raw?JSON.parse(raw):null}catch{token="";profile=null}if(!token){emit();return null}try{const r=await request("validateSession",{token});saveSession(token,r.profile);return r.profile}catch{saveSession("",null);return null}}
 const ready=restore();
+window.addEventListener("storage",event=>{
+ if(event.key===TP_TOKEN_KEY||event.key===TP_PROFILE_KEY){
+  restore().catch(error=>console.warn("Synchronisation de session TransPrix",error));
+ }
+});
 const api={
  ready:()=>ready,getProfile:()=>profile,getToken:()=>token,
  subscribe(fn){listeners.add(fn);fn(profile?{userId:profile.userId,name:[profile.prenom,profile.nom].filter(Boolean).join(" "),profile}:null);return()=>listeners.delete(fn)},
