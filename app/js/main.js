@@ -27,6 +27,18 @@ const clearSearch=document.getElementById("clearSearch");
 const sharedCityKey="transprix_ville_active_v1";
 let currentCityId=uiStorage.getItem(sharedCityKey)||"douala";
 let cityRenderSequence=0;
+let pendingMapLoadCancel=null;
+function delayedLeafletLoad(sequence){
+ if(pendingMapLoadCancel)pendingMapLoadCancel();
+ return new Promise(resolve=>{
+  const timer=setTimeout(async()=>{
+   pendingMapLoadCancel=null;
+   if(sequence!==cityRenderSequence||route()!=="map"){resolve(false);return;}
+   try{resolve(await ensureLeaflet());}catch{resolve(false);}
+  },3000);
+  pendingMapLoadCancel=()=>{clearTimeout(timer);pendingMapLoadCancel=null;resolve(false);};
+ });
+}
 let pendingMapPlace=null;
 let currentRoute="home",allLoaded=false,allPlaces=[],visiblePlaces=[],mapPlaces=[],mapResultPlaces=[],mapCityId=currentCityId,searchSequence=0;
 let selectedDeparture=null,selectedArrival=null;
@@ -251,6 +263,7 @@ async function renderHome(){
  </div></section>
  <section class="home-info" aria-labelledby="infoTitle"><div class="section-head"><div><h2 id="infoTitle">${language()==="fr"?"Informations pratiques":"Practical information"}</h2><p>${language()==="fr"?"Retrouvez les règles et les informations du service.":"Find service information and policies."}</p></div></div>
  <div class="info-links"><a href="#/legal/notice">${language()==="fr"?"Mentions légales":"Legal notice"} <span>›</span></a><a href="#/legal/terms">${language()==="fr"?"Conditions d’utilisation":"Terms of use"} <span>›</span></a><a href="#/legal/privacy">${language()==="fr"?"Confidentialité":"Privacy"} <span>›</span></a></div></section>${footer()}`;
+ setupHomeGuide();
  void chargerCompteursVillesSPA();
  const carousel=document.getElementById("homeCityCarousel");
  const prev=document.getElementById("cityPrev"),next=document.getElementById("cityNext");
@@ -576,7 +589,7 @@ async function renderMap(){
  const def=cityDef(mapCityId);
  const initialMapScope=mapCityId;
  view.innerHTML=pageTitle(t("map_title"),t("map_sub"))+`<div class="map-layout"><aside class="panel map-sidebar"><div class="form-group"><label for="mapCity">${t("filter_city")}</label><select class="field" id="mapCity" style="width:100%"><option value="all" ${initialMapScope==="all"?"selected":""}>${tr("Toutes les villes","All cities")}</option>${CITY_DEFS.map(c=>`<option value="${c.id}" ${c.id===initialMapScope?"selected":""}>${c.name}</option>`).join("")}</select></div><div style="margin-top:13px"><div class="trip-input-wrap"><input class="field" aria-label="${t("map_search")}" id="mapFilter" autocomplete="off" placeholder="${t("map_search")}"><button class="trip-clear" id="mapClearSearch" type="button" aria-label="${tr("Effacer la recherche","Clear search")}">×</button></div></div><div class="map-tools"><button type="button" class="btn secondary" id="mapClearFilter">${language()==="fr"?"Effacer la recherche":"Clear search"}</button><button type="button" class="btn secondary" id="mapReset">${language()==="fr"?"Recentrer la carte":"Reset map view"}</button></div><div id="mapCount" role="status" class="muted small" style="margin-top:12px"></div><div id="mapResults" class="map-results"></div><p class="map-note">${t("map_help")}</p></aside><div><div id="map"></div></div></div>${footer()}`;
- const leafletPromise=ensureLeaflet();
+ const leafletPromise=delayedLeafletLoad(mapRenderSequence);
  if(handoff){
   const fr=language()==="fr", panel=document.createElement("section");panel.className="panel map-handoff-panel";panel.setAttribute("aria-live","polite");
   panel.innerHTML=`<h2>${fr?"Votre trajet en voiture":"Your driving journey"}</h2><p>${esc(handoff.depart)} → ${esc(handoff.arrivee)} · ${esc(def.name)}</p><p>${fr?"Chargement des itinéraires et tarifs…":"Loading routes and fares…"}</p>`;
@@ -604,7 +617,7 @@ async function renderMap(){
     }panel.append(details);
     const maps=document.createElement("div");panel.append(maps);
     const host=document.createElement("section");host.className="panel provider-panel";const heading=document.createElement("h3");heading.textContent="OpenStreetMap";host.append(heading);const route=document.createElement("div");host.append(route);maps.append(host);
-    if(await ensureLeaflet())drawRoutes([data.osrm,data.valhalla].filter(Boolean),route);else route.textContent=fr?"Carte des itinéraires indisponible pour le moment.":"Route map is temporarily unavailable.";
+    if(await leafletPromise)drawRoutes([data.osrm,data.valhalla].filter(Boolean),route);else route.textContent=fr?"Carte des itinéraires indisponible pour le moment.":"Route map is temporarily unavailable.";
     const google=googlePanel({origin:`${p1.latText??p1.lat},${p1.lonText??p1.lon}`,destination:`${p2.latText??p2.lat},${p2.lonText??p2.lon}`,mode:"driving"},"directions");maps.append(google);providerSelector(maps,host,google);panel.append(link);
    }
   }catch(e){if(panel.isConnected){panel.append(document.createTextNode(fr?" Impossible de charger le trajet.":" Could not load the journey."),link);}}
@@ -929,6 +942,7 @@ async function render({keepSearch=false}={}){
  const renderSequence=++cityRenderSequence;
  ++searchSequence;
  currentRoute=route();
+ if(currentRoute!=="map"&&pendingMapLoadCancel)pendingMapLoadCancel();
  if(currentRoute!=="map"){try{sessionStorage.removeItem(mapHandoffSessionKey);}catch{}}
  if(currentRoute!=="place"){
   if(invalidPlaceUpdate)invalidPlaceUpdate=false;
@@ -1269,8 +1283,23 @@ document.addEventListener('keydown',e=>{
 window.addEventListener('hashchange',()=>{if(!menu.hidden)closeMenu(false);});
 
 // Préférence locale de thème : indépendante de la langue et des données du trajet.
-// L’ampoule du guide est placée dans le titre de la page d’accueil.
+// Le guide reste flottant sur l’accueil et s’efface lorsque l’utilisateur s’arrête.
 document.getElementById("spaGuideLight")?.remove();
+let homeGuideIdleTimer=null,homeGuideActivityReady=false;
+function showHomeGuide(){
+ const button=document.getElementById("homeGuideLight");if(!button)return;
+ clearTimeout(homeGuideIdleTimer);button.classList.remove("is-idle");
+ homeGuideIdleTimer=setTimeout(()=>{if(button.isConnected&&document.activeElement!==button&&!button.matches(":hover"))button.classList.add("is-idle");},1450);
+}
+function setupHomeGuide(){
+ const button=document.getElementById("homeGuideLight");if(!button)return;
+ button.classList.remove("is-idle");showHomeGuide();
+ if(homeGuideActivityReady)return;homeGuideActivityReady=true;
+ ["scroll","wheel","touchmove"].forEach(type=>document.addEventListener(type,showHomeGuide,{passive:true}));
+ document.addEventListener("keydown",event=>{if(["PageDown","PageUp","ArrowDown","ArrowUp","Home","End"," "].includes(event.key))showHomeGuide();});
+ document.addEventListener("focusin",event=>{if(event.target?.id==="homeGuideLight")showHomeGuide();});
+ document.addEventListener("focusout",event=>{if(event.target?.id==="homeGuideLight")showHomeGuide();});
+}
 view.addEventListener("click",event=>{
  const trigger=event.target.closest("#homeGuideLight");if(!trigger)return;
  const dialog=document.createElement("dialog");dialog.className="spa-guide-dialog";
