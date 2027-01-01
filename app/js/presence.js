@@ -1,5 +1,5 @@
 // Présence visiteurs SPA : aucun Firebase Auth ni compte anonyme requis.
-const config={apiKey:"AIzaSyCxhzHkagTtIEcBDOshZIXhuGsIDNx-UM",authDomain:"transprix-cameroun.firebaseapp.com",databaseURL:"https://transprix-cameroun-default-rtdb.europe-west1.firebasedatabase.app",projectId:"transprix-cameroun",storageBucket:"transprix-cameroun.firebasestorage.app",messagingSenderId:"364045909556",appId:"1:364045909556:web:16b08ede2c4da1e33c5461"};
+const config={apiKey:"AIzaSyCxhzHkagTtIEcBDOshZIXhuGsIDNx-UM",databaseURL:"https://transprix-cameroun-default-rtdb.europe-west1.firebasedatabase.app",projectId:"transprix-cameroun",storageBucket:"transprix-cameroun.firebasestorage.app",messagingSenderId:"364045909556",appId:"1:364045909556:web:16b08ede2c4da1e33c5461"};
 const visitorKey="transprix_visitor_id_v1",TTL=90000,HEARTBEAT=30000;
 function visitorId(){try{let id=localStorage.getItem(visitorKey);if(!id){id=crypto.randomUUID();localStorage.setItem(visitorKey,id);}return id;}catch{return "visitor-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2);}}
 export function startPresence(onCount){
