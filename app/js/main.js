@@ -1,4 +1,4 @@
-import {accountAction, watchAccount, startAccount, watchStats} from "./account.js";
+import {accountAction, watchAccount} from "./account.js";
 import {startPresence} from "./presence.js";
 import {renderLegal} from "./legal.js";
 import {renderHelp} from "./help.js";
@@ -183,15 +183,11 @@ function updateStats(){
  if(headerLike){const fr=language()==="fr";headerLike.setAttribute("aria-label",fr?"J’aime TransPrix":"Like TransPrix");headerLike.setAttribute("aria-pressed",String(!!liveStats.liked));headerLike.classList.toggle("is-liked",!!liveStats.liked);}
  const b=document.getElementById('toggleLike');if(b&&liveStats.likes!==null){b.setAttribute('aria-pressed',String(liveStats.liked));b.textContent=liveStats.liked?(language()==='fr'?'♥ Retirer mon J’aime':'♥ Unlike'):(language()==='fr'?'♡ J’aime TransPrix':'♡ Like TransPrix');}
 }
-watchStats(s=>{liveStats=s;updateStats();});
+// Les statistiques publiques ne sont plus initialisées par le module Compte.
 // Présence publique des visiteurs : indépendante de toute session Firebase Auth.
 startPresence(count=>{liveStats={...liveStats,online:count};updateStats();});
 const headerLikeButton=document.querySelector(".header-like");
 headerLikeButton?.addEventListener("click",async()=>{if(headerLikeButton.disabled)return;headerLikeButton.disabled=true;try{await accountRequest("like");}catch(e){alert(e.message||tr("Impossible de mettre à jour votre J’aime.","Unable to update your like."));}finally{headerLikeButton.disabled=false;}});
-startAccount().catch(error=>{
- accountLoadError=error;accountKnown=true;
- if(["profile","dashboard","register"].includes(route()))renderProfile();
-});
 watchAccount(value=>{account=value;paintAccountNav();if(["profile","dashboard","register"].includes(route()))renderProfile();if(route()==="like")renderLike();});
 function route(){const h=location.hash.replace(/^#\/?/,"").split("/");return h[0]||"home";}
 function paintAccountNav(){
@@ -1275,13 +1271,8 @@ function bindHomeGuideLight(){
  bulb.addEventListener("mouseleave",reveal,{signal});
  reveal();
 }
-// Le bouton de thème précède toujours le sélecteur de langue.
-let themeButton=document.getElementById("themeToggle");
-const languageToggle=document.getElementById("languageToggle");
-if(languageToggle){
- if(!themeButton){themeButton=document.createElement("button");themeButton.id="themeToggle";themeButton.type="button";themeButton.className="theme-toggle";}
- languageToggle.before(themeButton);
-}
+// Le bouton de thème est présent dès le HTML pour réserver sa place au premier rendu.
+const themeButton=document.getElementById("themeToggle");
 function applyTheme(dark){
  document.documentElement.classList.toggle("theme-dark",dark);
  if(themeButton){themeButton.innerHTML=dark?'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z"/></svg>';themeButton.setAttribute("aria-pressed",String(dark));themeButton.setAttribute("aria-label",dark?tr("Activer le mode clair","Use light mode"):tr("Activer le mode sombre","Use dark mode"));}
