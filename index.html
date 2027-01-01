@@ -1399,6 +1399,23 @@ body{padding-left:max(15px,env(safe-area-inset-left,0px));padding-right:max(15px
 .guide-float:focus-visible{opacity:1;visibility:visible;pointer-events:auto;outline:3px solid #ed9a32;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.guide-float{transition:none}}
 </style>
+<style>
+.guide-window{width:min(760px,calc(100% - 24px))}
+.guide-visual-classic{display:grid;gap:13px}
+.classic-guide-hero{padding:20px;border-radius:17px;background:linear-gradient(120deg,#102d50,#17669b 65%,#087e73);color:#fff}
+.classic-guide-hero>span{font-size:9px;font-weight:900;letter-spacing:1.2px;color:#cce9ff}
+.classic-guide-hero h3{margin:8px 0 6px;color:#fff;font-size:23px}
+.classic-guide-hero p{margin:0;color:#e3f1fc;font-size:12px;line-height:1.55}
+.classic-guide-step{display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;padding:15px;border:1px solid #e2eaf2;border-radius:15px;background:#fff}
+.classic-guide-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:#eaf3fb;font-size:20px}
+.classic-guide-step h3{margin:0 0 6px;color:#102d50;font-size:15px}
+.classic-guide-step p{margin:0 0 8px;color:#536b80;font-size:12px;line-height:1.55}
+.classic-guide-mock{display:grid;gap:6px;margin:9px 0;padding:10px;border-radius:11px;background:#f4f8fc}
+.classic-guide-mock span,.classic-guide-mock b{display:block;padding:8px 10px;border:1px solid #e1eaf2;border-radius:8px;background:#fff;color:#234b6c;font-size:11px}
+.classic-guide-mock b{background:#1769b2;border-color:#1769b2;color:#fff;text-align:center}
+.classic-guide-tip{padding:12px 14px;border:1px solid #f0e0bb;border-radius:12px;background:#fff8e9;color:#76521c;font-size:12px;line-height:1.55}
+@media(max-width:520px){.classic-guide-hero{padding:16px}.classic-guide-hero h3{font-size:20px}.classic-guide-step{grid-template-columns:34px minmax(0,1fr);gap:9px;padding:11px}.classic-guide-icon{width:32px;height:32px;font-size:17px}}
+</style>
 </head>
 <body>
 <!-- BARRE SUPÉRIEURE -->
@@ -2018,19 +2035,15 @@ body{padding-left:max(15px,env(safe-area-inset-left,0px));padding-right:max(15px
 
 <!-- Fenêtres superposées : guide, informations légales et compte membre -->
 <div class="modal-backdrop" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle" onclick="fermerModalSiFond(event,'guideModal')">
-  <section class="modal-window">
-    <header class="modal-header"><h2 class="modal-title" id="guideModalTitle">📖 Guide d’utilisation de TransPrix</h2><button type="button" class="modal-close" onclick="fermerModal('guideModal')" aria-label="Fermer">×</button></header>
-    <div class="modal-body">
-      <h3>🚕 Estimer un trajet</h3>
-      <ol>
-        <li>Choisissez la ville active, puis le départ et l’arrivée parmi les suggestions.</li>
-        <li>Affichez les tarifs pour comparer les données disponibles et les estimations. Le retour peut être examiné séparément.</li>
-      </ol>
-      <h3>🧭 Explorer les villes et leurs lieux</h3>
-      <p>Ouvrez « Consulter les villes et leurs lieux » pour parcourir les villes, les catégories et les sous-catégories. Utilisez la recherche pour retrouver un lieu, puis ouvrez sa fiche pour vérifier ses informations.</p>
-      <h3>🤝 Participer</h3>
-      <p>Proposez un tarif, signalez un trajet manquant ou suggérez un lieu à ajouter ou à corriger. Les contributions sont vérifiées avant publication.</p>
-      <p><strong>À retenir :</strong> les estimations sont indicatives. Confirmez toujours le prix avec le conducteur.</p>
+  <section class="modal-window guide-window">
+    <header class="modal-header"><h2 class="modal-title" id="guideModalTitle">📖 Guide visuel TransPrix</h2><button type="button" class="modal-close" onclick="fermerModal('guideModal')" aria-label="Fermer">×</button></header>
+    <div class="modal-body guide-visual-classic">
+      <section class="classic-guide-hero"><span>TRANSPRIX CAMEROUN · EN QUELQUES GESTES</span><h3>Votre trajet commence ici.</h3><p>Repérez les commandes essentielles et découvrez comment utiliser les services de TransPrix.</p></section>
+      <section class="classic-guide-step"><span class="classic-guide-icon">🚕</span><div><h3>1. Estimer un trajet</h3><p>Choisissez la ville active, puis renseignez le départ et l’arrivée à l’aide des suggestions.</p><div class="classic-guide-mock"><span>📍 Lieu de départ</span><span>🏁 Lieu d’arrivée</span><b>↔ Afficher les tarifs</b></div><p>Comparez les tarifs disponibles et les estimations. Le retour peut être examiné séparément.</p></div></section>
+      <section class="classic-guide-step"><span class="classic-guide-icon">🏙️</span><div><h3>2. Explorer les villes et les lieux</h3><p>Ouvrez « Consulter les villes et leurs lieux », choisissez une ville, puis parcourez les catégories et sous-catégories. Utilisez la recherche pour retrouver un lieu et ouvrir sa fiche.</p><div class="classic-guide-mock"><span>🔎 Rechercher un lieu</span><span>▦ Catégories et sous-catégories</span><span>📍 Fiche détaillée du lieu</span></div></div></section>
+      <section class="classic-guide-step"><span class="classic-guide-icon">🗺️</span><div><h3>3. Lire une fiche et se repérer</h3><p>Consultez les informations du lieu, vérifiez son emplacement et ouvrez-le sur une carte pour mieux préparer votre déplacement.</p></div></section>
+      <section class="classic-guide-step"><span class="classic-guide-icon">🤝</span><div><h3>4. Faire vivre TransPrix</h3><p>Proposez un tarif, signalez un trajet manquant ou suggérez un lieu à ajouter ou à corriger. Les contributions sont vérifiées avant publication.</p></div></section>
+      <div class="classic-guide-tip">💡 <strong>À retenir :</strong> les estimations sont indicatives. Confirmez toujours le prix avec le conducteur. Les cartes et certains services nécessitent une connexion Internet.</div>
       <div class="modal-actions"><a class="guide-download" href="villes.html">🗺️ Explorer les villes</a><a id="guidePdfLink" class="guide-download" href="guide-transprix.pdf" download>📥 Télécharger le guide PDF</a></div>
     </div>
   </section>
