@@ -1008,6 +1008,7 @@ async function render({keepSearch=false}={}){
  }
  if(currentRoute==="trips")document.getElementById("tripDraftNotice")?.remove();view.classList.toggle("geographic-view",["cities","city"].includes(currentRoute));if(currentRoute==="register")window.tpAccountMode="register";else if(currentRoute!=="profile")window.tpAccountMode="login";setActiveNav(currentRoute);if(!keepSearch)headerSearch("");
  
+ try{
  if(currentRoute==="favorites"){try{await renderFavorites();}catch(e){if(renderSequence===cityRenderSequence)view.innerHTML=`<p class="empty">${esc(e.message)}</p>`;}return;}
  if(["profile","dashboard","register"].includes(currentRoute)){renderProfile();return;}
  if(currentRoute==="fare-proposal"){if(!window.tpFareContext){location.hash="#/trips";return;}const {renderFareProposal}=await getContributionsModule();renderFareProposal(view,{fr:language()==="fr",esc,...window.tpFareContext,onReturn:()=>{restoreTripResults=true;location.hash="#/trips";}});return;}
@@ -1020,7 +1021,6 @@ async function render({keepSearch=false}={}){
  if(currentRoute==="legal"){const {renderLegal}=await getLegalModule();renderLegal(view,language()==="fr",location.hash.split("/")[2]||"");return;}
  if(currentRoute==="like"){renderLike();return;}
  if(currentRoute==="about"){renderAbout();return;}
- try{
   if(currentRoute==="home")await renderHome();
   else if(currentRoute==="cities")await renderCities();
   else if(currentRoute==="city")await renderCity(location.hash.split("/")[2]||currentCityId);
