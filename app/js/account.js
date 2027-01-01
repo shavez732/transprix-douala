@@ -3,7 +3,7 @@ import {tr} from "./i18n.js";
 // Comptes membres temporairement désactivés dans la SPA.
 // Firebase Realtime Database reste utilisé uniquement pour les statistiques
 // publiques et les J’aime. Aucune dépendance à Firebase Authentication.
-const config={apiKey:"AIzaSyCxhzHkagTtIEcBDOshZIXhuGsIDNx-UM",authDomain:"transprix-cameroun.firebaseapp.com",databaseURL:"https://transprix-cameroun-default-rtdb.europe-west1.firebasedatabase.app",projectId:"transprix-cameroun",storageBucket:"transprix-cameroun.firebasestorage.app",messagingSenderId:"364045909556",appId:"1:364045909556:web:16b08ede2c4da1e33c5461"};
+const config={apiKey:"AIzaSyCxhzHkagTtIEcBDOshZIXhuGsIDNx-UM",databaseURL:"https://transprix-cameroun-default-rtdb.europe-west1.firebasedatabase.app",projectId:"transprix-cameroun",storageBucket:"transprix-cameroun.firebasestorage.app",messagingSenderId:"364045909556",appId:"1:364045909556:web:16b08ede2c4da1e33c5461"};
 const visitorKey="transprix_visitor_id_v1";
 const visitKey="transprix_last_counted_visit_v2";
 let listener=()=>{},state=null,service=null,dbApi=null,db=null;
