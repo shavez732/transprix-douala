@@ -5733,7 +5733,7 @@ const likeButton=document.getElementById("btnLikeTransPrix"),likeCount=document.
 const visitorKey="transprix_visitor_id_v1";
 function visitorId(){try{let id=localStorage.getItem(visitorKey);if(!id){id=crypto.randomUUID();localStorage.setItem(visitorKey,id)}return id}catch{return"visitor-"+Date.now().toString(36)}}
 const visitor=visitorId();
-let accountProfile=null,visitorLiked=false,anonymousLikesCount=0,accountLikesCount=0,accountLikeSync=null;
+let accountProfile=null,visitorLiked=false,anonymousLikesCount=0,accountLikesCount=0,accountLikeSync=null,pendingLikeWrite=Promise.resolve();
 function updateLike(liked,count){if(!likeButton||!likeCount)return;likeButton.classList.toggle("is-liked",liked);likeButton.setAttribute("aria-pressed",String(liked));likeButton.setAttribute("aria-label",liked?"Vous aimez TransPrix":"J’aime TransPrix");likeButton.disabled=!!liked;likeCount.textContent=String(count)}
 function paintLike(){updateLike(accountProfile?accountProfile.liked===true:visitorLiked,anonymousLikesCount+accountLikesCount)}
 async function refreshAccountLikes(){try{const r=await compte.getLikeStats();accountLikesCount=Math.max(0,Number(r.likesCount)||0);paintLike()}catch(e){console.warn("Compteur des J’aime de comptes indisponible",e)}}
@@ -5743,6 +5743,7 @@ async function syncAccountLike(state){
  accountProfile=p;
  if(accountLikeSync)return accountLikeSync;
  accountLikeSync=(async()=>{
+  await pendingLikeWrite;
   const legacyRef=ref(db,"stats/likes/"+visitor);
   const snap=await get(legacyRef);
   const anonymousLiked=snap.val()===true;
@@ -5767,7 +5768,9 @@ async function toggleLike(){
    paintLike();
    return true;
   }
-  const r=await runTransaction(ref(db,"stats/likes"),v=>{const likes=v&&typeof v==="object"?{...v}:{};if(likes[visitor]!==true)likes[visitor]=true;return likes});
+  const write=runTransaction(ref(db,"stats/likes"),v=>{const likes=v&&typeof v==="object"?{...v}:{};if(likes[visitor]!==true)likes[visitor]=true;return likes});
+  pendingLikeWrite=write;
+  let r;try{r=await write;}finally{if(pendingLikeWrite===write)pendingLikeWrite=Promise.resolve();}
   visitorLiked=true;const likes=r.snapshot.val()||{};anonymousLikesCount=Object.values(likes).filter(v=>v===true).length;paintLike();return true;
  }catch(e){console.error(e);alert("Impossible de mettre à jour ton J’aime. Vérifie ta connexion.");return false}
  finally{if(likeButton)likeButton.disabled=accountProfile?accountProfile.liked===true:visitorLiked}
