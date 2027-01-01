@@ -1491,6 +1491,16 @@ body{padding-left:max(15px,env(safe-area-inset-left,0px));padding-right:max(15px
 }
 </style>
 
+
+<style id="tp-spa-link-emphasis">
+/* Mettre clairement en valeur VUE et APP sur l'accueil classique. */
+.nav-actions-secondary > .tp-version-link{
+  font-size:clamp(12px,3.3vw,14px);
+  font-weight:850;
+  letter-spacing:.18px;
+  text-shadow:0 1px 0 rgba(0,0,0,.12);
+}
+</style>
 </head>
 <body>
 <!-- BARRE SUPÉRIEURE -->
@@ -1501,7 +1511,7 @@ body{padding-left:max(15px,env(safe-area-inset-left,0px));padding-right:max(15px
   </div>
 </div>
 <div class="nav-actions-secondary" aria-label="Commandes du site">
-  <a class="tp-version-link" href="app/index.html#/home" data-tp-version="spa" data-label-fr="Découvrez la vue app TransPrix" data-label-en="Discover the TransPrix app view" data-no-translate="true">Découvrez la vue app TransPrix</a>
+  <a class="tp-version-link" href="app/index.html#/home" data-tp-version="spa" data-label-fr="Découvrez la VUE · APP · TransPrix" data-label-en="Discover the APP VIEW · TransPrix" data-no-translate="true">Découvrez la VUE · APP · TransPrix</a>
   <button class="hamburger-btn" type="button" onclick="ouvrirMenu()" aria-label="Ouvrir le menu">☰</button>
   <div class="nav-center-controls">
     <button id="btnLangue" class="lang-toggle" type="button" onclick="basculerLangue()" aria-label="Passer en anglais">EN</button>
