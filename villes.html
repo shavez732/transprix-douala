@@ -842,6 +842,51 @@ header{grid-template-columns:82px minmax(0,1fr) 112px;gap:14px;padding:12px 16px
  .header-tools-villes{width:88px;min-width:88px}
 }
 </style>
+
+<style>
+/* Finition de l'en-tête villes : bouton app distinct, langue plus basse et navigation plus facile à toucher. */
+.header-tools-villes{gap:10px}
+.header-tools-villes .tp-version-link{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  box-sizing:border-box;
+  min-height:38px;
+  padding:8px 9px;
+  border-radius:14px;
+  line-height:1.2;
+}
+.header-tools-villes .lang-toggle-villes{
+  align-self:center;
+  margin-top:3px;
+  min-height:33px;
+  border-radius:9px;
+}
+.navigation-villes{width:82px;grid-template-rows:36px 40px}
+.navigation-villes button,.navigation-villes a{
+  min-height:36px;
+  height:36px;
+  font-size:19px;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+.navigation-villes #btnAccueil{height:40px;min-height:40px}
+@media(max-width:520px){
+  .navigation-villes{width:70px;grid-template-rows:34px 38px}
+  .navigation-villes button,.navigation-villes a{height:34px;min-height:34px}
+  .navigation-villes #btnAccueil{height:38px;min-height:38px}
+  .header-tools-villes{gap:8px}
+  .header-tools-villes .tp-version-link{min-height:35px;padding:7px 5px;border-radius:13px}
+  .header-tools-villes .lang-toggle-villes{min-height:31px;margin-top:4px}
+}
+@media(max-width:360px){
+  .navigation-villes{width:62px;grid-template-rows:32px 38px}
+  .navigation-villes button,.navigation-villes a{height:32px;min-height:32px}
+  .navigation-villes #btnAccueil{height:38px;min-height:38px}
+}
+</style>
+
 </head>
 
 <body>
