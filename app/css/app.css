@@ -832,3 +832,51 @@ html.theme-dark{--panel:#1b293a;--surface-soft:#233449;--border:#40536a;--blue:#
 .dashboard-tiles .dashboard-email-tile strong{margin-top:2px}
 .dashboard-tiles .profile-tile p.dashboard-email-value{margin:8px 0 0;font-size:clamp(.78rem,1.4vw,1rem);font-weight:700;line-height:1.5;letter-spacing:0;overflow-wrap:anywhere;word-break:normal;white-space:normal;font-variant-numeric:normal;color:var(--ink,#25384c)}
 .theme-dark .dashboard-tiles .dashboard-email-tile{background:#1d3045;border-color:#45617c}
+
+
+/* Guide flottant SPA : indépendant du site classique, mobile et bureau. */
+.spa-guide-float{position:fixed;right:14px;top:46%;z-index:1450;display:flex;align-items:center;justify-content:center;gap:7px;min-width:52px;height:52px;padding:0 13px;border:1px solid #d6e3ed;border-radius:17px;background:#fff;color:#174f79;box-shadow:0 6px 22px #173f6226;font-size:22px;cursor:pointer;transition:opacity .28s,transform .28s,box-shadow .18s}
+.spa-guide-float svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.spa-guide-float span{font-size:11px;font-weight:800}
+.spa-guide-float:hover,.spa-guide-float:focus-visible{box-shadow:0 9px 26px #173f6233;transform:translateY(-2px);outline:2px solid #9bc5e8;outline-offset:2px}
+.spa-guide-float.is-idle{opacity:.2;transform:translateX(13px);pointer-events:auto}
+.spa-guide-float.is-idle:hover,.spa-guide-float.is-idle:focus-visible{opacity:1;transform:none}
+.spa-guide-dialog{box-sizing:border-box;width:min(900px,calc(100% - 24px));max-width:900px;max-height:90vh;max-height:90dvh;overflow:auto;border:1px solid var(--line);border-radius:20px;padding:clamp(12px,2.5vw,24px);background:var(--white);color:var(--ink);box-shadow:0 22px 70px #06162655}
+.spa-guide-dialog::backdrop{background:rgba(9,25,40,.66);backdrop-filter:blur(3px)}
+.spa-guide-dialog .guide-close{position:sticky;top:0;z-index:2;display:block;margin:0 0 12px auto}
+.spa-guide-dialog .page-title{padding:16px 18px;border-radius:17px;background:linear-gradient(120deg,#0d4f8d,#0e6ba8 65%,#087e73);color:#fff}
+.spa-guide-dialog .page-title h1,.spa-guide-dialog .page-title p{color:#fff}
+.spa-guide-dialog .guide-sections{display:grid;gap:13px}
+.spa-guide-dialog .guide-sections>.panel{overflow:hidden}
+.spa-guide-dialog .guide-sections h2{font-size:17px}
+.guide-illustration{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:13px 0 3px;padding:12px;border:1px solid #dce7f0;border-radius:14px;background:#f4f8fc}
+.guide-illustration-card{min-width:0;display:flex;flex-direction:column;gap:7px;padding:10px;border:1px solid #dce5ee;border-radius:11px;background:#fff;color:#24445f}
+.guide-illustration-card b{font-size:11px;line-height:1.3}
+.guide-illustration-card small{font-size:10px;line-height:1.35;color:#64788c}
+.guide-mini-bar{display:flex;align-items:center;gap:4px;min-height:22px;padding:4px 6px;border-radius:6px;background:#e9f2fa;color:#14558b;font-size:9px;font-weight:800}
+.guide-mini-field{display:block;padding:7px 6px;border:1px solid #cbd9e6;border-radius:7px;background:#fff;color:#63758a;font-size:9px}
+.guide-mini-action{display:block;padding:7px 6px;border-radius:7px;background:#1769b2;color:#fff;text-align:center;font-size:9px;font-weight:800}
+.guide-mini-map{position:relative;height:55px;overflow:hidden;border-radius:8px;background:linear-gradient(30deg,transparent 45%,#c5d9c9 46%,#c5d9c9 50%,transparent 51%),linear-gradient(120deg,#e8f0e7 20%,#dbe8f1 21%,#dbe8f1 34%,#f1eee2 35%);border:1px solid #d9e3e9}
+.guide-mini-map:before,.guide-mini-map:after{content:"";position:absolute;background:#fff;border:2px solid #8db4d3;border-radius:50%;width:9px;height:9px;top:17px;left:27%}
+.guide-mini-map:after{left:68%;top:29px;background:#ed9b36;border-color:#fff}
+.theme-dark .guide-illustration{background:#17283a;border-color:#40546a}
+.theme-dark .guide-illustration-card{background:#1b293a;border-color:#40546a;color:#e4edf7}
+.theme-dark .guide-mini-field{background:#172536;border-color:#52677d;color:#bdcddd}
+@media(max-width:640px){
+ .topbar{grid-template-columns:38px minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:9px;row-gap:7px;padding:9px 12px 10px}
+ .topbar>.menu-toggle{grid-column:1;grid-row:1;justify-self:center}
+ .topbar>.brand{grid-column:2;grid-row:1;gap:10px;margin-left:5px;min-width:0}
+ .topbar .brand img{width:44px;height:44px}
+ .topbar .brand-copy{display:block}
+ .topbar .brand-copy strong{font-size:20px;line-height:1.05}
+ .topbar .brand-copy small{font-size:10px}
+ .topbar .top-actions{grid-column:1/-1;grid-row:2;justify-content:center;gap:clamp(18px,6vw,30px);margin-top:5px;padding-top:7px;border-top:1px solid var(--line)}
+ .topbar .top-search{grid-column:1/-1;grid-row:3;width:100%;height:42px}
+ .topbar .classic-link{display:inline-flex;align-items:center;min-height:34px;font-size:11px}
+ .spa-guide-float{right:10px;width:48px;min-width:48px;height:48px;padding:0;border-radius:15px}
+ .spa-guide-float span{display:none}
+ .spa-guide-float svg{width:25px;height:25px}
+ .guide-illustration{grid-template-columns:1fr;gap:7px;padding:9px}
+ .guide-illustration-card{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+ .guide-illustration-card b{grid-column:1/-1}
+}
