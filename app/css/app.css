@@ -34,13 +34,13 @@ button{cursor:pointer}
 .spa-install-copy span{color:#526b85;font-size:12px;line-height:1.4}
 .spa-install-action{flex:none;min-height:44px;padding:10px 20px;border:0;border-radius:12px;background:#1769b2;color:#fff;font-size:14px;font-weight:800;box-shadow:0 5px 13px rgba(23,105,178,.22)}
 .spa-install-action:hover{background:#0e5798}
-.spa-install-toast{position:fixed;z-index:1500;top:12px;left:50%;transform:translateX(-50%);width:min(370px,calc(100% - 24px));box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:10px 11px;background:#fff;border:1px solid #d8e3ef;border-radius:13px;box-shadow:0 10px 28px rgba(15,40,70,.18);animation:spaInstallDrop .32s ease-out both}
+.spa-install-toast{position:fixed;z-index:1500;top:12px;left:50%;transform:translateX(-50%);width:min(480px,calc(100% - 24px));display:flex;align-items:center;gap:10px;padding:12px 13px;background:#fff;border:1px solid #d8e3ef;border-radius:14px;box-shadow:0 10px 32px rgba(15,40,70,.2);animation:spaInstallDrop .32s ease-out both}
 .spa-install-toast-icon{font-size:25px}
-.spa-install-toast p{min-width:0;flex:1;margin:0;color:#34495e;font-size:12px;line-height:1.4}
+.spa-install-toast p{flex:1;margin:0;color:#34495e;font-size:12px;line-height:1.4}
 .spa-install-toast button{border:0;border-radius:9px;padding:8px 11px;background:#1769b2;color:#fff;font-size:12px;font-weight:800}
 .spa-install-toast .spa-install-dismiss{padding:6px 9px;background:#eef2f6;color:#41556a;font-size:17px}
 @keyframes spaInstallDrop{from{opacity:0;transform:translate(-50%,-18px)}to{opacity:1;transform:translate(-50%,0)}}
-@media(max-width:640px){.spa-install-banner{margin:9px 10px 0;padding:12px;align-items:stretch;flex-direction:column;gap:10px}.spa-install-copy strong{font-size:13px}.spa-install-action{width:100%;min-height:46px}.spa-install-toast{top:8px;gap:7px;padding:9px 10px}.spa-install-toast-icon{font-size:21px}.spa-install-toast p{font-size:11px}.spa-install-toast button{padding:7px 9px;font-size:11px}}
+@media(max-width:640px){.spa-install-banner{margin:9px 10px 0;padding:12px;align-items:stretch;flex-direction:column;gap:10px}.spa-install-copy strong{font-size:13px}.spa-install-action{width:100%;min-height:46px}.spa-install-toast{top:8px;gap:8px}.spa-install-toast p{font-size:11px}}
 
 .view{max-width:1440px;margin:0 auto;padding:28px clamp(16px,4vw,54px) 40px;min-height:calc(100vh - 160px)}
 .hero{position:relative;overflow:hidden;display:grid;grid-template-columns:1.2fr .8fr;gap:25px;align-items:center;min-height:275px;padding:clamp(25px,5vw,52px);border-radius:30px;background:linear-gradient(120deg,#0d4f8d 0%,#0e6ba8 60%,#087e73 100%);color:#fff;box-shadow:var(--shadow)}
@@ -832,150 +832,3 @@ html.theme-dark{--panel:#1b293a;--surface-soft:#233449;--border:#40536a;--blue:#
 .dashboard-tiles .dashboard-email-tile strong{margin-top:2px}
 .dashboard-tiles .profile-tile p.dashboard-email-value{margin:8px 0 0;font-size:clamp(.78rem,1.4vw,1rem);font-weight:700;line-height:1.5;letter-spacing:0;overflow-wrap:anywhere;word-break:normal;white-space:normal;font-variant-numeric:normal;color:var(--ink,#25384c)}
 .theme-dark .dashboard-tiles .dashboard-email-tile{background:#1d3045;border-color:#45617c}
-
-/* Guide d’accueil flottant : visible pendant l’activité, discret au repos. */
-.home-guide-light{position:fixed;top:46%;right:14px;z-index:1400;margin:0;opacity:1;visibility:visible;transform:translateX(0);transition:opacity .2s ease,visibility .2s ease,transform .2s ease;box-shadow:0 4px 16px rgba(24,54,88,.18)}
-.home-guide-light.is-idle{opacity:0;visibility:hidden;pointer-events:none;transform:translateX(8px)}
-.home-guide-light:focus-visible{opacity:1;visibility:visible;pointer-events:auto}
-@media(max-width:640px){.home-guide-light{top:44%;right:10px}}
-/* Un peu plus d’espace tactile autour de la carte, sans changer ses gestes. */
-.map-layout{gap:12px}
-.map-sidebar{padding:clamp(16px,1.8vw,22px)}
-@media(max-width:640px){.map-sidebar{padding:16px}}
-@media(prefers-reduced-motion:reduce){.home-guide-light{transition:none}}
-
-/* Ajustement final des abords de la carte : plus de surface utile au geste tactile. */
-.map-layout{gap:10px}
-.map-layout > div{min-width:0}
-.map-sidebar{padding:16px}
-#map{border-radius:15px}
-@media(max-width:640px){
- .map-layout{gap:8px}
- .map-sidebar{padding:14px}
- #map{border-radius:13px}
-}
-@media(max-width:380px){
- .map-sidebar{padding:12px}
-}
-
-
-/* Marque de l’en-tête SPA : agrandissement discret du logo et des deux lignes. */
-.topbar .brand{gap:11px}
-.topbar .brand img{width:50px;height:50px}
-.topbar .brand-copy strong{font-size:24px}
-.topbar .brand-copy small{font-size:12px;letter-spacing:.45px}
-@media(max-width:640px){
- .topbar .brand{gap:9px}
- .topbar .brand img{width:40px;height:40px}
- .topbar .brand-copy strong{font-size:18px}
- .topbar .brand-copy small{font-size:10px}
-}
-
-
-/* En-tête SPA : marque à gauche, commandes puis hamburger à droite.
-   Le panneau de navigation reste ancré à gauche à son ouverture. */
-.topbar{
-  grid-template-columns:minmax(0,auto) minmax(180px,680px) auto auto;
-}
-.topbar .brand{grid-column:1;grid-row:1;min-width:0}
-.topbar .top-search{grid-column:2;grid-row:1;min-width:0}
-.topbar .top-actions{grid-column:3;grid-row:1}
-.topbar .menu-toggle{grid-column:4;grid-row:1;justify-self:end}
-.spa-menu{left:0;right:auto;box-shadow:5px 0 24px #102d5033}
-.topbar .brand-copy strong{font-size:25px;letter-spacing:.15px}
-@media(max-width:900px) and (min-width:641px){
-  .topbar{grid-template-columns:minmax(0,auto) minmax(120px,1fr) auto auto;gap:12px}
-  .topbar .brand-copy strong{font-size:24px}
-}
-@media(max-width:640px){
-  .topbar{
-    grid-template-columns:minmax(0,1fr) auto;
-    grid-template-rows:auto auto auto;
-  }
-  .topbar .brand{grid-column:1;grid-row:1;min-width:0}
-  .topbar .menu-toggle{grid-column:2;grid-row:1;justify-self:end;min-width:40px;min-height:40px}
-  .topbar .top-actions{grid-column:1/-1;grid-row:2}
-  .topbar .top-search{grid-column:1/-1;grid-row:3}
-  .topbar .brand-copy strong{font-size:19px;letter-spacing:.1px}
-  .topbar .brand-copy small{font-size:10px}
-  .topbar .brand img{width:40px;height:40px}
-}
-
-
-/* En-tête SPA : identité plus lisible et séparation nette des commandes. */
-.topbar{column-gap:clamp(16px,2.2vw,30px);row-gap:0}
-.topbar .brand{gap:13px;min-width:0;padding:3px 0}
-.topbar .brand img{width:52px;height:52px;flex:none}
-.topbar .brand-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;line-height:1.05;min-width:0}
-.topbar .brand-copy strong{font-size:27px;letter-spacing:.25px;line-height:1.05}
-.topbar .brand-copy small{display:block;font-size:12px;letter-spacing:.7px;line-height:1.15}
-.topbar .top-actions{gap:10px;margin-left:6px}
-.topbar .top-search{margin-left:4px}
-.menu-toggle{justify-self:end;min-width:44px;min-height:44px}
-.spa-menu{left:0;right:auto;transform:translateX(0);box-shadow:6px 0 28px rgba(16,45,80,.24)}
-@media(max-width:900px) and (min-width:641px){
- .topbar{grid-template-columns:minmax(0,auto) minmax(110px,1fr) auto auto;gap:13px;padding-inline:18px}
- .topbar .brand img{width:48px;height:48px}
- .topbar .brand-copy strong{font-size:24px}.topbar .brand-copy small{font-size:11px}
- .topbar .top-actions{gap:6px}
-}
-@media(max-width:640px){
- .topbar{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto;row-gap:11px;padding:12px 14px 13px}
- .topbar .brand{grid-column:1;grid-row:1;gap:11px;padding:2px 0;min-width:0}
- .topbar .brand img{width:46px;height:50px}
- .topbar .brand-copy{gap:5px}
- .topbar .brand-copy strong{font-size:21px;letter-spacing:.15px;line-height:1.05}
- .topbar .brand-copy small{display:block;font-size:11px;letter-spacing:.65px}
- .topbar .menu-toggle{grid-column:2;grid-row:1;min-width:44px;min-height:44px;margin-left:10px}
- .topbar .top-actions{grid-column:1/-1;grid-row:2;display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:8px;margin:0;padding:9px 2px 0;border-top:1px solid #e8eef4}
- .topbar .top-actions .language-switch{min-width:64px;min-height:36px}
- .topbar .top-actions .header-like{min-height:36px}
- .topbar .top-actions .classic-link{min-height:34px;padding:0 9px;border-radius:9px;background:#edf5fc}
- .topbar .top-search{grid-column:1/-1;grid-row:3;margin:0;height:44px}
-}
-@media(max-width:360px){
- .topbar{padding-inline:10px;row-gap:9px}.topbar .brand{gap:8px}
- .topbar .brand img{width:42px;height:46px}
- .topbar .brand-copy strong{font-size:19px}.topbar .brand-copy small{font-size:10px}
- .topbar .menu-toggle{margin-left:5px}.topbar .top-actions{gap:6px}
-}
-/* Guide SPA : cartes et aperçus reprenant les composants réels de l’application. */
-.guide-visual{display:grid;gap:16px}
-.guide-hero{padding:22px;border-radius:22px;background:linear-gradient(120deg,#0d4f8d,#0e6ba8 58%,#087e73);color:#fff;box-shadow:var(--shadow)}
-.guide-hero .guide-kicker{font-size:10px;font-weight:900;letter-spacing:1.3px;text-transform:uppercase;color:#cce8ff}
-.guide-hero h2{margin:8px 0;color:#fff;font-size:clamp(22px,3vw,30px)}
-.guide-hero p{margin:0;color:#e3f1fc;font-size:13px;line-height:1.55}
-.guide-step{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start;padding:18px;border:1px solid var(--line);border-radius:19px;background:#fff;box-shadow:0 5px 18px rgba(20,50,80,.035)}
-.guide-step-number{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:#eaf3fb;color:var(--blue);font-size:22px}
-.guide-step h2{margin:1px 0 6px;color:var(--navy);font-size:17px}
-.guide-step p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
-.guide-mock{margin-top:12px;padding:13px;border:1px solid #dfe9f2;border-radius:14px;background:#f6f9fc}
-.guide-mock-label{display:block;margin-bottom:8px;color:#6c8094;font-size:10px;font-weight:900;letter-spacing:.7px;text-transform:uppercase}
-.guide-mock-row{display:flex;align-items:center;gap:8px;margin-top:7px;padding:10px;border:1px solid #e3eaf1;border-radius:10px;background:#fff;color:#234766;font-size:12px;font-weight:750}
-.guide-mock-row span:first-child{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:#eaf3fb;font-size:16px}
-.guide-mock-arrow{margin-left:auto;color:#8aa0b4;font-size:17px}
-.guide-tip{padding:14px 16px;border-radius:15px;background:#fff8e9;border:1px solid #f2e2bf;color:#78521b;font-size:12px;line-height:1.55}
-.guide-actions{display:flex;flex-wrap:wrap;gap:9px}
-@media(max-width:640px){.guide-hero{padding:19px}.guide-step{grid-template-columns:40px minmax(0,1fr);gap:11px;padding:14px}.guide-step-number{width:38px;height:38px;font-size:19px}.guide-step h2{font-size:15px}.guide-mock{padding:10px}}
-
-
-/* Hamburger SPA replacé à gauche de la marque, avec une séparation visible. */
-.topbar{
-  grid-template-columns:44px auto minmax(180px,1fr) auto;
-  column-gap:16px;
-}
-.topbar .menu-toggle{grid-column:1;grid-row:1;justify-self:start;margin:0}
-.topbar .brand{grid-column:2;grid-row:1;min-width:0}
-.topbar .top-search{grid-column:3;grid-row:1;min-width:0}
-.topbar .top-actions{grid-column:4;grid-row:1}
-@media(max-width:900px) and (min-width:641px){
-  .topbar{grid-template-columns:44px auto minmax(110px,1fr) auto;column-gap:13px}
-}
-@media(max-width:640px){
-  .topbar{grid-template-columns:44px minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:13px;row-gap:11px}
-  .topbar .menu-toggle{grid-column:1;grid-row:1;justify-self:start;align-self:center;min-width:42px;min-height:42px;margin:0}
-  .topbar .brand{grid-column:2;grid-row:1;gap:11px;min-width:0}
-  .topbar .brand img{width:46px;height:50px}
-  .topbar .top-actions{grid-column:1/-1;grid-row:2}
-  .topbar .top-search{grid-column:1/-1;grid-row:3}
-}
