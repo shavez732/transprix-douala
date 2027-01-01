@@ -14,6 +14,7 @@
     <script>!function(){try{if(localStorage.getItem("transprix_langue")==="en")document.documentElement.classList.add("tp-lang-pending")}catch(e){}}();</script>
     <title>TransPrix Cameroun</title>
 <meta name="theme-color" content="#087e4b"> <link rel="manifest" href="manifest.json">
+<script defer src="pwa-install.js"></script>
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -3885,61 +3886,6 @@ document.getElementById("formContactIndependant").addEventListener("submit", asy
     bouton.disabled = false;
     bouton.innerText = "Envoyer le message";
 });
-let deferredPrompt;
-const boutonPWA = document.getElementById("btnPWAInstall");
-const toastPWA = document.getElementById("installToast");
-const CLE_REFUS_INSTALL = "transprix_install_dismissed_session";
-function estDejaInstallee() {
-    return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
-}
-function afficherInviteInstallation() {
-    if (estDejaInstallee() || sessionStorage.getItem(CLE_REFUS_INSTALL) === "1") return;
-    boutonPWA.style.display = "block";
-    toastPWA.style.display = "flex";
-}
-window.addEventListener("beforeinstallprompt", (e) => {
-    // Laisser le navigateur proposer son interface native d’installation.
-    deferredPrompt = e;
-    afficherInviteInstallation();
-});
-// Sur iOS, le navigateur ne déclenche pas beforeinstallprompt : proposer l’aide à la première visite de la session.
-if (/iphone|ipad|ipod/i.test(navigator.userAgent) && !estDejaInstallee()) {
-    setTimeout(afficherInviteInstallation, 900);
-}
-async function lancerInstallationPWA() {
-    if (deferredPrompt) {
-        deferredPrompt.prompt();
-        const choix = await deferredPrompt.userChoice;
-        if (choix.outcome === "accepted") {
-            toastPWA.style.display = "none";
-            boutonPWA.style.display = "none";
-        } else {
-            sessionStorage.setItem(CLE_REFUS_INSTALL, "1");
-        }
-        deferredPrompt = null;
-        return;
-    }
-    if (/iphone|ipad|ipod/i.test(navigator.userAgent)) {
-        alert(langueActive === "fr"
-          ? "Sur iPhone ou iPad : ouvrez le menu Partager de Safari, puis choisissez « Sur l’écran d’accueil »."
-          : "On iPhone or iPad: open Safari’s Share menu, then choose ‘Add to Home Screen’. ");
-    }
-}
-boutonPWA.addEventListener("click", lancerInstallationPWA);
-document.getElementById("btnToastInstall").addEventListener("click", lancerInstallationPWA);
-document.getElementById("btnToastDismiss").addEventListener("click", () => {
-    toastPWA.style.display = "none";
-    sessionStorage.setItem(CLE_REFUS_INSTALL, "1");
-});
-window.addEventListener("appinstalled", () => {
-    toastPWA.style.display = "none";
-    boutonPWA.style.display = "none";
-});
-if (estDejaInstallee()) {
-    toastPWA.style.display = "none";
-    boutonPWA.style.display = "none";
-}
-
 // =============================================
 // TRANSP RIX — GESTION FRANÇAIS / ANGLAIS
 // Français par défaut, langue mémorisée
@@ -5151,38 +5097,83 @@ appliquerLangueTP();
 
 if ('serviceWorker' in navigator) {
     let swRegistration = null;
+    let reloadAfterUpdate = false;
+    let updateNotice = null;
     let lastSwUpdateCheck = 0;
+
+    function showClassicUpdateNotice(worker) {
+        if (updateNotice || !document.body) return;
+        const en = (() => { try { return localStorage.getItem('transprix_langue') === 'en'; } catch (_) { return false; } })();
+        updateNotice = document.createElement('section');
+        updateNotice.setAttribute('role', 'status');
+        updateNotice.setAttribute('aria-live', 'polite');
+        updateNotice.style.cssText = 'position:fixed;z-index:2147483000;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(350px,calc(100vw - 28px));box-sizing:border-box;padding:13px 14px;border:1px solid #d8e4ef;border-radius:15px;background:#fff;color:#24445f;box-shadow:0 10px 30px rgba(16,45,80,.22);font:13px/1.4 system-ui,sans-serif;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;align-items:center';
+        const copy = document.createElement('div');
+        copy.style.cssText = 'min-width:0;grid-column:1/-1';
+        const title = document.createElement('strong');
+        title.textContent = en ? 'New TransPrix update' : 'Nouvelle mise à jour';
+        title.style.cssText = 'display:block;margin-bottom:3px;font-size:14px;color:#173e69';
+        const message = document.createElement('span');
+        message.textContent = en ? 'A new version is ready. Refresh when convenient.' : 'Une nouvelle version est prête. Actualisez quand cela vous convient.';
+        copy.append(title, message);
+        const apply = document.createElement('button');
+        apply.type = 'button';
+        apply.textContent = en ? 'Refresh' : 'Actualiser';
+        apply.style.cssText = 'width:auto;min-width:96px;margin:0;padding:9px 13px;border:0;border-radius:9px;background:#1769b2;color:#fff;font-size:13px;font-weight:700;cursor:pointer';
+        apply.addEventListener('click', () => {
+            apply.disabled = true;
+            if (worker && worker.state !== 'activated') {
+                reloadAfterUpdate = true;
+                worker.postMessage({type:'TRANSPRIX_ACTIVATE_UPDATE'});
+            } else {
+                location.reload();
+            }
+        });
+        const close = document.createElement('button');
+        close.type = 'button';
+        close.textContent = '×';
+        close.setAttribute('aria-label', en ? 'Close' : 'Fermer');
+        close.style.cssText = 'width:30px;height:30px;margin:0;padding:0;border:0;border-radius:50%;background:#eef3f7;color:#52697e;font-size:20px;line-height:1;cursor:pointer';
+        close.addEventListener('click', () => { updateNotice.remove(); updateNotice = null; });
+        updateNotice.append(copy, apply, close);
+        document.body.appendChild(updateNotice);
+    }
+
+    function watchClassicUpdates(registration) {
+        const showWaiting = () => {
+            if (registration.waiting && navigator.serviceWorker.controller) showClassicUpdateNotice(registration.waiting);
+        };
+        showWaiting();
+        registration.addEventListener('updatefound', () => {
+            const installing = registration.installing;
+            if (!installing) return;
+            installing.addEventListener('statechange', () => {
+                if (installing.state === 'installed' && navigator.serviceWorker.controller) showWaiting();
+            });
+        });
+    }
 
     const checkSwUpdate = () => {
         if (!swRegistration || navigator.onLine === false) return;
-
         const now = Date.now();
-
         if (now - lastSwUpdateCheck < 60000) return;
-
         lastSwUpdateCheck = now;
-
-        swRegistration.update().catch(error => {
-            console.warn('Vérification de mise à jour du Service Worker impossible', error);
-        });
+        swRegistration.update().catch(error => console.warn('Vérification de mise à jour du Service Worker impossible', error));
     };
 
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (reloadAfterUpdate) { location.reload(); return; }
+        if (swRegistration) watchClassicUpdates(swRegistration);
+    });
+
     window.addEventListener('load', () => {
-        navigator.serviceWorker
-            .register('sw.js', { updateViaCache: 'none' })
-            .then(registration => {
-                swRegistration = registration;
-            })
-            .catch(error => {
-                console.warn('Service Worker non enregistré', error);
-            });
+        navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
+            .then(registration => { swRegistration = registration; watchClassicUpdates(registration); })
+            .catch(error => console.warn('Service Worker non enregistré', error));
     });
-
     window.addEventListener('online', checkSwUpdate);
-
-    document.addEventListener('visibilitychange', () => {
-        if (!document.hidden) checkSwUpdate();
-    });
+    window.addEventListener('focus', checkSwUpdate);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) checkSwUpdate(); });
 }
 
 
