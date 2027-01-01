@@ -22,6 +22,9 @@ const api={
  async verifyRegistration(userId,code){await ready;return request("verifyRegistration",{userId,code})},
  async login(userId,password){await ready;const r=await request("login",{userId,password});saveSession(r.token,r.profile);return r},
  async updateProfile(profileData){await ready;if(!token)throw new Error("Connecte-toi pour modifier ton profil.");const r=await request("updateProfile",{token,profile:profileData});saveSession(token,r.profile);return r.profile},
+ async syncLike(anonymousLiked){await ready;if(!token)throw new Error("Connecte-toi pour synchroniser ton J’aime.");const r=await request("syncLike",{token,anonymousLiked:anonymousLiked===true});if(r.profile)saveSession(token,r.profile);return r},
+ async setLike(){await ready;if(!token)throw new Error("Connecte-toi pour associer ton J’aime au compte.");const r=await request("setLike",{token});if(r.profile)saveSession(token,r.profile);return r},
+ async getLikeStats(){await ready;return request("getLikeStats")},
  async startPasswordRecovery(userId,recoveryType,answer){await ready;return request("startPasswordRecovery",{userId,recoveryType,answer})},
  async resetPassword(userId,code,newPassword,confirmation){await ready;const r=await request("resetPassword",{userId,code,newPassword,confirmation});if(r.success)saveSession("",null);return r},
  async logout(){await ready;const t=token;saveSession("",null);if(t)try{await request("logout",{token:t})}catch(e){console.warn("Révocation de session différée",e)}}
