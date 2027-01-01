@@ -1010,7 +1010,6 @@ async function switchInterfaceLanguage(){
  view.querySelectorAll('[role="status"][id],[aria-live="polite"][id]').forEach(el=>{if(!el.children.length)snapshot.statuses.push({id:el.id,text:el.textContent,className:el.className});});
  lang=next;uiStorage.setItem("transprix_langue",lang);setLanguage(lang);syncLanguageChrome();refreshPwaInstallButton();
  if(!menu.hidden)drawMenu(menuLevel);
- if(!connectionNotice.hidden)updateConnectionNotice({type:connectionNotice.dataset.state==="offline"?"offline":"online"});
  // Le dictionnaire est embarqué dans i18n.js : aucun appel réseau ni attente de téléchargement.
  const query=search.value;
  await render();
@@ -1167,28 +1166,7 @@ if(isAppleMobile&&!isPwaInstalled())setTimeout(()=>refreshPwaInstallButton(true)
 
 if(!location.hash)location.replace(resumeView());else render();
 
-// État réseau discret : le navigateur signale le réseau, pas la disponibilité de chaque service distant.
-const connectionNotice=document.getElementById("connectionNotice");
-let connectionNoticeTimer=null;
-function updateConnectionNotice(event){
- clearTimeout(connectionNoticeTimer);
- if(navigator.onLine===false){
-  connectionNotice.hidden=false;connectionNotice.dataset.state="offline";
-  connectionNotice.textContent=language()==="fr"?"Hors connexion : les données déjà enregistrées restent accessibles. Les services en ligne peuvent être indisponibles.":"Offline: previously saved data remains available. Online services may be unavailable.";
-  return;
- }
- if(event?.type==="online"){
-  connectionNotice.hidden=false;connectionNotice.dataset.state="online";
-  connectionNotice.textContent=language()==="fr"?"Connexion réseau détectée. Les services en ligne peuvent reprendre dans un instant.":"Network connection detected. Online services may resume shortly.";
-  connectionNoticeTimer=setTimeout(()=>{if(navigator.onLine!==false)connectionNotice.hidden=true;},4200);
-  return;
- }
- connectionNotice.hidden=true;
-}
-window.addEventListener("online",updateConnectionNotice);
-window.addEventListener("offline",updateConnectionNotice);
-document.getElementById("languageToggle").addEventListener("click",()=>{if(!connectionNotice.hidden)updateConnectionNotice({type:connectionNotice.dataset.state==="offline"?"offline":"online"});});
-updateConnectionNotice();
+// Aucune bannière réseau permanente : les erreurs propres à chaque service restent affichées dans leur écran.
 // Menu natif : navigation interne, sans quitter la SPA.
 const menu=document.getElementById('spaMenu'), shade=document.getElementById('menuShade'), menuButton=document.getElementById('openMainMenu');
 let menuLevel='main';
@@ -1306,7 +1284,7 @@ themeButton?.addEventListener("click",()=>{darkTheme=!darkTheme;applyTheme(darkT
  function watchUpdates(registration){const show=()=>{if(registration.waiting&&navigator.serviceWorker.controller)notifyWaiting(registration.waiting)};show();registration.addEventListener('updatefound',()=>{const installing=registration.installing;if(!installing)return;installing.addEventListener('statechange',()=>{if(installing.state==='installed'&&navigator.serviceWorker.controller)show()})})}
  async function check(force=false){
   if(navigator.onLine===false)return;
-  if(!reg||busy||(!force&&Date.now()-last<60000))return;
+  if(!reg||busy||(!force&&Date.now()-last<15000))return;
   last=Date.now();busy=true;try{await reg.update()}catch(_){}finally{busy=false}
  }
  navigator.serviceWorker.addEventListener('controllerchange',()=>{
@@ -1318,6 +1296,9 @@ themeButton?.addEventListener("click",()=>{darkTheme=!darkTheme;applyTheme(darkT
   // La SPA n'enregistre que son propre worker ; le site classique gère le sien lors de sa visite.
  navigator.serviceWorker.register(appWorkerUrl,{scope:appScope.pathname,updateViaCache:'none'}).then(r=>{reg=r;appWorkerRegistration=r;requestCacheVersion();watchUpdates(r);check(true)}).catch(()=>{});
  window.addEventListener('online',()=>check(true));window.addEventListener('focus',()=>check());window.addEventListener('pageshow',()=>check());document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
+ // Vérification régulière pendant que la SPA reste ouverte et que le réseau est disponible.
+ // L'intervalle est indépendant du site classique et n'entraîne jamais de rechargement automatique.
+ setInterval(()=>check(),15000);
  // Geste réservé au haut de page, hors cartes, champs et zones défilantes.
  let start=null;document.addEventListener('touchstart',e=>{const el=e.target;if(e.touches.length!==1||window.scrollY>0||!safe()||el.closest('input,textarea,select,button,a,form,dialog,.leaflet-container,[data-no-refresh],.map, [role="dialog"]')){start=null;return}let p=el;while(p&&p!==document.body){if(p.scrollHeight>p.clientHeight+2&&/(auto|scroll)/.test(getComputedStyle(p).overflowY)){start=null;return}p=p.parentElement}start={x:e.touches[0].clientX,y:e.touches[0].clientY}}, {passive:true});
  document.addEventListener('touchend',async e=>{if(!start||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-start.x,dy=e.changedTouches[0].clientY-start.y;start=null;if(dy<110||Math.abs(dx)>dy*.45||window.scrollY>0||!safe())return;await check(true);if(changed&&safe()){save();location.reload()}}, {passive:true});
