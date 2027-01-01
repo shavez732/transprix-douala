@@ -5559,7 +5559,7 @@ function ouvrirModalCompte(mode){
  if(typeof appliquerLangueTP==="function")appliquerLangueTP();ouvrirModal("accountModal");
 }
 async function soumettreCompte(event,mode){
- event.preventDefault();const form=event.currentTarget,button=form.querySelector('button[type="submit"]');if(button)button.disabled=true;
+ event.preventDefault();const form=event.currentTarget,button=form.querySelector('button[type="submit"]');if(button)button.disabled=true;afficherNoticeCompte("Transmission de la demande au service de compte…",true);
  const val=name=>form.elements[name]?.value?.trim()||"";
  try{
   if(!window.transPrixAuth)throw new Error("Le service TransPrix Compte est en cours d'initialisation.");
