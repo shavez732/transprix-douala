@@ -2127,7 +2127,7 @@ body{padding-left:max(15px,env(safe-area-inset-left,0px));padding-right:max(15px
       <p>L’utilisateur s’engage à fournir des informations exactes, à ne pas transmettre de contenu frauduleux, illicite, diffamatoire ou portant atteinte aux droits d’autrui, et à ne pas tenter de perturber le fonctionnement du service. Les propositions de tarifs et de lieux sont soumises à vérification ; leur envoi ne garantit pas leur publication. TransPrix peut corriger, différer ou retirer un contenu manifestement erroné ou abusif.</p>
       <h3 id="politiqueConfidentialite">Politique de confidentialité</h3>
       <p>Les formulaires peuvent transmettre les informations saisies à leurs prestataires techniques de traitement (notamment Formspree et les services Google déjà utilisés par le site) afin de recevoir les messages et propositions. Le compteur de fréquentation utilise Firebase pour les statistiques de visites et de présence. Évitez de transmettre des données sensibles. Les informations ne doivent être utilisées que pour le fonctionnement, la sécurité, la modération et l’amélioration de TransPrix.</p>
-      <p>Les fonctions de compte membre utilisent Firebase Authentication avec connexion par lien envoyé par e-mail. Les profils sont enregistrés dans Firebase Realtime Database avec des règles limitant l’accès au compte concerné. Les identifiants de connexion ne seront pas affichés publiquement. Les demandes relatives aux données personnelles peuvent être adressées via le contact TransPrix.</p>
+      <p>Les comptes membres sont gérés par le service TransPrix Compte : identifiant et mot de passe, profil, session et récupération du mot de passe. Le site classique et la SPA partagent ce même service. Firebase Realtime Database reste utilisé pour les statistiques de fréquentation, les J’aime et la présence en ligne. Les demandes relatives aux données personnelles peuvent être adressées via le contact TransPrix.</p>
       <p>Le service vise notamment à tenir compte du cadre camerounais applicable, dont la loi n° 2010/012 du 21 décembre 2010 relative à la cybersécurité et à la cybercriminalité et la loi n° 2011/012 du 6 mai 2011 portant protection du consommateur, ainsi que des règles impératives éventuellement applicables selon le pays de l’utilisateur. Ce texte informatif ne remplace pas une validation juridique professionnelle.</p>
       <p><strong>Propriété intellectuelle :</strong> sauf mention contraire, les éléments originaux de présentation et de marque de TransPrix sont protégés. Les données cartographiques et services tiers restent soumis à leurs propres licences et conditions.</p></div>
   </section>
@@ -5492,132 +5492,98 @@ document.addEventListener("keydown", event => {
   else if (!event.shiftKey && (document.activeElement === dernier || !zone.contains(document.activeElement))) { event.preventDefault(); premier.focus(); }
 });
 
-// Espace membre TransPrix : l'authentification réelle est fournie par le module Firebase.
-let utilisateurTransPrix = null;
-let profilTransPrix = null;
-function actualiserEtatCompte() {
-  const connecte = Boolean(utilisateurTransPrix);
-  const header = document.getElementById("accountHeaderLabel");
-  const loginLabel = document.getElementById("drawerLoginLabel");
-  const registerLink = document.getElementById("drawerRegisterLink");
-  const memberArea = document.getElementById("memberMenuArea");
-  const identity = document.getElementById("memberMenuIdentity");
-  if (header) header.textContent = connecte ? utilisateurTransPrix.name : "Se connecter";
-  if (loginLabel) loginLabel.textContent = connecte ? "Mon espace membre" : "Se connecter";
-  const drawerLogin = document.getElementById("drawerLoginLink");
-  if (drawerLogin) drawerLogin.setAttribute("onclick", connecte ? "ouvrirModalCompte('dashboard');fermerMenu();return false;" : "ouvrirModalCompte('login');fermerMenu();return false;");
-  if (registerLink) registerLink.style.display = connecte ? "none" : "flex";
-  if (memberArea) memberArea.style.display = connecte ? "block" : "none";
-  if (identity) identity.textContent = connecte ? (utilisateurTransPrix.email || "") : "";
-  const btn = document.getElementById("btnCompteEntete");
-  if (btn) btn.setAttribute("onclick", connecte ? "ouvrirModalCompte('dashboard')" : "ouvrirModalCompte('login')");
+// Espace membre TransPrix : identité et session gérées par le projet TransPrix Compte.
+let utilisateurTransPrix=null, profilTransPrix=null;
+let tpPendingRegistrationId="",tpPendingRecoveryId="";
+function actualiserEtatCompte(){
+ const connecte=!!utilisateurTransPrix,header=document.getElementById("accountHeaderLabel"),loginLabel=document.getElementById("drawerLoginLabel"),registerLink=document.getElementById("drawerRegisterLink"),memberArea=document.getElementById("memberMenuArea"),identity=document.getElementById("memberMenuIdentity");
+ if(header)header.textContent=connecte?utilisateurTransPrix.name:"Se connecter";
+ if(loginLabel)loginLabel.textContent=connecte?"Mon espace membre":"Se connecter";
+ const drawerLogin=document.getElementById("drawerLoginLink");
+ if(drawerLogin)drawerLogin.setAttribute("onclick",connecte?"ouvrirModalCompte('dashboard');fermerMenu();return false;":"ouvrirModalCompte('login');fermerMenu();return false;");
+ if(registerLink)registerLink.style.display=connecte?"none":"flex";
+ if(memberArea)memberArea.style.display=connecte?"block":"none";
+ if(identity)identity.textContent=connecte?(utilisateurTransPrix.userId||""):"";
+ const btn=document.getElementById("btnCompteEntete");if(btn)btn.setAttribute("onclick",connecte?"ouvrirModalCompte('dashboard')":"ouvrirModalCompte('login')");
 }
-function definirUtilisateurTransPrix(profil, user) {
-  utilisateurTransPrix = user ? { uid:user.uid, name:profil?.name || user.displayName || user.email || "Membre TransPrix", email:user.email || "" } : null;
-  profilTransPrix = profil || null;
-  actualiserEtatCompte();
-  if (document.documentElement.classList.contains("tp-embedded")) window.dispatchEvent(new CustomEvent("tp-account-change"));
+function definirUtilisateurTransPrix(profil,user){
+ profilTransPrix=profil||null;
+ utilisateurTransPrix=user?{uid:user.userId,userId:user.userId,name:[user.prenom,user.nom].filter(Boolean).join(" ")||user.userId}:null;
+ actualiserEtatCompte();
+ if(document.documentElement.classList.contains("tp-embedded"))window.dispatchEvent(new CustomEvent("tp-account-change"));
 }
-function deconnecterMembre() {
-  if (window.transPrixAuth) window.transPrixAuth.logout();
-  fermerMenu();
+window.addEventListener("tp-compte-change",event=>{
+ const state=event.detail;
+ if(state?.profile)definirUtilisateurTransPrix(state.profile,{userId:state.userId});
+ else definirUtilisateurTransPrix(null,null);
+});
+function deconnecterMembre(){if(window.transPrixAuth)window.transPrixAuth.logout().catch(e=>alert(e.message));fermerMenu();}
+function echapperHTMLTP(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function afficherNoticeCompte(message,success=false){const n=document.getElementById("accountApiNotice");if(n){n.textContent=message;n.className=success?"account-email-notice":"modal-hint";}}
+function ouvrirModalCompte(mode){
+ const titre=document.getElementById("accountModalTitle"),corps=document.getElementById("accountModalBody");if(!titre||!corps)return;
+ if((mode==="profile"||mode==="dashboard")&&!utilisateurTransPrix)mode="login";
+ const pr=profilTransPrix||{};
+ if(mode==="register"){
+  titre.textContent="Créer un compte TransPrix";
+  corps.innerHTML=`<form class="modal-form" onsubmit="soumettreCompte(event,'register')"><p>Crée ton espace membre TransPrix avec un identifiant et un mot de passe.</p>
+  <label for="compteUserId">Identifiant souhaité</label><input id="compteUserId" name="userId" autocomplete="username" minlength="3" maxlength="30" pattern="[a-zA-Z0-9._-]{3,30}" placeholder="Ex. membre2027" required>
+  <label for="compteNom">Nom</label><input id="compteNom" name="nom" autocomplete="family-name" maxlength="80" required>
+  <label for="comptePrenom">Prénom</label><input id="comptePrenom" name="prenom" autocomplete="given-name" maxlength="80" required>
+  <label for="compteVille">Ville</label><input id="compteVille" name="ville" autocomplete="address-level2" placeholder="Ex. Douala" maxlength="80" required>
+  <label for="comptePays">Pays</label><input id="comptePays" name="pays" value="Cameroun" autocomplete="country-name" maxlength="80" required>
+  <label for="comptePassword">Mot de passe</label><input id="comptePassword" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="200" required>
+  <label for="compteConfirmation">Confirmer le mot de passe</label><input id="compteConfirmation" name="confirmation" type="password" autocomplete="new-password" minlength="8" maxlength="200" required>
+  <label for="compteRecoveryType">Question personnelle de récupération</label><select id="compteRecoveryType" name="recoveryType"><option value="enfance">Quel était ton prénom d'enfance ?</option><option value="animal">Quel était le nom de ton animal de compagnie ?</option><option value="annee">Quelle est ta meilleure année ?</option></select>
+  <label for="compteRecoveryAnswer">Ta réponse personnelle</label><input id="compteRecoveryAnswer" name="recoveryAnswer" autocomplete="off" minlength="2" maxlength="120" required>
+  <p class="modal-hint">Garde ton identifiant et ta réponse de récupération en lieu sûr. Le mot de passe doit contenir au moins 8 caractères.</p><button type="submit">Continuer l'inscription</button><p>Déjà membre ? <a href="#" onclick="ouvrirModalCompte('login');return false;">Se connecter</a></p><p id="accountApiNotice" class="modal-hint" role="status"></p></form>`;
+ }else if(mode==="registerVerify"){
+  titre.textContent="Confirmer la création du compte";
+  corps.innerHTML=`<form class="modal-form" onsubmit="soumettreCompte(event,'verifyRegistration')"><p>Ton inscription est préparée. Saisis le code de confirmation affiché ci-dessous.</p><div class="account-email-notice" style="font-size:1.5rem;letter-spacing:.25em;text-align:center;font-weight:800" id="compteCodeAffiche">${echapperHTMLTP(window.tpCodeInscription||"")}</div><label for="compteCode">Code de confirmation à 6 chiffres</label><input id="compteCode" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required><button type="submit">Confirmer et créer mon compte</button><p id="accountApiNotice" class="modal-hint" role="status"></p></form>`;
+ }else if(mode==="recover"){
+  titre.textContent="Récupérer mon compte";
+  corps.innerHTML=`<form class="modal-form" onsubmit="soumettreCompte(event,'recover')"><p>Vérifie ton identifiant et ta réponse personnelle pour récupérer l'accès.</p><label for="recoverUserId">Identifiant TransPrix</label><input id="recoverUserId" name="userId" autocomplete="username" required><label for="recoverType">Question de récupération</label><select id="recoverType" name="recoveryType"><option value="enfance">Quel était ton prénom d'enfance ?</option><option value="animal">Quel était le nom de ton animal de compagnie ?</option><option value="annee">Quelle est ta meilleure année ?</option></select><label for="recoverAnswer">Ta réponse</label><input id="recoverAnswer" name="answer" autocomplete="off" required><button type="submit">Vérifier mes informations</button><p id="accountApiNotice" class="modal-hint" role="status"></p><p><a href="#" onclick="ouvrirModalCompte('login');return false;">Retour à la connexion</a></p></form>`;
+ }else if(mode==="recoverReset"){
+  titre.textContent="Définir un nouveau mot de passe";
+  corps.innerHTML=`<form class="modal-form" onsubmit="soumettreCompte(event,'resetPassword')"><p>Recopie le code de récupération affiché, puis choisis un nouveau mot de passe.</p><div class="account-email-notice" style="font-size:1.5rem;letter-spacing:.25em;text-align:center;font-weight:800" id="compteCodeAffiche">${echapperHTMLTP(window.tpCodeRecuperation||"")}</div><label for="recoverCode">Code de récupération</label><input id="recoverCode" name="code" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required><label for="newComptePassword">Nouveau mot de passe</label><input id="newComptePassword" name="newPassword" type="password" autocomplete="new-password" minlength="8" maxlength="200" required><label for="newCompteConfirmation">Confirmer le mot de passe</label><input id="newCompteConfirmation" name="confirmation" type="password" autocomplete="new-password" minlength="8" maxlength="200" required><button type="submit">Modifier le mot de passe</button><p id="accountApiNotice" class="modal-hint" role="status"></p></form>`;
+ }else if(mode==="profile"){
+  titre.textContent="Mon profil";
+  corps.innerHTML=`<form class="modal-form" onsubmit="soumettreCompte(event,'profile')"><p>Modifie les informations de ton compte TransPrix.</p><label>Identifiant</label><input value="${echapperHTMLTP(pr.userId||"")}" readonly><label for="profilNom">Nom</label><input id="profilNom" name="nom" value="${echapperHTMLTP(pr.nom||"")}" maxlength="80" required><label for="profilPrenom">Prénom</label><input id="profilPrenom" name="prenom" value="${echapperHTMLTP(pr.prenom||"")}" maxlength="80" required><label for="profilVille">Ville</label><input id="profilVille" name="ville" value="${echapperHTMLTP(pr.ville||"")}" maxlength="80" required><label for="profilPays">Pays</label><input id="profilPays" name="pays" value="${echapperHTMLTP(pr.pays||"Cameroun")}" maxlength="80" required><button type="submit">Enregistrer mon profil</button><p id="accountApiNotice" class="modal-hint" role="status"></p></form>`;
+ }else if(mode==="dashboard"){
+  titre.textContent="Mon tableau de bord";
+  corps.innerHTML=`<div class="modal-form"><p>Bienvenue <strong>${echapperHTMLTP(utilisateurTransPrix?.name||"Membre")}</strong> · Identifiant : <strong>${echapperHTMLTP(pr.userId||"")}</strong></p><div class="dashboard-member-grid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"><div style="border:1px solid #dce5ed;border-radius:12px;padding:14px"><strong>🧾 Contributions</strong><p style="font-size:1.5rem;margin:8px 0">${Number(pr.contributionsCount||0)}</p></div><div style="border:1px solid #dce5ed;border-radius:12px;padding:14px"><strong>🔎 Révisions</strong><p style="font-size:1.5rem;margin:8px 0">${Number(pr.revisionsCount||0)}</p></div><div style="border:1px solid #dce5ed;border-radius:12px;padding:14px"><strong>⭐ Points</strong><p style="font-size:1.5rem;margin:8px 0">${Number(pr.points||0)}</p></div><div style="border:1px solid #dce5ed;border-radius:12px;padding:14px"><strong>🟢 Statut</strong><p style="font-size:1.1rem;margin:8px 0">Connecté</p></div></div><button type="button" onclick="ouvrirModalCompte('profile')">Modifier mon profil</button><button type="button" class="secondary" onclick="deconnecterMembre()">Déconnexion</button></div>`;
+ }else{
+  titre.textContent="Se connecter à TransPrix";
+  corps.innerHTML=`<form class="modal-form" onsubmit="soumettreCompte(event,'login')"><p>Connecte-toi avec ton identifiant et ton mot de passe TransPrix.</p><label for="connexionUserId">Identifiant TransPrix</label><input id="connexionUserId" name="userId" autocomplete="username" required><label for="connexionPassword">Mot de passe</label><input id="connexionPassword" name="password" type="password" autocomplete="current-password" required><button type="submit">Se connecter</button><p><a href="#" onclick="ouvrirModalCompte('recover');return false;">Mot de passe oublié ?</a></p><p>Pas encore de compte ? <a href="#" onclick="ouvrirModalCompte('register');return false;">Créer un compte</a></p><p id="accountApiNotice" class="modal-hint" role="status"></p></form>`;
+ }
+ if(typeof appliquerLangueTP==="function")appliquerLangueTP();ouvrirModal("accountModal");
 }
-function echapperHTMLTP(valeur) {
-  return String(valeur ?? "").replace(/[&<>\"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function ouvrirModalCompte(mode) {
-  const titre = document.getElementById("accountModalTitle");
-  const corps = document.getElementById("accountModalBody");
-  if (!titre || !corps) return;
-  if ((mode === "profile" || mode === "dashboard") && !utilisateurTransPrix) mode = "login";
-  if (mode === "register") {
-    titre.textContent = "Créer un compte TransPrix";
-    corps.innerHTML = `<form class="modal-form" onsubmit="soumettreCompte(event,'register')"><p>Rejoignez TransPrix pour retrouver vos propositions, vos points et votre espace membre.</p><label for="compteNom">Nom complet</label><input id="compteNom" name="name" autocomplete="name" required maxlength="100"><label for="compteEmail">Adresse e-mail</label><input id="compteEmail" name="email" type="email" autocomplete="email" required><label for="compteVille">Ville</label><input id="compteVille" name="city" autocomplete="address-level2" placeholder="Ex. : Douala"><label for="comptePays">Pays</label><input id="comptePays" name="country" value="Cameroun" autocomplete="country-name"><p class="modal-hint">Aucun mot de passe. Un lien sécurisé sera envoyé à votre adresse e-mail pour confirmer votre inscription et ouvrir votre session.</p><button type="submit">Créer mon compte</button><p>Déjà membre ? <a href="#" onclick="ouvrirModalCompte('login');return false;">Se connecter</a></p><p id="accountApiNotice" class="modal-hint" role="status"></p></form>`;
-  } else if (mode === "profile") {
-    titre.textContent = "Mon profil";
-    const pr = profilTransPrix || {};
-    corps.innerHTML = `<form class="modal-form" onsubmit="soumettreCompte(event,'profile')"><p>Gérez les informations de votre compte TransPrix.</p><label for="profilNom">Nom complet</label><input id="profilNom" name="name" value="${echapperHTMLTP(pr.name || utilisateurTransPrix?.name)}" required maxlength="100"><label for="profilEmail">Adresse e-mail</label><input id="profilEmail" value="${echapperHTMLTP(utilisateurTransPrix?.email)}" type="email" readonly><p class="modal-hint">L'adresse e-mail est liée à votre authentification et ne peut pas être modifiée ici.</p><label for="profilVille">Ville</label><input id="profilVille" name="city" value="${echapperHTMLTP(pr.city || "")}" placeholder="Ex. : Douala"><label for="profilPays">Pays</label><input id="profilPays" name="country" value="${echapperHTMLTP(pr.country || "Cameroun")}"><button type="submit">Enregistrer mon profil</button><p id="accountApiNotice" class="modal-hint" role="status"></p></form>`;
-  } else if (mode === "dashboard") {
-    titre.textContent = "Mon tableau de bord";
-    const pr = profilTransPrix || {};
-    const contributions = Number(pr.contributionsCount || 0);
-    const revisions = Number(pr.revisionsCount || 0);
-    const points = Number(pr.points || 0);
-    corps.innerHTML = `<div class="modal-form"><p>Bienvenue <strong>${echapperHTMLTP(utilisateurTransPrix?.name || "Membre")}</strong>.</p><div class="dashboard-member-grid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"><div style="border:1px solid #dce5ed;border-radius:12px;padding:14px"><strong>🧾 Contributions</strong><p style="font-size:1.5rem;margin:8px 0">${contributions}</p><small>Contributions enregistrées</small></div><div style="border:1px solid #dce5ed;border-radius:12px;padding:14px"><strong>🔎 Révisions</strong><p style="font-size:1.5rem;margin:8px 0">${revisions}</p><small>Révisions enregistrées</small></div><div style="border:1px solid #dce5ed;border-radius:12px;padding:14px"><strong>⭐ Points</strong><p style="font-size:1.5rem;margin:8px 0">${points}</p><small>Points cumulés</small></div><div style="border:1px solid #dce5ed;border-radius:12px;padding:14px"><strong>🟢 Membre actif</strong><p style="font-size:1.1rem;margin:8px 0">Compte connecté</p><small>${echapperHTMLTP(utilisateurTransPrix?.email || "")}</small></div></div><p class="modal-hint">Les compteurs Contributions, Révisions et Points afficheront les données validées au fur et à mesure du branchement des systèmes de propositions et de récompenses.</p><button type="button" onclick="ouvrirModalCompte('profile')">Modifier mon profil</button></div>`;
-  } else {
-    titre.textContent = "Se connecter à TransPrix";
-    corps.innerHTML = `<form class="modal-form" onsubmit="soumettreCompte(event,'login')"><p>Retrouvez votre espace membre TransPrix.</p><label for="connexionEmail">Adresse e-mail</label><input id="connexionEmail" name="email" type="email" autocomplete="email" required><p class="modal-hint">Nous vous enverrons un lien sécurisé par e-mail. Aucun mot de passe n'est nécessaire.</p><button type="submit">Envoyer mon lien de connexion</button><p id="accountApiNotice" class="modal-hint" role="status"></p><p>Pas encore de compte ? <a href="#" onclick="ouvrirModalCompte('register');return false;">Créer un compte</a></p></form>`;
+async function soumettreCompte(event,mode){
+ event.preventDefault();const form=event.currentTarget,button=form.querySelector('button[type="submit"]');if(button)button.disabled=true;
+ const val=name=>form.elements[name]?.value?.trim()||"";
+ try{
+  if(!window.transPrixAuth)throw new Error("Le service TransPrix Compte est en cours d'initialisation.");
+  if(mode==="register"){
+   const data={userId:val("userId"),nom:val("nom"),prenom:val("prenom"),ville:val("ville"),pays:val("pays"),password:form.elements.password.value,confirmation:form.elements.confirmation.value,recoveryType:val("recoveryType"),recoveryAnswer:val("recoveryAnswer")};
+   if(data.password!==data.confirmation)throw new Error("Les deux mots de passe ne correspondent pas.");
+   const result=await window.transPrixAuth.register(data);tpPendingRegistrationId=data.userId.toLowerCase();window.tpCodeInscription=result.code;ouvrirModalCompte("registerVerify");afficherNoticeCompte(result.message+" Le code est affiché pour confirmer l'inscription.",true);
+  }else if(mode==="verifyRegistration"){
+   const result=await window.transPrixAuth.verifyRegistration(tpPendingRegistrationId,val("code"));tpPendingRegistrationId="";window.tpCodeInscription="";ouvrirModalCompte("login");afficherNoticeCompte(result.message,true);
+  }else if(mode==="login"){
+   const result=await window.transPrixAuth.login(val("userId"),form.elements.password.value);definirUtilisateurTransPrix(result.profile,{userId:result.profile.userId});ouvrirModalCompte("dashboard");
+  }else if(mode==="profile"){
+   const result=await window.transPrixAuth.updateProfile({nom:val("nom"),prenom:val("prenom"),ville:val("ville"),pays:val("pays")});definirUtilisateurTransPrix(result,{userId:result.userId});ouvrirModalCompte("dashboard");
+  }else if(mode==="recover"){
+   const id=val("userId").toLowerCase(),result=await window.transPrixAuth.startPasswordRecovery(id,val("recoveryType"),val("answer"));tpPendingRecoveryId=id;window.tpCodeRecuperation=result.code;ouvrirModalCompte("recoverReset");afficherNoticeCompte(result.message+" Le code de récupération est affiché.",true);
+  }else if(mode==="resetPassword"){
+   const password=form.elements.newPassword.value,confirmation=val("confirmation");if(password!==confirmation)throw new Error("Les deux mots de passe ne correspondent pas.");
+   const result=await window.transPrixAuth.resetPassword(tpPendingRecoveryId,val("code"),password,confirmation);
+   if(result.success){tpPendingRecoveryId="";window.tpCodeRecuperation="";ouvrirModalCompte("login");afficherNoticeCompte(result.message,true);}
+   else{window.tpCodeRecuperation=result.code;ouvrirModalCompte("recoverReset");afficherNoticeCompte(result.message,false);}
   }
-  if (typeof appliquerLangueTP === "function") appliquerLangueTP();
-  ouvrirModal("accountModal");
+ }catch(error){console.error("Compte TransPrix :",error);afficherNoticeCompte(window.transPrixAuth?.messageErreur(error)||error.message);}
+ finally{if(button&&button.isConnected)button.disabled=false;}
 }
-
-async function soumettreCompte(event, mode) {
-  event.preventDefault();
-  const form = event.currentTarget;
-  const bouton = form.querySelector('button[type="submit"]');
-  const notice = document.getElementById("accountApiNotice");
-
-  const afficher = (message, succes = false) => {
-    if (notice) {
-      notice.textContent = message;
-      notice.className = succes
-        ? "account-email-notice"
-        : "modal-hint";
-    }
-  };
-
-  if (!window.transPrixAuth) {
-    afficher("Le service de compte est en cours d'initialisation. Réessayez dans quelques secondes.");
-    return;
-  }
-
-  if (bouton) bouton.disabled = true;
-
-  try {
-    if (mode === "register") {
-      const profil = {
-        name:form.elements.name.value.trim(),
-        email:form.elements.email.value.trim(),
-        city:form.elements.city.value.trim(),
-        country:form.elements.country.value.trim() || "Cameroun"
-      };
-
-      await window.transPrixAuth.register(profil);
-
-      afficher(
-        "Lien d'inscription envoyé. Consultez votre boîte de réception et cliquez sur le lien pour activer votre compte TransPrix.\nSi vous ne trouvez pas notre e-mail, vérifiez également le dossier Spam / Courriers indésirables.",
-        true
-      );
-
-    } else if (mode === "login") {
-      await window.transPrixAuth.login(form.elements.email.value.trim());
-
-      afficher(
-        "Lien de connexion envoyé. Consultez votre boîte de réception.\nSi vous ne trouvez pas notre e-mail, vérifiez également le dossier Spam / Courriers indésirables.",
-        true
-      );
-
-    } else if (mode === "profile") {
-      const profil = {
-        name:form.elements.name.value.trim(),
-        city:form.elements.city.value.trim(),
-        country:form.elements.country.value.trim() || "Cameroun"
-      };
-
-      await window.transPrixAuth.updateProfile(profil);
-      afficher("Votre profil a été mis à jour.");
-    }
-
-  } catch (erreur) {
-    console.error("Compte TransPrix :", erreur);
-    afficher(window.transPrixAuth.messageErreur(erreur));
-  } finally {
-    if (bouton) bouton.disabled = false;
-  }
-}
-
-
 
 window.addEventListener("pageshow", () => {
     const select = document.getElementById("selectVille");
@@ -5758,419 +5724,36 @@ setInterval(() => {
 
 </script>
     <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import { getAuth, signInAnonymously, sendSignInLinkToEmail, getAdditionalUserInfo, isSignInWithEmailLink, signInWithEmailLink, EmailAuthProvider, linkWithCredential, signOut, onAuthStateChanged, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import { getDatabase, ref, runTransaction, onValue, onDisconnect, set, get, update, push, remove } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
-
-const firebaseConfig = {
-    apiKey: "AIzaSyCxhzHkHagTtIEcBDOshZIXhuGsIDNx-UM",
-    authDomain: "transprix-cameroun.firebaseapp.com",
-    databaseURL: "https://transprix-cameroun-default-rtdb.europe-west1.firebasedatabase.app",
-    projectId: "transprix-cameroun",
-    storageBucket: "transprix-cameroun.firebasestorage.app",
-    messagingSenderId: "364045909556",
-    appId: "1:364045909556:web:16b08ede2c4da1e33c5461"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getDatabase(app);
-// Établir la persistance locale avant tout écouteur d’authentification.
-// Cela évite qu’un premier état transitoire soit traité avant la restauration
-// de la session partagée avec la SPA.
-await setPersistence(auth, browserLocalPersistence);
-        const boutonLikeTP = document.getElementById("btnLikeTransPrix");
-const compteurLikeTP = document.getElementById("transPrixLikeCount");
-let arreterEcouteLikesTP = null;
-let likeEnCoursTP = false;
-
-function actualiserAffichageLikeTP(aime, nombre) {
-    boutonLikeTP.classList.toggle("is-liked", aime);
-    boutonLikeTP.setAttribute("aria-pressed", aime ? "true" : "false");
-    boutonLikeTP.setAttribute("aria-label", aime ? "Vous aimez TransPrix" : "J’aime TransPrix");
-    compteurLikeTP.textContent = String(nombre);
+import {getApps,initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {getDatabase,ref,runTransaction,onValue,onDisconnect,set,update,remove} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+import compte from "./app/js/transprix-account-client.js";
+const firebaseConfig={apiKey:"AIzaSyCxhzHkHagTtIEcBDOshZIXhuGsIDNx-UM",authDomain:"transprix-cameroun.firebaseapp.com",databaseURL:"https://transprix-cameroun-default-rtdb.europe-west1.firebasedatabase.app",projectId:"transprix-cameroun",storageBucket:"transprix-cameroun.firebasestorage.app",messagingSenderId:"364045909556",appId:"1:16b08ede2c4da1e33c5461:web:16b08ede2c4da1e33c5461"};
+const app=getApps().find(x=>x.name==="[DEFAULT]")||initializeApp(firebaseConfig),db=getDatabase(app);
+const likeButton=document.getElementById("btnLikeTransPrix"),likeCount=document.getElementById("transPrixLikeCount");
+const visitorKey="transprix_visitor_id_v1";
+function visitorId(){try{let id=localStorage.getItem(visitorKey);if(!id){id=crypto.randomUUID();localStorage.setItem(visitorKey,id)}return id}catch{return"visitor-"+Date.now().toString(36)}}
+const visitor=visitorId();
+function updateLike(liked,count){if(!likeButton||!likeCount)return;likeButton.classList.toggle("is-liked",liked);likeButton.setAttribute("aria-pressed",String(liked));likeButton.setAttribute("aria-label",liked?"Vous aimez TransPrix":"J’aime TransPrix");likeCount.textContent=String(count)}
+onValue(ref(db,"stats/likes"),s=>{const likes=s.val()||{};updateLike(likes[visitor]===true,Object.values(likes).filter(v=>v===true).length)},e=>{console.error("Lecture des J’aime impossible",e);if(likeCount)likeCount.textContent="—"});
+async function toggleLike(){if(!likeButton||likeButton.disabled)return;likeButton.disabled=true;try{const r=await runTransaction(ref(db,"stats/likes"),v=>{const likes=v&&typeof v==="object"?{...v}:{};if(likes[visitor]===true)delete likes[visitor];else likes[visitor]=true;return likes});updateLike(r.snapshot.val()?.[visitor]===true,Object.values(r.snapshot.val()||{}).filter(v=>v===true).length)}catch(e){console.error(e);alert("Impossible de mettre à jour ton J’aime. Vérifie ta connexion.")}finally{likeButton.disabled=false}}
+likeButton?.addEventListener("click",toggleLike);
+window.transPrixLike=async()=>{await toggleLike();return likeButton?.classList.contains("is-liked")||false};
+const online=document.getElementById("visiteursEnLigne"),visits=document.getElementById("totalVisites");
+const show=(el,v)=>{if(el)el.textContent=Number(v||0).toLocaleString("fr-FR")};
+const visitKey="transprix_last_counted_visit_v2",gap=1800000;
+if(!document.documentElement.classList.contains("tp-embedded")){
+ let count=true;const now=Date.now();try{const last=Number(localStorage.getItem(visitKey)||0);count=!last||now-last>=gap;if(count)localStorage.setItem(visitKey,String(now))}catch{}
+ if(count)runTransaction(ref(db,"stats/totalVisits"),v=>(Number(v)||0)+1).catch(e=>console.warn("Compteur visites",e));
+ onValue(ref(db,"stats/totalVisits"),s=>show(visits,s.val()),()=>{if(visits)visits.textContent="—"});
+ const TTL=90000,HEARTBEAT=30000;let offset=0,snapshot=null,connected=false,heartbeat=null,currentRef=null;
+ const refresh=()=>{if(!connected||snapshot===null){if(online)online.textContent="—";return}const now=Date.now()+offset;show(online,Object.values(snapshot).filter(conns=>conns&&typeof conns==="object"&&Object.values(conns).some(c=>c&&typeof c.lastSeen==="number"&&now-c.lastSeen<TTL&&now-c.lastSeen>=-5000)).length)};
+ onValue(ref(db,".info/serverTimeOffset"),s=>{offset=Number(s.val())||0;refresh()});
+ onValue(ref(db,"presence"),s=>{snapshot=s.val()||{};refresh()},()=>{snapshot=null;refresh()});
+ setInterval(refresh,5000);
+ onValue(ref(db,".info/connected"),async s=>{connected=s.val()===true;refresh();if(heartbeat)clearInterval(heartbeat);heartbeat=null;if(!connected){currentRef=null;return}const id=crypto.randomUUID(),r=ref(db,"presence/"+visitor+"/"+id);try{await onDisconnect(r).remove();const t=Date.now()+offset;await set(r,{connectedAt:t,lastSeen:t});currentRef=r;heartbeat=setInterval(()=>update(r,{lastSeen:Date.now()+offset}).catch(()=>{}),HEARTBEAT)}catch(e){console.warn("Présence TransPrix",e);if(online)online.textContent="—"}});
 }
-
-onAuthStateChanged(auth, user => {
-    if (arreterEcouteLikesTP) {
-        arreterEcouteLikesTP();
-        arreterEcouteLikesTP = null;
-    }
-
-    if (!user) {
-        actualiserAffichageLikeTP(false, 0);
-        return;
-    }
-
-    const likesRef = ref(db, "stats/likes");
-
-    arreterEcouteLikesTP = onValue(likesRef, snapshot => {
-        const likes = snapshot.val() || {};
-        const nombre = Object.values(likes).filter(valeur => valeur === true).length;
-        actualiserAffichageLikeTP(likes[user.uid] === true, nombre);
-    }, erreur => {
-        console.error("Lecture des J’aime TransPrix impossible :", erreur);
-        compteurLikeTP.textContent = "—";
-    });
-});
-
-boutonLikeTP.addEventListener("click", async () => {
-    const user = auth.currentUser;
-
-    if (!user || likeEnCoursTP) return;
-
-    likeEnCoursTP = true;
-    boutonLikeTP.disabled = true;
-
-    try {
-        await runTransaction(ref(db, "stats/likes"), likesActuels => {
-            const likes = likesActuels && typeof likesActuels === "object"
-                ? {...likesActuels}
-                : {};
-
-            if (likes[user.uid] === true) {
-                delete likes[user.uid];
-            } else {
-                likes[user.uid] = true;
-            }
-
-            return likes;
-        });
-    } catch (erreur) {
-        console.error("Mise à jour du J’aime TransPrix impossible :", erreur);
-        alert("Impossible de mettre à jour votre J’aime. Vérifiez votre connexion.");
-    } finally {
-        likeEnCoursTP = false;
-        boutonLikeTP.disabled = false;
-    }
-});
-// API de la SPA : réutilise les mêmes règles Firebase que le bouton classique.
-window.transPrixLike = async function(){
- const user=auth.currentUser;if(!user)throw new Error("Connexion requise");
- const result=await runTransaction(ref(db,"stats/likes"),current=>{
-  const likes=current&&typeof current==="object"?{...current}:{};
-  if(likes[user.uid]===true)delete likes[user.uid];else likes[user.uid]=true;
-  return likes;
- });
- return result.snapshot.val()?.[user.uid]===true;
-};
-const onlineCountEl = document.getElementById("visiteursEnLigne");
-const totalVisitsEl = document.getElementById("totalVisites");
-const SESSION_VISIT_KEY = "transprix_last_counted_visit_v2";
-const PENDING_EMAIL_KEY = "transprix_email_link";
-const PENDING_PROFILE_KEY = "transprix_pending_profile";
-const PENDING_ACTION_KEY = "transprix_email_action";
-const VISIT_GAP_MS = 30 * 60 * 1000;
-let presenceStop = null;
-let presenceListenerStop = null;
-let currentPresenceRef = null;
-let presenceConnected = false;
-let presenceGeneration = 0;
-let firstAuthResolved = false;
-// Les anciennes connexions sans signal récent ne sont plus comptées.
-const PRESENCE_TTL_MS = 90000;
-const PRESENCE_HEARTBEAT_MS = 30000;
-let presenceHeartbeat = null, presenceRefresh = null, presenceOffsetStop = null;
-let presenceServerOffset = 0, dernierSnapshotPresence = null;
-function afficherPresenceRecente() {
-    if (!presenceConnected || dernierSnapshotPresence === null) return;
-    const maintenant = Date.now() + presenceServerOffset;
-    const actifs = Object.values(dernierSnapshotPresence).filter(connexions =>
-        connexions && typeof connexions === "object" && Object.values(connexions).some(c =>
-            c && typeof c.lastSeen === "number" && maintenant - c.lastSeen < PRESENCE_TTL_MS && maintenant - c.lastSeen >= -5000
-        )
-    ).length;
-    afficherNombre(onlineCountEl, actifs);
-}
-function arreterMinuteriesPresence() {
-    if (presenceHeartbeat) clearInterval(presenceHeartbeat);
-    if (presenceRefresh) clearInterval(presenceRefresh);
-    if (presenceOffsetStop) presenceOffsetStop();
-    presenceHeartbeat = presenceRefresh = presenceOffsetStop = null;
-    dernierSnapshotPresence = null;
-}
-
-function afficherNombre(element, value) {
-    if (element) element.textContent = Number(value || 0).toLocaleString("fr-FR");
-}
-function obtenirIdentifiantConnexionOnglet() {
-    return (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") ? crypto.randomUUID() : Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
-}
-function afficherErreurCompte(erreur) {
-    const codes = {
-      "auth/invalid-email":"L'adresse e-mail n'est pas valide.",
-      "auth/email-already-in-use":"Cette adresse e-mail possède déjà un compte. Utilisez « Se connecter ».",
-      "auth/invalid-action-code":"Ce lien n'est plus valide ou a déjà été utilisé. Demandez un nouveau lien.",
-      "auth/expired-action-code":"Ce lien a expiré. Demandez un nouveau lien.",
-      "auth/too-many-requests":"Trop de tentatives. Veuillez patienter avant de réessayer.",
-      "auth/network-request-failed":"Connexion réseau impossible. Vérifiez votre Internet et réessayez.",
-      "auth/unauthorized-continue-uri":"L'adresse de retour n'est pas autorisée dans Firebase Authentication.",
-      "auth/operation-not-allowed":"La connexion par lien e-mail n'est pas activée dans Firebase Authentication.",
-            "auth/credential-already-in-use":"Cette adresse e-mail est déjà associée à un compte. Connectez-vous plutôt que de créer un nouveau compte.",
-      "transprix/account-not-found":"Aucun compte n'est associé à cette adresse e-mail. Veuillez d'abord créer un compte TransPrix.",
-      "transprix/account-already-exists":"Cette adresse possède déjà un compte TransPrix. Utilisez « Se connecter »."
-    };
-    return codes[erreur?.code] || "Une erreur est survenue. Vérifiez votre connexion et réessayez. (" + (erreur?.code || "erreur inconnue") + ")";
-}
-async function migrerLikeAnonymeVersCompte(uidAnonyme, uidCompte) {
-    if (!uidAnonyme || !uidCompte || uidAnonyme === uidCompte) return;
-    await runTransaction(ref(db, "stats/likes"), likesActuels => {
-        if (!likesActuels || typeof likesActuels !== "object") return;
-        const likes = {...likesActuels};
-        if (likes[uidAnonyme] !== true) return;
-        if (likes[uidCompte] !== true) likes[uidCompte] = true;
-        delete likes[uidAnonyme];
-        return likes;
-    });
-}
-
-async function lireProfil(uid) {
-    const snap = await get(ref(db, "users/" + uid));
-    return snap.exists() ? snap.val() : {};
-}
-async function enregistrerProfil(uid, donnees) {
-    const existant = await lireProfil(uid);
-    const profil = {...existant, ...donnees, email:auth.currentUser?.email || donnees.email || existant.email || "", updatedAt:Date.now()};
-    if (!profil.createdAt) profil.createdAt = Date.now();
-    await update(ref(db, "users/" + uid), profil);
-    return profil;
-}
-async function arreterPresence() {
-    presenceGeneration++;
-    arreterMinuteriesPresence();
-    presenceConnected = false;
-    if (presenceStop) { presenceStop(); presenceStop = null; }
-    if (presenceListenerStop) { presenceListenerStop(); presenceListenerStop = null; }
-    if (currentPresenceRef) {
-        try { await remove(currentPresenceRef); } catch (erreur) { console.warn("Nettoyage de présence différé au disconnect :", erreur); }
-        currentPresenceRef = null;
-    }
-    if (onlineCountEl) onlineCountEl.textContent = "—";
-}
-async function demarrerPresence(uid) {
-    await arreterPresence();
-    // Un changement de compte peut survenir pendant le nettoyage asynchrone.
-    // Ne jamais démarrer la présence d'un UID qui n'est déjà plus actif.
-    if (!uid || auth.currentUser?.uid !== uid) return;
-    const connectedRef = ref(db, ".info/connected");
-    const rootPresenceRef = ref(db, "presence");
-
-    presenceListenerStop = onValue(rootPresenceRef, snapshot => {
-        if (!presenceConnected) {
-            if (onlineCountEl) onlineCountEl.textContent = "—";
-            return;
-        }
-        dernierSnapshotPresence = snapshot.val() || {};
-        afficherPresenceRecente();
-    }, erreur => {
-        console.error("Lecture des visiteurs en ligne refusée ou indisponible :", erreur);
-        if (onlineCountEl) onlineCountEl.textContent = "—";
-    });
-
-    presenceOffsetStop = onValue(ref(db, ".info/serverTimeOffset"), snapshot => {
-        presenceServerOffset = Number(snapshot.val()) || 0;
-        afficherPresenceRecente();
-    });
-    presenceRefresh = setInterval(afficherPresenceRecente, 5000);
-    presenceStop = onValue(connectedRef, async snapshot => {
-        if (auth.currentUser?.uid !== uid) return;
-        presenceConnected = snapshot.val() === true;
-        const generation = ++presenceGeneration;
-
-        if (presenceHeartbeat) { clearInterval(presenceHeartbeat); presenceHeartbeat = null; }
-        if (!presenceConnected) {
-            currentPresenceRef = null;
-            if (onlineCountEl) onlineCountEl.textContent = "—";
-            return;
-        }
-
-        const connectionId = obtenirIdentifiantConnexionOnglet();
-        const connectionRef = ref(db, "presence/" + uid + "/" + connectionId);
-
-        try {
-            await onDisconnect(connectionRef).remove();
-            if (generation !== presenceGeneration || !presenceConnected) return;
-
-            await set(connectionRef, {connectedAt:Date.now() + presenceServerOffset, lastSeen:Date.now() + presenceServerOffset});
-            if (generation !== presenceGeneration || !presenceConnected) {
-                try { await remove(connectionRef); } catch (_) {}
-                return;
-            }
-
-            currentPresenceRef = connectionRef;
-            presenceHeartbeat = setInterval(() => {
-                if (!presenceConnected || generation !== presenceGeneration || auth.currentUser?.uid !== uid) return;
-                update(connectionRef, {lastSeen:Date.now() + presenceServerOffset}).catch(erreur =>
-                    console.warn("Signal de présence refusé ou indisponible :", erreur));
-            }, PRESENCE_HEARTBEAT_MS);
-        } catch (erreur) {
-            if (generation === presenceGeneration) {
-                console.error("Impossible d'enregistrer la présence TransPrix :", erreur);
-                if (onlineCountEl) onlineCountEl.textContent = "—";
-            }
-        }
-    }, erreur => {
-        presenceConnected = false;
-        console.error("État de connexion Firebase indisponible :", erreur);
-        if (onlineCountEl) onlineCountEl.textContent = "—";
-    });
-}
-async function compterVisiteUneFois() {
-    const maintenant = Date.now();
-    let compter = true;
-    try {
-        const derniere = Number(localStorage.getItem(SESSION_VISIT_KEY) || 0);
-        compter = !derniere || maintenant - derniere >= VISIT_GAP_MS;
-    } catch (_) { compter = true; }
-
-    if (compter) {
-        try {
-            await runTransaction(ref(db, "stats/totalVisits"), valeur => (Number(valeur) || 0) + 1);
-            try { localStorage.setItem(SESSION_VISIT_KEY, String(maintenant)); } catch (_) {}
-        } catch (erreur) {
-            // Une panne du compteur ne doit jamais empêcher la présence ni l'authentification.
-            console.error("Impossible d'incrémenter le total des visites :", erreur);
-        }
-    }
-
-    // L'écouteur doit être installé même si la transaction d'incrémentation échoue.
-    onValue(ref(db, "stats/totalVisits"), snapshot => afficherNombre(totalVisitsEl, snapshot.val()), erreur => {
-        console.error("Lecture du total des visites refusée ou indisponible :", erreur);
-        if (totalVisitsEl) totalVisitsEl.textContent = "—";
-    });
-}
-async function attendreEtatAuth() {
-    return await new Promise(resolve => {
-        const unsub = onAuthStateChanged(auth, user => { unsub(); resolve(user); });
-    });
-}
-async function finaliserLienEmail() {
-    if (!isSignInWithEmailLink(auth, window.location.href)) return false;
-
-    try {
-        let email = localStorage.getItem(PENDING_EMAIL_KEY);
-        if (!email) email = window.prompt(traduireTexteTP("Confirmez votre adresse e-mail pour terminer la connexion :"));
-        if (!email) return true;
-
-        email = String(email).trim().toLowerCase();
-        const action = localStorage.getItem(PENDING_ACTION_KEY) || "login";
-        let pendingProfile = null;
-        try { pendingProfile = JSON.parse(localStorage.getItem(PENDING_PROFILE_KEY) || "null"); }
-        catch (erreurProfil) { console.warn("Profil d'inscription en attente illisible :", erreurProfil); }
-
-        const userAvant = await attendreEtatAuth();
-        let resultat;
-
-        if (action === "register") {
-            if (!userAvant?.isAnonymous) {
-                throw new Error("Session d'inscription indisponible. Recommencez l'inscription.");
-            }
-
-            const credential = EmailAuthProvider.credentialWithLink(email, window.location.href);
-            resultat = await linkWithCredential(userAvant, credential);
-        } else {
-            if (userAvant?.isAnonymous) {
-                await arreterPresence();
-                await signOut(auth);
-            }
-
-            resultat = await signInWithEmailLink(auth, email, window.location.href);
-            // Firebase peut créer un compte lors d'une connexion par lien.
-            // Ne pas transformer une demande de connexion en inscription implicite.
-            if (getAdditionalUserInfo(resultat)?.isNewUser) {
-                try { await resultat.user.delete(); }
-                finally { if (auth.currentUser) await signOut(auth); }
-                const erreur = new Error("Compte introuvable");
-                erreur.code = "transprix/account-not-found";
-                throw erreur;
-            }
-            if (userAvant?.isAnonymous && resultat.user && userAvant.uid !== resultat.user.uid) {
-                try {
-                    await migrerLikeAnonymeVersCompte(userAvant.uid, resultat.user.uid);
-                } catch (erreurMigrationLike) {
-                    console.warn("Migration du J’aime anonyme vers le compte différée :", erreurMigrationLike);
-                }
-            }
-        }
-
-        if (action === "register" && pendingProfile && resultat.user) {
-            await enregistrerProfil(resultat.user.uid, pendingProfile);
-        }
-
-        localStorage.removeItem(PENDING_EMAIL_KEY);
-        localStorage.removeItem(PENDING_PROFILE_KEY);
-        localStorage.removeItem(PENDING_ACTION_KEY);
-
-        history.replaceState({}, document.title, window.location.pathname + window.location.hash);
-
-        return true;
-
-    } catch (erreur) {
-        console.error("Finalisation du lien e-mail :", erreur);
-        alert(afficherErreurCompte(erreur));
-        return true;
-    }
-}
-async function envoyerLien(email, action, profil) {
-    email = String(email || "").trim().toLowerCase();
-
-    await setPersistence(auth, browserLocalPersistence);
-
-    const urlRetour = window.location.origin + window.location.pathname;
-    const actionCodeSettings = {url:urlRetour, handleCodeInApp:true};
-
-    localStorage.setItem(PENDING_EMAIL_KEY, email);
-    localStorage.setItem(PENDING_ACTION_KEY, action);
-
-    if (profil) localStorage.setItem(PENDING_PROFILE_KEY, JSON.stringify(profil));
-    else localStorage.removeItem(PENDING_PROFILE_KEY);
-
-    await sendSignInLinkToEmail(auth, email, actionCodeSettings);
-}
-
-window.transPrixAuth = {
-  register: async profil => envoyerLien(profil.email, "register", profil),
-  login: async email => envoyerLien(email, "login", null),
-  updateProfile: async profil => {
-    if (!auth.currentUser || auth.currentUser.isAnonymous) throw new Error("Vous devez être connecté pour modifier votre profil.");
-    const saved = await enregistrerProfil(auth.currentUser.uid, profil);
-    window.definirUtilisateurTransPrix?.(saved, auth.currentUser);
-    return saved;
-  },
-  logout: async () => {
-    try { await arreterPresence(); await signOut(auth); await signInAnonymously(auth); }
-    catch (erreur) { console.error("Déconnexion TransPrix :", erreur); alert(afficherErreurCompte(erreur)); }
-  },
-  messageErreur: afficherErreurCompte
-};
-
-await finaliserLienEmail();
-onAuthStateChanged(auth, async user => {
-    try {
-        if (!user) {
-            if (!firstAuthResolved) { await signInAnonymously(auth); return; }
-            window.definirUtilisateurTransPrix?.(null, null);
-            return;
-        }
-        firstAuthResolved = true;
-        // En SPA, le shell partage le comptage et la présence ; éviter un second onglet logique.
-        if (!document.documentElement.classList.contains("tp-embedded")) {
-            await compterVisiteUneFois();
-            await demarrerPresence(user.uid);
-        }
-        if (user.isAnonymous) {
-            window.definirUtilisateurTransPrix?.(null, null);
-        } else {
-            const profil = await lireProfil(user.uid);
-            if (!profil.name && user.displayName) profil.name = user.displayName;
-            window.definirUtilisateurTransPrix?.(profil, user);
-        }
-    } catch (erreur) {
-        console.error("Initialisation du compte et du compteur TransPrix :", erreur);
-        if (onlineCountEl) onlineCountEl.textContent = "—";
-        if (totalVisitsEl) totalVisitsEl.textContent = "—";
-    }
-});
+compte.subscribe(s=>{if(s?.profile)window.definirUtilisateurTransPrix?.(s.profile,{userId:s.userId});else window.definirUtilisateurTransPrix?.(null,null)});
+await compte.ready();
 </script>
 
 <script>
