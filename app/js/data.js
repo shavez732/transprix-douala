@@ -45,7 +45,11 @@ export async function loadCity(def){
     // config.lieux est la source de vérité pour le nombre et la liste des lieux.
     // Le fichier brut sert uniquement à retrouver les rubriques de classement.
     // Aucun lieu n'est supprimé sur la base d'une ressemblance de nom.
-    const response=await fetch("../"+def.file,{cache:"no-cache"});
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),15000);
+    let response;
+    try{response=await fetch("../"+def.file,{cache:"no-cache",signal:controller.signal});}
+    finally{clearTimeout(timer);}
     if(!response.ok)throw new Error(tr("Lecture impossible : ","Unable to read: ")+def.file);
     const parsed=parseCityFile(await response.text(),cfg);
     const places=parsed.filter(p=>Number.isFinite(p.lat)&&Number.isFinite(p.lon)&&
