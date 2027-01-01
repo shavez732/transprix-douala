@@ -973,7 +973,10 @@ export function tr(fr,en){
  }
  return current==="fr"?fr:en;
 }
-\n// Compléments bilingues pour les catégories et sous-catégories des villes.\nObject.assign(CLASSIC_MESSAGES, {\n  "Agences de voyage et services aux voyageurs": "Travel agencies and traveler services",
+
+// Compléments bilingues pour les catégories et sous-catégories des villes.
+Object.assign(CLASSIC_MESSAGES, {
+  "Agences de voyage et services aux voyageurs": "Travel agencies and traveler services",
   "Alimentation et distribution de boissons": "Food and beverage distribution",
   "Alimentation et distribution de produits alimentaires": "Food product distribution",
   "Alimentation, boulangeries et pâtisseries": "Food, bakeries and pastry shops",
