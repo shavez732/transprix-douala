@@ -1,4 +1,5 @@
-import {showMap,focusPlace,clearMap,resetMap,destroyMap,ensureLeaflet} from "./map.js";
+let mapModulePromise=null,mapApi=null;
+const getMapModule=()=>mapModulePromise||(mapModulePromise=import("./map.js").then(module=>(mapApi=module,module)));
 const {setLanguage,language,t,translateMessage,tr}=await import("./i18n.js");
 const {CITY_DEFS,loadCity,loadAvailableCities,cityDef}=await import("./data.js");
 let accountModulePromise=null,engineModulePromise=null,legalModulePromise=null,helpModulePromise=null,contributionsModulePromise=null;
@@ -35,7 +36,7 @@ function delayedLeafletLoad(sequence){
   const timer=setTimeout(async()=>{
    pendingMapLoadCancel=null;
    if(sequence!==cityRenderSequence||route()!=="map"){resolve(false);return;}
-   try{resolve(await ensureLeaflet());}catch{resolve(false);}
+   try{const api=await getMapModule();resolve(await api.ensureLeaflet());}catch{resolve(false);}
   },3000);
   pendingMapLoadCancel=()=>{clearTimeout(timer);pendingMapLoadCancel=null;resolve(false);};
  });
@@ -589,6 +590,7 @@ function providerSelector(host,osm,google){
  google.classList.add("map-external-provider");
 }
 async function renderMap(){
+ const api=await getMapModule();
  const mapRenderSequence=cityRenderSequence;
  const handoff=readMapHandoff();
  if(handoff){
@@ -643,12 +645,12 @@ async function renderMap(){
  bindSearchClear(filter,document.getElementById("mapClearSearch"));
  const clearFilter=document.getElementById("mapClearFilter"),reset=document.getElementById("mapReset");
  clearFilter.onclick=()=>{filter.value="";filter.dispatchEvent(new Event("input",{bubbles:true}));filter.focus();};
- reset.onclick=()=>{resetMap(mapCity.value==="all"?[5.7,12.3]:cityDef(mapCity.value).center,mapCity.value==="all"?6:12);};
+ reset.onclick=()=>{api.resetMap(mapCity.value==="all"?[5.7,12.3]:cityDef(mapCity.value).center,mapCity.value==="all"?6:12);};
  let mapUpdateSequence=0;
  async function update(){
   const sequence=++mapUpdateSequence;
   // Retirer immédiatement les anciens résultats pendant le chargement.
-  mapPlaces=[];clearMap();
+  mapPlaces=[];api.clearMap();
   document.getElementById("mapCount").textContent=t("loading");
   document.getElementById("mapResults").innerHTML="";
   const scope=mapCity.value;
@@ -702,12 +704,12 @@ async function renderMap(){
   const leafletReady=await leafletPromise;
   if(sequence!==mapUpdateSequence||!mapCity.isConnected)return;
   if(!leafletReady||!window.L){document.getElementById("map").innerHTML=`<div class="empty">${t("map_error")}</div>`;return;}
-  const ok=showMap("map",scope==="all"?[5.7,12.3]:cityDef(scope).center,mapPlaces,(p,slot)=>selectPlaceFromMap(p,slot),scope==="all"?6:12);
+  const ok=api.showMap("map",scope==="all"?[5.7,12.3]:cityDef(scope).center,mapPlaces,(p,slot)=>selectPlaceFromMap(p,slot),scope==="all"?6:12);
   if(!ok)document.getElementById("map").innerHTML=`<div class="empty">${t("map_error")}</div>`;
   else if(requested&&requested===pendingMapPlace&&requested.cityId===mapCityId){
    const target=mapPlaces.find(p=>p.id===requested.id);
    pendingMapPlace=null;
-   if(target)focusPlace(target);
+   if(target)api.focusPlace(target);
   }
  }
  mapCity.onchange=()=>{
@@ -878,11 +880,11 @@ const routeMaps=new Map();
 // Les cartes de trajet doivent être détruites avant le remplacement du DOM.
 function releaseViewMaps(){
  for(const [host,map] of routeMaps){if(view.contains(host)){map.remove();routeMaps.delete(host);}}
- destroyMap();
+ mapApi?.destroyMap();
 }
 function drawRoutes(results,host){
  if(!host)return;
- if(!window.L){host.innerHTML=`<p class="muted">${language()==="fr"?"Chargement de la carte des itinéraires…":"Loading route map…"}</p>`;ensureLeaflet().then(ok=>{if(ok&&host.isConnected)drawRoutes(results,host);else if(host.isConnected)host.textContent=language()==="fr"?"Carte des itinéraires indisponible.":"Route map unavailable.";});return;}
+ if(!window.L){host.innerHTML=`<p class="muted">${language()==="fr"?"Chargement de la carte des itinéraires…":"Loading route map…"}</p>`;getMapModule().then(api=>api.ensureLeaflet()).then(ok=>{if(ok&&host.isConnected)drawRoutes(results,host);else if(host.isConnected)host.textContent=language()==="fr"?"Carte des itinéraires indisponible.":"Route map unavailable.";}).catch(()=>{if(host.isConnected)host.textContent=language()==="fr"?"Carte des itinéraires indisponible.":"Route map unavailable.";});return;}
  const fr=language()==="fr",old=routeMaps.get(host);if(old){old.remove();routeMaps.delete(host);}
  const choices=results.flatMap(r=>r.alternatives?.length?r.alternatives:[r]).filter(r=>routePoints(r).length>1);
  if(!choices.length){host.innerHTML=`<p class="muted">${fr?"Tracé indisponible pour ce trajet.":"Route geometry unavailable."}</p>`;return;}
@@ -1037,7 +1039,7 @@ document.addEventListener("click",e=>{
  const fiche=e.target.closest("[data-fiche]");if(fiche){const p=visiblePlaces.find(x=>x.id===fiche.dataset.fiche)||allPlaces.find(x=>x.id===fiche.dataset.fiche);if(p){location.hash="#/city/"+p.cityId+"/"+encodeURIComponent(p.name)+"?id="+encodeURIComponent(p.id);}return;}
  const city=e.target.closest("[data-city]");if(city){try{sessionStorage.removeItem(cityExplorerStatePrefix+city.dataset.city);}catch{}location.hash="#/city/"+city.dataset.city;return;}
  const mapBtn=e.target.closest("[data-show-map]");if(mapBtn){const id=mapBtn.dataset.showMap;const p=visiblePlaces.find(x=>x.id===id)||allPlaces.find(x=>x.id===id);if(p){mapCityId=p.cityId;pendingMapPlace={id:p.id,cityId:p.cityId};}if(location.hash==="#/map"){render();}else location.hash="#/map";return;}
- const result=e.target.closest("[data-map-place]");if(result){const p=mapResultPlaces.find(x=>x.id===result.dataset.mapPlace);if(p){document.querySelectorAll("[data-map-place]").forEach(b=>b.setAttribute("aria-pressed",String(b===result)));focusPlace(p);}}
+ const result=e.target.closest("[data-map-place]");if(result){const p=mapResultPlaces.find(x=>x.id===result.dataset.mapPlace);if(p){document.querySelectorAll("[data-map-place]").forEach(b=>b.setAttribute("aria-pressed",String(b===result)));mapApi?.focusPlace(p);}}
 });
 // Le lien d’évitement ne doit pas être interprété comme une route SPA.
 document.getElementById("skipToContent").addEventListener("click",e=>{e.preventDefault();view.focus();});
