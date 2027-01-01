@@ -1018,3 +1018,8 @@ html.theme-dark{--panel:#1b293a;--surface-soft:#233449;--border:#40536a;--blue:#
  .spa-guide-donation-callout{flex-wrap:wrap}
  .spa-guide-donation-callout>a{width:100%;padding-left:34px}
 }
+
+
+/* Espacement supplémentaire après le bouton de thème dans l’en-tête SPA. */
+.top-actions .theme-toggle{margin-inline-end:15px;}
+@media(max-width:640px){.top-actions .theme-toggle{margin-inline-end:9px;}}
