@@ -813,3 +813,16 @@ html.theme-dark{--panel:#1b293a;--surface-soft:#233449;--border:#40536a;--blue:#
 .theme-dark .map-result strong{color:#e1edfa}
 .theme-dark .map-result small{color:#a9bbce}
 .theme-dark .map-result:hover,.theme-dark .map-result:focus-visible{background:#263d56;border-color:#78a9d6}
+
+.city-place-action,.city-place-update{
+ min-height:40px;padding:9px 12px;border:1px solid #bfd2e4;border-radius:10px;
+ background:#eaf2fa;color:#164f7e;box-shadow:0 2px 6px rgba(18,55,88,.10);
+ transition:background-color .16s,border-color .16s,box-shadow .16s,transform .12s
+}
+.city-place-action.transfer{background:#1769b2;border-color:#125a9a;color:#fff}
+.city-place-action:hover,.city-place-update:hover{background:#dcecf9;border-color:#91b5d4;box-shadow:0 3px 9px rgba(18,55,88,.14)}
+.city-place-action.transfer:hover{background:#0f5798;border-color:#0b4c86}
+.theme-dark .city-place-action,.theme-dark .city-place-update{background:#263d56;border-color:#52708c;color:#d5e9ff}
+.theme-dark .city-place-action.transfer{background:#1769b2;border-color:#3f83bc;color:#fff}
+.theme-dark .city-place-action:hover,.theme-dark .city-place-update:hover{background:#304d6c;border-color:#78a9d6}
+.theme-dark .city-place-action.transfer:hover{background:#2478c1}
