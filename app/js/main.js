@@ -222,7 +222,7 @@ function requestCacheVersion(){
   const channel=new MessageChannel();let settled=false;
   const timer=setTimeout(()=>{if(!settled)channel.port1.close();},1800);
   channel.port1.onmessage=e=>{if(e.data?.type!=='TRANSPRIX_VERSION'||!/^[a-zA-Z0-9._-]{1,40}$/.test(e.data.version||''))return;settled=true;clearTimeout(timer);activeCacheVersion=e.data.version;paintCacheVersion();
-   try{const seen=localStorage.getItem("transprix_install_prompt_version");if(seen!==activeCacheVersion&&!isPwaInstalled()){localStorage.setItem("transprix_install_prompt_version",activeCacheVersion);sessionStorage.removeItem(INSTALL_DISMISSED_KEY);refreshPwaInstallButton(true);}}catch{}
+
    channel.port1.close();};
   worker.postMessage({type:'TRANSPRIX_GET_VERSION'},[channel.port2]);
  }).catch(()=>{});
@@ -1124,82 +1124,6 @@ window.addEventListener("storage",event=>{
 });
 window.addEventListener("pageshow",()=>{syncSharedLanguage();syncSharedCity();syncSharedTrip();});
 
-// Installation PWA : invitation commune à toutes les vues de la SPA.
-const installPwaButton=document.getElementById("installPwaButton");
-const installPwaToastButton=document.getElementById("installPwaToastButton");
-const installPwaBanner=document.getElementById("spaInstallBanner");
-const installPwaToast=document.getElementById("spaInstallToast");
-const dismissPwaToast=document.getElementById("dismissPwaToast");
-const INSTALL_DISMISSED_KEY="transprix_install_dismissed_v244";
-let deferredPwaInstall=null,installPromptTimer=null;
-const isStandalonePwa=()=>window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
-const isAppleMobile=/iphone|ipad|ipod/i.test(navigator.userAgent);
-function isPwaInstalled(){
- const standalone=isStandalonePwa();
- if(standalone){try{localStorage.setItem("transprix_pwa_installed","1");}catch(e){}}
- try{return standalone||localStorage.getItem("transprix_pwa_installed")==="1";}catch(e){return standalone;}
-}
-function refreshPwaInstallButton(showToast){
- if(!installPwaButton||!installPwaBanner)return;
- const fr=language()==="fr";
- const installed=isPwaInstalled();
- installPwaBanner.hidden=true;
- installPwaButton.textContent=fr?"📲 Installer TransPrix":"📲 Install TransPrix";
- installPwaButton.title=fr?"Installer TransPrix sur l’écran d’accueil":"Install TransPrix on your home screen";
- installPwaButton.setAttribute("aria-label",installPwaButton.title);
- const title=installPwaBanner.querySelector("[data-install-title]");
- const description=installPwaBanner.querySelector("[data-install-description]");
- const toastText=installPwaToast?.querySelector("[data-install-toast-text]");
- if(installPwaToastButton)installPwaToastButton.textContent=fr?"Installer":"Install";
- if(dismissPwaToast)dismissPwaToast.setAttribute("aria-label",fr?"Fermer":"Close");
- if(title)title.textContent=fr?"Installez TransPrix sur votre écran d’accueil":"Install TransPrix on your home screen";
- if(description)description.textContent=fr?"Retrouvez l’application rapidement, comme une application normale.":"Open TransPrix quickly, just like a regular app.";
- if(toastText)toastText.textContent=fr?"TransPrix peut être installé sur votre écran d’accueil.":"TransPrix can be added to your home screen.";
- if(showToast&&!installed){
-  let dismissed=false;try{dismissed=sessionStorage.getItem(INSTALL_DISMISSED_KEY)==="1";}catch(e){}
-  if(!dismissed){
-   if(installPwaToast)installPwaToast.hidden=false;
-   if(installPwaBanner)installPwaBanner.hidden=false;
-   clearTimeout(installPromptTimer);
-   installPromptTimer=setTimeout(()=>{if(installPwaToast)installPwaToast.hidden=true;if(installPwaBanner)installPwaBanner.hidden=true;},12000);
-  }
- }
- if(installed){if(installPwaToast)installPwaToast.hidden=true;if(installPwaBanner)installPwaBanner.hidden=true;}
-}
-async function launchPwaInstall(){
- if(deferredPwaInstall){
-  const prompt=deferredPwaInstall;deferredPwaInstall=null;
-  try{
-   await prompt.prompt();
-   const choice=await prompt.userChoice;
-   if(choice.outcome!=="accepted")try{sessionStorage.setItem(INSTALL_DISMISSED_KEY,"1");}catch(e){}
-  }catch(error){console.warn("Installation PWA non finalisée",error);}
-  refreshPwaInstallButton(false);return;
- }
- const message=isAppleMobile
-  ?(language()==="fr"?"Sur iPhone ou iPad : ouvrez le menu Partager de Safari, puis choisissez « Sur l’écran d’accueil ».":"On iPhone or iPad: open Safari’s Share menu, then choose ‘Add to Home Screen’.")
-  :(language()==="fr"?"Pour installer TransPrix, ouvrez le menu de votre navigateur puis choisissez « Installer l’application » ou « Ajouter à l’écran d’accueil », si cette option est proposée.":"To install TransPrix, open your browser menu and choose ‘Install app’ or ‘Add to Home screen’, if available.");
- alert(message);
-}
-window.addEventListener("beforeinstallprompt",event=>{
- // Laisser le navigateur gérer son invitation native d’installation.
- deferredPwaInstall=event;refreshPwaInstallButton(true);
-});
-window.addEventListener("appinstalled",()=>{
- try{localStorage.setItem("transprix_pwa_installed","1");}catch(e){}
- deferredPwaInstall=null;refreshPwaInstallButton(false);
-});
-installPwaButton?.addEventListener("click",launchPwaInstall);
-installPwaToastButton?.addEventListener("click",launchPwaInstall);
-dismissPwaToast?.addEventListener("click",()=>{
- if(installPwaToast)installPwaToast.hidden=true;
- if(installPwaBanner)installPwaBanner.hidden=true;
- clearTimeout(installPromptTimer);
- try{sessionStorage.setItem(INSTALL_DISMISSED_KEY,"1");}catch(e){}
-});
-refreshPwaInstallButton(false);
-if(isAppleMobile&&!isPwaInstalled())setTimeout(()=>refreshPwaInstallButton(true),900);
-
 if(!location.hash)location.replace(resumeView());else render();
 
 // État réseau discret : le navigateur signale le réseau, pas la disponibilité de chaque service distant.
@@ -1343,8 +1267,28 @@ themeButton?.addEventListener("click",()=>{darkTheme=!darkTheme;applyTheme(darkT
  const appScope=new URL('./',location.href),appWorkerUrl=new URL('sw.js',appScope).href;
  let reg=null,busy=false,last=0,notice=null,changed=false,activateOnControllerChange=false;
  let had=!!navigator.serviceWorker.controller&&navigator.serviceWorker.controller.scriptURL===appWorkerUrl;
- function notifyActive(){if(notice||!document.body)return;notice=document.createElement('div');notice.setAttribute('role','status');notice.style.cssText='position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:2147483000;max-width:min(90vw,420px);padding:10px 14px;border-radius:12px;background:#173e69;color:white;box-shadow:0 4px 20px #0004;font:14px system-ui;display:flex;gap:10px;align-items:center';const msg=document.createElement('span');msg.textContent=t('La version SPA de TransPrix a été mise à jour. Rechargez quand vous êtes prêt, après avoir terminé votre saisie.','The TransPrix SPA has been updated. Reload when ready, after finishing your entry.');const close=document.createElement('button');close.type='button';close.textContent='×';close.setAttribute('aria-label',t('Fermer','Close'));close.style.cssText='background:transparent;color:white;border:0;font-size:22px;cursor:pointer';close.onclick=()=>{notice.remove();notice=null};notice.append(msg,close);document.body.appendChild(notice)}
- function notifyWaiting(worker){if(notice||!document.body||!worker)return;notice=document.createElement('div');notice.setAttribute('role','status');notice.style.cssText='position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:2147483000;max-width:min(92vw,460px);padding:11px 13px;border-radius:12px;background:#173e69;color:white;box-shadow:0 4px 20px #0004;font:14px system-ui;display:flex;gap:9px;align-items:center';const msg=document.createElement('span');msg.style.flex='1';msg.textContent=t('Une nouvelle version de la SPA est prête. Actualisez lorsque vos saisies sont terminées.','A new SPA version is ready. Refresh when your entries are complete.');const apply=document.createElement('button');apply.type='button';apply.textContent=t('Actualiser','Refresh');apply.style.cssText='background:#fff;color:#173e69;border:0;border-radius:8px;padding:8px 10px;font-weight:700;cursor:pointer';apply.onclick=()=>{activateOnControllerChange=true;apply.disabled=true;worker.postMessage({type:'TRANSPRIX_ACTIVATE_UPDATE'});};const close=document.createElement('button');close.type='button';close.textContent='×';close.setAttribute('aria-label',t('Fermer','Close'));close.style.cssText='background:transparent;color:white;border:0;font-size:22px;cursor:pointer';close.onclick=()=>{notice.remove();notice=null};notice.append(msg,apply,close);document.body.appendChild(notice)}
+ function notifyActive(){
+  if(notice||!document.body)return;
+  notice=document.createElement('section');notice.setAttribute('role','status');notice.setAttribute('aria-live','polite');
+  notice.style.cssText='position:fixed;z-index:2147483000;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(350px,calc(100vw - 28px));box-sizing:border-box;padding:13px 14px;border:1px solid #d8e4ef;border-radius:15px;background:#fff;color:#24445f;box-shadow:0 10px 30px rgba(16,45,80,.22);font:13px/1.4 system-ui,sans-serif;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;align-items:center';
+  const copy=document.createElement('div');copy.style.cssText='min-width:0;grid-column:1/-1';
+  const title=document.createElement('strong');title.textContent=t('Nouvelle mise à jour','New update');title.style.cssText='display:block;margin-bottom:3px;font-size:14px;color:#173e69';
+  const msg=document.createElement('span');msg.textContent=t('La nouvelle version est prête. Actualisez quand cela vous convient.','The new version is ready. Refresh when convenient.');copy.append(title,msg);
+  const apply=document.createElement('button');apply.type='button';apply.textContent=t('Actualiser','Refresh');apply.style.cssText='width:auto;min-width:96px;margin:0;padding:9px 13px;border:0;border-radius:9px;background:#1769b2;color:#fff;font-size:13px;font-weight:700;cursor:pointer';apply.onclick=()=>location.reload();
+  const close=document.createElement('button');close.type='button';close.textContent='×';close.setAttribute('aria-label',t('Fermer','Close'));close.style.cssText='width:30px;height:30px;margin:0;padding:0;border:0;border-radius:50%;background:#eef3f7;color:#52697e;font-size:20px;line-height:1;cursor:pointer';close.onclick=()=>{notice.remove();notice=null};
+  notice.append(copy,apply,close);document.body.appendChild(notice);
+ }
+ function notifyWaiting(worker){
+  if(notice||!document.body||!worker)return;
+  notice=document.createElement('section');notice.setAttribute('role','status');notice.setAttribute('aria-live','polite');
+  notice.style.cssText='position:fixed;z-index:2147483000;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(350px,calc(100vw - 28px));box-sizing:border-box;padding:13px 14px;border:1px solid #d8e4ef;border-radius:15px;background:#fff;color:#24445f;box-shadow:0 10px 30px rgba(16,45,80,.22);font:13px/1.4 system-ui,sans-serif;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;align-items:center';
+  const copy=document.createElement('div');copy.style.cssText='min-width:0;grid-column:1/-1';
+  const title=document.createElement('strong');title.textContent=t('Nouvelle mise à jour','New update');title.style.cssText='display:block;margin-bottom:3px;font-size:14px;color:#173e69';
+  const msg=document.createElement('span');msg.textContent=t('Une nouvelle version de la SPA est prête. Actualisez lorsque vos saisies sont terminées.','A new SPA version is ready. Refresh after finishing your entries.');copy.append(title,msg);
+  const apply=document.createElement('button');apply.type='button';apply.textContent=t('Actualiser','Refresh');apply.style.cssText='width:auto;min-width:96px;margin:0;padding:9px 13px;border:0;border-radius:9px;background:#1769b2;color:#fff;font-size:13px;font-weight:700;cursor:pointer';apply.onclick=()=>{activateOnControllerChange=true;apply.disabled=true;worker.postMessage({type:'TRANSPRIX_ACTIVATE_UPDATE'});};
+  const close=document.createElement('button');close.type='button';close.textContent='×';close.setAttribute('aria-label',t('Fermer','Close'));close.style.cssText='width:30px;height:30px;margin:0;padding:0;border:0;border-radius:50%;background:#eef3f7;color:#52697e;font-size:20px;line-height:1;cursor:pointer';close.onclick=()=>{notice.remove();notice=null};
+  notice.append(copy,apply,close);document.body.appendChild(notice);
+ }
  function watchUpdates(registration){const show=()=>{if(registration.waiting&&navigator.serviceWorker.controller)notifyWaiting(registration.waiting)};show();registration.addEventListener('updatefound',()=>{const installing=registration.installing;if(!installing)return;installing.addEventListener('statechange',()=>{if(installing.state==='installed'&&navigator.serviceWorker.controller)show()})})}
  async function check(force=false){
   if(navigator.onLine===false)return;
