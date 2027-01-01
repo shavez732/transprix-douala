@@ -178,7 +178,7 @@ function accountRequest(operation,values={}){return accountAction(operation,valu
 let liveStats={visits:null,online:null,likes:null,liked:false};
 function updateStats(){
  const fmt=n=>n==null?'—':Number(n).toLocaleString(language()==='fr'?'fr-FR':'en-US');
- document.querySelectorAll('[data-live-stat]').forEach(el=>{el.textContent=fmt(liveStats[el.dataset.liveStat]);});
+ document.querySelectorAll('[data-live-stat]').forEach(el=>{const value=fmt(liveStats[el.dataset.liveStat]);if(el.textContent!==value)el.textContent=value;});
  const headerLike=document.querySelector(".header-like");
  if(headerLike){const fr=language()==="fr";headerLike.setAttribute("aria-label",fr?"J’aime TransPrix":"Like TransPrix");headerLike.setAttribute("aria-pressed",String(!!liveStats.liked));headerLike.classList.toggle("is-liked",!!liveStats.liked);}
  const b=document.getElementById('toggleLike');if(b&&liveStats.likes!==null){b.setAttribute('aria-pressed',String(liveStats.liked));b.textContent=liveStats.liked?(language()==='fr'?'♥ Retirer mon J’aime':'♥ Unlike'):(language()==='fr'?'♡ J’aime TransPrix':'♡ Like TransPrix');}
@@ -235,7 +235,7 @@ async function renderHome(){
  ${homeTripField("homeDepart",t("departure"),tripState.depart)}
  ${homeTripField("homeArrival",t("arrival"),tripState.arrivee)}
  <button class="btn" id="homeCalculate" type="submit" disabled>${tr("Afficher le trajet","Show the route")}</button></form></section>
- <div class="section-head home-guide-heading"><div><h2>${t("quick_title")}</h2><p>${t("quick_sub")}</p></div><button type="button" class="guide-light home-guide-light" id="homeGuideLight" aria-label="${tr('Ouvrir le guide d’utilisation','Open user guide')}" title="${tr('Guide d’utilisation','User guide')}" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6m-5 3h4m-5-6c0-2-3-3.5-3-7a6 6 0 0 1 12 0c0 3.5-3 5-3 7z"/></svg></button></div>
+ <div class="section-head home-guide-heading"><div><h2>${t("quick_title")}</h2><p>${t("quick_sub")}</p></div><button type="button" class="guide-light home-guide-light" id="homeGuideLight" aria-label="${tr('Ouvrir le guide d’utilisation','Open user guide')}" title="${tr('Guide d’utilisation','User guide')}" aria-haspopup="dialog"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 23h8m-7 3h6m-5-7c0-2.2-4-4-4-8a6 6 0 0 1 12 0c0 4-4 5.8-4 8z"/><path d="M16 1.5v3M5.2 5.2l2.2 2.2M1.5 16h3m22 0h3M24.6 7.4l2.2-2.2M6.2 25.8l2-2m17.6 2-2-2"/></svg></button></div>
  <div class="quick-grid home-shortcuts">${quickCard("↗",t("q_trip"),t("q_trip_sub"),"trips")}${quickCard("▦",t("q_city"),t("q_city_sub"),"cities")}${quickCard("⌖",t("q_map"),t("q_map_sub"),"map")}${quickCard("◎",t("nav_profile"),t("profile_guest"),"profile")}</div>
  <div class="section-head"><div><h2>${t("featured")}</h2><p>${t("featured_sub")}</p></div><a class="text-link" href="#/cities">${t("see_all")} →</a></div>
  <div class="city-carousel-controls"><button class="btn secondary" id="cityPrev" aria-label="${language()==="fr"?"Précédent":"Previous"}">‹</button><button class="btn secondary" id="cityNext" aria-label="${language()==="fr"?"Suivant":"Next"}">›</button></div><div class="city-grid city-carousel" id="homeCityCarousel">${CITY_DEFS.map(cityCard).join("")}</div>
@@ -1265,21 +1265,13 @@ function openSpaGuide(trigger){
  dialog.showModal();
 }
 view.addEventListener("click",event=>{const trigger=event.target.closest("#homeGuideLight");if(trigger)openSpaGuide(trigger);});
-// L’ampoule d’origine de l’accueil monte avec l’activité et s’estompe à l’arrêt.
+// Ampoule du guide : reste visible en permanence, sans glisser ni s’effacer.
 function bindHomeGuideLight(){
  const bulb=document.getElementById("homeGuideLight");
  if(!bulb||bulb.dataset.floatBound==="1")return;
  bulb.dataset.floatBound="1";
  bulb.classList.add("guide-light-floating");
  bulb.addEventListener("click",()=>openSpaGuide(bulb));
- let idleTimer;
- const reveal=()=>{bulb.classList.remove("is-idle");clearTimeout(idleTimer);idleTimer=setTimeout(()=>{if(document.activeElement!==bulb&&!bulb.matches(":hover"))bulb.classList.add("is-idle");},1700);};
- ["scroll","wheel","touchmove"].forEach(type=>window.addEventListener(type,reveal,{passive:true}));
- document.addEventListener("keydown",event=>{if(["PageDown","PageUp","ArrowDown","ArrowUp","Home","End"," "].includes(event.key))reveal();});
- bulb.addEventListener("focus",reveal);bulb.addEventListener("blur",reveal);
- bulb.addEventListener("mouseenter",()=>{bulb.classList.remove("is-idle");clearTimeout(idleTimer);});
- bulb.addEventListener("mouseleave",reveal);
- reveal();
 }
 // Le bouton de thème précède toujours le sélecteur de langue.
 let themeButton=document.getElementById("themeToggle");
