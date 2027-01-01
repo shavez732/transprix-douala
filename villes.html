@@ -887,6 +887,18 @@ header{grid-template-columns:82px minmax(0,1fr) 112px;gap:14px;padding:12px 16px
 }
 </style>
 
+
+<style id="tp-villes-app-label">
+/* Libellé VUE APP bien visible dans l'en-tête des villes. */
+.header-tools-villes .tp-version-link{
+  font-size:13px;
+  font-weight:900;
+  letter-spacing:.75px;
+  text-transform:uppercase;
+  text-shadow:0 1px 2px rgba(0,35,65,.28);
+}
+@media(max-width:520px){.header-tools-villes .tp-version-link{font-size:11px;letter-spacing:.55px}}
+</style>
 </head>
 
 <body>
@@ -909,7 +921,7 @@ header{grid-template-columns:82px minmax(0,1fr) 112px;gap:14px;padding:12px 16px
   </a>
 
   <div class="header-tools-villes">
-    <a class="tp-version-link" href="app/index.html#/cities" data-tp-version="spa" data-label-fr="Expérience app" data-label-en="App experience" data-no-translate="true">Expérience app</a>
+    <a class="tp-version-link" href="app/index.html#/cities" data-tp-version="spa" data-label-fr="VUE APP" data-label-en="APP VIEW" data-no-translate="true">VUE APP</a>
     <button id="btnLangueVilles" class="lang-toggle-villes"
       type="button" aria-label="Passer en anglais">EN</button>
   </div>
