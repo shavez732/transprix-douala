@@ -191,12 +191,12 @@ function updateStats(){
  const fmt=n=>n==null?'—':Number(n).toLocaleString(language()==='fr'?'fr-FR':'en-US');
  document.querySelectorAll('[data-live-stat]').forEach(el=>{el.textContent=fmt(liveStats[el.dataset.liveStat]);});
  const headerLike=document.querySelector(".header-like");
- if(headerLike){const fr=language()==="fr";headerLike.setAttribute("aria-label",fr?"J’aime TransPrix":"Like TransPrix");headerLike.setAttribute("aria-pressed",String(!!liveStats.liked));headerLike.classList.toggle("is-liked",!!liveStats.liked);headerLike.disabled=!!liveStats.liked;}
- const b=document.getElementById('toggleLike');if(b){b.setAttribute('aria-pressed',String(liveStats.liked));b.disabled=!!liveStats.liked;b.textContent=liveStats.liked?(language()==='fr'?'♥ Vous aimez TransPrix':'♥ You like TransPrix'):(language()==='fr'?'♡ J’aime TransPrix':'♡ Like TransPrix');}
+ if(headerLike){const fr=language()==="fr";headerLike.setAttribute("aria-label",fr?"J’aime TransPrix":"Like TransPrix");headerLike.setAttribute("aria-pressed",String(!!liveStats.liked));headerLike.classList.toggle("is-liked",!!liveStats.liked);headerLike.disabled=false;}
+ const b=document.getElementById('toggleLike');if(b){b.setAttribute('aria-pressed',String(liveStats.liked));b.disabled=false;b.textContent=liveStats.liked?(language()==='fr'?'♥ Vous aimez TransPrix':'♥ You like TransPrix'):(language()==='fr'?'♡ J’aime TransPrix':'♡ Like TransPrix');}
 }
 watchStats(s=>{liveStats=s;updateStats();});
 const headerLikeButton=document.querySelector(".header-like");
-headerLikeButton?.addEventListener("click",async()=>{if(headerLikeButton.disabled)return;headerLikeButton.disabled=true;try{await accountRequest("like");}catch(e){alert(e.message||tr("Impossible de mettre à jour votre J’aime.","Unable to update your like."));}finally{headerLikeButton.disabled=!!liveStats.liked;}});
+headerLikeButton?.addEventListener("click",async()=>{if(headerLikeButton.disabled)return;headerLikeButton.disabled=true;try{await accountRequest("toggleLike");}catch(e){alert(e.message||tr("Impossible de mettre à jour votre J’aime.","Unable to update your like."));}finally{headerLikeButton.disabled=false;}});
 startAccount().catch(error=>{
  accountLoadError=error;accountKnown=true;
  if(["profile","dashboard","register"].includes(route()))renderProfile();
@@ -903,7 +903,7 @@ function renderLike(){
  updateStats();
  const status=view.querySelector("#likeStatus"),btn=view.querySelector("#toggleLike");
 
- btn.onclick=async()=>{btn.disabled=true;try{const result=await accountRequest("like");status.textContent=result.liked?tr("Vous aimez TransPrix.","You like TransPrix."):tr("Votre J’aime a été retiré.","Your like was removed.");btn.textContent=result.liked?tr("Vous aimez TransPrix.","You like TransPrix."):tr("J’aime TransPrix","Like TransPrix");}catch(e){status.textContent=e.message;}finally{btn.disabled=!!liveStats.liked;}};
+ btn.onclick=async()=>{btn.disabled=true;try{const result=await accountRequest("toggleLike");status.textContent=result.liked?tr("Vous aimez TransPrix.","You like TransPrix."):tr("Votre J’aime a été retiré.","Your like was removed.");}catch(e){status.textContent=e.message;}finally{btn.disabled=false;updateStats();}};
 }
 function memberNav(){
  const dashboard=route()==="dashboard";
