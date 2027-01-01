@@ -1432,15 +1432,12 @@ body{padding-left:max(15px,env(safe-area-inset-left,0px));padding-right:max(15px
   opacity:.95;
 }
 .top-navbar::after{
-  content:"";position:absolute;z-index:-1;right:0;top:0;bottom:10px;width:22%;
-  opacity:.34;pointer-events:none;
-  background:
-    linear-gradient(to top,#8fc8ed 0 42%,transparent 42%) 8% 100%/17% 78% no-repeat,
-    linear-gradient(to top,#a8d7f3 0 58%,transparent 58%) 30% 100%/18% 90% no-repeat,
-    linear-gradient(to top,#83bee8 0 48%,transparent 48%) 53% 100%/16% 84% no-repeat,
-    linear-gradient(to top,#b5dcf5 0 68%,transparent 68%) 75% 100%/17% 96% no-repeat,
-    linear-gradient(to top,#91c9ee 0 51%,transparent 51%) 96% 100%/15% 88% no-repeat;
-  mask-image:linear-gradient(to right,transparent 0%,#000 28%);
+  content:"";position:absolute;z-index:0;right:0;top:0;bottom:10px;width:30%;
+  opacity:.12;pointer-events:none;
+  background:url("https://ci4.cartegrise.cm/public/assets/images/logoMintransport.png") right center/contain no-repeat;
+  filter:grayscale(1) blur(.6px);
+  mix-blend-mode:multiply;
+  mask-image:linear-gradient(to right,transparent 0%,#000 25%);
 }
 .top-navbar .nav-brand{position:relative;z-index:1;color:#123f78}
 .top-navbar .brand-title-line{align-items:baseline;gap:7px}
@@ -1454,7 +1451,16 @@ body{padding-left:max(15px,env(safe-area-inset-left,0px));padding-right:max(15px
   color:#104b91;font-size:.43em;font-weight:900;letter-spacing:.025em;
   line-height:1.05;box-shadow:0 2px 5px rgba(16,75,145,.13);
 }
-.top-navbar .brand-tagline{color:#174f88;font-weight:700}
+.top-navbar .brand-tagline{
+  color:#174f88;font-family:'Segoe UI',system-ui,sans-serif;
+  font-size:clamp(12px,3.7vw,16px);font-weight:750;
+  font-style:normal;line-height:1.18;letter-spacing:-.15px;
+}
+.nav-actions-secondary>.tp-version-link::after{
+  content:"↗";display:inline-block;margin-left:2px;
+  color:inherit;font-size:16px;font-weight:850;line-height:1;
+  transform:translateY(-1px);
+}
 @media(max-width:390px){
   .top-navbar .brand-title-line{gap:5px}
   .top-navbar .brand-title-line .brand-secondary{font-size:.43em;padding:.10em .34em}
@@ -1491,11 +1497,11 @@ body{padding-left:max(15px,env(safe-area-inset-left,0px));padding-right:max(15px
 <div class="top-navbar" role="banner">
   <div class="nav-brand" aria-label="TransPrix Cameroun">
     <img src="images/logo-transprix.png" alt="Logo TransPrix Cameroun" fetchpriority="high">
-    <span class="brand-name"><span class="brand-title-line"><strong>Trans<span class="brand-prix">Prix</span></strong><span class="brand-secondary">.CM</span></span><span class="brand-tagline">Explorez les villes et les lieux</span></span>
+    <span class="brand-name"><span class="brand-title-line"><strong>Trans<span class="brand-prix">Prix</span></strong><span class="brand-secondary">.CM</span></span><span class="brand-tagline">Trouvez le juste prix pour votre trajet</span></span>
   </div>
 </div>
 <div class="nav-actions-secondary" aria-label="Commandes du site">
-  <a class="tp-version-link" href="app/index.html#/home" data-tp-version="spa" data-label-fr="Nouvelle interface TransPrix · App" data-label-en="New TransPrix interface · App" data-no-translate="true">Nouvelle interface TransPrix · App</a>
+  <a class="tp-version-link" href="app/index.html#/home" data-tp-version="spa" data-label-fr="Découvrez la vue app TransPrix" data-label-en="Discover the TransPrix app view" data-no-translate="true">Découvrez la vue app TransPrix</a>
   <button class="hamburger-btn" type="button" onclick="ouvrirMenu()" aria-label="Ouvrir le menu">☰</button>
   <div class="nav-center-controls">
     <button id="btnLangue" class="lang-toggle" type="button" onclick="basculerLangue()" aria-label="Passer en anglais">EN</button>
