@@ -3,7 +3,7 @@ import compte from "./transprix-account-client.js";
 const config={apiKey:'AIzaSyCxhzHkHagTtIEcBDOshZIXhuGsIDNx-UM',authDomain:'transprix-cameroun.firebaseapp.com',databaseURL:'https://transprix-cameroun-default-rtdb.europe-west1.firebasedatabase.app',projectId:'transprix-cameroun',storageBucket:'transprix-cameroun.firebasestorage.app',messagingSenderId:'364045909556',appId:'1:364045909556:web:16b08ede2c4da1e33c5461'};
 let listener=()=>{},state=undefined,service=null,dbApi=null,db=null;
 let stats={visits:null,online:null,likes:null,liked:false};const statsListeners=new Set();
-let accountProfile=null,visitorLiked=false,anonymousLikesCount=0,accountLikesCount=0,likeSyncPromise=null;
+let accountProfile=null,visitorLiked=false,anonymousLikesCount=0,accountLikesCount=0,likeSyncPromise=null,pendingAnonymousLikeWrite=Promise.resolve();
 export function watchStats(fn){statsListeners.add(fn);fn(stats);return()=>statsListeners.delete(fn);}
 function publishStats(p){stats={...stats,...p};for(const fn of statsListeners)fn(stats);}
 function publishLikes(){publishStats({likes:anonymousLikesCount+accountLikesCount,liked:accountProfile?accountProfile.liked===true:visitorLiked});}
@@ -13,6 +13,7 @@ async function syncAccountLike(p){
  accountProfile=p;
  if(likeSyncPromise)return likeSyncPromise;
  likeSyncPromise=(async()=>{
+  await pendingAnonymousLikeWrite;
   const legacyRef=dbApi.ref(db,"stats/likes/"+visitor);
   const snap=await dbApi.get(legacyRef);
   const anonymousLiked=snap.val()===true;
@@ -48,7 +49,9 @@ async function init(){
  const like=async()=>{
   if(likeSyncPromise)await likeSyncPromise;
   if(accountProfile?.userId){const result=await compte.setLike();accountProfile=result.profile||{...accountProfile,liked:true};await refreshAccountLikes();publishLikes();return{liked:true};}
-  const r=await dbApi.runTransaction(dbApi.ref(db,"stats/likes"),v=>{const n=v&&typeof v==="object"?{...v}:{};if(n[visitor]!==true)n[visitor]=true;return n});
+  const write=dbApi.runTransaction(dbApi.ref(db,"stats/likes"),v=>{const n=v&&typeof v==="object"?{...v}:{};if(n[visitor]!==true)n[visitor]=true;return n});
+  pendingAnonymousLikeWrite=write;
+  let r;try{r=await write;}finally{if(pendingAnonymousLikeWrite===write)pendingAnonymousLikeWrite=Promise.resolve();}
   visitorLiked=true;const all=r.snapshot.val()||{};anonymousLikesCount=Object.values(all).filter(x=>x===true).length;publishLikes();return{liked:true};
  };
  const mapProfile=p=>p?{...p,name:[p.prenom,p.nom].filter(Boolean).join(" "),city:p.ville,country:p.pays,contributions:p.contributionsCount,revisions:p.revisionsCount,points:p.points}:null;
