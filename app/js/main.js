@@ -36,7 +36,7 @@ function delayedLeafletLoad(sequence){
   const timer=setTimeout(async()=>{
    pendingMapLoadCancel=null;
    if(sequence!==cityRenderSequence||route()!=="map"){resolve(false);return;}
-   try{const api=await getMapModule();resolve(await api.ensureLeaflet());}catch{resolve(false);}
+   try{const api=await getMapModule();if(sequence!==cityRenderSequence||route()!=="map"){resolve(false);return;}resolve(await api.ensureLeaflet());}catch{resolve(false);}
   },3000);
   pendingMapLoadCancel=()=>{clearTimeout(timer);pendingMapLoadCancel=null;resolve(false);};
  });
@@ -591,6 +591,7 @@ function providerSelector(host,osm,google){
 }
 async function renderMap(){
  const api=await getMapModule();
+ if(route()!=="map")return;
  const mapRenderSequence=cityRenderSequence;
  const handoff=readMapHandoff();
  if(handoff){
@@ -722,6 +723,7 @@ async function renderMap(){
 function selectPlaceFromMap(p,slot="depart"){selectPlaceForTrip(p,slot);}
 async function renderTrips(){
  const engine=await getEngineModule();
+ if(route()!=="trips")return;
  view.innerHTML=pageTitle(t("trip_title"),t("trip_sub"))+`<section class="panel"><form id="tripForm" class="trip-form"><div class="form-group"><label for="tripCity">${t("city")}</label><select id="tripCity" class="field">${CITY_DEFS.map(c=>`<option value="${c.id}" ${c.id===currentCityId?"selected":""}>${c.name}</option>`).join("")}</select></div><div class="form-group trip-place-field"><label for="tripDeparture">${t("departure")}</label><div class="trip-input-wrap"><input required id="tripDeparture" class="field" value="${esc(tripState.depart||"")}" autocomplete="off" aria-autocomplete="list" aria-controls="tripDepartureOptions" aria-expanded="false" placeholder="${language()==="fr"?"Entrez le point de départ...":"Enter the departure point..."}"><button class="trip-clear" id="clearDeparture" type="button" aria-label="${language()==="fr"?"Vider le départ":"Clear departure"}" title="${language()==="fr"?"Effacer":"Clear"}">×</button></div><div class="trip-options" id="tripDepartureOptions" role="listbox" hidden></div><button class="trip-fiche" id="ficheDeparture" type="button" hidden disabled>↗ ${language()==="fr"?"Voir la fiche du départ":"View departure details"}</button></div><div class="form-group trip-place-field"><label for="tripArrival">${t("arrival")}</label><div class="trip-input-wrap"><input required id="tripArrival" class="field" value="${esc(tripState.arrivee||"")}" autocomplete="off" aria-autocomplete="list" aria-controls="tripArrivalOptions" aria-expanded="false" placeholder="${language()==="fr"?"Entrez la destination...":"Enter the destination..."}"><button class="trip-clear" id="clearArrival" type="button" aria-label="${language()==="fr"?"Vider l’arrivée":"Clear arrival"}" title="${language()==="fr"?"Effacer":"Clear"}">×</button></div><div class="trip-options" id="tripArrivalOptions" role="listbox" hidden></div><button class="trip-fiche" id="ficheArrival" type="button" hidden disabled>↗ ${language()==="fr"?"Voir la fiche de la destination":"View destination details"}</button></div><label class="trip-return"><input type="checkbox" id="roundTrip" ${compareReturn?"checked":""}> ${language()==="fr"?"Comparer aussi le retour":"Compare return journey too"}</label><button class="btn" id="calculateTrip" type="submit">${t("prepare")}</button></form><div class="place-actions"><button class="btn secondary" id="swapTrip" type="button">🔄 ${language()==="fr"?"Inverser Départ et Arrivée":"Swap departure and arrival"}</button></div><div id="nativeResult" aria-live="polite"></div></section>${footer()}`;
  const city=document.getElementById("tripCity"),dep=document.getElementById("tripDeparture"),arr=document.getElementById("tripArrival"),result=document.getElementById("nativeResult"),round=document.getElementById("roundTrip"),calculateButton=document.getElementById("calculateTrip");let seq=0,cityPlaces=[];
  // Même commande de révélation que le classique, sans la traiter comme un lieu.
@@ -1011,14 +1013,14 @@ async function render({keepSearch=false}={}){
  try{
  if(currentRoute==="favorites"){try{await renderFavorites();}catch(e){if(renderSequence===cityRenderSequence)view.innerHTML=`<p class="empty">${esc(e.message)}</p>`;}return;}
  if(["profile","dashboard","register"].includes(currentRoute)){renderProfile();return;}
- if(currentRoute==="fare-proposal"){if(!window.tpFareContext){location.hash="#/trips";return;}const {renderFareProposal}=await getContributionsModule();renderFareProposal(view,{fr:language()==="fr",esc,...window.tpFareContext,onReturn:()=>{restoreTripResults=true;location.hash="#/trips";}});return;}
- if(currentRoute==="suggest"){const city=cityDef(currentCityId);const {renderSuggestion}=await getContributionsModule();renderSuggestion(view,{fr:language()==="fr",city:city?.name||currentCityId,esc});return;}
- if(["support","contact","donate","guide"].includes(currentRoute)){const {renderHelp}=await getHelpModule();renderHelp(view,currentRoute,{fr:language()==="fr",esc});return;}
+ if(currentRoute==="fare-proposal"){if(!window.tpFareContext){location.hash="#/trips";return;}const {renderFareProposal}=await getContributionsModule();if(renderSequence!==cityRenderSequence)return;renderFareProposal(view,{fr:language()==="fr",esc,...window.tpFareContext,onReturn:()=>{restoreTripResults=true;location.hash="#/trips";}});return;}
+ if(currentRoute==="suggest"){const city=cityDef(currentCityId);const {renderSuggestion}=await getContributionsModule();if(renderSequence!==cityRenderSequence)return;renderSuggestion(view,{fr:language()==="fr",city:city?.name||currentCityId,esc});return;}
+ if(["support","contact","donate","guide"].includes(currentRoute)){const {renderHelp}=await getHelpModule();if(renderSequence!==cityRenderSequence)return;renderHelp(view,currentRoute,{fr:language()==="fr",esc});return;}
  if(currentRoute==="place"){
   if(invalidPlaceUpdate){view.innerHTML=`<section class="panel"><p class="trip-feedback is-warning" role="alert">${language()==="fr"?"Le lien de correction est incomplet ou contient des coordonnées invalides. Ouvrez la fiche du lieu et relancez la correction.":"The correction link is incomplete or contains invalid coordinates. Open the place details and start the correction again."}</p><div class="place-actions"><a class="btn" href="#/place/new">${language()==="fr"?"Proposer un nouveau lieu":"Suggest a new place"}</a><a class="btn secondary" href="#/cities">${language()==="fr"?"Explorer les villes":"Explore cities"}</a></div></section>`;return;}
-  const {renderPlaceProposal}=await getContributionsModule();renderPlaceProposal(view,{fr:language()==="fr",city:pendingPlaceUpdate?.cityId||currentCityId,cities:CITY_DEFS,esc,place:pendingPlaceUpdate,onClose:()=>{pendingPlaceUpdate=null;invalidPlaceUpdate=false;try{sessionStorage.removeItem(placeUpdateSessionKey);}catch{}if(new URLSearchParams(location.search).get("mode")==="update")clearPlaceUpdateQuery();}});return;
+  const {renderPlaceProposal}=await getContributionsModule();if(renderSequence!==cityRenderSequence)return;renderPlaceProposal(view,{fr:language()==="fr",city:pendingPlaceUpdate?.cityId||currentCityId,cities:CITY_DEFS,esc,place:pendingPlaceUpdate,onClose:()=>{pendingPlaceUpdate=null;invalidPlaceUpdate=false;try{sessionStorage.removeItem(placeUpdateSessionKey);}catch{}if(new URLSearchParams(location.search).get("mode")==="update")clearPlaceUpdateQuery();}});return;
  }
- if(currentRoute==="legal"){const {renderLegal}=await getLegalModule();renderLegal(view,language()==="fr",location.hash.split("/")[2]||"");return;}
+ if(currentRoute==="legal"){const {renderLegal}=await getLegalModule();if(renderSequence!==cityRenderSequence)return;renderLegal(view,language()==="fr",location.hash.split("/")[2]||"");return;}
  if(currentRoute==="like"){renderLike();return;}
  if(currentRoute==="about"){renderAbout();return;}
   if(currentRoute==="home")await renderHome();
@@ -1293,7 +1295,7 @@ view.addEventListener("click",async event=>{
  dialog.setAttribute("aria-label",tr("Guide d’utilisation","User guide"));
  const close=document.createElement("button");close.type="button";close.className="btn secondary guide-close";close.textContent=tr("Fermer le guide","Close guide");
  const content=document.createElement("div");dialog.append(close,content);document.body.append(dialog);
- const {renderHelp}=await getHelpModule();renderHelp(content,"guide",{fr:language()==="fr",esc});
+ const {renderHelp}=await getHelpModule();if(!dialog.isConnected||!trigger.isConnected)return;renderHelp(content,"guide",{fr:language()==="fr",esc});
  if(typeof dialog.showModal!=="function"){dialog.remove();location.hash="/guide";return;}
  close.addEventListener("click",()=>dialog.close());
  dialog.addEventListener("click",e=>{if(e.target===dialog||e.target.closest('a[href^="#/"]'))dialog.close();});
