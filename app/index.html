@@ -75,6 +75,20 @@
     <nav id="menuLinks" aria-label="Navigation"></nav>
   </aside>
   <script defer src="./js/version-links.js"></script>
+  <script>
+  (function(){
+    function showStartupError(message,source){
+      var view=document.getElementById("view");
+      if(!view)return;
+      view.innerHTML='<section style="max-width:680px;margin:24px auto;padding:20px;border:1px solid #e6b7b7;border-radius:14px;background:#fff8f8;color:#762b2b"><h2 style="margin-top:0">La SPA n’a pas pu démarrer</h2><p>Un fichier JavaScript de l’application n’a pas pu être chargé ou exécuté. Vérifiez la connexion puis réessayez.</p><p style="font-size:12px;overflow-wrap:anywhere">'+String(source||message||"Erreur JavaScript").replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})+'</p><button type="button" onclick="location.reload()" style="padding:10px 16px;border:0;border-radius:8px;background:#0e5ba8;color:white">Réessayer</button></section>';
+    }
+    window.addEventListener("error",function(event){
+      var source=event.filename||(event.target&&event.target.src)||"";
+      var isModuleError=(event.target&&event.target.tagName==="SCRIPT"&&String(event.target.src||"").indexOf("/app/js/")!==-1)||String(source).indexOf("/app/js/")!==-1;
+      if(isModuleError)showStartupError(event.message,source);
+    },true);
+  })();
+  </script>
   <script type="module" src="./js/main.js"></script>
 </body>
 </html>
