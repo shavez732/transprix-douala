@@ -526,11 +526,15 @@ function searchPlaces(data,query){
  }).filter(Boolean).sort((a,b)=>a.score-b.score||a.index-b.index).map(x=>x.p);
 }
 let failedCities=[],allPending=null;
-async function ensureAll(){
+async function ensureAll(onProgress){
  if(allLoaded)return allPlaces;
  if(allPending)return allPending;
  allPending=(async()=>{
-  const {cities,failed}=await loadAvailableCities();
+  const {cities,failed}=await loadAvailableCities((city,index,total,error)=>{
+   if(city){allPlaces=allPlaces.filter(p=>p.cityId!==city.def.id).concat(city.places);visiblePlaces=allPlaces;}
+   if(error&&!failedCities.some(c=>c.id===error.def.id))failedCities=[...failedCities,error.def];
+   if(typeof onProgress==="function")onProgress({city,index,total,error,places:allPlaces});
+  });
   failedCities=failed;allPlaces=cities.flatMap(x=>x.places);visiblePlaces=allPlaces;
   allLoaded=failed.length===0;
   if(!cities.length)throw Error(language()==="fr"?"Aucune ville disponible.":"No cities available.");
@@ -650,7 +654,12 @@ async function renderMap(){
   let d,failed=[];
   try{
    if(scope==="all"){
-    const available=await loadAvailableCities();failed=available.failed;
+    const available=await loadAvailableCities((city,index,total,error)=>{
+     if(sequence!==mapUpdateSequence||!mapCity.isConnected)return;
+     document.getElementById("mapCount").textContent=error
+      ? (language()==="fr"?`Chargement des villes · ${index}/${total} (indisponible : ${error.def.name})`:`Loading cities · ${index}/${total} (unavailable: ${error.def.name})`)
+      : (language()==="fr"?`Chargement de ${city.def.name} · ${index}/${total}`:`Loading ${city.def.name} · ${index}/${total}`);
+    });failed=available.failed;
     d={places:available.cities.flatMap(c=>c.places)};
    }else d=await loadCity(cityDef(scope));
   }catch(e){
@@ -1045,7 +1054,13 @@ search.addEventListener("input",()=>{
  globalSearchTimer=setTimeout(async()=>{
  if(seq!==searchSequence)return;
  try{
-  const data=await ensureAll();if(seq!==searchSequence)return;
+  const data=await ensureAll(({city,index,total,error})=>{
+   if(seq!==searchSequence)return;
+   const status=view.querySelector(".loading-state p");
+   if(status)status.textContent=error
+    ? (language()==="fr"?`Ville ignorée : ${error.def.name} · ${index}/${total}`:`Skipped: ${error.def.name} · ${index}/${total}`)
+    : (language()==="fr"?`Chargement de ${city.def.name} · ${index}/${total}`:`Loading ${city.def.name} · ${index}/${total}`);
+  });if(seq!==searchSequence)return;
   const hits=searchPlaces(data,q);
   const fr=language()==="fr",pageSize=50;let shown=0;
   view.innerHTML=pageTitle(t("search_results"),t("search_hint"))+(hits.length?`<p class="muted small" id="searchCount" role="status"></p><div class="place-list" id="searchList"></div><button class="btn secondary" id="searchMore" type="button">${fr?"Afficher plus":"Show more"}</button>`:`<div class="empty">${t("no_results")}</div>`);
