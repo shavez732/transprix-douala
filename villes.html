@@ -695,6 +695,20 @@ footer {
 .ville-search-clear{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:28px;height:28px;border:0;border-radius:50%;background:transparent;color:#526273;font-size:18px;cursor:pointer;display:none;align-items:center;justify-content:center}
 .ville-search-wrap.has-value .ville-search-clear{display:flex}
 </style>
+
+<style>
+/* En-tête villes : navigation verticale à gauche, commandes groupées à droite. */
+header{display:grid;grid-template-columns:74px minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 16px}
+.navigation-villes{display:grid;grid-template-columns:repeat(2,32px);grid-template-rows:32px 30px;justify-content:center;align-items:center;gap:5px 6px}
+.navigation-villes #btnAccueil{grid-column:1 / -1;justify-self:center;width:42px;height:28px;min-height:28px;font-size:21px;line-height:1}
+.navigation-villes button,.navigation-villes a{width:32px;height:32px;min-height:32px}
+.brand-home{min-width:0}
+.header-tools-villes{order:3;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:7px;margin-left:auto;min-width:82px}
+.header-tools-villes .tp-version-link{width:100%;min-height:34px;padding:6px 8px;text-align:center;border-color:#ffffff80;background:#ffffff16;color:#fff;border-radius:9px}
+.header-tools-villes .lang-toggle-villes{width:100%;min-height:31px;margin:0}
+@media(max-width:520px){header{grid-template-columns:68px minmax(0,1fr) 76px;gap:7px;padding:8px 9px}.navigation-villes{grid-template-columns:repeat(2,29px);grid-template-rows:30px 27px;gap:4px}.navigation-villes button,.navigation-villes a{width:29px;height:30px;min-height:30px}.navigation-villes #btnAccueil{width:39px;height:26px;min-height:26px}.brand-home{gap:5px}.brand-home img{width:25px;height:25px}.brand-home span{font-size:clamp(11px,3vw,14px);line-height:1.2}.brand-home small{font-size:9px;line-height:1.2}.header-tools-villes{min-width:0;width:76px;gap:5px}.header-tools-villes .tp-version-link{min-height:31px;padding:5px 3px;font-size:10px}.header-tools-villes .lang-toggle-villes{min-height:29px}}
+@media(max-width:360px){header{grid-template-columns:62px minmax(0,1fr) 70px;gap:5px;padding-inline:6px}.header-tools-villes{width:70px}.brand-home span{font-size:11px}.brand-home small{font-size:8px}}
+</style>
 </head>
 
 <body>
@@ -704,10 +718,8 @@ footer {
   <nav class="navigation-villes" aria-label="Navigation dans les villes">
     <button id="btnPrecedent" type="button"
       aria-label="Page précédente" disabled>‹</button>
-
     <button id="btnSuivant" type="button"
       aria-label="Page suivante" disabled>›</button>
-
     <a id="btnAccueil" href="index.html"
       aria-label="Accueil TransPrix"
       onclick="try{const precedente=new URL(document.referrer);if(precedente.origin===location.origin&&(precedente.pathname.endsWith('/index.html')||precedente.pathname.endsWith('/'))){history.back();return false;}}catch(e){}">⌂</a>
@@ -718,10 +730,11 @@ footer {
     <span>TransPrix Cameroun<small>Explorer les villes et les lieux</small></span>
   </a>
 
-  <button id="btnLangueVilles" class="lang-toggle-villes"
-    type="button" aria-label="Passer en anglais">EN</button>
-
-  <a class="tp-version-link" href="app/index.html#/cities" data-tp-version="spa" data-label-fr="Ouvrir la SPA" data-label-en="Open the SPA" data-no-translate="true">Ouvrir la SPA</a>
+  <div class="header-tools-villes">
+    <a class="tp-version-link" href="app/index.html#/cities" data-tp-version="spa" data-label-fr="Nouvelle app" data-label-en="New app" data-no-translate="true">Nouvelle app</a>
+    <button id="btnLangueVilles" class="lang-toggle-villes"
+      type="button" aria-label="Passer en anglais">EN</button>
+  </div>
 </header>
 
 <main>
@@ -929,6 +942,7 @@ const TRADUCTIONS_VILLES = {
   "Banques, microfinance et services financiers": "Banks, microfinance and financial services",
   "TransPrix Cameroun": "TransPrix Cameroon",
   "Explorer les villes et les lieux": "Explore cities and places",
+  "Nouvelle app": "New app",
   "DÉCOUVRIR LE CAMEROUN": "DISCOVER CAMEROON",
   "Explorer les lieux": "Explore places",
   "Parcourez les villes, leurs catégories et leurs sous-catégories": "Browse cities, categories and subcategories",
