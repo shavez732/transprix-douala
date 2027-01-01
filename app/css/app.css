@@ -933,3 +933,30 @@ html.theme-dark{--panel:#1b293a;--surface-soft:#233449;--border:#40536a;--blue:#
  .nav-icon{width:28px;height:26px}
  .nav-icon svg{width:22px;height:22px}
 }
+
+
+/* Bouton vue classique : fond bleu-vert doux inspiré du dégradé de l’accueil. */
+.spa-menu-footer a.spa-classic-cta{
+ background:linear-gradient(115deg,rgba(48,151,145,.94),rgba(43,119,153,.94))!important;
+ border:1px solid rgba(145,211,204,.8)!important;
+ color:#fff!important;
+ box-shadow:0 5px 15px rgba(24,104,117,.18);
+}
+.spa-menu-footer a.spa-classic-cta strong{
+ color:#fff!important;font-size:16px;font-weight:900;letter-spacing:.2px;
+ text-decoration:none;
+}
+.spa-menu-footer a.spa-classic-cta:hover{filter:brightness(1.06);box-shadow:0 7px 18px rgba(24,104,117,.23)}
+.spa-menu-footer a.spa-classic-cta:focus-visible{outline:3px solid #75bcb7;outline-offset:3px}
+.top-actions .classic-link.tp-version-link{
+ background:linear-gradient(115deg,rgba(48,151,145,.94),rgba(43,119,153,.94))!important;
+ border:1px solid rgba(145,211,204,.8)!important;
+ color:#fff!important;
+ box-shadow:0 4px 12px rgba(24,104,117,.15);
+ font-weight:800;
+}
+.theme-dark .spa-menu-footer a.spa-classic-cta,
+.theme-dark .top-actions .classic-link.tp-version-link{
+ background:linear-gradient(115deg,#287d79,#28647d)!important;
+ border-color:#619c96!important;color:#fff!important;
+}
