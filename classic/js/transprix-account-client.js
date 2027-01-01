@@ -1,4 +1,4 @@
-/* Client TransPrix Compte — pont POST vers Google Apps Script, partagé par le site classique et la SPA. */
+/* Client TransPrix Compte — pont POST vers Google Apps Script réservé au site classique. */
 const TP_COMPTE_ENDPOINT="https://script.google.com/macros/s/AKfycbxLiuCoT_K7mQmGY81GvImd_9K4tduO8Xv619P0ywyep0ElnQtvr5i6PqFVYag9yFi2/exec";
 const TP_TOKEN_KEY="transprix_compte_session_v1",TP_PROFILE_KEY="transprix_compte_profile_v1";
 let seq=0,profile=null,token="",listeners=new Set();
