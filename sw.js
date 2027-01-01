@@ -1,11 +1,11 @@
 // Service Worker du site classique TransPrix.
 // Version indépendante : modifier cette valeur pour renouveler uniquement le cache classique.
-const CACHE_VERSION = 'classic-v10';
+const CACHE_VERSION = 'classic-v11';
 // Préfixe distinct de la SPA.
 const CACHE_PREFIX = 'transprix-douala-' + encodeURIComponent(new URL(self.registration.scope).pathname) + '-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
-const HTML_WAIT_MS = 10000;
-const NETWORK_TIMEOUT_MS = 30000;
+const HTML_WAIT_MS = 8000;
+const NETWORK_TIMEOUT_MS = 15000;
 const HTML_REVALIDATE_MS = 10 * 60 * 1000;
 const CITY_REVALIDATE_MS = 6 * 60 * 60 * 1000;
 const RETRY_MS = 10 * 60 * 1000;
@@ -167,9 +167,7 @@ function staleWhileRevalidate(event, request, waitMs = HTML_WAIT_MS, ttlMs = HTM
     const timeout = new Promise(resolve => {
       timer = setTimeout(() => resolve(null), waitMs);
     });
-    const fresh = cached
-      ? await Promise.race([update, timeout])
-      : await update;
+    const fresh = await Promise.race([update, timeout]);
     clearTimeout(timer);
     return fresh || new Response(
       'TransPrix : page ou donnée indisponible pour le moment. Réessayez lorsque la connexion sera disponible.',
