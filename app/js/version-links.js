@@ -8,7 +8,21 @@
   function refresh() {
     var en = false;
     try { en = localStorage.getItem('transprix_langue') === 'en'; } catch (error) {}
+    var isSpaPage = /\\/app(?:\\/|$)/.test(location.pathname);
     document.querySelectorAll('[data-tp-version]').forEach(function (link) {
+      // Dans la SPA, conserver le libellé dédié et la structure typographique du bouton.
+      // Ce traitement conditionnel ne change pas les libellés du site classique.
+      if (isSpaPage && link.dataset.tpVersion === 'classic') {
+        if (link.classList.contains('spa-classic-cta')) {
+          var parts = link.querySelectorAll(':scope > span');
+          var emphasis = link.querySelector(':scope > strong');
+          if (parts.length) parts[0].textContent = en ? 'Open the' : 'Ouvrir la';
+          if (emphasis) emphasis.textContent = en ? 'classic view' : 'vue classique';
+        } else {
+          link.textContent = en ? 'Open the classic view ↗' : 'Ouvrir la vue classique ↗';
+        }
+        return;
+      }
       // Les liens du tiroir contiennent des pictogrammes et une flèche.
       // Ne modifier que le libellé, sans détruire leur structure ni leurs styles.
       var drawerLabel = link.querySelector('.drawer-icon + span');
