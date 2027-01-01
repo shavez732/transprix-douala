@@ -29,6 +29,7 @@ async function syncAccountLike(p){
 }
 export function watchAccount(fn){listener=fn;if(state!==undefined)fn(state);}
 function publish(v){state=v;listener(v);}
+function mapProfile(p){return p?{...p,name:[p.prenom,p.nom].filter(Boolean).join(" "),city:p.ville,country:p.pays,contributions:p.contributionsCount,revisions:p.revisionsCount,points:p.points}:null;}
 const visitorKey="transprix_visitor_id_v1";
 function getVisitorId(){try{let id=localStorage.getItem(visitorKey);if(!id){id=globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+"-"+Math.random().toString(36).slice(2);localStorage.setItem(visitorKey,id)}return id}catch{return"session-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2)}}
 const visitor=getVisitorId(),tx=tr;
@@ -64,8 +65,7 @@ async function init(){
   let r;try{r=await write;}finally{if(pendingAnonymousLikeWrite===write)pendingAnonymousLikeWrite=Promise.resolve();}
   const all=r.snapshot.val()||{};visitorLiked=all[visitor]===true;anonymousLikesCount=Object.values(all).filter(x=>x===true).length;publishLikes();return{liked:visitorLiked};
  };
- const mapProfile=p=>p?{...p,name:[p.prenom,p.nom].filter(Boolean).join(" "),city:p.ville,country:p.pays,contributions:p.contributionsCount,revisions:p.revisionsCount,points:p.points}:null;
- compte.subscribe(s=>{const p=s?.profile||null;publish(mapProfile(p));syncAccountLike(p);});
+  compte.subscribe(s=>{const p=s?.profile||null;publish(mapProfile(p));syncAccountLike(p);});
  await compte.ready();publish(mapProfile(compte.getProfile()));await refreshAccountLikes();
  const refreshCrossDeviceState=()=>{
   if(document.visibilityState==="hidden"||!compte.getProfile()||crossDeviceRefresh)return;
@@ -79,4 +79,12 @@ async function init(){
  return async(op,v={})=>{if(op==="like"||op==="toggleLike")return like();if(op==="login")return compte.login(v.userId,v.password);if(op==="register")return compte.register(v);if(op==="verifyRegistration")return compte.verifyRegistration(v.userId,v.code);if(op==="startPasswordRecovery")return compte.startPasswordRecovery(v.userId,v.recoveryType,v.answer);if(op==="resetPassword")return compte.resetPassword(v.userId,v.code,v.newPassword,v.confirmation);if(op==="logout"){await compte.logout();return{}}if(op==="update"){const p=await compte.updateProfile(v);publish(p);return p}throw accountError("Action inconnue.","Unknown action.")};
 }
 export function startAccount(){if(!service)service=init().catch(e=>{service=null;throw e});return service}
-export async function accountAction(op,v){try{return await(await startAccount())(op,v)}catch(e){throw localized(e)}}
+export async function accountAction(op,v={}){try{
+ if(op==="register")return await compte.register(v);
+ if(op==="verifyRegistration")return await compte.verifyRegistration(v.userId,v.code);
+ if(op==="login"){const r=await compte.login(v.userId,v.password);accountProfile=r.profile||null;publish(mapProfile(accountProfile));publishLikes();return r;}
+ if(op==="startPasswordRecovery")return await compte.startPasswordRecovery(v.userId,v.recoveryType,v.answer);
+ if(op==="resetPassword")return await compte.resetPassword(v.userId,v.code,v.newPassword,v.confirmation);
+ if(op==="logout"){await compte.logout();accountProfile=null;publish(null);publishLikes();return{};}
+ return await(await startAccount())(op,v);
+ }catch(e){throw localized(e)}}
