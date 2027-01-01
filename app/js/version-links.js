@@ -19,7 +19,7 @@
     });
   }
   document.addEventListener('click', function (event) {
-    if (event.target && event.target.closest && event.target.closest('#btnLangue, #btnLangueVilles')) setTimeout(refresh, 0);
+    if (event.target && event.target.closest && event.target.closest('#languageToggle')) setTimeout(refresh, 0);
   });
   window.addEventListener('pageshow', refresh);
   window.addEventListener('storage', function (event) {
