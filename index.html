@@ -1416,13 +1416,58 @@ body{padding-left:max(15px,env(safe-area-inset-left,0px));padding-right:max(15px
 .classic-guide-tip{padding:12px 14px;border:1px solid #f0e0bb;border-radius:12px;background:#fff8e9;color:#76521c;font-size:12px;line-height:1.55}
 @media(max-width:520px){.classic-guide-hero{padding:16px}.classic-guide-hero h3{font-size:20px}.classic-guide-step{grid-template-columns:34px minmax(0,1fr);gap:9px;padding:11px}.classic-guide-icon{width:32px;height:32px;font-size:17px}}
 </style>
+
+<style id="transprix-brand-refresh">
+/* Nouvelle signature claire TransPrix.CM — logo et dimensions du logo préservés. */
+.top-navbar{
+  position:relative;isolation:isolate;overflow:hidden;
+  background:linear-gradient(110deg,#fff 0%,#fff 58%,#f1f8ff 100%);
+  border:1px solid #d8eaff;
+  box-shadow:0 4px 18px rgba(23,63,98,.09);
+}
+.top-navbar::before{
+  content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:13px;
+  background:linear-gradient(105deg,#168bdc 0%,#75c8f2 42%,#ff9b19 73%,#0755a4 100%);
+  clip-path:polygon(0 0,38% 68%,66% 85%,100% 0,100% 100%,0 100%);
+  opacity:.95;
+}
+.top-navbar::after{
+  content:"";position:absolute;z-index:-1;right:0;top:0;bottom:10px;width:22%;
+  opacity:.34;pointer-events:none;
+  background:
+    linear-gradient(to top,#8fc8ed 0 42%,transparent 42%) 8% 100%/17% 78% no-repeat,
+    linear-gradient(to top,#a8d7f3 0 58%,transparent 58%) 30% 100%/18% 90% no-repeat,
+    linear-gradient(to top,#83bee8 0 48%,transparent 48%) 53% 100%/16% 84% no-repeat,
+    linear-gradient(to top,#b5dcf5 0 68%,transparent 68%) 75% 100%/17% 96% no-repeat,
+    linear-gradient(to top,#91c9ee 0 51%,transparent 51%) 96% 100%/15% 88% no-repeat;
+  mask-image:linear-gradient(to right,transparent 0%,#000 28%);
+}
+.top-navbar .nav-brand{position:relative;z-index:1;color:#123f78}
+.top-navbar .brand-title-line{align-items:baseline;gap:7px}
+.top-navbar .brand-title-line strong{color:#104b91}
+.top-navbar .brand-title-line .brand-prix{color:#f28a12}
+.top-navbar .brand-title-line .brand-secondary{
+  align-self:flex-end;display:inline-flex;align-items:center;justify-content:center;
+  margin:0 0 .08em 1px;padding:.10em .38em;
+  border:2px solid #f28a12;border-radius:9px;
+  background:linear-gradient(135deg,#fff8e9,#fff);
+  color:#104b91;font-size:.43em;font-weight:900;letter-spacing:.025em;
+  line-height:1.05;box-shadow:0 2px 5px rgba(16,75,145,.13);
+}
+.top-navbar .brand-tagline{color:#174f88;font-weight:700}
+@media(max-width:390px){
+  .top-navbar .brand-title-line{gap:5px}
+  .top-navbar .brand-title-line .brand-secondary{font-size:.43em;padding:.10em .34em}
+}
+</style>
+
 </head>
 <body>
 <!-- BARRE SUPÉRIEURE -->
 <div class="top-navbar" role="banner">
   <div class="nav-brand" aria-label="TransPrix Cameroun">
     <img src="images/logo-transprix.png" alt="Logo TransPrix Cameroun" fetchpriority="high">
-    <span class="brand-name"><span class="brand-title-line"><strong>TransPrix</strong><span class="brand-secondary">Cameroun</span></span><span class="brand-tagline">Trouvez le juste prix pour votre trajet</span></span>
+    <span class="brand-name"><span class="brand-title-line"><strong>Trans<span class="brand-prix">Prix</span></strong><span class="brand-secondary">.CM</span></span><span class="brand-tagline">Explorez les villes et les lieux</span></span>
   </div>
 </div>
 <div class="nav-actions-secondary" aria-label="Commandes du site">
