@@ -57,13 +57,14 @@
     if (updateNotice || !worker || !navigator.serviceWorker.controller || document.documentElement.classList.contains('tp-embedded')) return;
     updateNotice = document.createElement('div');
     updateNotice.setAttribute('role', 'status');
-    updateNotice.style.cssText = 'position:fixed;right:14px;bottom:14px;z-index:2147483000;display:flex;align-items:center;gap:10px;max-width:min(94vw,440px);padding:12px 14px;border:1px solid #d8e5ef;border-radius:13px;background:#fff;color:#173f62;box-shadow:0 5px 24px #102d5030;font:13px/1.4 Arial,sans-serif';
+    updateNotice.style.cssText = 'position:fixed;left:50%;right:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:2147483000;box-sizing:border-box;width:min(460px,calc(100vw - 24px));max-width:460px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:12px 14px;border:1px solid #d8e5ef;border-radius:14px;background:#fff;color:#173f62;box-shadow:0 6px 26px #102d5033;font:14px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:left;overflow-wrap:anywhere;';
     var message = document.createElement('span');
-    message.textContent = language() === 'en' ? 'A new TransPrix version is ready.' : 'Une nouvelle version de TransPrix est prête.';
+    message.style.cssText = 'display:block;min-width:0;margin:0;line-height:1.45;overflow-wrap:anywhere;';
+    message.textContent = language() === 'en' ? 'A new TransPrix version is ready. Refresh when you are ready.' : 'Une nouvelle version de TransPrix est prête. Actualisez lorsque vous êtes prêt.';
     var apply = document.createElement('button');
     apply.type = 'button';
     apply.textContent = language() === 'en' ? 'Refresh' : 'Actualiser';
-    apply.style.cssText = 'flex:none;border:0;border-radius:8px;padding:8px 11px;background:#174f79;color:#fff;font-weight:700;cursor:pointer';
+    apply.style.cssText = 'flex:none;min-height:40px;white-space:nowrap;border:0;border-radius:9px;padding:9px 12px;background:#174f79;color:#fff;font:700 13px/1.2 system-ui,sans-serif;cursor:pointer';
     apply.addEventListener('click', function () {
       activationRequested = true;
       apply.disabled = true;
@@ -73,7 +74,7 @@
     close.type = 'button';
     close.textContent = '×';
     close.setAttribute('aria-label', language() === 'en' ? 'Dismiss' : 'Fermer');
-    close.style.cssText = 'flex:none;border:0;background:transparent;color:#60758a;font-size:22px;cursor:pointer';
+    close.style.cssText = 'display:grid;place-items:center;flex:none;width:36px;height:36px;min-width:36px;border:0;border-radius:9px;background:#f1f5f8;color:#60758a;font:24px/1 system-ui,sans-serif;cursor:pointer';
     close.addEventListener('click', function () { updateNotice.remove(); updateNotice = null; });
     updateNotice.append(message, apply, close);
     document.body.appendChild(updateNotice);
@@ -98,7 +99,7 @@
 
   function checkForUpdate(force) {
     if (!rootRegistration || navigator.onLine === false || updateCheckRunning) return;
-    if (!force && Date.now() - lastUpdateCheck < 60000) return;
+    if (!force && Date.now() - lastUpdateCheck < 15000) return;
     lastUpdateCheck = Date.now();
     updateCheckRunning = true;
     Promise.resolve(rootRegistration.update())
@@ -146,6 +147,8 @@
   document.addEventListener('visibilitychange', function () {
     if (!document.hidden) checkForUpdate(false);
   });
+  // Même cadence de détection que la SPA : vérification régulière toutes les 15 secondes.
+  window.setInterval(function () { checkForUpdate(false); }, 15000);
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', connectCacheVersion, {once:true});
   } else {
