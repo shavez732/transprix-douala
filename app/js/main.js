@@ -1043,7 +1043,7 @@ async function switchInterfaceLanguage(){
  // Ne restaurer que les messages simples identifiés : les régions composées
  // sont reconstruites par render() dans la nouvelle langue.
  view.querySelectorAll('[role="status"][id],[aria-live="polite"][id]').forEach(el=>{if(!el.children.length)snapshot.statuses.push({id:el.id,text:el.textContent,className:el.className});});
- lang=next;uiStorage.setItem("transprix_langue",lang);setLanguage(lang);syncLanguageChrome();refreshPwaInstallButton();
+ lang=next;uiStorage.setItem("transprix_langue",lang);setLanguage(lang);syncLanguageChrome();window.refreshPwaInstallButton?.();
  if(!menu.hidden)drawMenu(menuLevel);
  if(!connectionNotice.hidden)updateConnectionNotice({type:connectionNotice.dataset.state==="offline"?"offline":"online"});
  // Le dictionnaire est embarqué dans i18n.js : aucun appel réseau ni attente de téléchargement.
@@ -1270,23 +1270,23 @@ themeButton?.addEventListener("click",()=>{darkTheme=!darkTheme;applyTheme(darkT
  function notifyActive(){
   if(notice||!document.body)return;
   notice=document.createElement('section');notice.setAttribute('role','status');notice.setAttribute('aria-live','polite');
-  notice.style.cssText='position:fixed;z-index:2147483000;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(350px,calc(100vw - 28px));box-sizing:border-box;padding:13px 14px;border:1px solid #d8e4ef;border-radius:15px;background:#fff;color:#24445f;box-shadow:0 10px 30px rgba(16,45,80,.22);font:13px/1.4 system-ui,sans-serif;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;align-items:center';
+  notice.style.cssText='position:fixed;z-index:2147483000;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(320px,calc(100vw - 28px));box-sizing:border-box;padding:10px 12px;border:1px solid #d8e4ef;border-radius:13px;background:#fff;color:#24445f;box-shadow:0 10px 30px rgba(16,45,80,.22);font:12px/1.4 system-ui,sans-serif;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 9px;align-items:center';
   const copy=document.createElement('div');copy.style.cssText='min-width:0;grid-column:1/-1';
-  const title=document.createElement('strong');title.textContent=t('Nouvelle mise à jour','New update');title.style.cssText='display:block;margin-bottom:3px;font-size:14px;color:#173e69';
+  const title=document.createElement('strong');title.textContent=t('Nouvelle mise à jour','New update');title.style.cssText='display:block;margin-bottom:3px;font-size:13px;color:#173e69';
   const msg=document.createElement('span');msg.textContent=t('La nouvelle version est prête. Actualisez quand cela vous convient.','The new version is ready. Refresh when convenient.');copy.append(title,msg);
-  const apply=document.createElement('button');apply.type='button';apply.textContent=t('Actualiser','Refresh');apply.style.cssText='width:auto;min-width:96px;margin:0;padding:9px 13px;border:0;border-radius:9px;background:#1769b2;color:#fff;font-size:13px;font-weight:700;cursor:pointer';apply.onclick=()=>location.reload();
-  const close=document.createElement('button');close.type='button';close.textContent='×';close.setAttribute('aria-label',t('Fermer','Close'));close.style.cssText='width:30px;height:30px;margin:0;padding:0;border:0;border-radius:50%;background:#eef3f7;color:#52697e;font-size:20px;line-height:1;cursor:pointer';close.onclick=()=>{notice.remove();notice=null};
+  const apply=document.createElement('button');apply.type='button';apply.textContent=t('Actualiser','Refresh');apply.style.cssText='width:auto;min-width:84px;margin:0;padding:8px 10px;border:0;border-radius:8px;background:#1769b2;color:#fff;font-size:12px;font-weight:700;cursor:pointer';apply.onclick=()=>location.reload();
+  const close=document.createElement('button');close.type='button';close.textContent='×';close.setAttribute('aria-label',t('Fermer','Close'));close.style.cssText='width:28px;height:28px;margin:0;padding:0;border:0;border-radius:50%;background:#eef3f7;color:#52697e;font-size:20px;line-height:1;cursor:pointer';close.onclick=()=>{notice.remove();notice=null};
   notice.append(copy,apply,close);document.body.appendChild(notice);
  }
  function notifyWaiting(worker){
   if(notice||!document.body||!worker)return;
   notice=document.createElement('section');notice.setAttribute('role','status');notice.setAttribute('aria-live','polite');
-  notice.style.cssText='position:fixed;z-index:2147483000;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(350px,calc(100vw - 28px));box-sizing:border-box;padding:13px 14px;border:1px solid #d8e4ef;border-radius:15px;background:#fff;color:#24445f;box-shadow:0 10px 30px rgba(16,45,80,.22);font:13px/1.4 system-ui,sans-serif;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;align-items:center';
+  notice.style.cssText='position:fixed;z-index:2147483000;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(320px,calc(100vw - 28px));box-sizing:border-box;padding:10px 12px;border:1px solid #d8e4ef;border-radius:13px;background:#fff;color:#24445f;box-shadow:0 10px 30px rgba(16,45,80,.22);font:12px/1.4 system-ui,sans-serif;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 9px;align-items:center';
   const copy=document.createElement('div');copy.style.cssText='min-width:0;grid-column:1/-1';
-  const title=document.createElement('strong');title.textContent=t('Nouvelle mise à jour','New update');title.style.cssText='display:block;margin-bottom:3px;font-size:14px;color:#173e69';
+  const title=document.createElement('strong');title.textContent=t('Nouvelle mise à jour','New update');title.style.cssText='display:block;margin-bottom:3px;font-size:13px;color:#173e69';
   const msg=document.createElement('span');msg.textContent=t('Une nouvelle version de la SPA est prête. Actualisez lorsque vos saisies sont terminées.','A new SPA version is ready. Refresh after finishing your entries.');copy.append(title,msg);
-  const apply=document.createElement('button');apply.type='button';apply.textContent=t('Actualiser','Refresh');apply.style.cssText='width:auto;min-width:96px;margin:0;padding:9px 13px;border:0;border-radius:9px;background:#1769b2;color:#fff;font-size:13px;font-weight:700;cursor:pointer';apply.onclick=()=>{activateOnControllerChange=true;apply.disabled=true;worker.postMessage({type:'TRANSPRIX_ACTIVATE_UPDATE'});};
-  const close=document.createElement('button');close.type='button';close.textContent='×';close.setAttribute('aria-label',t('Fermer','Close'));close.style.cssText='width:30px;height:30px;margin:0;padding:0;border:0;border-radius:50%;background:#eef3f7;color:#52697e;font-size:20px;line-height:1;cursor:pointer';close.onclick=()=>{notice.remove();notice=null};
+  const apply=document.createElement('button');apply.type='button';apply.textContent=t('Actualiser','Refresh');apply.style.cssText='width:auto;min-width:84px;margin:0;padding:8px 10px;border:0;border-radius:8px;background:#1769b2;color:#fff;font-size:12px;font-weight:700;cursor:pointer';apply.onclick=()=>{activateOnControllerChange=true;apply.disabled=true;worker.postMessage({type:'TRANSPRIX_ACTIVATE_UPDATE'});};
+  const close=document.createElement('button');close.type='button';close.textContent='×';close.setAttribute('aria-label',t('Fermer','Close'));close.style.cssText='width:28px;height:28px;margin:0;padding:0;border:0;border-radius:50%;background:#eef3f7;color:#52697e;font-size:20px;line-height:1;cursor:pointer';close.onclick=()=>{notice.remove();notice=null};
   notice.append(copy,apply,close);document.body.appendChild(notice);
  }
  function watchUpdates(registration){const show=()=>{if(registration.waiting&&navigator.serviceWorker.controller)notifyWaiting(registration.waiting)};show();registration.addEventListener('updatefound',()=>{const installing=registration.installing;if(!installing)return;installing.addEventListener('statechange',()=>{if(installing.state==='installed'&&navigator.serviceWorker.controller)show()})})}
