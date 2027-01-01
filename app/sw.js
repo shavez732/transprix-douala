@@ -19,7 +19,7 @@ const CORE_ASSETS = [
   'js/i18n.js', 'js/legal.js', 'js/map.js', 'js/version-links.js'
 ];
 const OPTIONAL_ASSETS = [
-  '../manifest.json', '../city-counts.json',
+  '../manifest.json', '../pwa-install.js', '../city-counts.json',
   '../icon.svg', '../icon-192.png', '../icon-512.png',
   '../icon-512-maskable.png', '../apple-touch-icon.png',
   '../images/logo-transprix.png', '../cameroon-regions.png',
