@@ -1271,8 +1271,7 @@ window.addEventListener('hashchange',()=>{if(!menu.hidden)closeMenu(false);});
 // Préférence locale de thème : indépendante de la langue et des données du trajet.
 // L’ampoule du guide est placée dans le titre de la page d’accueil.
 document.getElementById("spaGuideLight")?.remove();
-view.addEventListener("click",event=>{
- const trigger=event.target.closest("#homeGuideLight");if(!trigger)return;
+function openSpaGuide(trigger){
  const dialog=document.createElement("dialog");dialog.className="spa-guide-dialog";
  dialog.setAttribute("aria-label",tr("Guide d’utilisation","User guide"));
  const close=document.createElement("button");close.type="button";close.className="btn secondary guide-close";close.textContent=tr("Fermer le guide","Close guide");
@@ -1281,9 +1280,23 @@ view.addEventListener("click",event=>{
  if(typeof dialog.showModal!=="function"){dialog.remove();location.hash="/guide";return;}
  close.addEventListener("click",()=>dialog.close());
  dialog.addEventListener("click",e=>{if(e.target===dialog||e.target.closest('a[href^="#/"]'))dialog.close();});
- dialog.addEventListener("close",()=>{dialog.remove();if(trigger.isConnected)trigger.focus();},{once:true});
+ dialog.addEventListener("close",()=>{dialog.remove();if(trigger?.isConnected)trigger.focus();},{once:true});
  dialog.showModal();
-});
+}
+view.addEventListener("click",event=>{const trigger=event.target.closest("#homeGuideLight");if(trigger)openSpaGuide(trigger);});
+const floatingGuide=document.getElementById("spaGuideFloat");
+floatingGuide?.addEventListener("click",()=>openSpaGuide(floatingGuide));
+// Le guide flottant suit l’activité de lecture et s’efface brièvement quand l’utilisateur est immobile.
+if(floatingGuide){
+ let guideIdleTimer;
+ const revealGuide=()=>{floatingGuide.classList.remove("is-idle");clearTimeout(guideIdleTimer);guideIdleTimer=setTimeout(()=>{if(document.activeElement!==floatingGuide&&!floatingGuide.matches(":hover"))floatingGuide.classList.add("is-idle");},1700);};
+ ["scroll","wheel","touchmove"].forEach(type=>window.addEventListener(type,revealGuide,{passive:true}));
+ document.addEventListener("keydown",event=>{if(["PageDown","PageUp","ArrowDown","ArrowUp","Home","End"," "].includes(event.key))revealGuide();});
+ floatingGuide.addEventListener("focus",revealGuide);floatingGuide.addEventListener("blur",revealGuide);
+ floatingGuide.addEventListener("mouseenter",()=>{floatingGuide.classList.remove("is-idle");clearTimeout(guideIdleTimer);});
+ floatingGuide.addEventListener("mouseleave",revealGuide);
+ revealGuide();
+}
 // Le bouton de thème précède toujours le sélecteur de langue.
 let themeButton=document.getElementById("themeToggle");
 const languageToggle=document.getElementById("languageToggle");
