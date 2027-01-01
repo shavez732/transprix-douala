@@ -1023,3 +1023,14 @@ html.theme-dark{--panel:#1b293a;--surface-soft:#233449;--border:#40536a;--blue:#
 /* Espacement supplémentaire après le bouton de thème dans l’en-tête SPA. */
 .top-actions .theme-toggle{margin-inline-end:15px;}
 @media(max-width:640px){.top-actions .theme-toggle{margin-inline-end:9px;}}
+
+
+/* En-tête SPA : réserver les dimensions avant l'exécution du JavaScript. */
+.top-actions{min-width:0;flex-wrap:nowrap;}
+.top-actions #themeToggle{flex:0 0 42px;}
+.top-actions .header-like{width:64px;min-width:64px;max-width:64px;flex:0 0 64px;justify-content:center;}
+.top-actions .header-like [data-live-stat]{display:inline-block;min-width:2ch;text-align:center;font-variant-numeric:tabular-nums;}
+@media(max-width:640px){
+ .top-actions #themeToggle{flex-basis:36px;}
+ .top-actions .header-like{width:52px;min-width:52px;max-width:52px;flex-basis:52px;}
+}
