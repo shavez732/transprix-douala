@@ -68,9 +68,9 @@
    const {requestId,operation,values}=e.data;
    try{
     if(!window.transPrixAuth)throw new Error('Service de compte indisponible. Réessayez dans quelques secondes.');
-    if(operation==='login')await window.transPrixAuth.login(String(values.userId||'').trim(),String(values.password||''));
+    if(operation==='login')await window.transPrixAuth.login(String(values.email||'').trim());
     else if(operation==='register')await window.transPrixAuth.register(values);
-    else if(operation==='update')await window.transPrixAuth.updateProfile(values);\n    else if(operation==='verifyRegistration')await window.transPrixAuth.verifyRegistration(values.userId,values.code);\n    else if(operation==='startPasswordRecovery')await window.transPrixAuth.startPasswordRecovery(values.userId,values.recoveryType,values.answer);\n    else if(operation==='resetPassword')await window.transPrixAuth.resetPassword(values.userId,values.code,values.newPassword,values.confirmation);
+    else if(operation==='update')await window.transPrixAuth.updateProfile(values);
     else if(operation==='logout')await window.transPrixAuth.logout();
     else if(operation==='like'){const liked=await window.transPrixLike();send('tp-account-result',{requestId,ok:true,liked});return;}
     else throw new Error('Action inconnue');
