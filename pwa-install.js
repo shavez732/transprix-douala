@@ -93,7 +93,7 @@
     event.preventDefault();
     deferred = event;
     const previous = readLast();
-    if (!previous || Date.now() - previous >= THREE_HOURS) show(true);
+    if (!previous || (isReload() && Date.now() - previous >= THREE_HOURS)) show(true);
     else scheduleNext();
   });
   window.addEventListener('appinstalled', hide);
