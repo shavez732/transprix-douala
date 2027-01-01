@@ -191,8 +191,8 @@ function updateStats(){
  const fmt=n=>n==null?'—':Number(n).toLocaleString(language()==='fr'?'fr-FR':'en-US');
  document.querySelectorAll('[data-live-stat]').forEach(el=>{el.textContent=fmt(liveStats[el.dataset.liveStat]);});
  const headerLike=document.querySelector(".header-like");
- if(headerLike){const fr=language()==="fr";headerLike.setAttribute("aria-label",fr?"J’aime TransPrix":"Like TransPrix");headerLike.setAttribute("aria-pressed",String(!!liveStats.liked));headerLike.classList.toggle("is-liked",!!liveStats.liked);headerLike.disabled=false;}
- const b=document.getElementById('toggleLike');if(b){b.setAttribute('aria-pressed',String(liveStats.liked));b.disabled=false;b.textContent=liveStats.liked?(language()==='fr'?'♥ Vous aimez TransPrix':'♥ You like TransPrix'):(language()==='fr'?'♡ J’aime TransPrix':'♡ Like TransPrix');}
+ if(headerLike){const fr=language()==="fr";headerLike.setAttribute("aria-label",liveStats.liked?(fr?"Retirer mon J’aime TransPrix":"Remove my TransPrix like"):(fr?"J’aime TransPrix":"Like TransPrix"));headerLike.setAttribute("aria-pressed",String(!!liveStats.liked));headerLike.classList.toggle("is-liked",!!liveStats.liked);headerLike.disabled=false;}
+ const b=document.getElementById('toggleLike');if(b){b.setAttribute('aria-pressed',String(liveStats.liked));b.disabled=false;b.textContent=liveStats.liked?(language()==='fr'?'♥ Retirer mon J’aime':'♥ Unlike'):(language()==='fr'?'♡ J’aime TransPrix':'♡ Like TransPrix');}
 }
 watchStats(s=>{liveStats=s;updateStats();});
 const headerLikeButton=document.querySelector(".header-like");
