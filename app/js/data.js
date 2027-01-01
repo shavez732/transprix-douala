@@ -57,11 +57,37 @@ export async function loadCity(def){
   loaded.set(def.id,promise);
   try{return await promise;}catch(e){loaded.delete(def.id);throw e;}
 }
-export async function loadAllCities(){return Promise.all(CITY_DEFS.map(loadCity));}
-// A failed city must not block the other cities in global search.
-export async function loadAvailableCities(){
-  const results=await Promise.allSettled(CITY_DEFS.map(loadCity));
-  return {cities:results.filter(r=>r.status==="fulfilled").map(r=>r.value),
-    failed:CITY_DEFS.filter((_,i)=>results[i].status==="rejected")};
+// Les fichiers de villes sont chargés un par un, uniquement lorsqu’une vue en a besoin.
+// Cela évite de saturer les connexions lentes et laisse chaque ville disponible dès son chargement.
+export async function loadAllCities(onCityLoaded){
+  const cities=[];
+  for(let i=0;i<CITY_DEFS.length;i++){
+    const def=CITY_DEFS[i];
+    try{
+      const city=await loadCity(def);
+      cities.push(city);
+      if(typeof onCityLoaded==="function")onCityLoaded(city,i+1,CITY_DEFS.length,null);
+    }catch(error){
+      if(typeof onCityLoaded==="function")onCityLoaded(null,i+1,CITY_DEFS.length,{def,error});
+      throw error;
+    }
+  }
+  return cities;
+}
+// Recherche globale : une seule ville est sollicitée à la fois ; les échecs n’arrêtent pas la suite.
+export async function loadAvailableCities(onCityLoaded){
+  const cities=[],failed=[];
+  for(let i=0;i<CITY_DEFS.length;i++){
+    const def=CITY_DEFS[i];
+    try{
+      const city=await loadCity(def);
+      cities.push(city);
+      if(typeof onCityLoaded==="function")onCityLoaded(city,i+1,CITY_DEFS.length,null);
+    }catch(error){
+      failed.push(def);
+      if(typeof onCityLoaded==="function")onCityLoaded(null,i+1,CITY_DEFS.length,{def,error});
+    }
+  }
+  return {cities,failed};
 }
 export function cityDef(id){return CITY_DEFS.find(c=>c.id===id)||CITY_DEFS[0];}
