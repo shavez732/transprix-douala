@@ -46,7 +46,7 @@
     </div>
 
     <main id="view" class="view" tabindex="-1">
-      <section class="loading-state"><span class="loader"></span><p>Préparation de TransPrix…</p></section>
+      <section class="loading-state" id="appBootLoader" role="status" aria-live="polite"><span class="loader" aria-hidden="true"></span><p>Préparation de TransPrix…</p></section>
     </main>
 
     <nav class="bottom-nav" aria-label="Navigation principale">
@@ -76,6 +76,29 @@
 
   <script defer src="../pwa-install.js"></script>
   <script defer src="./js/version-links.js"></script>
+  <script>
+    (() => {
+      const loader = document.getElementById("appBootLoader");
+      if (!loader) return;
+      window.setTimeout(() => {
+        if (!loader.isConnected) return;
+        const panel = document.createElement("section");
+        panel.className = "empty";
+        panel.setAttribute("role", "alert");
+        const title = document.createElement("strong");
+        title.textContent = "TransPrix n’a pas pu démarrer.";
+        const message = document.createElement("p");
+        message.textContent = "Vérifiez votre connexion puis réessayez. Le reste de la page reste accessible.";
+        const retry = document.createElement("button");
+        retry.className = "btn secondary";
+        retry.type = "button";
+        retry.textContent = "Réessayer";
+        retry.addEventListener("click", () => location.reload(), { once: true });
+        panel.append(title, message, retry);
+        loader.replaceWith(panel);
+      }, 12000);
+    })();
+  </script>
   <script type="module" src="./js/main.js"></script>
 </body>
 </html>
