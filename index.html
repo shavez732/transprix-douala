@@ -5734,7 +5734,7 @@ const visitorKey="transprix_visitor_id_v1";
 function visitorId(){try{let id=localStorage.getItem(visitorKey);if(!id){id=crypto.randomUUID();localStorage.setItem(visitorKey,id)}return id}catch{return"visitor-"+Date.now().toString(36)}}
 const visitor=visitorId();
 let accountProfile=null,visitorLiked=false,anonymousLikesCount=0,accountLikesCount=0,accountLikeSync=null,pendingLikeWrite=Promise.resolve();
-function updateLike(liked,count){if(!likeButton||!likeCount)return;likeButton.classList.toggle("is-liked",liked);likeButton.setAttribute("aria-pressed",String(liked));likeButton.setAttribute("aria-label",liked?"Vous aimez TransPrix":"J’aime TransPrix");likeButton.disabled=!!liked;likeCount.textContent=String(count)}
+function updateLike(liked,count){if(!likeButton||!likeCount)return;likeButton.classList.toggle("is-liked",liked);likeButton.setAttribute("aria-pressed",String(liked));likeButton.setAttribute("aria-label",liked?"Vous aimez TransPrix — toucher pour retirer":"J’aime TransPrix");likeButton.disabled=false;likeCount.textContent=String(count)}
 function paintLike(){updateLike(accountProfile?accountProfile.liked===true:visitorLiked,anonymousLikesCount+accountLikesCount)}
 async function refreshAccountLikes(){try{const r=await compte.getLikeStats();accountLikesCount=Math.max(0,Number(r.likesCount)||0);paintLike()}catch(e){console.warn("Compteur des J’aime de comptes indisponible",e)}}
 async function syncAccountLike(state){
@@ -5762,18 +5762,22 @@ async function toggleLike(){
  try{
   if(accountLikeSync)await accountLikeSync;
   if(accountProfile?.userId){
-   const result=await compte.setLike();
-   accountProfile=result.profile||{...accountProfile,liked:true};
+   const result=await compte.toggleLike();
+   accountProfile=result.profile||{...accountProfile,liked:result.liked===true};
    await refreshAccountLikes();
    paintLike();
-   return true;
+   return accountProfile.liked===true;
   }
-  const write=runTransaction(ref(db,"stats/likes"),v=>{const likes=v&&typeof v==="object"?{...v}:{};if(likes[visitor]!==true)likes[visitor]=true;return likes});
+  const write=runTransaction(ref(db,"stats/likes"),v=>{
+   const likes=v&&typeof v==="object"?{...v}:{};
+   likes[visitor]=likes[visitor]===true?false:true;
+   return likes;
+  });
   pendingLikeWrite=write;
   let r;try{r=await write;}finally{if(pendingLikeWrite===write)pendingLikeWrite=Promise.resolve();}
-  visitorLiked=true;const likes=r.snapshot.val()||{};anonymousLikesCount=Object.values(likes).filter(v=>v===true).length;paintLike();return true;
+  const likes=r.snapshot.val()||{};visitorLiked=likes[visitor]===true;anonymousLikesCount=Object.values(likes).filter(v=>v===true).length;paintLike();return visitorLiked;
  }catch(e){console.error(e);alert("Impossible de mettre à jour ton J’aime. Vérifie ta connexion.");return false}
- finally{if(likeButton)likeButton.disabled=accountProfile?accountProfile.liked===true:visitorLiked}
+ finally{if(likeButton)likeButton.disabled=false}
 }
 likeButton?.addEventListener("click",toggleLike);
 window.transPrixLike=async()=>{await toggleLike();return likeButton?.classList.contains("is-liked")||false};
@@ -5794,6 +5798,16 @@ if(!document.documentElement.classList.contains("tp-embedded")){
 compte.subscribe(s=>{if(s?.profile)window.definirUtilisateurTransPrix?.(s.profile,{userId:s.userId});else window.definirUtilisateurTransPrix?.(null,null);syncAccountLike(s).catch(e=>console.warn(e));});
 await compte.ready();
 await refreshAccountLikes();
+let crossDeviceRefresh=null;
+const refreshCrossDeviceState=()=>{
+ if(document.visibilityState==="hidden"||!compte.getProfile()||crossDeviceRefresh)return;
+ crossDeviceRefresh=(async()=>{await compte.refreshSession();await refreshAccountLikes();})()
+  .catch(e=>console.warn("Actualisation du J’aime sur les autres appareils",e))
+  .finally(()=>{crossDeviceRefresh=null;});
+};
+window.addEventListener("focus",refreshCrossDeviceState);
+document.addEventListener("visibilitychange",refreshCrossDeviceState);
+setInterval(refreshCrossDeviceState,60000);
 </script>
 
 <script>
