@@ -5107,19 +5107,19 @@ if ('serviceWorker' in navigator) {
         updateNotice = document.createElement('section');
         updateNotice.setAttribute('role', 'status');
         updateNotice.setAttribute('aria-live', 'polite');
-        updateNotice.style.cssText = 'position:fixed;z-index:2147483000;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(350px,calc(100vw - 28px));box-sizing:border-box;padding:13px 14px;border:1px solid #d8e4ef;border-radius:15px;background:#fff;color:#24445f;box-shadow:0 10px 30px rgba(16,45,80,.22);font:13px/1.4 system-ui,sans-serif;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;align-items:center';
+        updateNotice.style.cssText = 'position:fixed;z-index:2147483000;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(320px,calc(100vw - 28px));box-sizing:border-box;padding:10px 12px;border:1px solid #d8e4ef;border-radius:13px;background:#fff;color:#24445f;box-shadow:0 10px 30px rgba(16,45,80,.22);font:12px/1.4 system-ui,sans-serif;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 9px;align-items:center';
         const copy = document.createElement('div');
         copy.style.cssText = 'min-width:0;grid-column:1/-1';
         const title = document.createElement('strong');
         title.textContent = en ? 'New TransPrix update' : 'Nouvelle mise à jour';
-        title.style.cssText = 'display:block;margin-bottom:3px;font-size:14px;color:#173e69';
+        title.style.cssText = 'display:block;margin-bottom:3px;font-size:13px;color:#173e69';
         const message = document.createElement('span');
         message.textContent = en ? 'A new version is ready. Refresh when convenient.' : 'Une nouvelle version est prête. Actualisez quand cela vous convient.';
         copy.append(title, message);
         const apply = document.createElement('button');
         apply.type = 'button';
         apply.textContent = en ? 'Refresh' : 'Actualiser';
-        apply.style.cssText = 'width:auto;min-width:96px;margin:0;padding:9px 13px;border:0;border-radius:9px;background:#1769b2;color:#fff;font-size:13px;font-weight:700;cursor:pointer';
+        apply.style.cssText = 'width:auto;min-width:84px;margin:0;padding:8px 10px;border:0;border-radius:8px;background:#1769b2;color:#fff;font-size:12px;font-weight:700;cursor:pointer';
         apply.addEventListener('click', () => {
             apply.disabled = true;
             if (worker && worker.state !== 'activated') {
@@ -5133,7 +5133,7 @@ if ('serviceWorker' in navigator) {
         close.type = 'button';
         close.textContent = '×';
         close.setAttribute('aria-label', en ? 'Close' : 'Fermer');
-        close.style.cssText = 'width:30px;height:30px;margin:0;padding:0;border:0;border-radius:50%;background:#eef3f7;color:#52697e;font-size:20px;line-height:1;cursor:pointer';
+        close.style.cssText = 'width:28px;height:28px;margin:0;padding:0;border:0;border-radius:50%;background:#eef3f7;color:#52697e;font-size:20px;line-height:1;cursor:pointer';
         close.addEventListener('click', () => { updateNotice.remove(); updateNotice = null; });
         updateNotice.append(copy, apply, close);
         document.body.appendChild(updateNotice);

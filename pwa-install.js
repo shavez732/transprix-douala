@@ -11,13 +11,13 @@
   const installButton = document.getElementById(classic ? 'btnToastInstall' : 'installPwaToastButton');
   const dismissButton = document.getElementById(classic ? 'btnToastDismiss' : 'dismissPwaToast');
   const bannerButton = classic ? document.getElementById('btnPWAInstall') : document.getElementById('installPwaButton');
-  let deferred = null, hideTimer = null, reminderTimer = null, lastShown = 0;
+  let deferred = null, hideTimer = null, reminderTimer = null, installedThisSession = false;
   let cacheKey = 'transprix_pwa_cache_seen_' + (classic ? 'classic' : 'spa');
   let cacheChanged = false;
 
   const readLast = () => { try { return Number(localStorage.getItem(LAST_KEY)) || 0; } catch (_) { return 0; } };
   const writeLast = value => { try { localStorage.setItem(LAST_KEY, String(value)); } catch (_) {} };
-  const installed = () => isStandalone();
+  const installed = () => installedThisSession || isStandalone();
   const hide = () => {
     if (toast) { toast.style.display = 'none'; toast.hidden = true; }
     if (!classic && banner) banner.hidden = true;
@@ -52,6 +52,7 @@
   };
   function show(force = false) {
     if (installed() || !toast) return;
+    if (!toast.hidden && toast.style.display === 'flex') { cacheChanged = false; return; }
     const now = Date.now();
     const previous = readLast();
     const dueByRefresh = isReload() && previous > 0 && now - previous >= THREE_HOURS;
@@ -96,8 +97,8 @@
     if (!previous || (isReload() && Date.now() - previous >= THREE_HOURS)) show(true);
     else scheduleNext();
   });
-  window.addEventListener('appinstalled', hide);
-  window.addEventListener('pageshow', () => { if (installed()) hide(); });
+  window.addEventListener('appinstalled', () => { installedThisSession = true; hide(); clearTimeout(reminderTimer); });
+  window.addEventListener('pageshow', () => { if (installed()) { hide(); clearTimeout(reminderTimer); } else checkDue(); });
   if (installed()) { hide(); return; }
 
   async function readCacheVersion() {
@@ -122,18 +123,19 @@
       worker.postMessage({ type: 'TRANSPRIX_GET_VERSION' }, [channel.port2]);
     } catch (_) {}
   }
+  function checkDue() {
+    if (installed()) { hide(); clearTimeout(reminderTimer); return; }
+    const previous = readLast();
+    const elapsed = previous ? Date.now() - previous : SIX_HOURS;
+    if (isReload() && previous && elapsed >= THREE_HOURS) show(true);
+    else if (elapsed >= SIX_HOURS) show(true);
+    else scheduleNext();
+  }
   window.addEventListener('load', () => {
-    lastShown = readLast();
-    if (apple && !lastShown) setTimeout(() => show(false), 1000);
-    else if (!lastShown) setTimeout(() => show(false), 1400);
-    else {
-      const elapsed = Date.now() - lastShown;
-      if (isReload() && elapsed >= THREE_HOURS) show(true);
-      else if (elapsed >= SIX_HOURS) show(true);
-      else scheduleNext();
-    }
+    setTimeout(checkDue, apple && !readLast() ? 1000 : 1400);
     readCacheVersion();
   }, { once: true });
   navigator.serviceWorker?.addEventListener('controllerchange', readCacheVersion);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) readCacheVersion(); });
+  window.addEventListener('focus', checkDue);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { checkDue(); readCacheVersion(); } });
 })();
