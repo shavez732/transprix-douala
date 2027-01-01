@@ -5725,7 +5725,7 @@ setInterval(() => {
 </script>
     <script type="module">
 import {getApps,initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import {getDatabase,ref,runTransaction,onValue,onDisconnect,set,update,remove} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+import {getDatabase,ref,runTransaction,onValue,onDisconnect,set,update,remove,get} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
 import compte from "./app/js/transprix-account-client.js";
 const firebaseConfig={apiKey:"AIzaSyCxhzHkHagTtIEcBDOshZIXhuGsIDNx-UM",authDomain:"transprix-cameroun.firebaseapp.com",databaseURL:"https://transprix-cameroun-default-rtdb.europe-west1.firebasedatabase.app",projectId:"transprix-cameroun",storageBucket:"transprix-cameroun.firebasestorage.app",messagingSenderId:"364045909556",appId:"1:16b08ede2c4da1e33c5461:web:16b08ede2c4da1e33c5461"};
 const app=getApps().find(x=>x.name==="[DEFAULT]")||initializeApp(firebaseConfig),db=getDatabase(app);
@@ -5733,9 +5733,45 @@ const likeButton=document.getElementById("btnLikeTransPrix"),likeCount=document.
 const visitorKey="transprix_visitor_id_v1";
 function visitorId(){try{let id=localStorage.getItem(visitorKey);if(!id){id=crypto.randomUUID();localStorage.setItem(visitorKey,id)}return id}catch{return"visitor-"+Date.now().toString(36)}}
 const visitor=visitorId();
-function updateLike(liked,count){if(!likeButton||!likeCount)return;likeButton.classList.toggle("is-liked",liked);likeButton.setAttribute("aria-pressed",String(liked));likeButton.setAttribute("aria-label",liked?"Vous aimez TransPrix":"J’aime TransPrix");likeCount.textContent=String(count)}
-onValue(ref(db,"stats/likes"),s=>{const likes=s.val()||{};updateLike(likes[visitor]===true,Object.values(likes).filter(v=>v===true).length)},e=>{console.error("Lecture des J’aime impossible",e);if(likeCount)likeCount.textContent="—"});
-async function toggleLike(){if(!likeButton||likeButton.disabled)return;likeButton.disabled=true;try{const r=await runTransaction(ref(db,"stats/likes"),v=>{const likes=v&&typeof v==="object"?{...v}:{};if(likes[visitor]===true)delete likes[visitor];else likes[visitor]=true;return likes});updateLike(r.snapshot.val()?.[visitor]===true,Object.values(r.snapshot.val()||{}).filter(v=>v===true).length)}catch(e){console.error(e);alert("Impossible de mettre à jour ton J’aime. Vérifie ta connexion.")}finally{likeButton.disabled=false}}
+let accountProfile=null,visitorLiked=false,anonymousLikesCount=0,accountLikesCount=0,accountLikeSync=null;
+function updateLike(liked,count){if(!likeButton||!likeCount)return;likeButton.classList.toggle("is-liked",liked);likeButton.setAttribute("aria-pressed",String(liked));likeButton.setAttribute("aria-label",liked?"Vous aimez TransPrix":"J’aime TransPrix");likeButton.disabled=!!liked;likeCount.textContent=String(count)}
+function paintLike(){updateLike(accountProfile?accountProfile.liked===true:visitorLiked,anonymousLikesCount+accountLikesCount)}
+async function refreshAccountLikes(){try{const r=await compte.getLikeStats();accountLikesCount=Math.max(0,Number(r.likesCount)||0);paintLike()}catch(e){console.warn("Compteur des J’aime de comptes indisponible",e)}}
+async function syncAccountLike(state){
+ const p=state?.profile||null;
+ if(!p){accountProfile=null;paintLike();return}
+ accountProfile=p;
+ if(accountLikeSync)return accountLikeSync;
+ accountLikeSync=(async()=>{
+  const legacyRef=ref(db,"stats/likes/"+visitor);
+  const snap=await get(legacyRef);
+  const anonymousLiked=snap.val()===true;
+  const result=await compte.syncLike(anonymousLiked);
+  accountProfile=result.profile||accountProfile;
+  if(anonymousLiked){try{await remove(legacyRef)}catch(e){console.warn("Nettoyage du J’aime transféré différé",e)}}
+  await refreshAccountLikes();
+  paintLike();
+ })().catch(e=>console.warn("Synchronisation du J’aime avec le compte",e)).finally(()=>{accountLikeSync=null});
+ return accountLikeSync;
+}
+onValue(ref(db,"stats/likes"),s=>{const likes=s.val()||{};anonymousLikesCount=Object.values(likes).filter(v=>v===true).length;visitorLiked=likes[visitor]===true;paintLike()},e=>{console.error("Lecture des J’aime impossible",e);if(likeCount)likeCount.textContent="—"});
+async function toggleLike(){
+ if(!likeButton||likeButton.disabled)return;
+ likeButton.disabled=true;
+ try{
+  if(accountLikeSync)await accountLikeSync;
+  if(accountProfile?.userId){
+   const result=await compte.setLike();
+   accountProfile=result.profile||{...accountProfile,liked:true};
+   await refreshAccountLikes();
+   paintLike();
+   return true;
+  }
+  const r=await runTransaction(ref(db,"stats/likes"),v=>{const likes=v&&typeof v==="object"?{...v}:{};if(likes[visitor]!==true)likes[visitor]=true;return likes});
+  visitorLiked=true;const likes=r.snapshot.val()||{};anonymousLikesCount=Object.values(likes).filter(v=>v===true).length;paintLike();return true;
+ }catch(e){console.error(e);alert("Impossible de mettre à jour ton J’aime. Vérifie ta connexion.");return false}
+ finally{if(likeButton)likeButton.disabled=accountProfile?accountProfile.liked===true:visitorLiked}
+}
 likeButton?.addEventListener("click",toggleLike);
 window.transPrixLike=async()=>{await toggleLike();return likeButton?.classList.contains("is-liked")||false};
 const online=document.getElementById("visiteursEnLigne"),visits=document.getElementById("totalVisites");
@@ -5752,8 +5788,9 @@ if(!document.documentElement.classList.contains("tp-embedded")){
  setInterval(refresh,5000);
  onValue(ref(db,".info/connected"),async s=>{connected=s.val()===true;refresh();if(heartbeat)clearInterval(heartbeat);heartbeat=null;if(!connected){currentRef=null;return}const id=crypto.randomUUID(),r=ref(db,"presence/"+visitor+"/"+id);try{await onDisconnect(r).remove();const t=Date.now()+offset;await set(r,{connectedAt:t,lastSeen:t});currentRef=r;heartbeat=setInterval(()=>update(r,{lastSeen:Date.now()+offset}).catch(()=>{}),HEARTBEAT)}catch(e){console.warn("Présence TransPrix",e);if(online)online.textContent="—"}});
 }
-compte.subscribe(s=>{if(s?.profile)window.definirUtilisateurTransPrix?.(s.profile,{userId:s.userId});else window.definirUtilisateurTransPrix?.(null,null)});
+compte.subscribe(s=>{if(s?.profile)window.definirUtilisateurTransPrix?.(s.profile,{userId:s.userId});else window.definirUtilisateurTransPrix?.(null,null);syncAccountLike(s).catch(e=>console.warn(e));});
 await compte.ready();
+await refreshAccountLikes();
 </script>
 
 <script>
