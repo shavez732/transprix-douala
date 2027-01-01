@@ -843,3 +843,17 @@ html.theme-dark{--panel:#1b293a;--surface-soft:#233449;--border:#40536a;--blue:#
 .map-sidebar{padding:clamp(16px,1.8vw,22px)}
 @media(max-width:640px){.map-sidebar{padding:16px}}
 @media(prefers-reduced-motion:reduce){.home-guide-light{transition:none}}
+
+/* Ajustement final des abords de la carte : plus de surface utile au geste tactile. */
+.map-layout{gap:10px}
+.map-layout > div{min-width:0}
+.map-sidebar{padding:16px}
+#map{border-radius:15px}
+@media(max-width:640px){
+ .map-layout{gap:8px}
+ .map-sidebar{padding:14px}
+ #map{border-radius:13px}
+}
+@media(max-width:380px){
+ .map-sidebar{padding:12px}
+}
