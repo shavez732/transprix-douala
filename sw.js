@@ -167,7 +167,9 @@ function staleWhileRevalidate(event, request, waitMs = HTML_WAIT_MS, ttlMs = HTM
     const timeout = new Promise(resolve => {
       timer = setTimeout(() => resolve(null), waitMs);
     });
-    const fresh = await Promise.race([update, timeout]);
+    const fresh = cached
+      ? await Promise.race([update, timeout])
+      : await update;
     clearTimeout(timer);
     return fresh || new Response(
       'TransPrix : page ou donnée indisponible pour le moment. Réessayez lorsque la connexion sera disponible.',
