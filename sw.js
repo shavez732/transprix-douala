@@ -1,6 +1,6 @@
 // Service Worker du site classique TransPrix.
 // Version indépendante : modifier cette valeur pour renouveler uniquement le cache classique.
-const CACHE_VERSION = 'classic-v23';
+const CACHE_VERSION = 'classic-v24';
 // Préfixe distinct de la SPA.
 const CACHE_PREFIX = 'transprix-douala-' + encodeURIComponent(new URL(self.registration.scope).pathname) + '-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
