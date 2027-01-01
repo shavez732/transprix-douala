@@ -54,7 +54,7 @@ function syncLanguageChrome(){
  search.setAttribute("aria-label",tr("Rechercher une ville ou un lieu","Search for a city or place"));
  clearSearch.setAttribute("aria-label",tr("Effacer la recherche","Clear search"));
  const classicLink=document.querySelector(".tp-version-link");
- if(classicLink){classicLink.textContent=tr("Vue classique","Classic view");classicLink.title=tr("Ouvrir la vue classique","Open classic view");}
+ if(classicLink){classicLink.textContent=tr("Ouvrir la vue classique","Open classic view");classicLink.title=tr("Ouvrir la vue classique","Open classic view");}
  const skip=document.getElementById("skipToContent");if(skip)skip.textContent=tr("Aller au contenu","Skip to content");
  const installBanner=document.getElementById("spaInstallBanner");if(installBanner)installBanner.setAttribute("aria-label",tr("Installation TransPrix","Install TransPrix"));
  const menuLinks=document.getElementById("menuLinks");if(menuLinks)menuLinks.setAttribute("aria-label",tr("Navigation","Navigation"));
