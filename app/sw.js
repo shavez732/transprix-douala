@@ -1,12 +1,12 @@
 // Service Worker propre à la SPA TransPrix.
 // Version indépendante : modifier cette valeur pour renouveler uniquement le cache SPA.
-const CACHE_VERSION = 'spa-v25';
+const CACHE_VERSION = 'spa-v26';
 // Préfixe distinct du site classique.
 const APP_SCOPE = new URL('./', self.registration.scope).pathname;
 const CACHE_PREFIX = 'transprix-douala-spa-' + encodeURIComponent(APP_SCOPE) + '-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
-const NETWORK_TIMEOUT_MS = 15000;
-const HTML_WAIT_MS = 8000;
+const NETWORK_TIMEOUT_MS = 30000;
+const HTML_WAIT_MS = 12000;
 const HTML_REVALIDATE_MS = 10 * 60 * 1000;
 const CITY_REVALIDATE_MS = 6 * 60 * 60 * 1000;
 const RETRY_MS = 10 * 60 * 1000;
@@ -60,21 +60,22 @@ async function fetchWithTimeout(request, timeoutMs = NETWORK_TIMEOUT_MS) {
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    // Un seul téléchargement à la fois pour éviter une rafale au démarrage.
+    // Les ressources du noyau sont obligatoires : ne jamais activer un cache
+    // incomplet qui ferait échouer le chargement du module principal ou de ses imports.
     for (const asset of CORE_ASSETS) {
       const url = new URL(asset, self.registration.scope);
-      try {
-        const response = await fetchWithTimeout(new Request(url), NETWORK_TIMEOUT_MS);
-        if (!response?.ok || response.redirected || response.type !== 'basic') {
-          throw new Error('Réponse invalide : ' + asset);
-        }
-        await cache.put(url, markChecked(response));
-      } catch (error) {
-        // Une ressource en échec ne bloque pas les suivantes.
-        console.warn('Préchargement SPA ignoré :', asset, error);
+      const response = await fetchWithTimeout(new Request(url), NETWORK_TIMEOUT_MS);
+      if (!response?.ok || response.redirected || response.type !== 'basic') {
+        throw new Error('Ressource SPA essentielle indisponible : ' + asset);
       }
+      const contentType = response.headers.get('Content-Type') || '';
+      if (asset.endsWith('.js') && !/(javascript|ecmascript)/i.test(contentType)) {
+        throw new Error('Type MIME JavaScript invalide pour : ' + asset + ' (' + contentType + ')');
+      }
+      await cache.put(url, markChecked(response));
     }
-    // Le nouveau worker attend une activation sûre, déclenchée depuis le bandeau de mise à jour.
+    // Si une ressource obligatoire manque, l'installation échoue et l'ancien
+    // Service Worker SPA reste actif. Le Service Worker classique est indépendant.
   })());
 });
 
