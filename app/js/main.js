@@ -1,4 +1,5 @@
 import {accountAction, watchAccount, startAccount, watchStats} from "./account.js";
+import {startPresence} from "./presence.js";
 import {renderLegal} from "./legal.js";
 import {renderHelp} from "./help.js";
 import {renderSuggestion,renderPlaceProposal,renderFareProposal} from "./contributions.js";
@@ -183,6 +184,8 @@ function updateStats(){
  const b=document.getElementById('toggleLike');if(b&&liveStats.likes!==null){b.setAttribute('aria-pressed',String(liveStats.liked));b.textContent=liveStats.liked?(language()==='fr'?'♥ Retirer mon J’aime':'♥ Unlike'):(language()==='fr'?'♡ J’aime TransPrix':'♡ Like TransPrix');}
 }
 watchStats(s=>{liveStats=s;updateStats();});
+// Présence publique des visiteurs : indépendante de toute session Firebase Auth.
+startPresence(count=>{liveStats={...liveStats,online:count};updateStats();});
 const headerLikeButton=document.querySelector(".header-like");
 headerLikeButton?.addEventListener("click",async()=>{if(headerLikeButton.disabled)return;headerLikeButton.disabled=true;try{await accountRequest("like");}catch(e){alert(e.message||tr("Impossible de mettre à jour votre J’aime.","Unable to update your like."));}finally{headerLikeButton.disabled=false;}});
 startAccount().catch(error=>{
@@ -1269,8 +1272,7 @@ document.addEventListener('keydown',e=>{
 window.addEventListener('hashchange',()=>{if(!menu.hidden)closeMenu(false);});
 
 // Préférence locale de thème : indépendante de la langue et des données du trajet.
-// L’ampoule du guide est placée dans le titre de la page d’accueil.
-document.getElementById("spaGuideLight")?.remove();
+// L’ampoule d’origine de l’accueil est conservée comme seul bouton flottant du guide.
 function openSpaGuide(trigger){
  const dialog=document.createElement("dialog");dialog.className="spa-guide-dialog";
  dialog.setAttribute("aria-label",tr("Guide d’utilisation","User guide"));
@@ -1284,18 +1286,21 @@ function openSpaGuide(trigger){
  dialog.showModal();
 }
 view.addEventListener("click",event=>{const trigger=event.target.closest("#homeGuideLight");if(trigger)openSpaGuide(trigger);});
-const floatingGuide=document.getElementById("spaGuideFloat");
-floatingGuide?.addEventListener("click",()=>openSpaGuide(floatingGuide));
-// Le guide flottant suit l’activité de lecture et s’efface brièvement quand l’utilisateur est immobile.
-if(floatingGuide){
- let guideIdleTimer;
- const revealGuide=()=>{floatingGuide.classList.remove("is-idle");clearTimeout(guideIdleTimer);guideIdleTimer=setTimeout(()=>{if(document.activeElement!==floatingGuide&&!floatingGuide.matches(":hover"))floatingGuide.classList.add("is-idle");},1700);};
- ["scroll","wheel","touchmove"].forEach(type=>window.addEventListener(type,revealGuide,{passive:true}));
- document.addEventListener("keydown",event=>{if(["PageDown","PageUp","ArrowDown","ArrowUp","Home","End"," "].includes(event.key))revealGuide();});
- floatingGuide.addEventListener("focus",revealGuide);floatingGuide.addEventListener("blur",revealGuide);
- floatingGuide.addEventListener("mouseenter",()=>{floatingGuide.classList.remove("is-idle");clearTimeout(guideIdleTimer);});
- floatingGuide.addEventListener("mouseleave",revealGuide);
- revealGuide();
+// L’ampoule d’origine de l’accueil monte avec l’activité et s’estompe à l’arrêt.
+function bindHomeGuideLight(){
+ const bulb=document.getElementById("homeGuideLight");
+ if(!bulb||bulb.dataset.floatBound==="1")return;
+ bulb.dataset.floatBound="1";
+ bulb.classList.add("guide-light-floating");
+ bulb.addEventListener("click",()=>openSpaGuide(bulb));
+ let idleTimer;
+ const reveal=()=>{bulb.classList.remove("is-idle");clearTimeout(idleTimer);idleTimer=setTimeout(()=>{if(document.activeElement!==bulb&&!bulb.matches(":hover"))bulb.classList.add("is-idle");},1700);};
+ ["scroll","wheel","touchmove"].forEach(type=>window.addEventListener(type,reveal,{passive:true}));
+ document.addEventListener("keydown",event=>{if(["PageDown","PageUp","ArrowDown","ArrowUp","Home","End"," "].includes(event.key))reveal();});
+ bulb.addEventListener("focus",reveal);bulb.addEventListener("blur",reveal);
+ bulb.addEventListener("mouseenter",()=>{bulb.classList.remove("is-idle");clearTimeout(idleTimer);});
+ bulb.addEventListener("mouseleave",reveal);
+ reveal();
 }
 // Le bouton de thème précède toujours le sélecteur de langue.
 let themeButton=document.getElementById("themeToggle");
