@@ -957,3 +957,25 @@ html.theme-dark{--panel:#1b293a;--surface-soft:#233449;--border:#40536a;--blue:#
 .guide-tip{padding:14px 16px;border-radius:15px;background:#fff8e9;border:1px solid #f2e2bf;color:#78521b;font-size:12px;line-height:1.55}
 .guide-actions{display:flex;flex-wrap:wrap;gap:9px}
 @media(max-width:640px){.guide-hero{padding:19px}.guide-step{grid-template-columns:40px minmax(0,1fr);gap:11px;padding:14px}.guide-step-number{width:38px;height:38px;font-size:19px}.guide-step h2{font-size:15px}.guide-mock{padding:10px}}
+
+
+/* Hamburger SPA replacé à gauche de la marque, avec une séparation visible. */
+.topbar{
+  grid-template-columns:44px auto minmax(180px,1fr) auto;
+  column-gap:16px;
+}
+.topbar .menu-toggle{grid-column:1;grid-row:1;justify-self:start;margin:0}
+.topbar .brand{grid-column:2;grid-row:1;min-width:0}
+.topbar .top-search{grid-column:3;grid-row:1;min-width:0}
+.topbar .top-actions{grid-column:4;grid-row:1}
+@media(max-width:900px) and (min-width:641px){
+  .topbar{grid-template-columns:44px auto minmax(110px,1fr) auto;column-gap:13px}
+}
+@media(max-width:640px){
+  .topbar{grid-template-columns:44px minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:13px;row-gap:11px}
+  .topbar .menu-toggle{grid-column:1;grid-row:1;justify-self:start;align-self:center;min-width:42px;min-height:42px;margin:0}
+  .topbar .brand{grid-column:2;grid-row:1;gap:11px;min-width:0}
+  .topbar .brand img{width:46px;height:50px}
+  .topbar .top-actions{grid-column:1/-1;grid-row:2}
+  .topbar .top-search{grid-column:1/-1;grid-row:3}
+}
