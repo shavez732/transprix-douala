@@ -791,7 +791,7 @@ async function renderTrips(){
  document.getElementById("tripForm").onsubmit=async e=>{e.preventDefault();if([dep,arr].some(el=>norm(el.value)==="admincsv")){updateExport();return;}const n=++seq;setCalculating(true);result.querySelectorAll(".native-route").forEach(h=>{const m=routeMaps.get(h);if(m){m.remove();routeMaps.delete(h);}});tripState={depart:dep.value.trim(),arrivee:arr.value.trim()};saveTripDraft(city.value,tripState.depart,tripState.arrivee,round.checked);result.innerHTML=`<p>${t("loading")}</p>`;
  try{
  const trip={...tripState}, both=round.checked;
- const [r,back]=await Promise.all([calculate(city.value,trip.depart,trip.arrivee),both?calculate(city.value,trip.arrivee,trip.depart):Promise.resolve(null)]);
+ const [r,back]=await Promise.all([engine.calculate(city.value,trip.depart,trip.arrivee),both?engine.calculate(city.value,trip.arrivee,trip.depart):Promise.resolve(null)]);
  if(n!==seq||!result.isConnected)return;
  setCalculating(false);
  // Le résultat est recalculé à la reprise, jamais réutilisé comme tarif en cache.
