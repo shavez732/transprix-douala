@@ -59,8 +59,11 @@ export function showMap(containerId,center,places,onSelect,zoom=12){
 export function focusPlace(place){
   if(!map||!place||!map.getContainer().isConnected)return false;
   const m=markers.find(x=>x.id===place.id);
-  if(!m)return false;
-  map.setView([place.lat,place.lon],16);m.marker.openPopup();return true;
+  // Les résultats au-delà du plafond de marqueurs restent sélectionnables :
+  // la carte se centre sur leurs coordonnées même sans épingle préchargée.
+  map.setView([place.lat,place.lon],16);
+  if(m)m.marker.openPopup();
+  return true;
 }
 
 export function resetMap(center,zoom=12){if(map&&center){map.closePopup();map.setView(center,zoom);map.invalidateSize();}}
