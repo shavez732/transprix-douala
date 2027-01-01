@@ -744,6 +744,25 @@ header{grid-template-columns:74px minmax(0,1fr) 112px;gap:12px;padding:9px 16px}
 @media(prefers-reduced-motion:reduce){.header-tools-villes .tp-version-link{transition:none}}
 </style>
 
+
+<style>
+/* Ajustement léger de la marque : lisible sans empiéter sur les commandes. */
+.brand-home{gap:10px}
+.brand-home img{width:44px;height:44px;max-width:44px}
+.brand-home span{font-size:18px;line-height:1.2}
+.brand-home small{font-size:12px;line-height:1.2}
+@media(max-width:520px){
+ .brand-home{gap:6px;min-width:0}
+ .brand-home img{width:36px;height:36px;max-width:36px}
+ .brand-home span{font-size:clamp(13px,3.5vw,16px);line-height:1.18}
+ .brand-home small{font-size:9.5px;line-height:1.2}
+}
+@media(max-width:360px){
+ .brand-home img{width:33px;height:33px;max-width:33px}
+ .brand-home span{font-size:12px}
+ .brand-home small{font-size:8.5px}
+}
+</style>
 </head>
 
 <body>
