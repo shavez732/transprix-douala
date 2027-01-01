@@ -1243,32 +1243,36 @@ function openSpaGuide(trigger){
  dialog.showModal();
 }
 view.addEventListener("click",event=>{const trigger=event.target.closest("#homeGuideLight");if(trigger)openSpaGuide(trigger);});
-// Ampoule du guide : même mécanisme de masquage après inactivité que le guide du site classique.
+// Ampoule du guide : position fixe et masquage après inactivité, comme sur le site classique.
+let homeGuideFloatController=null;
 function bindHomeGuideLight(){
  const bulb=document.getElementById("homeGuideLight");
- if(!bulb||bulb.dataset.floatBound==="1")return;
- bulb.dataset.floatBound="1";
+ if(!bulb)return;
+ if(homeGuideFloatController)homeGuideFloatController.abort();
+ homeGuideFloatController=new AbortController();
+ const signal=homeGuideFloatController.signal;
  bulb.classList.add("guide-light-floating");
- bulb.addEventListener("click",()=>openSpaGuide(bulb));
+ bulb.classList.remove("is-idle");
+ bulb.addEventListener("click",()=>openSpaGuide(bulb),{signal});
  let idleTimer;
  function reveal(){
   bulb.classList.remove("is-idle");
   clearTimeout(idleTimer);
-  idleTimer=setTimeout(function(){
+  idleTimer=setTimeout(()=>{
    if(document.activeElement!==bulb&&!bulb.matches(":hover"))bulb.classList.add("is-idle");
   },1450);
  }
- ["scroll","wheel","touchmove"].forEach(type=>window.addEventListener(type,reveal,{passive:true}));
+ ["scroll","wheel","touchmove"].forEach(type=>window.addEventListener(type,reveal,{passive:true,signal}));
  document.addEventListener("keydown",event=>{
   if(["PageDown","PageUp","ArrowDown","ArrowUp","Home","End"," "].includes(event.key))reveal();
- });
- bulb.addEventListener("focus",reveal);
- bulb.addEventListener("blur",reveal);
+ },{signal});
+ bulb.addEventListener("focus",reveal,{signal});
+ bulb.addEventListener("blur",reveal,{signal});
  bulb.addEventListener("mouseenter",()=>{
   bulb.classList.remove("is-idle");
   clearTimeout(idleTimer);
- });
- bulb.addEventListener("mouseleave",reveal);
+ },{signal});
+ bulb.addEventListener("mouseleave",reveal,{signal});
  reveal();
 }
 // Le bouton de thème précède toujours le sélecteur de langue.
