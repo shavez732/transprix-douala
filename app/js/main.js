@@ -950,7 +950,7 @@ function renderProfile(){
  }
  const form=document.getElementById("accountForm");
  if(form)form.onsubmit=async e=>{
-  e.preventDefault();const btn=form.querySelector('[type="submit"]'),notice=document.getElementById("accountNotice");btn.disabled=true;
+  e.preventDefault();const btn=form.querySelector('[type="submit"]'),notice=document.getElementById("accountNotice");btn.disabled=true;if(notice)notice.textContent=tr("Transmission de la demande au service de compte…","Sending your request to the account service…");
   try{
    const values=Object.fromEntries(new FormData(form));
    if(mode==="register"){
