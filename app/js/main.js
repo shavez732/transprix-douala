@@ -54,7 +54,7 @@ function syncLanguageChrome(){
  search.setAttribute("aria-label",tr("Rechercher une ville ou un lieu","Search for a city or place"));
  clearSearch.setAttribute("aria-label",tr("Effacer la recherche","Clear search"));
  const classicLink=document.querySelector(".tp-version-link");
- if(classicLink){classicLink.textContent=tr("Site classique","Classic site");classicLink.title=tr("Version classique","Classic version");}
+ if(classicLink){classicLink.textContent=tr("Vue classique","Classic view");classicLink.title=tr("Ouvrir la vue classique","Open classic view");}
  const skip=document.getElementById("skipToContent");if(skip)skip.textContent=tr("Aller au contenu","Skip to content");
  const installBanner=document.getElementById("spaInstallBanner");if(installBanner)installBanner.setAttribute("aria-label",tr("Installation TransPrix","Install TransPrix"));
  const menuLinks=document.getElementById("menuLinks");if(menuLinks)menuLinks.setAttribute("aria-label",tr("Navigation","Navigation"));
@@ -1210,7 +1210,7 @@ function drawMenu(level='main'){
  section(tr('Contribuer','Contribute'))+link('suggest',tr('Signaler un trajet manquant','Report a missing route'),'🧾')+link('trips',tr('Calculer puis proposer un tarif','Calculate then suggest a fare'),'💶')+link('place/new',tr('Proposer un lieu','Suggest a place'),'📍')+link('donate',tr('Soutenir le projet','Support the project'),'🤝')+
  section(tr('Explorer les villes','Explore cities'))+`<button class="spa-menu-link spa-menu-city-button" type="button" data-menu-level="cities"><span class="menu-link-icon" aria-hidden="true">🏙</span><span class="menu-link-label">${tr('Choisir une ville','Choose a city')}</span><span class="menu-link-arrow">›</span></button>`+
  section(tr('Informations et aide','Information and help'))+link('about',tr('À propos de TransPrix','About TransPrix'),'🇨🇲')+link('contact',tr('Contact et assistance','Contact and support'),'✉')+link('guide',tr('Guide d’utilisation','User guide'),'▤')+link('legal',tr('Mentions légales et conditions','Legal notice and terms'),'⚖')+
- `<div class="spa-menu-footer"><a href="../index.html" data-tp-version="classic">${tr('Ouvrir le site classique','Open classic site')} ↗</a><small>${tr('TransPrix Cameroun','TransPrix Cameroon')} · SHL_Tech · ${tr('Cache','Cache')} <b data-cache-version>${esc(activeCacheVersion)}</b></small></div>`+stats;
+ `<div class="spa-menu-footer"><a class="spa-classic-cta" href="../index.html" data-tp-version="classic"><span>${tr('Ouvrir la','Open the')}</span> <strong>${tr('vue classique','classic view')}</strong> <span aria-hidden="true">↗</span></a><small>${tr('TransPrix Cameroun','TransPrix Cameroon')} · SHL_Tech · ${tr('Cache','Cache')} <b data-cache-version>${esc(activeCacheVersion)}</b></small></div>`+stats;
  updateStats();paintCacheVersion();
 }
 menuButton.addEventListener('click',()=>{if(!menu.hidden){closeMenu();return;}drawMenu();menu.hidden=false;shade.hidden=false;setMenuBackgroundInert(true);menu.scrollTop=0;menuButton.setAttribute('aria-expanded','true');document.getElementById('closeMainMenu').focus();});
