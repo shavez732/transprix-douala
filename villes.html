@@ -4,7 +4,7 @@
 <script>if(new URLSearchParams(location.search).get('spa')==='1' && parent!==window)document.documentElement.classList.add('tp-embedded');</script>
 <style>.tp-embedded header{display:none!important}.tp-embedded body{margin:0!important}.tp-embedded .hero{display:none!important}</style>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>!function(){try{if(localStorage.getItem("transprix_langue")==="en")document.documentElement.classList.add("tp-lang-pending")}catch(e){}}();</script>
 <meta name="theme-color" content="#102d50">
 <title>Explorer les villes - TransPrix Cameroun</title>
@@ -3086,3 +3086,16 @@ if(document.documentElement.classList.contains('tp-embedded')) {
 
 </body>
 </html>
+
+<style>
+/* Compatibilité des zones sûres iPhone/iPad en mode navigateur et PWA. */
+@supports(padding:env(safe-area-inset-top)){
+ header{padding-top:max(9px,env(safe-area-inset-top));padding-left:max(9px,env(safe-area-inset-left));padding-right:max(9px,env(safe-area-inset-right))}
+ main{padding-bottom:max(42px,env(safe-area-inset-bottom))}
+}
+@media(max-width:520px){
+ header{min-width:0}
+ .brand-home{min-width:0;max-width:100%}
+ .brand-home span{overflow-wrap:anywhere}
+}
+</style>
