@@ -28,7 +28,7 @@ const sharedCityKey="transprix_ville_active_v1";
 let currentCityId=uiStorage.getItem(sharedCityKey)||"douala";
 let cityRenderSequence=0;
 let pendingMapPlace=null;
-let currentRoute="home",allLoaded=false,allPlaces=[],visiblePlaces=[],mapPlaces=[],mapCityId=currentCityId,searchSequence=0;
+let currentRoute="home",allLoaded=false,allPlaces=[],visiblePlaces=[],mapPlaces=[],mapResultPlaces=[],mapCityId=currentCityId,searchSequence=0;
 let selectedDeparture=null,selectedArrival=null;
 let lang=uiStorage.getItem("transprix_langue")||"fr";
 setLanguage(lang);
@@ -236,7 +236,7 @@ async function renderHome(){
  <div class="quick-grid home-shortcuts">${quickCard("↗",t("q_trip"),t("q_trip_sub"),"trips")}${quickCard("▦",t("q_city"),t("q_city_sub"),"cities")}${quickCard("⌖",t("q_map"),t("q_map_sub"),"map")}${quickCard("◎",t("nav_profile"),t("profile_guest"),"profile")}</div>
  <div class="section-head"><div><h2>${t("featured")}</h2><p>${t("featured_sub")}</p></div><a class="text-link" href="#/cities">${t("see_all")} →</a></div>
  <div class="city-carousel-controls"><button class="btn secondary" id="cityPrev" aria-label="${language()==="fr"?"Précédent":"Previous"}">‹</button><button class="btn secondary" id="cityNext" aria-label="${language()==="fr"?"Suivant":"Next"}">›</button></div><div class="city-grid city-carousel" id="homeCityCarousel">${CITY_DEFS.map(cityCard).join("")}</div>
- <section class="panel live-stats" aria-label="${language()==="fr"?"Activité TransPrix":"TransPrix activity"}"><span>👁 ${language()==="fr"?"Visites totales":"Total visits"} : <strong data-live-stat="visits">—</strong></span><span>● ${language()==="fr"?"En ligne":"Online"} : <strong data-live-stat="online">—</strong></span><a href="#/like">♡ ${language()==="fr"?"J’aime":"Likes"} : <strong data-live-stat="likes">—</strong></a></section>
+ <section class="panel live-stats" aria-label="${language()==="fr"?"Activité TransPrix":"TransPrix activity"}"><span class="live-stat live-stat-visits">👁 ${language()==="fr"?"Visites totales":"Total visits"} : <strong data-live-stat="visits">—</strong></span><span class="live-stat live-stat-online">● ${language()==="fr"?"En ligne":"Online"} : <strong data-live-stat="online">—</strong></span><a class="live-stat live-stat-likes" href="#/like">♡ ${language()==="fr"?"J’aime":"Likes"} : <strong data-live-stat="likes">—</strong></a></section>
  <section class="home-services" aria-labelledby="servicesTitle"><div class="section-head"><div><h2 id="servicesTitle">${language()==="fr"?"Services et informations":"Services and information"}</h2><p>${language()==="fr"?"Contribuer, contacter et mieux utiliser TransPrix.":"Contribute, get in touch and learn to use TransPrix."}</p></div></div>
  <div class="service-grid">
  ${quickCard("🧾",language()==="fr"?"Signaler un trajet":"Report a route",language()==="fr"?"Un trajet manque dans les résultats ?":"A route missing from the results?","suggest")}
@@ -290,8 +290,10 @@ async function renderCity(id,q=""){
  if(!CITY_DEFS.some(c=>c.id===id)){location.hash="#/cities";return;}
  const sequence=++cityRenderSequence;
  activateCity(id);
- const def=cityDef(id);view.innerHTML=pageTitle(def.name,t("loading"))+`<div class="toolbar"><button class="btn secondary" id="backCities">← ${t("back")}</button><div class="trip-input-wrap"><input class="field" id="placeFilter" type="text" autocomplete="off" placeholder="${t("map_search")}" value="${esc(q)}"><button class="trip-clear" id="clearPlaceFilter" type="button" aria-label="${tr("Effacer la recherche","Clear search")}">×</button></div></div><nav class="city-explorer-nav" aria-label="${language()==="fr"?"Navigation dans les catégories":"Category navigation"}"><div id="cityBreadcrumbs" class="city-breadcrumbs"></div><div class="city-history-controls"><button class="btn secondary" id="cityHistoryBack" type="button" disabled aria-label="${language()==="fr"?"Étape précédente":"Previous step"}">←</button><button class="btn secondary" id="cityHistoryForward" type="button" disabled aria-label="${language()==="fr"?"Étape suivante":"Next step"}">→</button></div></nav><div id="cityCount" class="muted small"></div><div id="categoryTiles" class="category-tiles" aria-label="${t("category")}"></div><div class="city-filter-panel"><label for="categoryFilter">${t("category")}</label><select id="categoryFilter" class="field"><option value="">${language()==="fr"?"Toutes les catégories":"All categories"}</option></select><label for="subFilter">${language()==="fr"?"Sous-catégorie":"Subcategory"}</label><select id="subFilter" class="field"></select></div><div id="places" class="place-list"></div><div id="placePages" class="place-actions"></div>`;
+ const def=cityDef(id);view.innerHTML=pageTitle(def.name,t("loading"))+`<div class="toolbar"><button class="btn secondary" id="backCities">← ${t("back")}</button><div class="trip-input-wrap city-place-search"><input class="field" id="placeFilter" type="text" autocomplete="off" placeholder="${t("map_search")}" value="${esc(q)}"><button class="trip-clear" id="clearPlaceFilter" type="button" aria-label="${tr("Effacer la recherche","Clear search")}">×</button></div></div><nav class="city-explorer-nav" aria-label="${language()==="fr"?"Navigation dans les catégories":"Category navigation"}"><div id="cityBreadcrumbs" class="city-breadcrumbs"></div><div class="city-history-controls"><button class="btn secondary" id="cityHistoryBack" type="button" disabled aria-label="${language()==="fr"?"Étape précédente":"Previous step"}">←</button><button class="btn secondary" id="cityHistoryForward" type="button" disabled aria-label="${language()==="fr"?"Étape suivante":"Next step"}">→</button></div></nav><div id="cityCount" class="muted small"></div><div id="categoryTiles" class="category-tiles" aria-label="${t("category")}"></div><div class="city-filter-panel"><label for="categoryFilter">${t("category")}</label><select id="categoryFilter" class="field"><option value="">${language()==="fr"?"Toutes les catégories":"All categories"}</option></select><label for="subFilter">${language()==="fr"?"Sous-catégorie":"Subcategory"}</label><select id="subFilter" class="field"></select></div><div id="places" class="place-list"></div><div id="placePages" class="place-actions"></div>`;
  document.getElementById("backCities").onclick=()=>location.hash="#/cities";
+ const placeSearchInput=document.getElementById("placeFilter");
+ bindSearchClear(placeSearchInput,document.getElementById("clearPlaceFilter"));
 
  if(location.hash.split("?")[0].split("/")[3]){
   // Un lien partagé mal encodé ne doit pas bloquer toute la fiche ville.
@@ -543,7 +545,6 @@ function readMapHandoff(){
 // Google Maps reste un lien externe : aucune clé, aucun appel API ni facturation.
 function googlePanel(params,mode="view"){
  const fr=language()==="fr",box=document.createElement("section");box.className="panel provider-panel";
- const title=document.createElement("h3");title.textContent="Google Maps";box.append(title);
  const url=new URL(mode==="directions"?"https://www.google.com/maps/dir/":"https://www.google.com/maps/search/");
  url.searchParams.set("api","1");
  if(mode==="directions"){url.searchParams.set("travelmode","driving");url.searchParams.set("origin",params.origin);url.searchParams.set("destination",params.destination);}
@@ -560,8 +561,8 @@ function googlePanel(params,mode="view"){
  const note=document.createElement("p");note.className="muted small";note.textContent=fr?"Ouvrez ce lieu ou cet itinéraire dans le service cartographique choisi.":"Open this place or route in the selected map service.";box.append(note);return box;
 }
 function providerSelector(host,osm,google){
- // La carte intégrée reste visible et les deux accès externes sont proposés
- // ensemble dans le panneau fournisseur (Google Maps et OpenStreetMap).
+ // La carte intégrée reste visible ; les deux liens externes sont présentés
+ // comme de vrais boutons, sans titre fournisseur redondant.
  osm.hidden=false;google.hidden=false;
  google.classList.add("map-external-provider");
 }
@@ -573,8 +574,9 @@ async function renderMap(){
   mapCityId=handoff.city;currentCityId=handoff.city;tripState={depart:handoff.depart,arrivee:handoff.arrivee};compareReturn=handoff.round===true;saveTripDraft(handoff.city,handoff.depart,handoff.arrivee,compareReturn);
  }
  const def=cityDef(mapCityId);
- const initialMapScope=pendingMapPlace||handoff?mapCityId:"all";
+ const initialMapScope=mapCityId;
  view.innerHTML=pageTitle(t("map_title"),t("map_sub"))+`<div class="map-layout"><aside class="panel map-sidebar"><div class="form-group"><label for="mapCity">${t("filter_city")}</label><select class="field" id="mapCity" style="width:100%"><option value="all" ${initialMapScope==="all"?"selected":""}>${tr("Toutes les villes","All cities")}</option>${CITY_DEFS.map(c=>`<option value="${c.id}" ${c.id===initialMapScope?"selected":""}>${c.name}</option>`).join("")}</select></div><div style="margin-top:13px"><div class="trip-input-wrap"><input class="field" aria-label="${t("map_search")}" id="mapFilter" autocomplete="off" placeholder="${t("map_search")}"><button class="trip-clear" id="mapClearSearch" type="button" aria-label="${tr("Effacer la recherche","Clear search")}">×</button></div></div><div class="map-tools"><button type="button" class="btn secondary" id="mapClearFilter">${language()==="fr"?"Effacer la recherche":"Clear search"}</button><button type="button" class="btn secondary" id="mapReset">${language()==="fr"?"Recentrer la carte":"Reset map view"}</button></div><div id="mapCount" role="status" class="muted small" style="margin-top:12px"></div><div id="mapResults" class="map-results"></div><p class="map-note">${t("map_help")}</p></aside><div><div id="map"></div></div></div>${footer()}`;
+ const leafletPromise=ensureLeaflet();
  if(handoff){
   const fr=language()==="fr", panel=document.createElement("section");panel.className="panel map-handoff-panel";panel.setAttribute("aria-live","polite");
   panel.innerHTML=`<h2>${fr?"Votre trajet en voiture":"Your driving journey"}</h2><p>${esc(handoff.depart)} → ${esc(handoff.arrivee)} · ${esc(def.name)}</p><p>${fr?"Chargement des itinéraires et tarifs…":"Loading routes and fares…"}</p>`;
@@ -609,9 +611,6 @@ async function renderMap(){
  }
  if(mapRenderSequence!==cityRenderSequence||route()!=="map")return;
  const mapCity=document.getElementById("mapCity"),filter=document.getElementById("mapFilter");
- // Leaflet est chargée uniquement lorsque la carte est réellement demandée.
- const leafletReady=await ensureLeaflet();
- if(mapRenderSequence!==cityRenderSequence||route()!=="map")return;
  const osmArea=document.getElementById("map").parentElement, mapHost=document.createElement("div");
  osmArea.before(mapHost);mapHost.append(osmArea);const osmTitle=document.createElement("h3");osmTitle.textContent="OpenStreetMap";osmArea.prepend(osmTitle);
  let googleArea=googlePanel({center:cityDef(mapCity.value).center.join(","),zoom:"12"});mapHost.append(googleArea);providerSelector(mapHost,osmArea,googleArea);
@@ -650,26 +649,31 @@ async function renderMap(){
   // Si aucun résultat direct, proposer les mêmes rapprochements de noms que le simulateur.
    const direct=q?searchPlaces(d.places,filter.value):d.places;
    const matches=q&&!direct.length?suggestTripPlaces(d.places,filter.value):direct;
-  // Limiter les marqueurs pour préserver la fluidité, sans masquer le plafond.
-  mapPlaces=matches.slice(0,600);
-  // Une fiche peut désigner un lieu au-delà du plafond des 600 marqueurs.
+  // Limiter les marqueurs à 300 pour préserver la fluidité sur mobile.
+  // La liste conserve jusqu’à 600 résultats et se parcourt par petits lots.
+  const resultPlaces=matches.slice(0,600);
+  mapResultPlaces=resultPlaces;
+  mapPlaces=resultPlaces.slice(0,300);
   const requested=pendingMapPlace;
   if(requested&&requested.cityId===mapCityId&&!q){
    const target=matches.find(p=>p.id===requested.id);
-   if(target&&!mapPlaces.some(p=>p.id===target.id))mapPlaces=[...mapPlaces.slice(0,599),target];
+   if(target&&!mapPlaces.some(p=>p.id===target.id))mapPlaces=[...mapPlaces.slice(0,299),target];
   }
   const fr=language()==="fr", count=document.getElementById("mapCount"), list=document.getElementById("mapResults");
-  count.textContent=matches.length>600?(fr?`600 lieux affichés sur ${matches.length}. Précisez la recherche.`:`Showing 600 of ${matches.length} places. Refine your search.`):countLabel(matches.length);
+  count.textContent=matches.length>300?(fr?`${Math.min(matches.length,300)} lieux maximum sur la carte · ${Math.min(matches.length,600)} résultats dans la liste.`:`Up to ${Math.min(matches.length,300)} map markers · ${Math.min(matches.length,600)} list results.`):countLabel(matches.length);
+  if(matches.length>600)count.textContent+=" · "+(fr?"Affinez la recherche pour réduire les résultats.":"Refine the search to narrow results.");
   if(failed.length)count.textContent+=" · "+tr("Villes indisponibles : ","Unavailable cities: ")+failed.map(c=>c.name).join(", ");
-  if(!mapPlaces.length){list.innerHTML=`<p class="empty">${t("no_results")}</p>`;}
+  if(!resultPlaces.length){list.innerHTML=`<p class="empty">${t("no_results")}</p>`;}
   else{
    list.innerHTML=`<div id="mapResultItems" class="map-results"></div><button type="button" id="mapMore" class="btn secondary">${fr?"Afficher plus":"Show more"}</button>`;
    const items=list.querySelector("#mapResultItems"),more=list.querySelector("#mapMore");let shown=0;
-   const append=()=>{if(!items.isConnected)return;const end=Math.min(shown+12,mapPlaces.length);
-    items.insertAdjacentHTML("beforeend",mapPlaces.slice(shown,end).map(p=>`<button type="button" class="map-result" data-map-place="${esc(p.id)}" aria-pressed="false"><strong>${esc(p.name)}</strong><small>${esc(p.city)} · ${esc(displayLabel(p.subcategory||p.category||""))}</small></button>`).join(""));
-    shown=end;more.hidden=shown>=mapPlaces.length;};
+   const append=()=>{if(!items.isConnected)return;const end=Math.min(shown+12,resultPlaces.length);
+    items.insertAdjacentHTML("beforeend",resultPlaces.slice(shown,end).map(p=>`<button type="button" class="map-result" data-map-place="${esc(p.id)}" aria-pressed="false"><strong>${esc(p.name)}</strong><small>${esc(p.city)} · ${esc(displayLabel(p.subcategory||p.category||""))}</small></button>`).join(""));
+    shown=end;more.hidden=shown>=resultPlaces.length;};
    more.onclick=append;append();
   }
+  const leafletReady=await leafletPromise;
+  if(sequence!==mapUpdateSequence||!mapCity.isConnected)return;
   if(!leafletReady||!window.L){document.getElementById("map").innerHTML=`<div class="empty">${t("map_error")}</div>`;return;}
   const ok=showMap("map",scope==="all"?[5.7,12.3]:cityDef(scope).center,mapPlaces,(p,slot)=>selectPlaceFromMap(p,slot),scope==="all"?6:12);
   if(!ok)document.getElementById("map").innerHTML=`<div class="empty">${t("map_error")}</div>`;
@@ -967,7 +971,7 @@ document.addEventListener("click",e=>{
  const fiche=e.target.closest("[data-fiche]");if(fiche){const p=visiblePlaces.find(x=>x.id===fiche.dataset.fiche)||allPlaces.find(x=>x.id===fiche.dataset.fiche);if(p){location.hash="#/city/"+p.cityId+"/"+encodeURIComponent(p.name)+"?id="+encodeURIComponent(p.id);}return;}
  const city=e.target.closest("[data-city]");if(city){try{sessionStorage.removeItem(cityExplorerStatePrefix+city.dataset.city);}catch{}location.hash="#/city/"+city.dataset.city;return;}
  const mapBtn=e.target.closest("[data-show-map]");if(mapBtn){const id=mapBtn.dataset.showMap;const p=visiblePlaces.find(x=>x.id===id)||allPlaces.find(x=>x.id===id);if(p){mapCityId=p.cityId;pendingMapPlace={id:p.id,cityId:p.cityId};}if(location.hash==="#/map"){render();}else location.hash="#/map";return;}
- const result=e.target.closest("[data-map-place]");if(result){const p=mapPlaces.find(x=>x.id===result.dataset.mapPlace);if(p){document.querySelectorAll("[data-map-place]").forEach(b=>b.setAttribute("aria-pressed",String(b===result)));focusPlace(p);}}
+ const result=e.target.closest("[data-map-place]");if(result){const p=mapResultPlaces.find(x=>x.id===result.dataset.mapPlace);if(p){document.querySelectorAll("[data-map-place]").forEach(b=>b.setAttribute("aria-pressed",String(b===result)));focusPlace(p);}}
 });
 // Le lien d’évitement ne doit pas être interprété comme une route SPA.
 document.getElementById("skipToContent").addEventListener("click",e=>{e.preventDefault();view.focus();});
