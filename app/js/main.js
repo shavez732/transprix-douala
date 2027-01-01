@@ -1176,7 +1176,11 @@ window.addEventListener("storage",event=>{
 });
 window.addEventListener("pageshow",()=>{syncSharedLanguage();syncSharedCity();syncSharedTrip();});
 
-if(!location.hash)location.replace(resumeView());else render();
+if(!location.hash){
+ try{history.replaceState(history.state,"",location.pathname+location.search+resumeView());}
+ catch{location.hash=resumeView();}
+}
+void render();
 
 // État réseau discret : le navigateur signale le réseau, pas la disponibilité de chaque service distant.
 const connectionNotice=document.getElementById("connectionNotice");
