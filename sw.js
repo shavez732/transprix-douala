@@ -1,6 +1,6 @@
 // Service Worker du site classique TransPrix.
 // Version indépendante : modifier cette valeur pour renouveler uniquement le cache classique.
-const CACHE_VERSION = 'classic-v17';
+const CACHE_VERSION = 'classic-v18';
 // Préfixe distinct de la SPA.
 const CACHE_PREFIX = 'transprix-douala-' + encodeURIComponent(new URL(self.registration.scope).pathname) + '-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
@@ -12,7 +12,7 @@ const RETRY_MS = 10 * 60 * 1000;
 const STATIC_REVALIDATE_MS = 24 * 60 * 60 * 1000;
 const MEDIA_REVALIDATE_MS = 7 * 24 * 60 * 60 * 1000;
 const CORE_ASSETS = [
-  'index.html', 'launch.html', 'manifest.json', 'villes.html', 'sw.js', 'version-links.js', 'city-counts.json', 'pwa-install.js', 'app/js/transprix-account-client.js'
+  'index.html', 'launch.html', 'manifest.json', 'villes.html', 'sw.js', 'version-links.js', 'city-counts.json', 'pwa-install.js'
 ];
 const CITY_FILES = new Set([
   'douala.js','yaounde.js','bafoussam.js','garoua.js','bertoua.js',
