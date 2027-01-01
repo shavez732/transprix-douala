@@ -236,6 +236,8 @@ function renderAbout(){
 function cityCard(c){return `<button class="city-card" data-city="${c.id}"><div class="city-photo"><img src="../images/${c.image}" alt="" onerror="this.outerHTML='<span>${c.emoji}</span>'"></div><div class="city-info"><strong>${c.name}</strong><small class="city-place-count" data-city-count="${c.id}">${cityCountText(c.id)}</small><small>${t("open_city")||"Explorer la ville"} →</small></div></button>`;}
 function quickCard(icon,title,sub,href){return `<a class="quick-card" href="#/${href}"><span class="quick-icon">${icon}</span><strong>${title}</strong><small>${sub}</small></a>`;}
 function homeTripField(id,label,value){return `<div class="form-group trip-place-field"><label for="${id}">${label}</label><div class="trip-input-wrap"><input id="${id}" class="field" required autocomplete="off" aria-autocomplete="list" aria-controls="${id}Options" aria-expanded="false" value="${esc(value||"")}" placeholder="${language()==="fr"?(id==="homeDepart"?"Entrez le point de départ...":"Entrez la destination..."):(id==="homeDepart"?"Enter the departure point...":"Enter the destination...")}"><button class="trip-clear" type="button" id="${id}Clear" aria-label="${language()==="fr"?"Effacer":"Clear"}">×</button></div><div class="trip-options" id="${id}Options" role="listbox" hidden></div></div>`;}
+let homeGuideIdleTimer=null,homeGuideActivityReady=false;
+
 async function renderHome(){
  view.innerHTML=`<section class="hero"><div class="hero-copy"><p class="eyebrow">${t("eyebrow")}</p><span class="app-experience-tag"><span aria-hidden="true">✦</span> ${language()==="fr"?"Nouvelle expérience TransPrix":"The new TransPrix experience"}</span><h1>${t("hero_title")}</h1><p>${t("hero_text")}</p></div><div class="hero-visual"><svg viewBox="0 0 260 190" fill="none" aria-hidden="true"><path d="M25 145C67 95 90 165 137 103S206 78 235 35" stroke="white" stroke-width="5" stroke-linecap="round" stroke-dasharray="8 11"/><circle cx="25" cy="145" r="10" fill="#fff"/><circle cx="235" cy="35" r="10" fill="#f4a340"/><path d="M108 42c0-15 12-27 27-27s27 12 27 27c0 20-27 48-27 48s-27-28-27-48Z" fill="#fff" fill-opacity=".95"/><circle cx="135" cy="42" r="8" fill="#0e6ba8"/></svg><span class="pin">✦</span></div></section>
  <div class="spa-announcement" role="status"><span aria-hidden="true">✨</span> <strong>${language()==="fr"?"À VENIR :":"COMING SOON:"}</strong> ${language()==="fr"?"Kribi, Édéa et Limbé bientôt disponibles !":"Kribi, Edéa and Limbe coming soon!"}</div>
@@ -264,6 +266,7 @@ async function renderHome(){
  <section class="home-info" aria-labelledby="infoTitle"><div class="section-head"><div><h2 id="infoTitle">${language()==="fr"?"Informations pratiques":"Practical information"}</h2><p>${language()==="fr"?"Retrouvez les règles et les informations du service.":"Find service information and policies."}</p></div></div>
  <div class="info-links"><a href="#/legal/notice">${language()==="fr"?"Mentions légales":"Legal notice"} <span>›</span></a><a href="#/legal/terms">${language()==="fr"?"Conditions d’utilisation":"Terms of use"} <span>›</span></a><a href="#/legal/privacy">${language()==="fr"?"Confidentialité":"Privacy"} <span>›</span></a></div></section>${footer()}`;
  setupHomeGuide();
+ updateStats();
  void chargerCompteursVillesSPA();
  const carousel=document.getElementById("homeCityCarousel");
  const prev=document.getElementById("cityPrev"),next=document.getElementById("cityNext");
@@ -1285,7 +1288,6 @@ window.addEventListener('hashchange',()=>{if(!menu.hidden)closeMenu(false);});
 // Préférence locale de thème : indépendante de la langue et des données du trajet.
 // Le guide reste flottant sur l’accueil et s’efface lorsque l’utilisateur s’arrête.
 document.getElementById("spaGuideLight")?.remove();
-let homeGuideIdleTimer=null,homeGuideActivityReady=false;
 function showHomeGuide(){
  const button=document.getElementById("homeGuideLight");if(!button)return;
  clearTimeout(homeGuideIdleTimer);button.classList.remove("is-idle");
