@@ -1,6 +1,6 @@
 // Service Worker propre à la SPA TransPrix.
 // Version indépendante : modifier cette valeur pour renouveler uniquement le cache SPA.
-const CACHE_VERSION = 'spa-v24';
+const CACHE_VERSION = 'spa-v25';
 // Préfixe distinct du site classique.
 const APP_SCOPE = new URL('./', self.registration.scope).pathname;
 const CACHE_PREFIX = 'transprix-douala-spa-' + encodeURIComponent(APP_SCOPE) + '-';
@@ -12,7 +12,12 @@ const CITY_REVALIDATE_MS = 6 * 60 * 60 * 1000;
 const RETRY_MS = 10 * 60 * 1000;
 const MEDIA_REVALIDATE_MS = 7 * 24 * 60 * 60 * 1000;
 // Noyau minimal : les modules secondaires seront chargés à leur première utilisation.
-const CORE_ASSETS = ['index.html', 'css/app.css', 'js/main.js', 'js/i18n.js', 'js/city-categories.js', 'js/data.js', 'js/version-links.js'];
+const CORE_ASSETS = [
+  'index.html', '../pwa-install.js', 'css/app.css',
+  'js/main.js', 'js/account.js', 'js/transprix-account-client.js', 'js/city-categories.js',
+  'js/contributions.js', 'js/data.js', 'js/engine.js', 'js/help.js',
+  'js/i18n.js', 'js/legal.js', 'js/map.js', 'js/version-links.js'
+];
 const OPTIONAL_ASSETS = [
   '../manifest.json', '../city-counts.json',
   '../icon.svg', '../icon-192.png', '../icon-512.png',
