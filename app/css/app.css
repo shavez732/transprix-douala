@@ -832,3 +832,14 @@ html.theme-dark{--panel:#1b293a;--surface-soft:#233449;--border:#40536a;--blue:#
 .dashboard-tiles .dashboard-email-tile strong{margin-top:2px}
 .dashboard-tiles .profile-tile p.dashboard-email-value{margin:8px 0 0;font-size:clamp(.78rem,1.4vw,1rem);font-weight:700;line-height:1.5;letter-spacing:0;overflow-wrap:anywhere;word-break:normal;white-space:normal;font-variant-numeric:normal;color:var(--ink,#25384c)}
 .theme-dark .dashboard-tiles .dashboard-email-tile{background:#1d3045;border-color:#45617c}
+
+/* Guide d’accueil flottant : visible pendant l’activité, discret au repos. */
+.home-guide-light{position:fixed;top:46%;right:14px;z-index:1400;margin:0;opacity:1;visibility:visible;transform:translateX(0);transition:opacity .2s ease,visibility .2s ease,transform .2s ease;box-shadow:0 4px 16px rgba(24,54,88,.18)}
+.home-guide-light.is-idle{opacity:0;visibility:hidden;pointer-events:none;transform:translateX(8px)}
+.home-guide-light:focus-visible{opacity:1;visibility:visible;pointer-events:auto}
+@media(max-width:640px){.home-guide-light{top:44%;right:10px}}
+/* Un peu plus d’espace tactile autour de la carte, sans changer ses gestes. */
+.map-layout{gap:12px}
+.map-sidebar{padding:clamp(16px,1.8vw,22px)}
+@media(max-width:640px){.map-sidebar{padding:16px}}
+@media(prefers-reduced-motion:reduce){.home-guide-light{transition:none}}
