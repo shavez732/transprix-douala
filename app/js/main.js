@@ -173,7 +173,7 @@ try{
   if(pendingPlaceUpdate){currentCityId=pendingPlaceUpdate.cityId;uiStorage.setItem(sharedCityKey,currentCityId);}
  }
 }catch{invalidPlaceUpdate=true;}
-let account=null, accountKnown=true, accountLoadError=null;
+let account=null;
 function accountRequest(operation,values={}){return accountAction(operation,values);}
 let liveStats={visits:null,online:null,likes:null,liked:false};
 function updateStats(){
@@ -192,7 +192,7 @@ startAccount().catch(error=>{
  accountLoadError=error;accountKnown=true;
  if(["profile","dashboard","register"].includes(route()))renderProfile();
 });
-watchAccount(value=>{account=value;accountKnown=true;accountLoadError=null;paintAccountNav();if(["profile","dashboard","register"].includes(route()))renderProfile();if(route()==="like")renderLike();});
+watchAccount(value=>{account=value;paintAccountNav();if(["profile","dashboard","register"].includes(route()))renderProfile();if(route()==="like")renderLike();});
 function route(){const h=location.hash.replace(/^#\/?/,"").split("/");return h[0]||"home";}
 function paintAccountNav(){
  const a=document.querySelector('.nav-item[data-route="profile"]');if(!a)return;
