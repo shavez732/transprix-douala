@@ -960,3 +960,58 @@ html.theme-dark{--panel:#1b293a;--surface-soft:#233449;--border:#40536a;--blue:#
  background:linear-gradient(115deg,#287d79,#28647d)!important;
  border-color:#619c96!important;color:#fff!important;
 }
+
+
+/* Guide SPA : repères visuels calqués sur les commandes réellement présentes dans l’interface. */
+.spa-guide-heading{margin-bottom:18px}
+.spa-guide-kicker{display:inline-block;margin-bottom:8px;color:#0e6ba8;font-size:10px;font-weight:900;letter-spacing:1.4px}
+.spa-guide-content{display:grid;gap:14px}
+.spa-guide-section{position:relative;display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;align-items:start;padding:clamp(15px,3vw,24px)}
+.spa-guide-section-number{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#eaf3fb;color:#1265a4;font-weight:900;font-size:12px}
+.spa-guide-section-copy h2{margin:3px 0 7px;font-size:clamp(16px,2vw,19px)}
+.spa-guide-section-copy p{margin:0;color:#52657a;font-size:13px;line-height:1.65}
+.spa-guide-device,.spa-guide-menu-visual,.spa-guide-nav-grid,.spa-guide-donation-callout{grid-column:1/-1}
+.spa-guide-device{overflow:hidden;border:1px solid #dce6ef;border-radius:18px;background:#f3f7fb;box-shadow:0 7px 20px rgba(24,54,88,.07)}
+.spa-guide-device-head{display:flex;align-items:center;gap:8px;padding:12px;background:#fff;border-bottom:1px solid #e2eaf1}
+.spa-guide-device-head>b{color:#125b9b;font-size:14px;white-space:nowrap}
+.spa-guide-device-head>b small{padding:2px 5px;border:1px solid #e9a34c;border-radius:7px;color:#125b9b;font-size:9px}
+.spa-guide-device-head>span{flex:1;min-width:0;padding:8px 10px;border-radius:10px;background:#f0f4f8;color:#68798b;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spa-guide-device-head>i{font-style:normal;font-size:10px;font-weight:900;color:#1265a4}
+.spa-guide-device-screen{padding:18px;background:linear-gradient(120deg,#0d4f8d,#0e6ba8 60%,#087e73);color:#fff}
+.spa-guide-screen-title{max-width:420px;font-size:clamp(18px,3vw,25px);font-weight:850;line-height:1.15}
+.spa-guide-screen-cards{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+.spa-guide-screen-cards span{padding:8px 10px;border:1px solid #ffffff55;border-radius:10px;background:#ffffff20;font-size:10px;font-weight:750}
+.spa-guide-device-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:10px 5px;background:#fff}
+.spa-guide-device-nav>div{display:grid;justify-items:center;gap:4px;color:#536578;font-size:9px}
+.spa-guide-device-nav svg,.spa-guide-nav-card svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.spa-guide-device-nav>div:first-child{color:#1265a4}
+.spa-guide-device-nav b{font-size:9px}
+.spa-guide-menu-visual{display:grid;gap:6px;padding:14px;border:1px solid #dce6ef;border-radius:15px;background:#fbfcfe}
+.spa-guide-menu-title{padding:8px 10px;border-radius:9px;background:#eaf3fb;color:#145c96;font-weight:850}
+.spa-guide-menu-visual>b{margin-top:5px;color:#718196;font-size:9px;letter-spacing:.8px;text-transform:uppercase}
+.spa-guide-menu-visual>span{padding:7px 10px;border-radius:8px;background:#fff;border:1px solid #e8edf2;color:#263e55;font-size:11px}
+.spa-guide-menu-visual .spa-guide-donation{border-color:#a8d4c8;background:#e9f5f0;color:#145a50;font-weight:850}
+.spa-guide-nav-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.spa-guide-nav-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;padding:12px 10px;border:1px solid #e0e8f0;border-radius:13px;background:#fbfdff;color:#185b91}
+.spa-guide-nav-card b{font-size:12px}
+.spa-guide-nav-card span{color:#5b6c7e;font-size:10px;line-height:1.45}
+.spa-guide-nav-card i{margin-top:auto;color:#0b6b8c;font-size:10px;font-style:normal;font-weight:800}
+.spa-guide-donation-callout{display:flex;align-items:center;gap:10px;padding:13px;border:1px solid #b9d9cf;border-radius:13px;background:linear-gradient(110deg,#e4f3ed,#e4eff3)}
+.spa-guide-donation-callout>span{font-size:24px}
+.spa-guide-donation-callout>div{display:grid;gap:3px;flex:1}
+.spa-guide-donation-callout b{color:#145b50;font-size:13px}
+.spa-guide-donation-callout small{color:#55756e;font-size:10px}
+.spa-guide-donation-callout>a{color:#145b50;font-size:11px;font-weight:850}
+.spa-guide-shortcuts{margin-top:16px}
+.spa-guide-shortcuts h2{margin-bottom:13px}
+.spa-guide-shortcuts>.btn{margin-top:15px}
+@media(max-width:640px){
+ .spa-guide-section{grid-template-columns:30px minmax(0,1fr);gap:9px;padding:14px}
+ .spa-guide-section-number{width:28px;height:28px;border-radius:9px}
+ .spa-guide-nav-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .spa-guide-device-nav{gap:0;padding:8px 2px}
+ .spa-guide-device-nav>div{font-size:8px}
+ .spa-guide-device-nav svg{width:20px;height:20px}
+ .spa-guide-donation-callout{flex-wrap:wrap}
+ .spa-guide-donation-callout>a{width:100%;padding-left:34px}
+}
