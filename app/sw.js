@@ -10,7 +10,6 @@ const HTML_WAIT_MS = 8000;
 const HTML_REVALIDATE_MS = 10 * 60 * 1000;
 const CITY_REVALIDATE_MS = 6 * 60 * 60 * 1000;
 const RETRY_MS = 10 * 60 * 1000;
-const STATIC_REVALIDATE_MS = 24 * 60 * 60 * 1000;
 const MEDIA_REVALIDATE_MS = 7 * 24 * 60 * 60 * 1000;
 // Noyau minimal : les modules secondaires seront chargés à leur première utilisation.
 const CORE_ASSETS = ['index.html', 'css/app.css', 'js/main.js', 'js/version-links.js'];
