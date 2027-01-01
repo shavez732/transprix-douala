@@ -12,7 +12,7 @@ const CITY_REVALIDATE_MS = 6 * 60 * 60 * 1000;
 const RETRY_MS = 10 * 60 * 1000;
 const MEDIA_REVALIDATE_MS = 7 * 24 * 60 * 60 * 1000;
 // Noyau minimal : les modules secondaires seront chargés à leur première utilisation.
-const CORE_ASSETS = ['index.html', 'css/app.css', 'js/main.js', 'js/version-links.js'];
+const CORE_ASSETS = ['index.html', 'css/app.css', 'js/main.js', 'js/i18n.js', 'js/city-categories.js', 'js/data.js', 'js/version-links.js'];
 const OPTIONAL_ASSETS = [
   '../manifest.json', '../city-counts.json',
   '../icon.svg', '../icon-192.png', '../icon-512.png',
