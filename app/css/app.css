@@ -895,4 +895,4 @@ html.theme-dark{--panel:#1b293a;--surface-soft:#233449;--border:#40536a;--blue:#
 .topbar .brand-copy .brand-cm{align-self:center;margin:0 0 0 1px;padding:.10em .38em;font-size:.58em;line-height:1.05}
 .topbar .brand{padding-right:clamp(105px,14vw,165px)}
 .topbar .brand::after{top:-12px;bottom:-12px;width:clamp(105px,14vw,165px);opacity:.19}
-@media(max-width:640px){.topbar .brand{padding-right:clamp(78px,22vw,120px)}.topbar .brand::after{top:-10px;bottom:-10px;width:clamp(78px,22vw,120px);opacity:.19}.topbar .brand-copy strong{font-size:20px;line-height:1}.topbar .brand-copy small{display:block;font-size:10px}}
+@media(max-width:640px){.topbar .brand{padding-right:clamp(92px,25vw,138px)}.topbar .brand::after{top:-13px;bottom:-13px;width:clamp(92px,25vw,138px);opacity:.21}.topbar .brand img{width:56px;height:56px}.topbar .brand-copy .brand-name-line strong{font-size:23px;line-height:1.04}.topbar .brand-copy small{display:block;font-size:12px;line-height:1.08}.topbar .brand-copy .brand-cm{transform:translateY(3px)}}
