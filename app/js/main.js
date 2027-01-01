@@ -28,7 +28,7 @@ const sharedCityKey="transprix_ville_active_v1";
 let currentCityId=uiStorage.getItem(sharedCityKey)||"douala";
 let cityRenderSequence=0;
 let pendingMapPlace=null;
-let currentRoute="home",allLoaded=false,allPlaces=[],visiblePlaces=[],mapPlaces=[],mapCityId=currentCityId,searchSequence=0;
+let currentRoute="home",allLoaded=false,allPlaces=[],visiblePlaces=[],mapPlaces=[],mapResultPlaces=[],mapCityId=currentCityId,searchSequence=0;
 let selectedDeparture=null,selectedArrival=null;
 let lang=uiStorage.getItem("transprix_langue")||"fr";
 setLanguage(lang);
@@ -654,6 +654,7 @@ async function renderMap(){
   // Limiter les marqueurs à 300 pour préserver la fluidité sur mobile.
   // La liste conserve jusqu’à 600 résultats et se parcourt par petits lots.
   const resultPlaces=matches.slice(0,600);
+  mapResultPlaces=resultPlaces;
   mapPlaces=resultPlaces.slice(0,300);
   const requested=pendingMapPlace;
   if(requested&&requested.cityId===mapCityId&&!q){
@@ -972,7 +973,7 @@ document.addEventListener("click",e=>{
  const fiche=e.target.closest("[data-fiche]");if(fiche){const p=visiblePlaces.find(x=>x.id===fiche.dataset.fiche)||allPlaces.find(x=>x.id===fiche.dataset.fiche);if(p){location.hash="#/city/"+p.cityId+"/"+encodeURIComponent(p.name)+"?id="+encodeURIComponent(p.id);}return;}
  const city=e.target.closest("[data-city]");if(city){try{sessionStorage.removeItem(cityExplorerStatePrefix+city.dataset.city);}catch{}location.hash="#/city/"+city.dataset.city;return;}
  const mapBtn=e.target.closest("[data-show-map]");if(mapBtn){const id=mapBtn.dataset.showMap;const p=visiblePlaces.find(x=>x.id===id)||allPlaces.find(x=>x.id===id);if(p){mapCityId=p.cityId;pendingMapPlace={id:p.id,cityId:p.cityId};}if(location.hash==="#/map"){render();}else location.hash="#/map";return;}
- const result=e.target.closest("[data-map-place]");if(result){const p=mapPlaces.find(x=>x.id===result.dataset.mapPlace);if(p){document.querySelectorAll("[data-map-place]").forEach(b=>b.setAttribute("aria-pressed",String(b===result)));focusPlace(p);}}
+ const result=e.target.closest("[data-map-place]");if(result){const p=mapResultPlaces.find(x=>x.id===result.dataset.mapPlace);if(p){document.querySelectorAll("[data-map-place]").forEach(b=>b.setAttribute("aria-pressed",String(b===result)));focusPlace(p);}}
 });
 // Le lien d’évitement ne doit pas être interprété comme une route SPA.
 document.getElementById("skipToContent").addEventListener("click",e=>{e.preventDefault();view.focus();});
