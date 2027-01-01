@@ -956,7 +956,7 @@ async function render({keepSearch=false}={}){
  if(currentRoute==="like"){renderLike();return;}
  if(currentRoute==="about"){renderAbout();return;}
  try{
-  if(currentRoute==="home")await renderHome();
+  if(currentRoute==="home"){await renderHome();bindHomeGuideLight();}
   else if(currentRoute==="cities")await renderCities();
   else if(currentRoute==="city")await renderCity(location.hash.split("/")[2]||currentCityId);
   else if(currentRoute==="trips")await renderTrips();
