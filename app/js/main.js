@@ -1,13 +1,19 @@
-let mapModulePromise=null,mapApi=null;
-const getMapModule=()=>mapModulePromise||(mapModulePromise=import("./map.js").then(module=>(mapApi=module,module)));
-const {setLanguage,language,t,translateMessage,tr}=await import("./i18n.js");
-const {CITY_DEFS,loadCity,loadAvailableCities,cityDef}=await import("./data.js");
-let accountModulePromise=null,engineModulePromise=null,legalModulePromise=null,helpModulePromise=null,contributionsModulePromise=null;
-const getAccountModule=()=>accountModulePromise||(accountModulePromise=import("./account.js"));
-const getEngineModule=()=>engineModulePromise||(engineModulePromise=import("./engine.js"));
-const getLegalModule=()=>legalModulePromise||(legalModulePromise=import("./legal.js"));
-const getHelpModule=()=>helpModulePromise||(helpModulePromise=import("./help.js"));
-const getContributionsModule=()=>contributionsModulePromise||(contributionsModulePromise=import("./contributions.js"));
+// Chargement statique du graphe principal : aucun import tardif ne bloque
+// une page au moment où l'utilisateur ouvre une rubrique.
+import * as mapApi from "./map.js";
+import {setLanguage,language,t,translateMessage,tr} from "./i18n.js";
+import {CITY_DEFS,loadCity,loadAvailableCities,cityDef} from "./data.js";
+import * as accountApi from "./account.js";
+import * as engineApi from "./engine.js";
+import * as legalApi from "./legal.js";
+import * as helpApi from "./help.js";
+import * as contributionsApi from "./contributions.js";
+const getMapModule=()=>Promise.resolve(mapApi);
+const getAccountModule=()=>Promise.resolve(accountApi);
+const getEngineModule=()=>Promise.resolve(engineApi);
+const getLegalModule=()=>Promise.resolve(legalApi);
+const getHelpModule=()=>Promise.resolve(helpApi);
+const getContributionsModule=()=>Promise.resolve(contributionsApi);
 
 // Préférences de l’interface : repli en mémoire si le stockage est bloqué.
 // Ce stockage de secours ne remplace pas celui de l’authentification.
@@ -1321,7 +1327,7 @@ themeButton?.addEventListener("click",()=>{darkTheme=!darkTheme;applyTheme(darkT
 (function(root){
  const en=()=>{try{return localStorage.getItem('transprix_langue')==='en'}catch(_){return document.documentElement.lang==='en'}};
  const t=(fr,eng)=>en()?eng:fr;
- const isSpa=root.pathname+'app/index.html'===location.pathname;
+ const isSpa=location.pathname===root.pathname+'app/'||location.pathname===root.pathname+'app/index.html';
  const safe=()=>{try{return !document.querySelector('dialog[open], form:focus-within, form input:not([type=hidden]), form textarea, form select, input:focus, textarea:focus, select:focus, [contenteditable="true"]:focus')}catch(_){return false}};
  const save=()=>{try{if(isSpa){localStorage.setItem('transprix_pwa_preferred_version','spa')}else{localStorage.setItem('transprix_pwa_preferred_version','classic');localStorage.setItem('transprix_classic_last_url',location.pathname.slice(root.pathname.length)+location.search+location.hash)}}catch(_){}};
  save();window.addEventListener('hashchange',save);window.addEventListener('pageshow',save);
