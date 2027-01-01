@@ -3,7 +3,7 @@ import compte from "./transprix-account-client.js";
 const config={apiKey:'AIzaSyCxhzHkHagTtIEcBDOshZIXhuGsIDNx-UM',authDomain:'transprix-cameroun.firebaseapp.com',databaseURL:'https://transprix-cameroun-default-rtdb.europe-west1.firebasedatabase.app',projectId:'transprix-cameroun',storageBucket:'transprix-cameroun.firebasestorage.app',messagingSenderId:'364045909556',appId:'1:364045909556:web:16b08ede2c4da1e33c5461'};
 let listener=()=>{},state=undefined,service=null,dbApi=null,db=null;
 let stats={visits:null,online:null,likes:null,liked:false};const statsListeners=new Set();
-let accountProfile=null,visitorLiked=false,anonymousLikesCount=0,accountLikesCount=0,likeSyncPromise=null,pendingAnonymousLikeWrite=Promise.resolve();
+let accountProfile=null,visitorLiked=false,anonymousLikesCount=0,accountLikesCount=0,likeSyncPromise=null,pendingAnonymousLikeWrite=Promise.resolve(),crossDeviceRefresh=null;
 export function watchStats(fn){statsListeners.add(fn);fn(stats);return()=>statsListeners.delete(fn);}
 function publishStats(p){stats={...stats,...p};for(const fn of statsListeners)fn(stats);}
 function publishLikes(){publishStats({likes:anonymousLikesCount+accountLikesCount,liked:accountProfile?accountProfile.liked===true:visitorLiked});}
@@ -17,9 +17,11 @@ async function syncAccountLike(p){
   const legacyRef=dbApi.ref(db,"stats/likes/"+visitor);
   const snap=await dbApi.get(legacyRef);
   const anonymousLiked=snap.val()===true;
-  const result=await compte.syncLike(anonymousLiked);
-  accountProfile=result.profile||accountProfile;
-  if(anonymousLiked){try{await dbApi.remove(legacyRef);}catch(e){console.warn("Migration du J’aime local : nettoyage différé",e);}}
+  if(anonymousLiked){
+   const result=await compte.syncLike(true);
+   accountProfile=result.profile||accountProfile;
+   try{await dbApi.remove(legacyRef);}catch(e){console.warn("Migration du J’aime local : nettoyage différé",e);}
+  }
   await refreshAccountLikes();
   publishLikes();
  })().catch(e=>console.warn("Synchronisation du J’aime avec le compte",e)).finally(()=>{likeSyncPromise=null;});
@@ -48,15 +50,33 @@ async function init(){
  setInterval(refresh,5000);await visit().catch(e=>console.warn("Compteur visites",e));
  const like=async()=>{
   if(likeSyncPromise)await likeSyncPromise;
-  if(accountProfile?.userId){const result=await compte.setLike();accountProfile=result.profile||{...accountProfile,liked:true};await refreshAccountLikes();publishLikes();return{liked:true};}
-  const write=dbApi.runTransaction(dbApi.ref(db,"stats/likes"),v=>{const n=v&&typeof v==="object"?{...v}:{};if(n[visitor]!==true)n[visitor]=true;return n});
+  if(accountProfile?.userId){
+   const result=await compte.toggleLike();
+   accountProfile=result.profile||{...accountProfile,liked:result.liked===true};
+   await refreshAccountLikes();publishLikes();return{liked:accountProfile.liked===true};
+  }
+  const write=dbApi.runTransaction(dbApi.ref(db,"stats/likes"),v=>{
+   const n=v&&typeof v==="object"?{...v}:{};
+   n[visitor]=n[visitor]===true?false:true;
+   return n;
+  });
   pendingAnonymousLikeWrite=write;
   let r;try{r=await write;}finally{if(pendingAnonymousLikeWrite===write)pendingAnonymousLikeWrite=Promise.resolve();}
-  visitorLiked=true;const all=r.snapshot.val()||{};anonymousLikesCount=Object.values(all).filter(x=>x===true).length;publishLikes();return{liked:true};
+  const all=r.snapshot.val()||{};visitorLiked=all[visitor]===true;anonymousLikesCount=Object.values(all).filter(x=>x===true).length;publishLikes();return{liked:visitorLiked};
  };
  const mapProfile=p=>p?{...p,name:[p.prenom,p.nom].filter(Boolean).join(" "),city:p.ville,country:p.pays,contributions:p.contributionsCount,revisions:p.revisionsCount,points:p.points}:null;
- compte.subscribe(s=>{const p=s?.profile||null;publish(mapProfile(p));syncAccountLike(p);});await compte.ready();publish(mapProfile(compte.getProfile()));await refreshAccountLikes();
- return async(op,v={})=>{if(op==="like")return like();if(op==="login")return compte.login(v.userId,v.password);if(op==="register")return compte.register(v);if(op==="verifyRegistration")return compte.verifyRegistration(v.userId,v.code);if(op==="startPasswordRecovery")return compte.startPasswordRecovery(v.userId,v.recoveryType,v.answer);if(op==="resetPassword")return compte.resetPassword(v.userId,v.code,v.newPassword,v.confirmation);if(op==="logout"){await compte.logout();return{}}if(op==="update"){const p=await compte.updateProfile(v);publish(p);return p}throw accountError("Action inconnue.","Unknown action.")};
+ compte.subscribe(s=>{const p=s?.profile||null;publish(mapProfile(p));syncAccountLike(p);});
+ await compte.ready();publish(mapProfile(compte.getProfile()));await refreshAccountLikes();
+ const refreshCrossDeviceState=()=>{
+  if(document.visibilityState==="hidden"||!compte.getProfile()||crossDeviceRefresh)return;
+  crossDeviceRefresh=(async()=>{await compte.refreshSession();await refreshAccountLikes();})()
+   .catch(e=>console.warn("Actualisation du J’aime sur les autres appareils",e))
+   .finally(()=>{crossDeviceRefresh=null;});
+ };
+ window.addEventListener("focus",refreshCrossDeviceState);
+ document.addEventListener("visibilitychange",refreshCrossDeviceState);
+ setInterval(refreshCrossDeviceState,60000);
+ return async(op,v={})=>{if(op==="like"||op==="toggleLike")return like();if(op==="login")return compte.login(v.userId,v.password);if(op==="register")return compte.register(v);if(op==="verifyRegistration")return compte.verifyRegistration(v.userId,v.code);if(op==="startPasswordRecovery")return compte.startPasswordRecovery(v.userId,v.recoveryType,v.answer);if(op==="resetPassword")return compte.resetPassword(v.userId,v.code,v.newPassword,v.confirmation);if(op==="logout"){await compte.logout();return{}}if(op==="update"){const p=await compte.updateProfile(v);publish(p);return p}throw accountError("Action inconnue.","Unknown action.")};
 }
 export function startAccount(){if(!service)service=init().catch(e=>{service=null;throw e});return service}
 export async function accountAction(op,v){try{return await(await startAccount())(op,v)}catch(e){throw localized(e)}}
