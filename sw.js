@@ -1,6 +1,6 @@
 // Service Worker du site classique TransPrix.
 // Version indépendante : modifier cette valeur pour renouveler uniquement le cache classique.
-const CACHE_VERSION = 'classic-v11';
+const CACHE_VERSION = 'classic-v12';
 // Préfixe distinct de la SPA.
 const CACHE_PREFIX = 'transprix-douala-' + encodeURIComponent(new URL(self.registration.scope).pathname) + '-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
@@ -204,11 +204,12 @@ self.addEventListener('fetch', event => {
 
   const isCityData = CITY_FILES.has(url.pathname.split('/').pop());
   if (isCityData) {
-    event.respondWith(staleWhileRevalidate(event, request, HTML_WAIT_MS, CITY_REVALIDATE_MS));
+    event.respondWith(staleWhileRevalidate(event, request, NETWORK_TIMEOUT_MS + 1000, CITY_REVALIDATE_MS));
     return;
   }
 
   const ttl = ['script','style'].includes(request.destination)
     ? STATIC_REVALIDATE_MS : MEDIA_REVALIDATE_MS;
-  event.respondWith(staleWhileRevalidate(event, request, HTML_WAIT_MS, ttl));
+  const waitMs = ['script','style'].includes(request.destination) ? NETWORK_TIMEOUT_MS + 1000 : HTML_WAIT_MS;
+  event.respondWith(staleWhileRevalidate(event, request, waitMs, ttl));
 });
