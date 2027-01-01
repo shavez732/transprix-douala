@@ -1384,6 +1384,20 @@ body{padding-left:max(15px,env(safe-area-inset-left,0px));padding-right:max(15px
 }
 </style>
 
+<style>
+/* Menu latéral : repères de sections plus nets et entrée des villes mise en valeur. */
+.drawer-section-title{display:flex;align-items:center;gap:9px;margin:23px 7px 9px;padding:0 2px 8px;border-bottom:1px solid #e8eef3;color:#718397;font-size:10px;letter-spacing:1.2px}
+.side-drawer a.drawer-link{margin:6px 0;min-height:48px}
+.side-drawer a.drawer-discover-cities{min-height:54px;border-color:#cfe0ee;background:linear-gradient(110deg,#edf6fc,#fff);color:#164f79;font-weight:800;box-shadow:0 3px 10px #174f790d}
+.drawer-discover-cities .drawer-icon{width:36px;height:36px;border:1px solid #d5e7f4;background:#dceefa;color:#174f79;font-size:20px}
+.drawer-discover-cities .drawer-arrow{color:#3978a4}
+.drawer-city{background:#fbfcfd!important}
+.drawer-city .drawer-icon{border:1px solid #e8edf2}
+.guide-float{transition:opacity .22s ease,visibility .22s ease,transform .22s ease,box-shadow .18s}
+.guide-float.is-idle{opacity:0;visibility:hidden;pointer-events:none;transform:translateX(10px)}
+.guide-float:focus-visible{opacity:1;visibility:visible;pointer-events:auto;outline:3px solid #ed9a32;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.guide-float{transition:none}}
+</style>
 </head>
 <body>
 <!-- BARRE SUPÉRIEURE -->
@@ -1451,7 +1465,7 @@ body{padding-left:max(15px,env(safe-area-inset-left,0px));padding-right:max(15px
   <a class="drawer-link" data-tp-version="spa" data-label-fr="Nouvelle interface" data-label-en="New interface" href="app/index.html#/home"><span class="drawer-icon">▦</span><span data-no-translate="true">Nouvelle interface</span><span class="drawer-arrow">›</span></a>
   <div class="drawer-section-title">TransPrix</div>
   <a href="#titreApp" class="drawer-link" onclick="fermerMenu()"><span class="drawer-icon">🚕</span><span>Simulateur de tarifs</span><span class="drawer-arrow">›</span></a>
-  <a href="villes.html" class="drawer-link"><span class="drawer-icon">🗺️</span><span>Consulter les villes et leurs lieux</span><span class="drawer-arrow">›</span></a>
+  <a href="villes.html" class="drawer-link drawer-discover-cities"><span class="drawer-icon">🧭</span><span>Consulter les villes et leurs lieux</span><span class="drawer-arrow">›</span></a>
   <a href="#formSuggestion" class="drawer-link" onclick="fermerMenu()"><span class="drawer-icon">🧾</span><span>Proposer un tarif</span><span class="drawer-arrow">›</span></a>
   <a href="#blocPropositionLieu" class="drawer-link" onclick="fermerMenu()"><span class="drawer-icon">📍</span><span>Proposer un lieu</span><span class="drawer-arrow">›</span></a>
   <a href="#boxNumeros" class="drawer-link" onclick="fermerMenu()"><span class="drawer-icon">🤝</span><span>Soutenir le projet</span><span class="drawer-arrow">›</span></a>
@@ -2006,17 +2020,17 @@ body{padding-left:max(15px,env(safe-area-inset-left,0px));padding-right:max(15px
   <section class="modal-window">
     <header class="modal-header"><h2 class="modal-title" id="guideModalTitle">📖 Guide d’utilisation de TransPrix</h2><button type="button" class="modal-close" onclick="fermerModal('guideModal')" aria-label="Fermer">×</button></header>
     <div class="modal-body">
-      <h3>En quelques étapes</h3>
+      <h3>🚕 Estimer un trajet</h3>
       <ol>
-        <li>Choisissez la ville dans la liste « Ville active ».</li>
-        <li>Saisissez le lieu de départ et choisissez une suggestion proposée.</li>
-        <li>Saisissez le lieu d’arrivée, puis sélectionnez la bonne suggestion.</li>
-        <li>Appuyez sur « Afficher les tarifs » pour comparer le tarif disponible et les estimations.</li>
-        <li>Utilisez « Proposer un tarif » pour signaler un prix réellement pratiqué sur le trajet.</li>
-        <li>Pour signaler un lieu manquant, partagez le lien direct de sa fiche cartographique et vérifiez les coordonnées avant l’envoi.</li>
+        <li>Choisissez la ville active, puis le départ et l’arrivée parmi les suggestions.</li>
+        <li>Affichez les tarifs pour comparer les données disponibles et les estimations. Le retour peut être examiné séparément.</li>
       </ol>
-      <p><strong>À retenir :</strong> les estimations sont indicatives ; les tarifs proposés par les utilisateurs doivent être examinés avant publication.</p>
-      <a id="guidePdfLink" class="guide-download" href="guide-transprix.pdf" download>📥 Télécharger le guide PDF</a>
+      <h3>🧭 Explorer les villes et leurs lieux</h3>
+      <p>Ouvrez « Consulter les villes et leurs lieux » pour parcourir les villes, les catégories et les sous-catégories. Utilisez la recherche pour retrouver un lieu, puis ouvrez sa fiche pour vérifier ses informations.</p>
+      <h3>🤝 Participer</h3>
+      <p>Proposez un tarif, signalez un trajet manquant ou suggérez un lieu à ajouter ou à corriger. Les contributions sont vérifiées avant publication.</p>
+      <p><strong>À retenir :</strong> les estimations sont indicatives. Confirmez toujours le prix avec le conducteur.</p>
+      <div class="modal-actions"><a class="guide-download" href="villes.html">🗺️ Explorer les villes</a><a id="guidePdfLink" class="guide-download" href="guide-transprix.pdf" download>📥 Télécharger le guide PDF</a></div>
     </div>
   </section>
 </div>
@@ -6368,6 +6382,22 @@ onAuthStateChanged(auth, async user => {
   }
   location.href='app/index.html#/map';
  });update();
+})();
+</script>
+<script>
+(function(){
+ const guide=document.querySelector('.guide-float');if(!guide)return;
+ let idleTimer;
+ function reveal(){
+  guide.classList.remove('is-idle');clearTimeout(idleTimer);
+  idleTimer=setTimeout(function(){if(document.activeElement!==guide&&!guide.matches(':hover'))guide.classList.add('is-idle');},1450);
+ }
+ ['scroll','wheel','touchmove'].forEach(function(type){window.addEventListener(type,reveal,{passive:true});});
+ document.addEventListener('keydown',function(event){if(['PageDown','PageUp','ArrowDown','ArrowUp','Home','End',' '].includes(event.key))reveal();});
+ guide.addEventListener('focus',reveal);guide.addEventListener('blur',reveal);
+ guide.addEventListener('mouseenter',function(){guide.classList.remove('is-idle');clearTimeout(idleTimer);});
+ guide.addEventListener('mouseleave',reveal);
+ reveal();
 })();
 </script>
 </body>
