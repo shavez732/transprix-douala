@@ -8,7 +8,7 @@
   function refresh() {
     var en = false;
     try { en = localStorage.getItem('transprix_langue') === 'en'; } catch (error) {}
-    var isSpaPage = /\\/app(?:\\/|$)/.test(location.pathname);
+    var isSpaPage = location.pathname.indexOf('/app/') !== -1 || location.pathname.endsWith('/app');
     document.querySelectorAll('[data-tp-version]').forEach(function (link) {
       // Dans la SPA, conserver le libellé dédié et la structure typographique du bouton.
       // Ce traitement conditionnel ne change pas les libellés du site classique.
