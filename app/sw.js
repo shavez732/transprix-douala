@@ -218,7 +218,7 @@ self.addEventListener('fetch', event => {
   const isSharedRootStatic = ROOT_ASSET_PATHS.has(url.pathname);
   if (isAppStatic || isSharedRootStatic) {
     if (['script','style'].includes(request.destination)) {
-      event.respondWith(networkFirst(request, HTML_WAIT_MS));
+      event.respondWith(networkFirst(request, request.destination === 'script' ? NETWORK_TIMEOUT_MS : HTML_WAIT_MS));
       return;
     }
     event.respondWith(staleWhileRevalidate(event, request, HTML_WAIT_MS, MEDIA_REVALIDATE_MS));
