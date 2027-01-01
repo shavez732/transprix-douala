@@ -835,7 +835,10 @@ html.theme-dark{--panel:#1b293a;--surface-soft:#233449;--border:#40536a;--blue:#
 
 
 /* Ampoule d’origine : petit bouton flottant du guide, sans second bouton ajouté. */
-.guide-light-floating{position:fixed!important;right:8px!important;top:46%!important;z-index:1450!important;width:32px!important;height:32px!important;min-width:32px!important;padding:4px!important;border-radius:50%!important;background:#fff9e8!important;color:#b77908!important;border:1px solid #f2c65c!important;box-shadow:0 0 7px #ffc94d99,0 3px 12px #173f6226!important;transition:box-shadow .2s!important}
+.guide-light-floating{position:fixed!important;right:8px!important;top:46%!important;z-index:1450!important;width:32px!important;height:32px!important;min-width:32px!important;padding:4px!important;border-radius:50%!important;background:#fff9e8!important;color:#b77908!important;border:1px solid #f2c65c!important;box-shadow:0 0 7px #ffc94d99,0 3px 12px #173f6226!important;transition:opacity .22s ease,visibility .22s ease,box-shadow .2s!important;transform:none!important}
+.guide-light-floating.is-idle{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+.guide-light-floating:focus-visible{opacity:1!important;visibility:visible!important;pointer-events:auto!important;outline:3px solid #ed9a32!important;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.guide-light-floating{transition:none!important}}
 .guide-light-floating svg{width:23px!important;height:23px!important;overflow:visible;filter:drop-shadow(0 0 2px #ffc94d)}
 .guide-light-floating svg path+path{stroke:#e5a51c;stroke-width:1.7}
 .spa-guide-dialog{box-sizing:border-box;width:min(900px,calc(100% - 24px));max-width:900px;max-height:90vh;max-height:90dvh;overflow:auto;border:1px solid var(--line);border-radius:20px;padding:clamp(12px,2.5vw,24px);background:var(--white);color:var(--ink);box-shadow:0 22px 70px #06162655}
