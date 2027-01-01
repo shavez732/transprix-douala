@@ -1,11 +1,12 @@
-import {accountAction, watchAccount, startAccount, watchStats} from "./account.js";
-import {renderLegal} from "./legal.js";
-import {renderHelp} from "./help.js";
-import {renderSuggestion,renderPlaceProposal,renderFareProposal} from "./contributions.js";
-import {calculate,exportOSRMCache} from "./engine.js";
-import {CITY_DEFS,loadCity,loadAllCities,loadAvailableCities,cityDef} from "./data.js";
-import {setLanguage,language,t,translateMessage,tr} from "./i18n.js";
 import {showMap,focusPlace,clearMap,resetMap,destroyMap,ensureLeaflet} from "./map.js";
+const {setLanguage,language,t,translateMessage,tr}=await import("./i18n.js");
+const {CITY_DEFS,loadCity,loadAvailableCities,cityDef}=await import("./data.js");
+let accountModulePromise=null,engineModulePromise=null,legalModulePromise=null,helpModulePromise=null,contributionsModulePromise=null;
+const getAccountModule=()=>accountModulePromise||(accountModulePromise=import("./account.js"));
+const getEngineModule=()=>engineModulePromise||(engineModulePromise=import("./engine.js"));
+const getLegalModule=()=>legalModulePromise||(legalModulePromise=import("./legal.js"));
+const getHelpModule=()=>helpModulePromise||(helpModulePromise=import("./help.js"));
+const getContributionsModule=()=>contributionsModulePromise||(contributionsModulePromise=import("./contributions.js"));
 
 // Préférences de l’interface : repli en mémoire si le stockage est bloqué.
 // Ce stockage de secours ne remplace pas celui de l’authentification.
@@ -185,7 +186,7 @@ try{
  }
 }catch{invalidPlaceUpdate=true;}
 let account=null, accountKnown=false, accountLoadError=null;
-function accountRequest(operation,values={}){return accountAction(operation,values);}
+async function accountRequest(operation,values={}){const api=await getAccountModule();return api.accountAction(operation,values);}
 let liveStats={visits:null,online:null,likes:null,liked:false};
 function updateStats(){
  const fmt=n=>n==null?'—':Number(n).toLocaleString(language()==='fr'?'fr-FR':'en-US');
@@ -194,14 +195,15 @@ function updateStats(){
  if(headerLike){const fr=language()==="fr";headerLike.setAttribute("aria-label",liveStats.liked?(fr?"Retirer mon J’aime TransPrix":"Remove my TransPrix like"):(fr?"J’aime TransPrix":"Like TransPrix"));headerLike.setAttribute("aria-pressed",String(!!liveStats.liked));headerLike.classList.toggle("is-liked",!!liveStats.liked);headerLike.disabled=false;}
  const b=document.getElementById('toggleLike');if(b){b.setAttribute('aria-pressed',String(liveStats.liked));b.disabled=false;b.textContent=liveStats.liked?(language()==='fr'?'♥ Retirer mon J’aime':'♥ Unlike'):(language()==='fr'?'♡ J’aime TransPrix':'♡ Like TransPrix');}
 }
-watchStats(s=>{liveStats=s;updateStats();});
+function initializeAccount(){
+ getAccountModule().then(api=>{
+  api.watchStats(s=>{liveStats=s;updateStats();});
+  api.startAccount().catch(error=>{accountLoadError=error;accountKnown=true;if(["profile","dashboard","register"].includes(route()))renderProfile();});
+  api.watchAccount(value=>{account=value;accountKnown=true;accountLoadError=null;paintAccountNav();if(["profile","dashboard","register"].includes(route()))renderProfile();if(route()==="like")renderLike();});
+ }).catch(error=>{accountLoadError=error;accountKnown=true;if(["profile","dashboard","register"].includes(route()))renderProfile();});
+}
 const headerLikeButton=document.querySelector(".header-like");
 headerLikeButton?.addEventListener("click",async()=>{if(headerLikeButton.disabled)return;headerLikeButton.disabled=true;try{await accountRequest("toggleLike");}catch(e){alert(e.message||tr("Impossible de mettre à jour votre J’aime.","Unable to update your like."));}finally{headerLikeButton.disabled=false;}});
-startAccount().catch(error=>{
- accountLoadError=error;accountKnown=true;
- if(["profile","dashboard","register"].includes(route()))renderProfile();
-});
-watchAccount(value=>{account=value;accountKnown=true;accountLoadError=null;paintAccountNav();if(["profile","dashboard","register"].includes(route()))renderProfile();if(route()==="like")renderLike();});
 function route(){const h=location.hash.replace(/^#\/?/,"").split("/");return h[0]||"home";}
 function paintAccountNav(){
  const a=document.querySelector('.nav-item[data-route="profile"]');if(!a)return;
@@ -611,7 +613,7 @@ async function renderMap(){
    if(!p1||!p2){panel.innerHTML=`<h2>${fr?"Trajet":"Journey"}</h2><p>${fr?"Un lieu est introuvable dans cette ville. Vérifiez les noms dans le simulateur.":"A place was not found in this city. Check the names in the simulator."}</p>`;panel.append(link);}
    else{
     url.searchParams.set("origin",`${p1.latText??p1.lat},${p1.lonText??p1.lon}`);url.searchParams.set("destination",`${p2.latText??p2.lat},${p2.lonText??p2.lon}`);link.href=url.href;
-    const data=await calculate(handoff.city,handoff.depart,handoff.arrivee);if(!panel.isConnected||mapRenderSequence!==cityRenderSequence)return;
+    const data=await engine.calculate(handoff.city,handoff.depart,handoff.arrivee);if(!panel.isConnected||mapRenderSequence!==cityRenderSequence)return;
     panel.innerHTML=`<h2>${fr?"Votre trajet en voiture":"Your driving journey"}</h2><p>${esc(p1.name)} → ${esc(p2.name)} · ${esc(def.name)}</p><p>${fr?"Carte OpenStreetMap · itinéraires OSRM / Valhalla":"OpenStreetMap · OSRM / Valhalla routes"}</p>`;
     const fares=document.createElement("p");
     const fareText=(label,x)=>{if(!x)return "";const parts=[];if(!data.bonanjo)parts.push(`${fr?"moto":"bike taxi"} ${x.moto??"—"}`);if(data.dang)parts.push(`taxi ${x.taxi??"—"}`);return parts.length?`${label} · ${parts.join(" / ")} FCFA`:"";};
@@ -717,13 +719,14 @@ async function renderMap(){
 }
 function selectPlaceFromMap(p,slot="depart"){selectPlaceForTrip(p,slot);}
 async function renderTrips(){
+ const engine=await getEngineModule();
  view.innerHTML=pageTitle(t("trip_title"),t("trip_sub"))+`<section class="panel"><form id="tripForm" class="trip-form"><div class="form-group"><label for="tripCity">${t("city")}</label><select id="tripCity" class="field">${CITY_DEFS.map(c=>`<option value="${c.id}" ${c.id===currentCityId?"selected":""}>${c.name}</option>`).join("")}</select></div><div class="form-group trip-place-field"><label for="tripDeparture">${t("departure")}</label><div class="trip-input-wrap"><input required id="tripDeparture" class="field" value="${esc(tripState.depart||"")}" autocomplete="off" aria-autocomplete="list" aria-controls="tripDepartureOptions" aria-expanded="false" placeholder="${language()==="fr"?"Entrez le point de départ...":"Enter the departure point..."}"><button class="trip-clear" id="clearDeparture" type="button" aria-label="${language()==="fr"?"Vider le départ":"Clear departure"}" title="${language()==="fr"?"Effacer":"Clear"}">×</button></div><div class="trip-options" id="tripDepartureOptions" role="listbox" hidden></div><button class="trip-fiche" id="ficheDeparture" type="button" hidden disabled>↗ ${language()==="fr"?"Voir la fiche du départ":"View departure details"}</button></div><div class="form-group trip-place-field"><label for="tripArrival">${t("arrival")}</label><div class="trip-input-wrap"><input required id="tripArrival" class="field" value="${esc(tripState.arrivee||"")}" autocomplete="off" aria-autocomplete="list" aria-controls="tripArrivalOptions" aria-expanded="false" placeholder="${language()==="fr"?"Entrez la destination...":"Enter the destination..."}"><button class="trip-clear" id="clearArrival" type="button" aria-label="${language()==="fr"?"Vider l’arrivée":"Clear arrival"}" title="${language()==="fr"?"Effacer":"Clear"}">×</button></div><div class="trip-options" id="tripArrivalOptions" role="listbox" hidden></div><button class="trip-fiche" id="ficheArrival" type="button" hidden disabled>↗ ${language()==="fr"?"Voir la fiche de la destination":"View destination details"}</button></div><label class="trip-return"><input type="checkbox" id="roundTrip" ${compareReturn?"checked":""}> ${language()==="fr"?"Comparer aussi le retour":"Compare return journey too"}</label><button class="btn" id="calculateTrip" type="submit">${t("prepare")}</button></form><div class="place-actions"><button class="btn secondary" id="swapTrip" type="button">🔄 ${language()==="fr"?"Inverser Départ et Arrivée":"Swap departure and arrival"}</button></div><div id="nativeResult" aria-live="polite"></div></section>${footer()}`;
  const city=document.getElementById("tripCity"),dep=document.getElementById("tripDeparture"),arr=document.getElementById("tripArrival"),result=document.getElementById("nativeResult"),round=document.getElementById("roundTrip"),calculateButton=document.getElementById("calculateTrip");let seq=0,cityPlaces=[];
  // Même commande de révélation que le classique, sans la traiter comme un lieu.
  const exportButton=document.createElement("button");exportButton.type="button";exportButton.className="btn secondary";exportButton.hidden=true;exportButton.textContent=language()==="fr"?"Exporter le cache OSRM (CSV)":"Export OSRM cache (CSV)";
  const exportStatus=document.createElement("p");exportStatus.setAttribute("role","status");calculateButton.after(exportButton,exportStatus);
  const updateExport=()=>{exportButton.hidden=![dep,arr].some(el=>norm(el.value)==="admincsv");exportStatus.textContent="";};
- exportButton.onclick=()=>{try{if(!exportOSRMCache())exportStatus.textContent=language()==="fr"?"Aucun trajet OSRM en cache à exporter.":"No OSRM routes cached to export.";}catch{exportStatus.textContent=language()==="fr"?"Export impossible.":"Export failed.";}};
+ exportButton.onclick=()=>{try{if(!engine.exportOSRMCache())exportStatus.textContent=language()==="fr"?"Aucun trajet OSRM en cache à exporter.":"No OSRM routes cached to export.";}catch{exportStatus.textContent=language()==="fr"?"Export impossible.":"Export failed.";}};
  const calculateLabel=calculateButton.textContent;
  function setCalculating(active){calculateButton.disabled=active;calculateButton.textContent=active?(language()==="fr"?"⏳ Calcul en cours…":"⏳ Calculating…"):calculateLabel;calculateButton.setAttribute("aria-busy",String(active));result.setAttribute("aria-busy",String(active));}
  let fillSeq=0,placesLoading=false;
@@ -1005,14 +1008,14 @@ async function render({keepSearch=false}={}){
  
  if(currentRoute==="favorites"){try{await renderFavorites();}catch(e){if(renderSequence===cityRenderSequence)view.innerHTML=`<p class="empty">${esc(e.message)}</p>`;}return;}
  if(["profile","dashboard","register"].includes(currentRoute)){renderProfile();return;}
- if(currentRoute==="fare-proposal"){if(!window.tpFareContext){location.hash="#/trips";return;}renderFareProposal(view,{fr:language()==="fr",esc,...window.tpFareContext,onReturn:()=>{restoreTripResults=true;location.hash="#/trips";}});return;}
- if(currentRoute==="suggest"){const city=cityDef(currentCityId);renderSuggestion(view,{fr:language()==="fr",city:city?.name||currentCityId,esc});return;}
- if(["support","contact","donate","guide"].includes(currentRoute)){renderHelp(view,currentRoute,{fr:language()==="fr",esc});return;}
+ if(currentRoute==="fare-proposal"){if(!window.tpFareContext){location.hash="#/trips";return;}const {renderFareProposal}=await getContributionsModule();renderFareProposal(view,{fr:language()==="fr",esc,...window.tpFareContext,onReturn:()=>{restoreTripResults=true;location.hash="#/trips";}});return;}
+ if(currentRoute==="suggest"){const city=cityDef(currentCityId);const {renderSuggestion}=await getContributionsModule();renderSuggestion(view,{fr:language()==="fr",city:city?.name||currentCityId,esc});return;}
+ if(["support","contact","donate","guide"].includes(currentRoute)){const {renderHelp}=await getHelpModule();renderHelp(view,currentRoute,{fr:language()==="fr",esc});return;}
  if(currentRoute==="place"){
   if(invalidPlaceUpdate){view.innerHTML=`<section class="panel"><p class="trip-feedback is-warning" role="alert">${language()==="fr"?"Le lien de correction est incomplet ou contient des coordonnées invalides. Ouvrez la fiche du lieu et relancez la correction.":"The correction link is incomplete or contains invalid coordinates. Open the place details and start the correction again."}</p><div class="place-actions"><a class="btn" href="#/place/new">${language()==="fr"?"Proposer un nouveau lieu":"Suggest a new place"}</a><a class="btn secondary" href="#/cities">${language()==="fr"?"Explorer les villes":"Explore cities"}</a></div></section>`;return;}
-  renderPlaceProposal(view,{fr:language()==="fr",city:pendingPlaceUpdate?.cityId||currentCityId,cities:CITY_DEFS,esc,place:pendingPlaceUpdate,onClose:()=>{pendingPlaceUpdate=null;invalidPlaceUpdate=false;try{sessionStorage.removeItem(placeUpdateSessionKey);}catch{}if(new URLSearchParams(location.search).get("mode")==="update")clearPlaceUpdateQuery();}});return;
+  const {renderPlaceProposal}=await getContributionsModule();renderPlaceProposal(view,{fr:language()==="fr",city:pendingPlaceUpdate?.cityId||currentCityId,cities:CITY_DEFS,esc,place:pendingPlaceUpdate,onClose:()=>{pendingPlaceUpdate=null;invalidPlaceUpdate=false;try{sessionStorage.removeItem(placeUpdateSessionKey);}catch{}if(new URLSearchParams(location.search).get("mode")==="update")clearPlaceUpdateQuery();}});return;
  }
- if(currentRoute==="legal"){renderLegal(view,language()==="fr",location.hash.split("/")[2]||"");return;}
+ if(currentRoute==="legal"){const {renderLegal}=await getLegalModule();renderLegal(view,language()==="fr",location.hash.split("/")[2]||"");return;}
  if(currentRoute==="like"){renderLike();return;}
  if(currentRoute==="about"){renderAbout();return;}
  try{
@@ -1180,7 +1183,7 @@ if(!location.hash){
  try{history.replaceState(history.state,"",location.pathname+location.search+resumeView());}
  catch{location.hash=resumeView();}
 }
-void render();
+void render().catch(error=>{console.error("Démarrage SPA :",error);view.innerHTML='<section class="panel"><h2>TransPrix n’a pas pu démarrer</h2><p>Réessayez de recharger la page.</p><button class="btn" type="button" onclick="location.reload()">Réessayer</button></section>';}).finally(initializeAccount);
 
 // État réseau discret : le navigateur signale le réseau, pas la disponibilité de chaque service distant.
 const connectionNotice=document.getElementById("connectionNotice");
@@ -1282,13 +1285,13 @@ function setupHomeGuide(){
  document.addEventListener("focusin",event=>{if(event.target?.id==="homeGuideLight")showHomeGuide();});
  document.addEventListener("focusout",event=>{if(event.target?.id==="homeGuideLight")showHomeGuide();});
 }
-view.addEventListener("click",event=>{
+view.addEventListener("click",async event=>{
  const trigger=event.target.closest("#homeGuideLight");if(!trigger)return;
  const dialog=document.createElement("dialog");dialog.className="spa-guide-dialog";
  dialog.setAttribute("aria-label",tr("Guide d’utilisation","User guide"));
  const close=document.createElement("button");close.type="button";close.className="btn secondary guide-close";close.textContent=tr("Fermer le guide","Close guide");
  const content=document.createElement("div");dialog.append(close,content);document.body.append(dialog);
- renderHelp(content,"guide",{fr:language()==="fr",esc});
+ const {renderHelp}=await getHelpModule();renderHelp(content,"guide",{fr:language()==="fr",esc});
  if(typeof dialog.showModal!=="function"){dialog.remove();location.hash="/guide";return;}
  close.addEventListener("click",()=>dialog.close());
  dialog.addEventListener("click",e=>{if(e.target===dialog||e.target.closest('a[href^="#/"]'))dialog.close();});
