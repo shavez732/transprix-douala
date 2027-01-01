@@ -173,7 +173,7 @@ try{
   if(pendingPlaceUpdate){currentCityId=pendingPlaceUpdate.cityId;uiStorage.setItem(sharedCityKey,currentCityId);}
  }
 }catch{invalidPlaceUpdate=true;}
-let account=null, accountKnown=false, accountLoadError=null;
+let account=null, accountKnown=true, accountLoadError=null;
 function accountRequest(operation,values={}){return accountAction(operation,values);}
 let liveStats={visits:null,online:null,likes:null,liked:false};
 function updateStats(){
@@ -877,36 +877,15 @@ function drawRoutes(results,host){
 }
 function renderLike(){
  const fr=language()==="fr";
- view.innerHTML=pageTitle(tr("J’aime TransPrix","Like TransPrix"),tr("Soutenez la plateforme avec votre compte.","Support the platform with your account."))+`<section class="panel"><p>${tr("J’aime au total","Total likes")} : <strong data-live-stat="likes">—</strong></p><p id="likeStatus" role="status"></p><button class="btn" id="toggleLike">♡ ${tr("J’aime TransPrix","Like TransPrix")}</button></section>`;
+ view.innerHTML=pageTitle(tr("J’aime TransPrix","Like TransPrix"),tr("Soutenez la plateforme, sans créer de compte.","Support the platform without creating an account."))+`<section class="panel"><p>${tr("J’aime au total","Total likes")} : <strong data-live-stat="likes">—</strong></p><p id="likeStatus" role="status"></p><button class="btn" id="toggleLike">♡ ${tr("J’aime TransPrix","Like TransPrix")}</button></section>`;
  updateStats();
  const status=view.querySelector("#likeStatus"),btn=view.querySelector("#toggleLike");
 
  btn.onclick=async()=>{btn.disabled=true;try{const result=await accountRequest("like");status.textContent=result.liked?tr("Vous aimez TransPrix.","You like TransPrix."):tr("Votre J’aime a été retiré.","Your like was removed.");btn.textContent=result.liked?tr("Retirer mon J’aime","Unlike"):tr("J’aime TransPrix","Like TransPrix");}catch(e){status.textContent=e.message;}finally{btn.disabled=false;}};
 }
-function memberNav(){
- const dashboard=route()==="dashboard";
- return `<nav class="member-nav" aria-label="${tr("Espace membre","Member area")}"><a href="#/profile" ${!dashboard?'aria-current="page"':''}><span aria-hidden="true">♙</span><span>${tr("Mon espace personnel","My personal space")}<small>${tr("Informations personnelles","Personal information")}</small></span></a><a href="#/dashboard" ${dashboard?'aria-current="page"':''}><span aria-hidden="true">▤</span><span>${tr("Mon tableau de bord","My dashboard")}<small>${tr("Activité et points","Activity and points")}</small></span></a></nav>`;
-}
 function renderProfile(){
- const fr=language()==="fr";
- const title=pageTitle(tr("Mon espace personnel","My personal space"),tr("Consultez et modifiez les informations de votre compte.","View and update your account information."));
- const field=(label,name,value="",type="text",required=true,attrs="")=>`<label class="form-group profile-field"><span>${label}</span><input class="field" name="${name}" type="${type}" value="${esc(value??"")}" ${required?"required":""} ${attrs}></label>`;
- const mode=route()==="register"?"register":window.tpAccountMode||"login";
- if(route()==="dashboard"&&account){
-  const tiles=[[tr("Contributions enregistrées","Recorded contributions"),account.contributions],[tr("Révisions enregistrées","Recorded reviews"),account.revisions],[tr("Points cumulés","Total points"),account.points]];
-  view.innerHTML=pageTitle(tr("Mon tableau de bord","My dashboard"),tr("Votre activité et vos points sur TransPrix.","Your activity and points on TransPrix."))+memberNav()+`<section class="panel"><p>${tr("Bienvenue","Welcome")} <strong>${esc(account.name||account.email)}</strong></p><div class="profile-grid dashboard-tiles">${tiles.map(([label,n])=>`<div class="profile-tile"><strong>${label}</strong><p>${esc(n)}</p></div>`).join("")}<div class="profile-tile dashboard-email-tile"><strong>${tr("Membre actif","Active member")}</strong><p class="dashboard-email-value">${esc(account.email)}</p></div></div><p>${tr("Les compteurs reflètent les données enregistrées dans votre compte.","Counters reflect the data stored in your account.")}</p></section>`+footer();return;
- }
- if(account){
-  const savedMessage=window.tpProfileSaved===true;window.tpProfileSaved=false;
-  const personalFields=`${field(tr("Nom et prénom","Full name"),"name",account.name,"text",true,`autocomplete="name"`)}${field(tr("Adresse e-mail","Email address"),"email",account.email,"email",false,`readonly aria-readonly="true" autocomplete="email"`)}${field(tr("Téléphone","Phone"),"phone",account.phone||account.telephone||"","tel",false,`autocomplete="tel"`)}${field(tr("Ville","City"),"city",account.city,"text",false,`autocomplete="address-level2"`)}${field(tr("Pays","Country"),"country",account.country||"Cameroun","text",false,`autocomplete="country-name"`)}`;
-  view.innerHTML=title+memberNav()+`<section class="panel personal-profile-panel"><div class="personal-profile-heading"><span class="personal-profile-icon" aria-hidden="true">♙</span><div><h2>${tr("Mes informations personnelles","My personal information")}</h2><p>${tr("Modifiez directement les informations associées à votre compte.","Edit the information associated with your account directly.")}</p></div></div><form id="accountForm" class="personal-profile-form"><div class="personal-profile-fields">${personalFields}</div><div class="place-actions"><button class="btn" type="submit">${tr("Enregistrer les modifications","Save changes")}</button><button class="btn secondary" type="button" id="logoutAccount">${tr("Se déconnecter","Sign out")}</button></div><p id="accountNotice" role="status" aria-live="polite">${savedMessage?tr("Vos informations ont été enregistrées.","Your information has been saved."):""}</p></form></section>`+footer();
-  document.getElementById("logoutAccount")?.addEventListener("click",async()=>{const notice=document.getElementById("accountNotice");try{await accountRequest("logout");window.tpAccountMode="login";}catch(e){if(notice)notice.textContent=e.message;}});
- }else{
-  const reg=mode==="register";
-  view.innerHTML=title+`<section class="panel"><h2>${reg?tr("Créer un compte","Create an account"):tr("Se connecter","Sign in")}</h2><form id="accountForm" class="trip-form">${reg?field(tr("Nom complet","Full name"),"name"):""}${field(tr("Adresse e-mail","Email address"),"email","","email",true)}${reg?field(tr("Ville","City"),"city","","text",false)+field(tr("Pays","Country"),"country","Cameroun","text",false):""}<p>${tr("Un lien sécurisé vous sera envoyé par e-mail, sans mot de passe.","A secure link will be sent by email. No password is needed.")}</p><button class="btn" type="submit">${tr("Envoyer le lien","Send link")}</button><p id="accountNotice" role="status"></p></form><button class="btn secondary" id="switchAccount">${reg?tr("Déjà membre ? Se connecter","Already a member? Sign in"):tr("Créer un compte","Create an account")}</button></section>`+footer();
-  document.getElementById("switchAccount").onclick=()=>{if(route()==="register"){location.hash="#/profile";window.tpAccountMode="login";}else{window.tpAccountMode=reg?"login":"register";renderProfile();}};
- }
- const form=document.getElementById("accountForm");if(form)form.onsubmit=async e=>{e.preventDefault();const btn=form.querySelector('[type="submit"]'),notice=document.getElementById("accountNotice");btn.disabled=true;try{const values=Object.fromEntries(new FormData(form));if(account)delete values.email;await accountRequest(account?"update":mode==="register"?"register":"login",values);window.tpAccountMode="login";if(account){window.tpProfileSaved=true;renderProfile();}else if(notice)notice.textContent=tr("Lien envoyé. Vérifiez votre boîte de réception et les courriers indésirables.","Link sent. Check your inbox and spam folder.");}catch(err){if(notice)notice.textContent=err.message;}finally{btn.disabled=false;}};
+ const title=pageTitle(tr("Espace membre","Member area"),tr("Les comptes membres ne sont pas encore disponibles dans cette version.","Member accounts are not yet available in this version."));
+ view.innerHTML=title+"<section class=\"panel\"><h2>"+tr("Création de compte temporairement désactivée","Account creation temporarily disabled")+"</h2><p>"+tr("La création de compte et la connexion ne passent plus par Firebase. Le service TransPrix Compte sera raccordé ultérieurement. Vos favoris restent enregistrés sur cet appareil.","Account creation and sign-in no longer use Firebase. TransPrix Compte will be connected later. Your favorites remain saved on this device.")+"</p></section>"+footer();
 }
 // Reprise de la dernière vue SPA sur une entrée sans fragment.
 // Les liens explicites et l’historique du navigateur restent prioritaires.
@@ -1249,7 +1228,7 @@ function drawMenu(level='main'){
  document.getElementById('menuLinks').innerHTML=level==='cities'?`<button class="spa-menu-back" type="button" data-menu-level="main">‹ ${tr('Retour au menu','Back to menu')}</button>${CITY_DEFS.map(c=>link('city/'+c.id,esc(c.name),c.emoji)).join('')}`:
  `<div class="spa-menu-feature">${link('trips',tr('Préparer un trajet','Plan a trip'),'↗')}<small>${tr('Le service principal · calculer et comparer','Main service · calculate and compare')}</small></div>`+
  section(tr('Navigation','Navigation'))+link('home',tr('Accueil','Home'),'⌂')+link('cities',tr('Villes et lieux','Cities and places'),'▦')+link('map',tr('Carte interactive','Interactive map'),'⌖')+
- section(tr('Mon espace','My account'))+(account?`<div class="spa-menu-identity">${esc(account.name||account.email)}</div>`+link('profile',tr('Mon profil','My profile'),'♙')+link('dashboard',tr('Tableau de bord','Dashboard'),'▤'):`${link('profile',tr('Se connecter','Sign in'),'♙')}${link('register',tr('Créer un compte','Create account'),'＋')}`)+link('favorites',tr('Mes favoris','My favorites'),'☆')+link('like',tr('J’aime TransPrix','Like TransPrix'),'♡')+
+ section(tr('Mon espace','My account'))+link('profile',tr('Comptes membres bientôt disponibles','Member accounts coming soon'),'♙')+link('favorites',tr('Mes favoris','My favorites'),'☆')+link('like',tr('J’aime TransPrix','Like TransPrix'),'♡')+
  section(tr('Contribuer','Contribute'))+link('suggest',tr('Signaler un trajet manquant','Report a missing route'),'🧾')+link('trips',tr('Calculer puis proposer un tarif','Calculate then suggest a fare'),'💶')+link('place/new',tr('Proposer un lieu','Suggest a place'),'📍')+link('donate',tr('Soutenir le projet','Support the project'),'🤝')+
  section(tr('Explorer les villes','Explore cities'))+`<button class="spa-menu-link spa-menu-city-button" type="button" data-menu-level="cities"><span class="menu-link-icon" aria-hidden="true">🏙</span><span class="menu-link-label">${tr('Choisir une ville','Choose a city')}</span><span class="menu-link-arrow">›</span></button>`+
  section(tr('Informations et aide','Information and help'))+link('about',tr('À propos de TransPrix','About TransPrix'),'🇨🇲')+link('contact',tr('Contact et assistance','Contact and support'),'✉')+link('guide',tr('Guide d’utilisation','User guide'),'▤')+link('legal',tr('Mentions légales et conditions','Legal notice and terms'),'⚖')+
