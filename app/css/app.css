@@ -830,5 +830,5 @@ html.theme-dark{--panel:#1b293a;--surface-soft:#233449;--border:#40536a;--blue:#
 /* Tableau de bord : l’adresse e-mail dispose de toute la largeur de sa carte. */
 .dashboard-tiles .dashboard-email-tile{grid-column:1 / -1;min-width:0;background:linear-gradient(135deg,#f5f9ff,#fff);border-color:#cbdced}
 .dashboard-tiles .dashboard-email-tile strong{margin-top:2px}
-.dashboard-tiles .dashboard-email-value{margin:8px 0 0;font-size:clamp(.82rem,1.8vw,1.08rem);font-weight:700;line-height:1.5;letter-spacing:0;overflow-wrap:anywhere;word-break:normal;white-space:normal;font-variant-numeric:normal;color:var(--ink,#25384c)}
+.dashboard-tiles .profile-tile p.dashboard-email-value{margin:8px 0 0;font-size:clamp(.78rem,1.4vw,1rem);font-weight:700;line-height:1.5;letter-spacing:0;overflow-wrap:anywhere;word-break:normal;white-space:normal;font-variant-numeric:normal;color:var(--ink,#25384c)}
 .theme-dark .dashboard-tiles .dashboard-email-tile{background:#1d3045;border-color:#45617c}
