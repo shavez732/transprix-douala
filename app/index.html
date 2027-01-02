@@ -107,7 +107,7 @@
         catch (_) {}
       }
       const initialRoute = (target.match(/^#\/([^/?]+)/) || [])[1] || "home";
-      if (initialRoute !== "home") {
+      if (initialRoute !== "home" || new URLSearchParams(location.search).get("mode") === "update") {
         loader.className = "loading-state";
         loader.setAttribute("role", "status");
         loader.setAttribute("aria-live", "polite");
