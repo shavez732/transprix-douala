@@ -1,4 +1,5 @@
 import {startPresence} from "./presence.js";
+import {startPublicStats,watchPublicStats,publicStatsAction} from "./public-stats.js";
 import {renderLegal} from "./legal.js";
 import {renderHelp} from "./help.js";
 import {renderSuggestion,renderPlaceProposal,renderFareProposal} from "./contributions.js";
@@ -180,8 +181,10 @@ function updateStats(){
  if(headerLike){const fr=language()==="fr";headerLike.setAttribute("aria-label",fr?"J’aime TransPrix":"Like TransPrix");headerLike.setAttribute("aria-pressed",String(!!liveStats.liked));headerLike.classList.toggle("is-liked",!!liveStats.liked);}
  const b=document.getElementById('toggleLike');if(b&&liveStats.likes!==null){b.setAttribute('aria-pressed',String(liveStats.liked));b.textContent=liveStats.liked?(language()==='fr'?'♥ Retirer mon J’aime':'♥ Unlike'):(language()==='fr'?'♡ J’aime TransPrix':'♡ Like TransPrix');}
 }
-// Les statistiques publiques ne sont plus initialisées par le module Compte.
-// Présence publique des visiteurs : indépendante de toute session Firebase Auth.
+// Statistiques publiques et J’aime : service autonome, sans dépendance à l’espace membre.
+watchPublicStats(value=>{liveStats={...liveStats,...value};updateStats();});
+startPublicStats().catch(error=>console.warn("Statistiques publiques TransPrix",error));
+// Présence publique des visiteurs : service indépendant des statistiques et des comptes.
 startPresence(count=>{liveStats={...liveStats,online:count};updateStats();});
 const headerLikeButton=document.querySelector(".header-like");
 headerLikeButton?.addEventListener("click",()=>{location.hash="#/like";});
@@ -861,7 +864,10 @@ function drawRoutes(results,host){
  choices.forEach(r=>{const b=document.createElement("button");b.type="button";b.className="btn secondary";counts[r.moteur]=(counts[r.moteur]||0)+1;const duration=r.dureeSecondes!=null&&Number.isFinite(Number(r.dureeSecondes))&&Number(r.dureeSecondes)>=0?` · ${Math.round(Number(r.dureeSecondes)/60)} min`:"";b.textContent=`${r.moteur} ${counts[r.moteur]} · ${r.km} km${duration}`;b.onclick=()=>draw(r);buttons.push(b);host.querySelector(".routeChoices").appendChild(b);});draw(choices[0]);
 }
 function renderLike(){
- view.innerHTML=pageTitle(tr("J’aime TransPrix","Like TransPrix"),tr("Cette fonction sera réactivée dans une prochaine version.","This feature will return in a future version."))+`<section class="panel"><p class="notice" role="status">${tr("Le système de J’aime est temporairement indisponible. Il ne bloque pas la navigation.","The like system is temporarily unavailable. It does not block navigation.")}</p></section>`;
+ view.innerHTML=pageTitle(tr("J’aime TransPrix","Like TransPrix"),tr("Soutenez la plateforme, sans créer de compte.","Support the platform without creating an account."))+`<section class="panel"><p>${tr("J’aime au total","Total likes")} : <strong data-live-stat="likes">—</strong></p><p id="likeStatus" role="status" aria-live="polite"></p><button class="btn" id="toggleLike" type="button">♡ ${tr("J’aime TransPrix","Like TransPrix")}</button></section>`;
+ updateStats();
+ const status=view.querySelector("#likeStatus"),btn=view.querySelector("#toggleLike");
+ btn.onclick=async()=>{btn.disabled=true;status.textContent=tr("Mise à jour…","Updating…");try{const result=await publicStatsAction("like");status.textContent=result.liked?tr("Vous aimez TransPrix.","You like TransPrix."):tr("Votre J’aime a été retiré.","Your like was removed.");}catch(error){status.textContent=error?.message||tr("Impossible de mettre à jour votre J’aime.","Unable to update your like.");}finally{btn.disabled=false;updateStats();}};
 }
 function renderProfile(){
  view.innerHTML=`<section class="panel" aria-labelledby="memberAreaNotice"><p class="notice" id="memberAreaNotice" role="status">${tr("L’espace membre TransPrix sera disponible dans une prochaine version.","The TransPrix member area will be available in a future version.")}</p></section>`;
