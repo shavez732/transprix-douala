@@ -96,7 +96,7 @@ async function loadCityResults() {
 export async function loadAllCities(){
   const results = await loadCityResults();
   const failed = results.filter(result=>result.status==="rejected");
-  if (failed.length) throw new AggregateError(failed.map(result=>result.reason),tr("Certaines villes n'ont pas pu être chargées.","Some cities could not be loaded."));
+  if (failed.length) { const error = new Error(tr("Certaines villes n'ont pas pu être chargées.","Some cities could not be loaded.")); error.causes = failed.map(result=>result.reason); throw error; }
   return results.map(result=>result.value);
 }
 export async function loadAvailableCities(){
