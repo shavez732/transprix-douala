@@ -106,7 +106,7 @@
         try { target = localStorage.getItem("transprix_spa_last_view_v1") || ""; }
         catch (_) {}
       }
-      const initialRoute = (target.match(/^#\\/([^/?]+)/) || [])[1] || "home";
+      const initialRoute = (target.match(/^#\/([^/?]+)/) || [])[1] || "home";
       if (initialRoute !== "home") {
         loader.className = "loading-state";
         loader.setAttribute("role", "status");
