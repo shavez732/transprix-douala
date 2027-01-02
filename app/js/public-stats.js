@@ -2,7 +2,7 @@ import {tr} from "./i18n.js";
 
 // Statistiques publiques et J’aime TransPrix.
 // Ce service est indépendant du profil membre et n'affiche aucun écran de connexion.
-const config={apiKey:"AIzaSyCxhzHkTtIEcBDOshZIXhuGsIDNx-UM",authDomain:"transprix-cameroun.firebaseapp.com",databaseURL:"https://transprix-cameroun-default-rtdb.europe-west1.firebasedatabase.app",projectId:"transprix-cameroun",storageBucket:"transprix-cameroun.firebasestorage.app",messagingSenderId:"364045909556",appId:"1:364045909556:web:16b08ede2c4da1e33c5461"};
+const config={apiKey:"AIzaSyCxhzHkHagTtIEcBDOshZIXhuGsIDNx-UM",authDomain:"transprix-cameroun.firebaseapp.com",databaseURL:"https://transprix-cameroun-default-rtdb.europe-west1.firebasedatabase.app",projectId:"transprix-cameroun",storageBucket:"transprix-cameroun.firebasestorage.app",messagingSenderId:"364045909556",appId:"1:364045909556:web:16b08ede2c4da1e33c5461"};
 const listeners=new Set();
 let stats={visits:null,likes:null,liked:false},service=null;
 function publish(patch){stats={...stats,...patch};for(const fn of listeners){try{fn(stats);}catch(error){console.warn("Écouteur statistiques TransPrix",error);}}}
