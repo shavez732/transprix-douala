@@ -9,6 +9,7 @@
   <link rel="manifest" href="../manifest.json">
   <link rel="icon" href="../icon-192.png">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="modulepreload" href="./js/main.js">
   <link rel="stylesheet" href="./css/app.css">
 </head>
 <body>
@@ -46,7 +47,27 @@
     </div>
 
     <main id="view" class="view" tabindex="-1">
-      <section class="loading-state" id="appBootLoader" role="status" aria-live="polite"><span class="loader" aria-hidden="true"></span><p>Préparation de TransPrix…</p></section>
+      <section id="appBootLoader" class="spa-boot-home" aria-busy="true">
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">LE TRANSPORT, PLUS SIMPLE</p>
+            <span class="app-experience-tag"><span aria-hidden="true">✦</span> Nouvelle expérience TransPrix</span>
+            <h1>Préparez vos déplacements au Cameroun.</h1>
+            <p>Explorez les villes, retrouvez les lieux et préparez vos trajets avec TransPrix.</p>
+          </div>
+          <div class="hero-visual" aria-hidden="true"><svg viewBox="0 0 260 190" fill="none"><path d="M25 145C67 95 90 165 137 103S206 78 235 35" stroke="white" stroke-width="5" stroke-linecap="round" stroke-dasharray="8 11"/><circle cx="25" cy="145" r="10" fill="#fff"/><circle cx="235" cy="35" r="10" fill="#f4a340"/><path d="M108 42c0-15 12-27 27-27s27 12 27 27c0 20-27 48-27 48s-27-28-27-48Z" fill="#fff" fill-opacity=".95"/><circle cx="135" cy="42" r="8" fill="#0e6ba8"/></svg><span class="pin">✦</span></div>
+        </section>
+        <div class="spa-announcement" role="status"><span aria-hidden="true">✨</span> <strong>À VENIR :</strong> Kribi, Édéa et Limbé bientôt disponibles !</div>
+        <section class="panel spa-boot-trip-skeleton" aria-hidden="true">
+          <h2>Préparer un trajet</h2>
+          <div class="trip-form">
+            <div class="form-group"><label>Ville</label><span class="boot-field">Douala</span></div>
+            <div class="form-group"><label>Départ</label><span class="boot-field"></span></div>
+            <div class="form-group"><label>Destination</label><span class="boot-field"></span></div>
+            <div class="form-group"><span class="boot-button"></span></div>
+          </div>
+        </section>
+      </section>
     </main>
 
     <nav class="bottom-nav" aria-label="Navigation principale">
@@ -80,6 +101,18 @@
     (() => {
       const loader = document.getElementById("appBootLoader");
       if (!loader) return;
+      let target = location.hash;
+      if (!target) {
+        try { target = localStorage.getItem("transprix_spa_last_view_v1") || ""; }
+        catch (_) {}
+      }
+      const initialRoute = (target.match(/^#\\/([^/?]+)/) || [])[1] || "home";
+      if (initialRoute !== "home") {
+        loader.className = "loading-state";
+        loader.setAttribute("role", "status");
+        loader.setAttribute("aria-live", "polite");
+        loader.innerHTML = '<span class="loader" aria-hidden="true"></span><p>Préparation de TransPrix…</p>';
+      }
       window.setTimeout(() => {
         if (!loader.isConnected) return;
         const panel = document.createElement("section");
