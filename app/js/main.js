@@ -1,4 +1,3 @@
-import {accountAction, watchAccount} from "./account.js";
 import {startPresence} from "./presence.js";
 import {renderLegal} from "./legal.js";
 import {renderHelp} from "./help.js";
@@ -173,8 +172,6 @@ try{
   if(pendingPlaceUpdate){currentCityId=pendingPlaceUpdate.cityId;uiStorage.setItem(sharedCityKey,currentCityId);}
  }
 }catch{invalidPlaceUpdate=true;}
-let account=null;
-function accountRequest(operation,values={}){return accountAction(operation,values);}
 let liveStats={visits:null,online:null,likes:null,liked:false};
 function updateStats(){
  const fmt=n=>n==null?'—':Number(n).toLocaleString(language()==='fr'?'fr-FR':'en-US');
@@ -187,16 +184,8 @@ function updateStats(){
 // Présence publique des visiteurs : indépendante de toute session Firebase Auth.
 startPresence(count=>{liveStats={...liveStats,online:count};updateStats();});
 const headerLikeButton=document.querySelector(".header-like");
-headerLikeButton?.addEventListener("click",async()=>{if(headerLikeButton.disabled)return;headerLikeButton.disabled=true;try{await accountRequest("like");}catch(e){alert(e.message||tr("Impossible de mettre à jour votre J’aime.","Unable to update your like."));}finally{headerLikeButton.disabled=false;}});
-watchAccount(value=>{account=value;paintAccountNav();if(["profile","dashboard","register"].includes(route()))renderProfile();if(route()==="like")renderLike();});
+headerLikeButton?.addEventListener("click",()=>{location.hash="#/like";});
 function route(){const h=location.hash.replace(/^#\/?/,"").split("/");return h[0]||"home";}
-function paintAccountNav(){
- const a=document.querySelector('.nav-item[data-route="profile"]');if(!a)return;
- const icon=a.querySelector(".nav-icon");if(!icon)return;
- if(!icon.dataset.original)icon.dataset.original=icon.innerHTML;
- const initial=account?.name?.trim()?.[0]||account?.email?.trim()?.[0];
- if(initial){icon.textContent=initial.toLocaleUpperCase();icon.classList.add("account-initial");}else{icon.innerHTML=icon.dataset.original;icon.classList.remove("account-initial");}
-}
 function setActiveNav(r){document.querySelectorAll(".nav-item").forEach(a=>a.classList.toggle("active",a.dataset.route===r));}
 function headerSearch(q){search.value=q||"";clearSearch.classList.toggle("visible",!!q);}
 function pageTitle(title,sub){return `<div class="page-title"><h1>${title}</h1><p>${sub}</p></div>`;}
@@ -872,21 +861,15 @@ function drawRoutes(results,host){
  choices.forEach(r=>{const b=document.createElement("button");b.type="button";b.className="btn secondary";counts[r.moteur]=(counts[r.moteur]||0)+1;const duration=r.dureeSecondes!=null&&Number.isFinite(Number(r.dureeSecondes))&&Number(r.dureeSecondes)>=0?` · ${Math.round(Number(r.dureeSecondes)/60)} min`:"";b.textContent=`${r.moteur} ${counts[r.moteur]} · ${r.km} km${duration}`;b.onclick=()=>draw(r);buttons.push(b);host.querySelector(".routeChoices").appendChild(b);});draw(choices[0]);
 }
 function renderLike(){
- const fr=language()==="fr";
- view.innerHTML=pageTitle(tr("J’aime TransPrix","Like TransPrix"),tr("Soutenez la plateforme, sans créer de compte.","Support the platform without creating an account."))+`<section class="panel"><p>${tr("J’aime au total","Total likes")} : <strong data-live-stat="likes">—</strong></p><p id="likeStatus" role="status"></p><button class="btn" id="toggleLike">♡ ${tr("J’aime TransPrix","Like TransPrix")}</button></section>`;
- updateStats();
- const status=view.querySelector("#likeStatus"),btn=view.querySelector("#toggleLike");
-
- btn.onclick=async()=>{btn.disabled=true;try{const result=await accountRequest("like");status.textContent=result.liked?tr("Vous aimez TransPrix.","You like TransPrix."):tr("Votre J’aime a été retiré.","Your like was removed.");btn.textContent=result.liked?tr("Retirer mon J’aime","Unlike"):tr("J’aime TransPrix","Like TransPrix");}catch(e){status.textContent=e.message;}finally{btn.disabled=false;}};
+ view.innerHTML=pageTitle(tr("J’aime TransPrix","Like TransPrix"),tr("Cette fonction sera réactivée dans une prochaine version.","This feature will return in a future version."))+`<section class="panel"><p class="notice" role="status">${tr("Le système de J’aime est temporairement indisponible. Il ne bloque pas la navigation.","The like system is temporarily unavailable. It does not block navigation.")}</p></section>`;
 }
 function renderProfile(){
- const title=pageTitle(tr("Espace membre","Member area"),tr("Les comptes membres ne sont pas encore disponibles dans cette version.","Member accounts are not yet available in this version."));
- view.innerHTML=title+"<section class=\"panel\"><h2>"+tr("Création de compte temporairement désactivée","Account creation temporarily disabled")+"</h2><p>"+tr("La création de compte et la connexion ne passent plus par Firebase. Le service TransPrix Compte sera raccordé ultérieurement. Vos favoris restent enregistrés sur cet appareil.","Account creation and sign-in no longer use Firebase. TransPrix Compte will be connected later. Your favorites remain saved on this device.")+"</p></section>"+footer();
+ view.innerHTML=`<section class="panel" aria-labelledby="memberAreaNotice"><p class="notice" id="memberAreaNotice" role="status">${tr("L’espace membre TransPrix sera disponible dans une prochaine version.","The TransPrix member area will be available in a future version.")}</p></section>`;
 }
 // Reprise de la dernière vue SPA sur une entrée sans fragment.
 // Les liens explicites et l’historique du navigateur restent prioritaires.
 const resumeKey="transprix_spa_last_view_v1";
-const resumableRoutes=new Set(["about","home","cities","city","trips","map","favorites","profile","dashboard","support","contact","donate","guide","legal","like","suggest","place"]);
+const resumableRoutes=new Set(["about","home","cities","city","trips","map","favorites","profile","support","contact","donate","guide","legal","like","suggest","place"]);
 function rememberView(){
  const hash=location.hash;
  if(!hash.startsWith("#/")||!resumableRoutes.has(route()))return;
@@ -916,10 +899,10 @@ async function render({keepSearch=false}={}){
   pendingPlaceUpdate=null;invalidPlaceUpdate=false;try{sessionStorage.removeItem(placeUpdateSessionKey);}catch{}
   if(new URLSearchParams(location.search).get("mode")==="update")clearPlaceUpdateQuery();
  }
- if(currentRoute==="trips")document.getElementById("tripDraftNotice")?.remove();view.classList.toggle("geographic-view",["cities","city"].includes(currentRoute));if(currentRoute!=="profile")window.tpAccountMode="login";setActiveNav(currentRoute);if(!keepSearch)headerSearch("");
+ if(currentRoute==="trips")document.getElementById("tripDraftNotice")?.remove();view.classList.toggle("geographic-view",["cities","city"].includes(currentRoute));setActiveNav(currentRoute);if(!keepSearch)headerSearch("");
  
  if(currentRoute==="favorites"){try{await renderFavorites();}catch(e){if(renderSequence===cityRenderSequence)view.innerHTML=`<p class="empty">${esc(e.message)}</p>`;}return;}
- if(["profile","dashboard","register"].includes(currentRoute)){renderProfile();return;}
+ if(currentRoute==="profile"||currentRoute==="dashboard"||currentRoute==="register"){renderProfile();return;}
  if(currentRoute==="fare-proposal"){if(!window.tpFareContext){location.hash="#/trips";return;}renderFareProposal(view,{fr:language()==="fr",esc,...window.tpFareContext,onReturn:()=>{restoreTripResults=true;location.hash="#/trips";}});return;}
  if(currentRoute==="suggest"){const city=cityDef(currentCityId);renderSuggestion(view,{fr:language()==="fr",city:city?.name||currentCityId,esc});return;}
  if(["support","contact","donate","guide"].includes(currentRoute)){renderHelp(view,currentRoute,{fr:language()==="fr",esc});return;}
@@ -936,7 +919,6 @@ async function render({keepSearch=false}={}){
   else if(currentRoute==="city")await renderCity(location.hash.split("/")[2]||currentCityId);
   else if(currentRoute==="trips")await renderTrips();
   else if(currentRoute==="map")await renderMap();
-  else if(currentRoute==="profile")renderProfile();
   else await renderHome();
  }catch(e){if(renderSequence!==cityRenderSequence)return;console.error(e);view.innerHTML=`<div class="empty"><div class="empty-icon">⚠️</div><strong>${t("error")}</strong><p class="small">${esc(e.message)}</p><button class="btn secondary" onclick="location.reload()">${language()==="fr"?"Réessayer":"Try again"}</button></div>`;}
 }
@@ -1202,7 +1184,7 @@ function drawMenu(level='main'){
  document.getElementById('menuLinks').innerHTML=level==='cities'?`<button class="spa-menu-back" type="button" data-menu-level="main">‹ ${tr('Retour au menu','Back to menu')}</button>${CITY_DEFS.map(c=>link('city/'+c.id,esc(c.name),c.emoji)).join('')}`:
  `<div class="spa-menu-feature">${link('trips',tr('Préparer un trajet','Plan a trip'),'↗')}<small>${tr('Le service principal · calculer et comparer','Main service · calculate and compare')}</small></div>`+
  section(tr('Navigation','Navigation'))+link('home',tr('Accueil','Home'),'⌂')+link('cities',tr('Villes et lieux','Cities and places'),'▦')+link('map',tr('Carte interactive','Interactive map'),'⌖')+
- section(tr('Mon espace','My account'))+link('profile',tr('Comptes membres bientôt disponibles','Member accounts coming soon'),'♙')+link('favorites',tr('Mes favoris','My favorites'),'☆')+link('like',tr('J’aime TransPrix','Like TransPrix'),'♡')+
+ section(tr('Mon espace','My account'))+link('profile',tr('Espace membre','Member area'),'♙')+link('favorites',tr('Mes favoris','My favorites'),'☆')+link('like',tr('J’aime TransPrix','Like TransPrix'),'♡')+
  section(tr('Participer au projet','Take part in the project'))+link('suggest',tr('Signaler un trajet manquant','Report a missing route'),'🧾')+link('trips',tr('Calculer puis proposer un tarif','Calculate then suggest a fare'),'💶')+link('place/new',tr('Proposer un lieu','Suggest a place'),'📍')+link('donate',tr('Faire un don','Make a donation'),'🤝')+
  section(tr('Explorer les villes','Explore cities'))+`<button class="spa-menu-link spa-menu-city-button" type="button" data-menu-level="cities"><span class="menu-link-icon" aria-hidden="true">🏙</span><span class="menu-link-label">${tr('Choisir une ville','Choose a city')}</span><span class="menu-link-arrow">›</span></button>`+
  section(tr('Informations et aide','Information and help'))+link('about',tr('À propos de TransPrix','About TransPrix'),'🇨🇲')+link('contact',tr('Contact et assistance','Contact and support'),'✉')+link('guide',tr('Guide d’utilisation','User guide'),'▤')+link('legal',tr('Mentions légales et conditions','Legal notice and terms'),'⚖')+
