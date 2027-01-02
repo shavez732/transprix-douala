@@ -6,7 +6,7 @@
   if(!links.length)return;
   const base=new URL('app/',document.baseURI);
   let prepared=false, hoverTimer=null;
-  const resources=['index.html','css/app.css','js/main.js','js/data.js','js/i18n.js','js/engine.js','js/contributions.js','js/help.js','js/legal.js','js/map.js'];
+  const resources=['index.html','css/app.css','js/main.js','js/data.js','js/i18n.js','js/account.js','js/engine.js','js/contributions.js','js/help.js','js/legal.js','js/map.js'];
   function prepare(){
     if(prepared)return;
     const connection=navigator.connection;
