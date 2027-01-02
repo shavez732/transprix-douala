@@ -15,43 +15,53 @@ export const CITY_DEFS = [
 ];
 
 const loaded = new Map();
-// Une ville indisponible ne doit pas laisser la recherche en attente indéfiniment.
-function loadScript(src){
-  return new Promise((resolve,reject)=>{
-    let s=[...document.scripts].find(el=>el.dataset.citySource===src);
-    if(s?.dataset.loaded==="1") { resolve(); return; }
-    const fresh=!s;
-    if(fresh){s=document.createElement("script");s.src=src;s.async=true;s.dataset.citySource=src;}
-    let settled=false;
-    const finish=(error)=>{
-      if(settled)return;
-      settled=true;clearTimeout(timer);
-      s.removeEventListener("load",onLoad);s.removeEventListener("error",onError);
-      if(error){s.remove();reject(new Error(tr("Chargement impossible : ","Unable to load: ")+src));}
-      else{s.dataset.loaded="1";resolve();}
-    };
-    const onLoad=()=>finish(false),onError=()=>finish(true);
-    const timer=setTimeout(onError,20000);
-    s.addEventListener("load",onLoad,{once:true});s.addEventListener("error",onError,{once:true});
-    if(fresh)document.head.appendChild(s);
-  });
+const CITY_LOAD_CONCURRENCY = 3;
+
+// Un seul transfert par ville : le texte reçu est à la fois exécuté comme
+// l'ancien script global et analysé pour retrouver les catégories/sous-catégories.
+// Le Service Worker SPA fournit le cache stale-while-revalidate des fichiers de ville.
+async function fetchAndExecuteCity(def) {
+  const src = "../" + def.file;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 20000);
+  let response;
+  try {
+    response = await fetch(src, {cache:"default", signal:controller.signal});
+  } catch (error) {
+    if (error?.name === "AbortError") {
+      throw new Error(tr("Délai dépassé pour le chargement de ","Timed out loading ")+def.name);
+    }
+    throw error;
+  } finally {
+    clearTimeout(timer);
+  }
+  if (!response.ok) throw new Error(tr("Chargement impossible : ","Unable to load: ")+src);
+  const source = await response.text();
+  if (!source.trim()) throw new Error(tr("Fichier de données vide : ","Empty data file: ")+def.file);
+
+  // Les bases de villes restent des scripts classiques (var configVille).
+  // L'injection synchrone conserve leur contrat global sans second téléchargement.
+  const script = document.createElement("script");
+  script.dataset.citySource = src;
+  script.textContent = source + "\n//# sourceURL=" + new URL(src, location.href).href;
+  document.head.appendChild(script);
+  script.remove();
+
+  const cfg = window[def.global];
+  if (!cfg || !cfg.lieux || typeof cfg.lieux !== "object") {
+    throw new Error(tr("Structure de données non reconnue pour ","Unrecognized data structure for ")+def.name);
+  }
+  return {source,cfg};
 }
+
 export async function loadCity(def){
   if(loaded.has(def.id)) return loaded.get(def.id);
   const promise=(async()=>{
-    await loadScript("../"+def.file);
-    const cfg=window[def.global];
-    if(!cfg || !cfg.lieux) throw new Error(tr("Structure de données non reconnue pour ","Unrecognized data structure for ")+def.name);
-    // config.lieux est la source de vérité pour le nombre et la liste des lieux.
-    // Le fichier brut sert uniquement à retrouver les rubriques de classement.
+    const {source,cfg}=await fetchAndExecuteCity(def);
+    // config.lieux reste la source de vérité pour le nombre, les noms et les coordonnées.
+    // Le texte brut sert uniquement à retrouver les rubriques de classement.
     // Aucun lieu n'est supprimé sur la base d'une ressemblance de nom.
-    const controller=new AbortController();
-    const timer=setTimeout(()=>controller.abort(),15000);
-    let response;
-    try{response=await fetch("../"+def.file,{cache:"no-cache",signal:controller.signal});}
-    finally{clearTimeout(timer);}
-    if(!response.ok)throw new Error(tr("Lecture impossible : ","Unable to read: ")+def.file);
-    const parsed=parseCityFile(await response.text(),cfg);
+    const parsed=parseCityFile(source,cfg);
     const places=parsed.filter(p=>Number.isFinite(p.lat)&&Number.isFinite(p.lon)&&
       Math.abs(p.lat)<=90&&Math.abs(p.lon)<=180
     ).map(p=>({id:def.id+":"+p.name,name:p.name,city:def.name,cityId:def.id,
@@ -61,10 +71,36 @@ export async function loadCity(def){
   loaded.set(def.id,promise);
   try{return await promise;}catch(e){loaded.delete(def.id);throw e;}
 }
-export async function loadAllCities(){return Promise.all(CITY_DEFS.map(loadCity));}
-// A failed city must not block the other cities in global search.
+
+// Charge un petit nombre de villes en parallèle. Chaque échec est isolé :
+// une ville indisponible ne bloque jamais les autres résultats.
+async function loadCityResults() {
+  const results = new Array(CITY_DEFS.length);
+  let cursor = 0;
+  const worker = async () => {
+    while (true) {
+      const index = cursor++;
+      if (index >= CITY_DEFS.length) return;
+      try {
+        results[index] = {status:"fulfilled",value:await loadCity(CITY_DEFS[index])};
+      } catch (reason) {
+        results[index] = {status:"rejected",reason};
+      }
+    }
+  };
+  const count = Math.min(CITY_LOAD_CONCURRENCY,CITY_DEFS.length);
+  await Promise.all(Array.from({length:count},worker));
+  return results;
+}
+
+export async function loadAllCities(){
+  const results = await loadCityResults();
+  const failed = results.filter(result=>result.status==="rejected");
+  if (failed.length) throw new AggregateError(failed.map(result=>result.reason),tr("Certaines villes n'ont pas pu être chargées.","Some cities could not be loaded."));
+  return results.map(result=>result.value);
+}
 export async function loadAvailableCities(){
-  const results=await Promise.allSettled(CITY_DEFS.map(loadCity));
+  const results=await loadCityResults();
   return {cities:results.filter(r=>r.status==="fulfilled").map(r=>r.value),
     failed:CITY_DEFS.filter((_,i)=>results[i].status==="rejected")};
 }
