@@ -1034,3 +1034,13 @@ html.theme-dark{--panel:#1b293a;--surface-soft:#233449;--border:#40536a;--blue:#
  .top-actions #themeToggle{flex-basis:36px;}
  .top-actions .header-like{width:52px;min-width:52px;max-width:52px;flex-basis:52px;}
 }
+
+
+/* Premier affichage SPA : conserver la géométrie du premier écran pendant le démarrage du module. */
+.spa-boot-home{display:grid;gap:18px}
+.spa-boot-trip-skeleton .trip-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+.spa-boot-trip-skeleton .form-group{min-width:0}
+.spa-boot-trip-skeleton .form-group label{display:block;margin:0 0 7px;color:var(--muted);font-size:12px;font-weight:700}
+.spa-boot-trip-skeleton .boot-field{display:flex;align-items:center;width:100%;min-height:45px;padding:0 13px;border:1px solid var(--line);border-radius:12px;background:#f2f5f9;color:#8290a2;font-size:13px}
+.spa-boot-trip-skeleton .boot-button{display:block;width:min(100%,190px);height:42px;margin-top:19px;border-radius:12px;background:#e5edf5}
+@media(max-width:640px){.spa-boot-home{gap:14px}.spa-boot-trip-skeleton .trip-form{grid-template-columns:1fr}.spa-boot-trip-skeleton .boot-button{margin-top:0}}
