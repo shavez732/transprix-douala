@@ -3,7 +3,7 @@ import {tr} from "./i18n.js";
 // Statistiques publiques et J’aime TransPrix.
 // Le J’aime visiteur partage le même identifiant local que le site classique
 // et le service de présence SPA : aucune authentification membre n'est requise.
-const config={apiKey:"AIzaSyCxhzHkHagTtIEcBDOshZIXhuGsIDNx-UM",databaseURL:"https://transprix-cameroun-default-rtdb.europe-west1.firebasedatabase.app",projectId:"transprix-cameroun",storageBucket:"transprix-cameroun.firebasestorage.app",messagingSenderId:"364045909556",appId:"1:16b08ede2c4da1e33c5461"};
+const config={apiKey:"AIzaSyCxhzHkHagTtIEcBDOshZIXhuGsIDNx-UM",databaseURL:"https://transprix-cameroun-default-rtdb.europe-west1.firebasedatabase.app",projectId:"transprix-cameroun",storageBucket:"transprix-cameroun.firebasestorage.app",messagingSenderId:"364045909556",appId:"1:364045909556:web:16b08ede2c4da1e33c5461"};
 const visitorKey="transprix_visitor_id_v1";
 const listeners=new Set();
 let stats={visits:null,likes:null,liked:false},service=null;
